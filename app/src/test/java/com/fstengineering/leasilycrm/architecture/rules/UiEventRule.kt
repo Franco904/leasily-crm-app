@@ -29,6 +29,10 @@ object UiEventRule {
     private val scopeLaunch = Regex("""\blaunchIn\b""")
     private val published = Regex("""\breceiveAsFlow\b""")
     private val lifecycleCall = Regex("""(?<!>)\.\s*collectWithLifecycle\s*\(""")
+    private val eventsCollection =
+        Regex("""([\w.]+)\s*\.\s*uiEvents\s*\.\s*collectWithLifecycle\s*\(""")
+    private val effectCall = Regex("""\bLaunchedEffect\s*\(""")
+    private val initCall = Regex("""\binit\s*\(""")
     private val suspendingSend = Regex("""\.\s*send\s*\(""")
     private val anyCollector = Regex("""\.\s*collect\b""")
     private val eventCollectLatest = Regex(
@@ -42,8 +46,9 @@ object UiEventRule {
      * com `trySend`, publicar o fluxo do canal só como `uiEvents`, não usar `MutableSharedFlow`
      * nem `launchIn` e coletar com `collectLatest`, salvo fluxo de nome terminado em `Events`,
      * que não deve usar `collectLatest` (nem `scrollToFieldFlow`). `uiEvents` deve ser lido só
-     * por `collectWithLifecycle`, que deve receber só o ciclo de vida. O evento deve ser `sealed
-     * interface UiEvent` aninhado na tela (ou o do `core`), com membros declarados no seu corpo e
+     * por `collectWithLifecycle`, que deve receber só o ciclo de vida, dentro de um
+     * `LaunchedEffect` com a tela e o ciclo de vida como chaves e sem `init()`. O evento deve ser
+     * `sealed interface UiEvent` aninhado na tela (ou o do `core`), com membros declarados no seu corpo e
      * iniciados por um verbo do conjunto, e fechar a classe antes só do `companion object`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
@@ -58,8 +63,8 @@ object UiEventRule {
                 emptyList()
             }
             screen + channelViolations(file) + collectionViolations(file) +
-                lifecycleViolations(file) + declarationViolations(file) + memberViolations(file) +
-                verbViolations(file)
+                lifecycleViolations(file) + effectViolations(file) + declarationViolations(file) +
+                memberViolations(file) + verbViolations(file)
         }
         .sorted()
 
@@ -116,6 +121,63 @@ object UiEventRule {
             "${file.nameWithExtension}: `collectWithLifecycle` deve receber só o ciclo de vida; " +
                 "o estado mínimo é `STARTED`",
         )
+    }
+
+    private fun effectViolations(file: KoFileDeclaration): List<String> {
+        val code = TestSources.code(file)
+        val effects = effectCall.findAll(code).mapNotNull { effectAt(code, it.range.last) }.toList()
+
+        return eventsCollection.findAll(code)
+            .mapNotNull { collection ->
+                val screen = collection.groupValues[1]
+                val lifecycle = arguments(code, collection.range.last).first.firstOrNull()
+                    ?: return@mapNotNull null
+                val isOwnEffect = effects.any {
+                    collection.range.first in it.body &&
+                        it.keys == listOf(screen, lifecycle) &&
+                        !initCall.containsMatchIn(code.substring(it.body))
+                }
+
+                if (isOwnEffect) return@mapNotNull null
+                "${file.nameWithExtension}: a coleta de `$screen.uiEvents` deve ficar num " +
+                    "`LaunchedEffect($screen, $lifecycle)` sem `init()`"
+            }
+            .distinct()
+            .toList()
+    }
+
+    private class Effect(val keys: List<String>, val body: IntRange)
+
+    private fun effectAt(code: String, open: Int): Effect? {
+        val (keys, close) = arguments(code, open)
+        val start = code.indexOf('{', close)
+        if (start < 0 || code.substring(close + 1, start).isNotBlank()) return null
+
+        var depth = 0
+        for (index in start..code.lastIndex) {
+            if (code[index] == '{') depth++
+            if (code[index] == '}' && --depth == 0) return Effect(keys, start..index)
+        }
+        return null
+    }
+
+    /** Argumentos da chamada aberta em [open] e a posição do parêntese que a fecha. */
+    private fun arguments(code: String, open: Int): Pair<List<String>, Int> {
+        val found = mutableListOf<String>()
+        var depth = 0
+        var start = open + 1
+        for (index in open + 1..code.lastIndex) {
+            val char = code[index]
+            val isClose = char in ")]}" && depth == 0
+            if (isClose || (char == ',' && depth == 0)) {
+                found += code.substring(start, index).trim()
+                start = index + 1
+            }
+            if (isClose) return found.filter { it.isNotEmpty() } to index
+            if (char in "([{") depth++
+            if (char in ")]}") depth--
+        }
+        return found to code.lastIndex
     }
 
     /** Vírgula no nível da chamada seguida de algo além do fecha-parêntese. */

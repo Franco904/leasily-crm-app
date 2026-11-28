@@ -49,7 +49,9 @@ class UiEventRuleTest {
                     "    val uiEvents = _uiEvents.receiveAsFlow()\n" +
                     "    fun init() {\n" +
                     "        watch().collectLatest { _uiEvents.trySend(UiEvent.ShowA) }\n" +
-                    "        parent.uiEvents.collectWithLifecycle(lifecycle) { }\n" +
+                    "        LaunchedEffect(parent, lifecycle) {\n" +
+                    "            parent.uiEvents.collectWithLifecycle(lifecycle) { }\n" +
+                    "        }\n" +
                     "        parentEvents\n" +
                     "            .collect { }\n" +
                     "    }\n" +
@@ -302,7 +304,9 @@ class UiEventRuleTest {
                 "foo.presentation",
                 "FooScreen",
                 "fun a() {\n" +
-                    "    viewModel.uiEvents.collectWithLifecycle(lifecycle, Lifecycle.State.CREATED) { }\n" +
+                    "    LaunchedEffect(viewModel, lifecycle) {\n" +
+                    "        viewModel.uiEvents.collectWithLifecycle(lifecycle, Lifecycle.State.CREATED) { }\n" +
+                    "    }\n" +
                     "}\n",
             )
 
@@ -326,13 +330,70 @@ class UiEventRuleTest {
                     "    minActiveState: Lifecycle.State = Lifecycle.State.STARTED,\n" +
                     ") { }\n" +
                     "fun a() {\n" +
-                    "    viewModel.uiEvents.collectWithLifecycle(owner(a, b).lifecycle,) { x, y -> }\n" +
+                    "    LaunchedEffect(viewModel, owner(a, b).lifecycle,) {\n" +
+                    "        viewModel.uiEvents.collectWithLifecycle(owner(a, b).lifecycle,) { x, y -> }\n" +
+                    "    }\n" +
                     "}\n",
             )
 
             val result = UiEventRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve reportar a coleta quando o efeito dela não é só dela`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "UnitKey",
+                "fun a() {\n" +
+                    "    LaunchedEffect(Unit) {\n" +
+                    "        viewModel.uiEvents.collectWithLifecycle(lifecycle) { }\n" +
+                    "    }\n" +
+                    "}\n",
+            )
+            plant(
+                dir,
+                "foo.presentation",
+                "OtherScreenKey",
+                "fun a() {\n" +
+                    "    LaunchedEffect(viewModel, lifecycle) {\n" +
+                    "        parent.uiEvents.collectWithLifecycle(lifecycle) { }\n" +
+                    "    }\n" +
+                    "}\n",
+            )
+            plant(
+                dir,
+                "foo.presentation",
+                "SharedWithInit",
+                "fun a() {\n" +
+                    "    LaunchedEffect(viewModel, lifecycle) {\n" +
+                    "        viewModel.init()\n" +
+                    "        viewModel.uiEvents.collectWithLifecycle(lifecycle) { }\n" +
+                    "    }\n" +
+                    "}\n",
+            )
+            plant(
+                dir,
+                "foo.presentation",
+                "NoEffect",
+                "fun a() {\n" +
+                    "    LaunchedEffect(viewModel, lifecycle) { }\n" +
+                    "    viewModel.uiEvents.collectWithLifecycle(lifecycle) { }\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                ownEffect("NoEffect.kt", "viewModel", "lifecycle"),
+                ownEffect("OtherScreenKey.kt", "parent", "lifecycle"),
+                ownEffect("SharedWithInit.kt", "viewModel", "lifecycle"),
+                ownEffect("UnitKey.kt", "viewModel", "lifecycle"),
+            )
         }
 
         @Test
@@ -391,6 +452,10 @@ class UiEventRuleTest {
     private fun verb(file: String, name: String) =
         "$file: o evento `$name` deve começar por Show, Close, Finish, Navigate, Request, " +
             "Scroll, Register, Validate, Exit ou Edit"
+
+    private fun ownEffect(file: String, screen: String, lifecycle: String) =
+        "$file: a coleta de `$screen.uiEvents` deve ficar num " +
+            "`LaunchedEffect($screen, $lifecycle)` sem `init()`"
 
     private fun unbuffered(file: String) =
         "$file: o canal deve ser `Channel(Channel.BUFFERED)`"

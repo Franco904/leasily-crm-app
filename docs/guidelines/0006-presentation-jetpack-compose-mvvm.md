@@ -246,7 +246,9 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   menos em `STARTED`, sem entregar evento com a tela em segundo plano. Nunca `.collectLatest` em
   evento, que pode descartar eventos emitidos em rajada durante uma recomposição. O ViewModel
   publica o fluxo do canal só como `uiEvents` e não usa `MutableSharedFlow`; a chamada de
-  `collectWithLifecycle` passa só o ciclo de vida.
+  `collectWithLifecycle` passa só o ciclo de vida. Cada coleta tem o seu efeito,
+  `LaunchedEffect(viewModel, lifecycle)`, com as chaves iguais à tela coletada e ao ciclo de vida;
+  `init()` fica em outro efeito.
 
   ```kotlin
   // ViewModel
