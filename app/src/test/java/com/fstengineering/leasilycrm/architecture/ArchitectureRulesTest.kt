@@ -19,6 +19,7 @@ import com.fstengineering.leasilycrm.architecture.rules.UnitTestImportsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestMissingGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestViewModelRule
 import com.fstengineering.leasilycrm.architecture.rules.ViewModelBaseRule
+import com.fstengineering.leasilycrm.architecture.rules.ViewModelStateRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEqualTo
 import org.junit.jupiter.api.DisplayName
@@ -182,6 +183,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a serialização dos models gerada quando o código evolui`() {
             val result = ParcelableRule.violations(Konsist.scopeFromProject())
+
+            result shouldBeEqualTo emptyList()
+        }
+
+        @Test
+        fun `Deve manter o estado das telas privado para escrita quando o código evolui`() {
+            val result = ViewModelStateRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }
