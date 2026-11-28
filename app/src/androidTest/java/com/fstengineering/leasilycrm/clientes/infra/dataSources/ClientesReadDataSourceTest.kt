@@ -13,7 +13,6 @@ import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeCliente
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.amshove.kluent.shouldBeEqualTo
@@ -42,7 +41,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
         val hospedeAntigo = db.saveFakeCliente()
         db.insertFakeEstadia(hospedeAntigo, db.saveFakeImovelId(), StayStatus.CheckOutDone)
 
-        val clientes = sut.watchClientes(status = ClienteStatus.Lead).firstSuccess()
+        val clientes = sut.watchClientes(status = ClienteStatus.Lead).first().successData()
 
         clientes.map { it.id } shouldBeEqualTo listOf(lead)
     }
@@ -57,7 +56,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
             val hospedeAntigo = db.saveFakeCliente()
             db.insertFakeEstadia(hospedeAntigo, db.saveFakeImovelId(), StayStatus.CheckOutDone)
 
-            val clientes = sut.watchClientes(status = ClienteStatus.Hospede).firstSuccess()
+            val clientes = sut.watchClientes(status = ClienteStatus.Hospede).first().successData()
 
             clientes.single().id shouldBeEqualTo hospede
             clientes.single().hasUnfinishedStay shouldBeEqualTo true
@@ -71,7 +70,8 @@ class ClientesReadDataSourceTest : IntegrationTest() {
             val hospedeAntigo = db.saveFakeCliente()
             db.insertFakeEstadia(hospedeAntigo, db.saveFakeImovelId(), StayStatus.CheckOutDone)
 
-            val clientes = sut.watchClientes(status = ClienteStatus.HospedeAntigo).firstSuccess()
+            val clientes =
+                sut.watchClientes(status = ClienteStatus.HospedeAntigo).first().successData()
 
             clientes.map { it.id } shouldBeEqualTo listOf(hospedeAntigo)
         }
@@ -83,7 +83,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
             db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StayStatus.CheckOutDone)
             db.saveFakeAtendimento(clienteId, isFinished = false)
 
-            val leads = sut.watchClientes(status = ClienteStatus.Lead).firstSuccess()
+            val leads = sut.watchClientes(status = ClienteStatus.Lead).first().successData()
 
             leads.single().id shouldBeEqualTo clienteId
         }
@@ -94,7 +94,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
             val clienteId = db.saveFakeCliente()
             db.saveFakeAtendimento(clienteId, adults = 2, kids = 1, babies = 1)
 
-            val lead = sut.watchClientes(status = ClienteStatus.Lead).firstSuccess().single()
+            val lead = sut.watchClientes(status = ClienteStatus.Lead).first().successData().single()
 
             lead.hasUnfinishedAtendimento shouldBeEqualTo true
             lead.hospedesCount shouldBeEqualTo 4
@@ -106,7 +106,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
             val clienteId = db.saveFakeCliente()
             db.clienteWriteDataSource().delete(clienteId)
 
-            sut.watchClientes().firstSuccess() shouldBeEqualTo emptyList()
+            sut.watchClientes().first().successData() shouldBeEqualTo emptyList()
         }
 
     @Test
@@ -116,7 +116,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
             val porCidade = db.saveFakeCliente(name = "João", city = "Silveira")
             db.saveFakeCliente(name = "Pedro", city = "Palhoça")
 
-            val clientes = sut.watchClientes(matching = "SILV").firstSuccess()
+            val clientes = sut.watchClientes(matching = "SILV").first().successData()
 
             clientes.map { it.id }.toSet() shouldBeEqualTo setOf(porNome, porCidade)
         }
@@ -127,7 +127,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
             db.saveFakeCliente(name = "Ana")
             val comPercentual = db.saveFakeCliente(name = "100% Ana")
 
-            val clientes = sut.watchClientes(matching = "%").firstSuccess()
+            val clientes = sut.watchClientes(matching = "%").first().successData()
 
             clientes.map { it.id } shouldBeEqualTo listOf(comPercentual)
         }
@@ -137,7 +137,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
         val bruno = db.saveFakeCliente(name = "Bruno")
         val alice = db.saveFakeCliente(name = "alice")
 
-        val clientes = sut.watchClientes(orderTypeId = 1).firstSuccess()
+        val clientes = sut.watchClientes(orderTypeId = 1).first().successData()
 
         clientes.map { it.id } shouldBeEqualTo listOf(alice, bruno)
     }
@@ -149,7 +149,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
             delay(20)
             val segundo = db.saveFakeCliente(name = "Bruno")
 
-            val clientes = sut.watchClientes(orderTypeId = 2).firstSuccess()
+            val clientes = sut.watchClientes(orderTypeId = 2).first().successData()
 
             clientes.map { it.id } shouldBeEqualTo listOf(segundo, primeiro)
         }
@@ -175,7 +175,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
 
     // endregion
 
-    private suspend fun Flow<AppResult<List<ClienteReadModel>>>.firstSuccess() =
-        first().shouldBeInstanceOf<AppResult.Success<*>>().data
+    private fun AppResult<List<ClienteReadModel>>.successData() =
+        shouldBeInstanceOf<AppResult.Success<*>>().data
             .let { (it as List<*>).filterIsInstance<ClienteReadModel>() }
 }
