@@ -14,7 +14,7 @@ class UnitTestImportsRuleTest {
     @DisplayName("violations")
     inner class ViolationsTests {
         @Test
-        fun `Deve aceitar o teste quando só importa JUnit 5, kluent e código de produção`(
+        fun `Deve aceitar o teste quando só importa bibliotecas de teste e código de produção`(
             @TempDir dir: File,
         ) {
             plant(
@@ -117,86 +117,14 @@ class UnitTestImportsRuleTest {
         }
 
         @Test
-        fun `Deve reportar o teste quando importa asserção fora do kluent`(@TempDir dir: File) {
-            plant(
-                dir, "$ROOT.core.utils", "FooTest",
-                imports = listOf(
-                    "org.junit.jupiter.api.Assertions",
-                    "org.junit.jupiter.api.assertThrows",
-                    "org.junit.Assert",
-                    "kotlin.test.assertEquals",
-                    "org.hamcrest.MatcherAssert",
-                    "org.assertj.core.api.Assertions",
-                    "com.google.common.truth.Truth",
-                ),
-            )
-
-            val result = UnitTestImportsRule.violations(scopeOf(dir))
-
-            result shouldBeEqualTo listOf(
-                "FooTest.kt: teste de unidade não deve importar `com.google.common.truth.Truth` (só JUnit 5 e kluent)",
-                "FooTest.kt: teste de unidade não deve importar `kotlin.test.assertEquals` (só JUnit 5 e kluent)",
-                "FooTest.kt: teste de unidade não deve importar `org.assertj.core.api.Assertions` (só JUnit 5 e kluent)",
-                "FooTest.kt: teste de unidade não deve importar `org.hamcrest.MatcherAssert` (só JUnit 5 e kluent)",
-                "FooTest.kt: teste de unidade não deve importar `org.junit.Assert` (só JUnit 5 e kluent)",
-                "FooTest.kt: teste de unidade não deve importar `org.junit.jupiter.api.Assertions` (só JUnit 5 e kluent)",
-                "FooTest.kt: teste de unidade não deve importar `org.junit.jupiter.api.assertThrows` (só JUnit 5 e kluent)",
-            )
-        }
-
-        @Test
-        fun `Deve reportar o teste quando importa JUnit 4`(@TempDir dir: File) {
-            plant(dir, "$ROOT.core.utils", "FooTest", imports = listOf("org.junit.Test", "org.junit.runner.RunWith"))
-
-            val result = UnitTestImportsRule.violations(scopeOf(dir))
-
-            result shouldBeEqualTo listOf(
-                "FooTest.kt: teste de unidade não deve importar `org.junit.Test` (só JUnit 5 e kluent)",
-                "FooTest.kt: teste de unidade não deve importar `org.junit.runner.RunWith` (só JUnit 5 e kluent)",
-            )
-        }
-
-        @Test
-        fun `Deve aceitar o teste quando importa extensões do JUnit 5 que não são asserções`(
+        fun `Deve aplicar a regra ao teste de arquitetura quando ele importa o banco`(
             @TempDir dir: File,
         ) {
-            plant(
-                dir, "$ROOT.core.utils", "FooTest",
-                imports = listOf(
-                    "org.junit.jupiter.api.io.TempDir",
-                    "org.junit.jupiter.api.extension.ExtendWith",
-                    "org.junit.jupiter.api.BeforeEach",
-                ),
-            )
+            plant(dir, "$ROOT.architecture.rules", "FooRuleTest", imports = listOf("androidx.room.Room"))
 
             val result = UnitTestImportsRule.violations(scopeOf(dir))
 
-            result.shouldBeEmpty()
-        }
-
-        @Test
-        fun `Deve ignorar o teste instrumentado quando ele importa JUnit 4 e Room`(
-            @TempDir dir: File,
-        ) {
-            plant(
-                dir, "$ROOT.core.infra", "FooTest", sourceSet = "androidTest",
-                imports = listOf("org.junit.Test", "androidx.room.Room"),
-            )
-
-            val result = UnitTestImportsRule.violations(scopeOf(dir))
-
-            result.shouldBeEmpty()
-        }
-
-        @Test
-        fun `Deve aplicar a regra ao teste de arquitetura quando ele importa asserção fora do kluent`(
-            @TempDir dir: File,
-        ) {
-            plant(dir, "$ROOT.architecture.rules", "FooRuleTest", imports = listOf("kotlin.test.assertTrue"))
-
-            val result = UnitTestImportsRule.violations(scopeOf(dir))
-
-            result shouldBeEqualTo listOf("FooRuleTest.kt: teste de unidade não deve importar `kotlin.test.assertTrue` (só JUnit 5 e kluent)")
+            result shouldBeEqualTo listOf("FooRuleTest.kt: teste de unidade não deve importar `androidx.room.Room` (banco só em androidTest)")
         }
 
         @Test
@@ -212,15 +140,27 @@ class UnitTestImportsRuleTest {
         }
 
         @Test
+        fun `Deve ignorar o teste instrumentado quando ele importa o banco`(@TempDir dir: File) {
+            plant(
+                dir, "$ROOT.core.infra", "FooTest", sourceSet = "androidTest",
+                imports = listOf("androidx.room.Room"),
+            )
+
+            val result = UnitTestImportsRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
         fun `Deve reportar em ordem alfabética quando há mais de uma violação`(@TempDir dir: File) {
-            plant(dir, "$ROOT.core.utils", "ZetaTest", imports = listOf("org.junit.Test"))
-            plant(dir, "$ROOT.core.utils", "AlfaTest", imports = listOf("kotlin.test.assertTrue"))
+            plant(dir, "$ROOT.core.utils", "ZetaTest", imports = listOf("androidx.room.Room"))
+            plant(dir, "$ROOT.core.utils", "AlfaTest", imports = listOf("androidx.room.Dao"))
 
             val result = UnitTestImportsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
-                "AlfaTest.kt: teste de unidade não deve importar `kotlin.test.assertTrue` (só JUnit 5 e kluent)",
-                "ZetaTest.kt: teste de unidade não deve importar `org.junit.Test` (só JUnit 5 e kluent)",
+                "AlfaTest.kt: teste de unidade não deve importar `androidx.room.Dao` (banco só em androidTest)",
+                "ZetaTest.kt: teste de unidade não deve importar `androidx.room.Room` (banco só em androidTest)",
             )
         }
     }

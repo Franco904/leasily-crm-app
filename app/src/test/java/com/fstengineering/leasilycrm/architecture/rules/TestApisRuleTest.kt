@@ -234,6 +234,84 @@ class TestApisRuleTest {
         }
 
         @Test
+        fun `Deve reportar o teste quando gera valor aleatório sem o faker`(@TempDir dir: File) {
+            val sources = mapOf(
+                "Kotlin" to ("import kotlin.random.Random" to "kotlin.random.Random"),
+                "Java" to ("import java.util.Random" to "java.util.Random"),
+                "Thread" to ("val n = ThreadLocalRandom.current()" to "ThreadLocalRandom"),
+                "Uuid" to ("val id = UUID.randomUUID()" to "randomUUID"),
+                "Default" to ("val n = Random.nextInt()" to "Random.next"),
+                "Wildcard" to ("import kotlin.random.*" to "kotlin.random.*"),
+                "Math" to ("val n = Math.random()" to "Math.random"),
+                "Secure" to ("val n = SecureRandom()" to "SecureRandom"),
+                "Splittable" to ("val n = SplittableRandom()" to "SplittableRandom"),
+                "Kmp" to ("val id = Uuid.random()" to "Uuid.random"),
+            )
+            sources.forEach { (name, source) ->
+                plant(dir, "src/androidTest/$name.kt", source.first)
+            }
+
+            val result = TestApisRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo sources.map { (name, source) ->
+                "$name.kt: teste não deve usar `${source.second}`; gere o valor pelo `faker` de testUtils"
+            }.sorted()
+        }
+
+        @Test
+        fun `Deve aceitar a fonte de aleatoriedade quando o arquivo é da infra de teste`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "src/test/Faker.kt",
+                "package com.fstengineering.leasilycrm.testUtils\n\n" +
+                    "import kotlin.random.Random\n\nval id = UUID.randomUUID()",
+            )
+
+            val result = TestApisRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve reportar o teste quando a anotação de ciclo de classe tem alvo ou nome completo`(
+            @TempDir dir: File,
+        ) {
+            plant(dir, "src/test/Target.kt", "class Planted { @get:ClassRule val rule = 1 }")
+            plant(dir, "src/test/Qualified.kt", "class Planted { @org.junit.BeforeClass fun f() {} }")
+
+            val result = TestApisRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "Qualified.kt: teste não deve usar `@org.junit.BeforeClass`",
+                "Target.kt: teste não deve usar `@get:ClassRule`",
+            )
+        }
+
+        @Test
+        fun `Deve reportar o teste quando usa a asserção da linguagem`(@TempDir dir: File) {
+            plant(dir, "src/androidTest/Planted.kt", "fun f() { assert(result == 1) }")
+
+            val result = TestApisRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("Planted.kt: teste não deve usar `assert`; asserte com o kluent")
+        }
+
+        @Test
+        fun `Deve aceitar o teste quando gera o valor pelo faker`(@TempDir dir: File) {
+            plant(
+                dir,
+                "src/test/Planted.kt",
+                "fun f() { val n = faker.random.nextInt(bound = 9); sut.assert(n); assertThat(n) }",
+            )
+
+            val result = TestApisRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
         fun `Deve reportar em ordem alfabética quando há mais de uma violação`(@TempDir dir: File) {
             plant(dir, "src/androidTest/Zeta.kt", "class Zeta { fun f() = verifyOrder { } }")
             plant(dir, "src/test/Alfa.kt", "class Alfa { fun f() = verifySequence { } }")

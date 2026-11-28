@@ -111,7 +111,7 @@ class ContextBoundaryRuleTest {
         }
 
         @Test
-        fun `Deve aceitar a raiz de composição quando importa módulos de qualquer contexto`(
+        fun `Deve aceitar o composition root quando importa módulos de qualquer contexto`(
             @TempDir dir: File,
         ) {
             val imports =

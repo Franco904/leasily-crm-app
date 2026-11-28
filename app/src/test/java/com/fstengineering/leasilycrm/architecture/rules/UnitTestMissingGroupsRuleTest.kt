@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 
-class MissingTestGroupsRuleTest {
+class UnitTestMissingGroupsRuleTest {
     @Nested
     @DisplayName("violations")
     inner class ViolationsTests {
@@ -18,7 +18,7 @@ class MissingTestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {}\n fun baz() {} }")
             plantTest(dir, group("bar", "BarTests"))
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(missing("baz", "BazTests"))
         }
@@ -28,7 +28,7 @@ class MissingTestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {}\n fun bar(x: Int) {}\n fun baz() {} }")
             plantTest(dir, group("bar", "BarTests") + group("baz", "BazTests"))
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -40,7 +40,7 @@ class MissingTestGroupsRuleTest {
             plantSubject(dir, "class Foo : Base() { override fun bar() {} }")
             plantTest(dir, group("outro", "OutroTests"))
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(missing("bar", "BarTests"))
         }
@@ -52,7 +52,7 @@ class MissingTestGroupsRuleTest {
             plantSubject(dir, "class Foo : Base() { protected override fun bar() {} }")
             plantTest(dir, group("outro", "OutroTests"))
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(missing("bar", "BarTests"))
         }
@@ -68,7 +68,7 @@ class MissingTestGroupsRuleTest {
             )
             plantTest(dir, group("bar", "BarTests"))
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -83,7 +83,7 @@ class MissingTestGroupsRuleTest {
             )
             plantTest(dir, group("bar", "BarTests"))
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -95,7 +95,7 @@ class MissingTestGroupsRuleTest {
             plantSubject(dir, "class Foo { val valor: Int = 1\n fun bar() {} }")
             plantTest(dir, group("bar", "BarTests"))
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -111,7 +111,7 @@ class MissingTestGroupsRuleTest {
                     "inner class BazTests",
             )
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(missing("baz", "BazTests"))
         }
@@ -124,7 +124,7 @@ class MissingTestGroupsRuleTest {
                 "@org.junit.jupiter.api.DisplayName(\"bar\")\ninner class BarTests { $TEST }",
             )
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(missing("bar", "BarTests"))
         }
@@ -136,7 +136,7 @@ class MissingTestGroupsRuleTest {
             plant(dir, "main", "$ROOT.architecture", "Foo", "class Foo { fun bar() {} }")
             plant(dir, "test", "$ROOT.architecture", "FooTest", "class FooTest { $TEST }")
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -148,7 +148,7 @@ class MissingTestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {} }")
             plant(dir, "androidTest", "a.b", "FooTest", "class FooTest { $TEST }")
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -158,7 +158,7 @@ class MissingTestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {} }")
             plantTest(dir, "")
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -167,7 +167,7 @@ class MissingTestGroupsRuleTest {
         fun `Deve ignorar o teste quando o SUT não existe em produção`(@TempDir dir: File) {
             plantTest(dir, group("bar", "BarTests"))
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -177,7 +177,7 @@ class MissingTestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun zeta() {}\n fun alfa() {} }")
             plantTest(dir, group("outro", "OutroTests"))
 
-            val result = MissingTestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestMissingGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo
                 listOf(missing("alfa", "AlfaTests"), missing("zeta", "ZetaTests"))

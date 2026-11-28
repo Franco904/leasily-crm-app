@@ -1,7 +1,6 @@
 package com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.filters.LargeTest
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.domain.valueObjects.toDecimal
@@ -24,7 +23,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
-@LargeTest
 @RunWith(AndroidJUnit4::class)
 class ImovelWriteDataSourceTest : IntegrationTest() {
     private lateinit var sut: ImovelWriteDataSource

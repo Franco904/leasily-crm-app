@@ -10,7 +10,11 @@ object UnitTestApisRule {
     private const val RELAX_UNIT_FUN = "relaxUnitFun = true"
 
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * O teste de unidade não deve usar `runBlocking` nem `relaxed = true`, e todo `mockk` deve
+     * levar `relaxUnitFun = true`.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> = scope.files
         .filter { TestSources.isUnit(it) }

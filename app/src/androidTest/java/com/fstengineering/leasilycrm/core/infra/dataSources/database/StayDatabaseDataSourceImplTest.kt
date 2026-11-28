@@ -1,7 +1,6 @@
 package com.fstengineering.leasilycrm.core.infra.dataSources.database
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.filters.LargeTest
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.StayStatus
@@ -21,7 +20,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.time.LocalDateTime
 
-@LargeTest
 @RunWith(AndroidJUnit4::class)
 class StayDatabaseDataSourceImplTest : IntegrationTest() {
     private lateinit var sut: StayDatabaseDataSourceImpl

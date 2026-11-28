@@ -2,9 +2,12 @@ package com.fstengineering.leasilycrm.architecture.rules
 
 import com.lemonappdev.konsist.api.container.KoScope
 
-object TestDaoRule {
+object UnitTestDaoRule {
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * O teste de unidade não deve ter como SUT um arquivo que declara classe ou interface `@Dao`.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> {
         val productionFiles = TestSubjects.productionFiles(scope)

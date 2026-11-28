@@ -4,9 +4,9 @@ import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 /**
- * 0003 §2, fronteira de contexto: o módulo só importa o próprio contexto, o `core` e, do pacote
- * raiz, `Destinations` (`R` e `BuildConfig` são gerados). A raiz de composição fica de fora: o que
- * ela pode importar é da [CompositionRootRule].
+ * README, fronteira de contexto: o módulo deve importar só o próprio contexto, o `core` e, do pacote
+ * raiz, `Destinations` (`R` e `BuildConfig` são gerados). O composition root fica de fora: o que
+ * ele pode importar é da [CompositionRootRule].
  */
 object ContextBoundaryRule {
     private const val ROOT = "com.fstengineering.leasilycrm"
@@ -15,8 +15,11 @@ object ContextBoundaryRule {
     private val rootPackageImports = setOf("Destinations", "R", "BuildConfig")
 
     /**
+     * O módulo não deve importar módulo de outro contexto nem, do pacote raiz, algo além de
+     * `Destinations`, `R` e `BuildConfig`; o teste também pode importar `testUtils`.
+     *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
-     * respeitada. [contexts] é módulo → contexto da tabela do README; módulo ausente ou sem
+     * respeitada. [contexts] é <módulo → contexto da tabela do README>; módulo ausente ou sem
      * contexto (`null`) é contexto próprio.
      */
     fun violations(scope: KoScope, contexts: Map<String, String?>): List<String> = scope.files
@@ -39,11 +42,11 @@ object ContextBoundaryRule {
         contexts: Map<String, String?>,
     ): Boolean {
         if (!import.startsWith("$ROOT.")) return true
-        val target = import.removePrefix("$ROOT.").substringBefore('.')
-        return when {
-            target in rootPackageImports -> true
-            target == TEST_INFRA && TestSources.isTest(file) -> true
-            target == module || target == CORE -> true
+
+        return when (val target = import.removePrefix("$ROOT.").substringBefore('.')) {
+            in rootPackageImports -> true
+            TEST_INFRA if TestSources.isTest(file) -> true
+            module, CORE -> true
             else -> contextOf(target, contexts) == contextOf(module, contexts)
         }
     }

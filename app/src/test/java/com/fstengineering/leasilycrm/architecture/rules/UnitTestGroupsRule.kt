@@ -4,9 +4,14 @@ import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoClassDeclaration
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
-object TestGroupsRule {
+object UnitTestGroupsRule {
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * No teste de unidade, todo teste deve ficar num grupo `@Nested`, único por método e sem outra
+     * classe de teste aninhada. O `@DisplayName` deve nomear um membro público do SUT, e a classe
+     * deve ter esse nome com sufixo `Tests`. Testes em /architecture ficam fora da regra.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> {
         val productionFiles = TestSubjects.productionFiles(scope)

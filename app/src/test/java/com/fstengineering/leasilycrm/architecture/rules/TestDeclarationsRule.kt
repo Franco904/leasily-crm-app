@@ -21,8 +21,9 @@ object TestDeclarationsRule {
     private val sutHelperName = Regex("""create\w*Sut\w*""")
 
     /**
-     * Ordem das declarações, nome e imutabilidade dos mocks, nome `sut` e proibição de helper
-     * `create…Sut…` sem parâmetro. O critério do helper é o nome: `buildSut()` escapa.
+     * As declarações do teste devem seguir a ordem da diretriz 0002. O mock deve ser `val` com
+     * sufixo `Mock`, a instância criada por `createSut` deve se chamar `sut` e o helper
+     * `create…Sut…` deve ter parâmetro. O critério do helper é o nome: `buildSut()` escapa.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

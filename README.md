@@ -48,14 +48,21 @@ inglês são legado: a migração para os termos do [`GLOSSARY.md`](GLOSSARY.md)
 planejada (ex.: `occupiedPeriodRegistration` → `periodoOcupadoRegistration`). Os módulos da tabela
 são exatamente os pacotes de primeiro nível.
 
-**Fronteira de contexto:** o módulo importa só o próprio módulo, os módulos do mesmo contexto, o
-`core` e, do pacote raiz, `Destinations` (e os gerados `R` e `BuildConfig`). Módulo sem contexto
-próprio na tabela (`home`, `settings`, `root`) conta como contexto à parte. Nos testes, o
-`testUtils` é infra de teste: importa qualquer módulo e qualquer teste o importa.
+**Fronteira de contexto** (produção, `test/` e `androidTest/`): o módulo deve importar só o próprio
+módulo, os módulos do mesmo contexto (coluna "Contexto delimitado" da tabela), o `core` e, do
+pacote raiz, `Destinations` (e os gerados `R` e `BuildConfig`). Módulo sem contexto próprio na
+tabela (`home`, `settings`, `root`) conta como contexto à parte. O pacote `testUtils` é infra de
+teste: ele pode importar qualquer módulo, e qualquer teste pode importá-lo.
 
-**Raiz de composição**, por papel, é o que pode importar qualquer módulo: o pacote raiz
-(`DestinationHandling.kt`, `Destinations.kt`, `MainActivity.kt`, `LeasilyCrmApplication.kt`),
-`core/di/**` e a classe `@Database`. O `core` não importa módulo fora disso.
+**Composition root**, por papel, pode importar módulos de qualquer contexto, nestes limites:
+
+- o pacote raiz, que deve ter só `DestinationHandling.kt`, `Destinations.kt`, `MainActivity.kt` e
+  `LeasilyCrmApplication.kt`;
+- `core/di/**`, que dos módulos deve importar só pacotes `.di`;
+- a classe `@Database`, que deve ser única e, dos módulos, importar só classes `@Dao`.
+
+O restante do `core` não deve importar módulo. O teste de um membro do composition root deve seguir
+a fronteira de contexto.
 
 | Módulo                       | Contexto delimitado   | Responsabilidade                                                                                                                                        |
 |------------------------------|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|

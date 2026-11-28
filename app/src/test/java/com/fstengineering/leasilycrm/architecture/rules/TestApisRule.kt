@@ -1,6 +1,7 @@
 package com.fstengineering.leasilycrm.architecture.rules
 
 import com.lemonappdev.konsist.api.container.KoScope
+import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object TestApisRule {
     private val bannedApis = listOf(
@@ -8,20 +9,54 @@ object TestApisRule {
         Regex("""\b(atLeast|atMost)(?=\s*=)"""),
         Regex("""\b(co)?[vV]erify(Order|Sequence)\b"""),
         Regex("""import (java\.lang\.reflect|kotlin\.reflect\.(full|jvm))\.[\w.*]+"""),
-        Regex("""@(BeforeAll|AfterAll|BeforeClass|AfterClass|ClassRule|TestInstance)\b"""),
+        Regex(
+            """@(?:\w+:)?(?:[\w.]+\.)?""" +
+                """(BeforeAll|AfterAll|BeforeClass|AfterClass|ClassRule|TestInstance)\b""",
+        ),
         Regex("""\b(getDeclared\w+|setAccessible)\b"""),
     )
 
+    private val languageAssertion = Regex("""(?<![.\w])assert(?=\s*[({])""")
+
+    private val randomSources = listOf(
+        Regex("""\bkotlin\.random\.(\w+|\*)"""),
+        Regex("""\bjava\.util\.Random\b"""),
+        Regex("""\bThreadLocalRandom\b"""),
+        Regex("""\brandomUUID\b"""),
+        Regex("""\bRandom\.next"""),
+        Regex("""\b(SecureRandom|SplittableRandom)\b"""),
+        Regex("""\b(Math|Uuid)\.random\b"""),
+    )
+
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * O teste não deve usar mock estático, de objeto ou de construtor, verificar chamadas por
+     * limite ou ordem, usar reflection, ciclo de vida por classe nem o `assert` da linguagem. Só o
+     * pacote `testUtils` deve usar fonte de aleatoriedade.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> = scope.files
         .filter { TestSources.isTest(it) }
         .flatMap { file ->
-            bannedApis
-                .flatMap { api -> api.findAll(TestSources.code(file)).map { it.value } }
-                .distinct()
-                .map { "${file.nameWithExtension}: teste não deve usar `$it`" }
+            val name = file.nameWithExtension
+            val apis = usedApis(file, bannedApis).map { "$name: teste não deve usar `$it`" }
+            val random = if (TestSources.isTestUtils(file)) {
+                emptyList()
+            } else {
+                usedApis(file, randomSources).map {
+                    "$name: teste não deve usar `$it`; gere o valor pelo `faker` de testUtils"
+                }
+            }
+            val assertions = usedApis(file, listOf(languageAssertion)).map {
+                "$name: teste não deve usar `$it`; asserte com o kluent"
+            }
+            apis + random + assertions
         }
         .sorted()
+
+    private fun usedApis(file: KoFileDeclaration, apis: List<Regex>): List<String> {
+        val code = TestSources.code(file)
+        return apis.flatMap { api -> api.findAll(code).map { it.value } }.distinct()
+    }
 }

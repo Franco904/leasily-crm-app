@@ -72,7 +72,14 @@ Sempre que possível, use valores aleatórios para evitar acoplamento a valores 
 global `faker` de `testUtils/Faker.kt` para valores com semântica (nomes, UUIDs, endereços) e
 `faker.random.nextInt(bound = 9999)` para IDs numéricos. Consulte `testUtils/fakes/` antes de criar
 builders (`createFakeEstadia()`); crie um novo lá quando a montagem for reutilizada em mais de um
-teste.
+teste. A fonte de aleatoriedade (`kotlin.random`, `java.util.Random`, `ThreadLocalRandom`,
+`SecureRandom`, `SplittableRandom`, `Math.random`, `Uuid.random`, `randomUUID`) só existe em
+`testUtils/`.
+
+## 2.2 Framework
+
+- Cada nível tem um JUnit: `test/` só JUnit 5, `androidTest/` só JUnit 4.
+- **Asserções:** só `kluent`.
 
 ---
 

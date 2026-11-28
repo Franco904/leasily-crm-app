@@ -5,7 +5,7 @@ import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDatePro
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppTimeProvider
 
-/** Relógio do app para composables; fornecido na raiz de composição (`MainActivity`). */
+/** Relógio do app para composables; fornecido no composition root (`MainActivity`). */
 val LocalAppDateProvider = staticCompositionLocalOf<AppDateProvider> {
     error("AppDateProvider não fornecido")
 }

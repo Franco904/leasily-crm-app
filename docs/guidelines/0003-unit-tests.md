@@ -50,16 +50,6 @@ inner class InvokeTests {
   tocam SQLite e código abrangido por transação são cobertos por testes instrumentados
   ([0004-integration-tests.md](0004-integration-tests.md)). Teste de unidade não deve
   importar `androidx.room` nem `AppDatabase`, nem ter uma classe `@Dao` como SUT.
-- **Fronteira de contexto** (produção, `test/` e `androidTest/`): o módulo importa só o próprio
-  módulo, os módulos do **mesmo contexto** (coluna "Contexto" da tabela de módulos do
-  `README.md`), o `core` e, do pacote raiz, `Destinations` (e os gerados `R` e `BuildConfig`).
-  Módulo sem contexto na tabela (`home`, `settings`, `root`) é contexto próprio. O pacote
-  `testUtils` de `test/` e `androidTest/` é infra de teste: importa qualquer módulo e qualquer
-  teste o importa.
-- **Raiz de composição**, por papel, pode importar qualquer módulo: o pacote raiz
-  (`DestinationHandling.kt`, `Destinations.kt`, `MainActivity.kt`, `LeasilyCrmApplication.kt`),
-  `core/di/**` (só pacotes `.di`) e a classe `@Database` (só classes `@Dao`). O `core` não
-  importa módulo fora disso.
 
 ---
 
@@ -110,7 +100,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 ```
 
-- **JUnit 5** + **MockK** + asserções só `kluent` (sem `Assertions.*` nem `kotlin.test`).
+- **JUnit 5** + **MockK**; asserções: ver [0002](0002-all-tests.md) §2.2.
 - Criar mocks: `mockk(relaxUnitFun = true)`. Ele dispensa o stub de função que devolve `Unit`; o
   resto o teste declara. `relaxed = true` não existe aqui: devolve valores padrão e enfraquece o
   teste. Lambda `suspend () -> Unit` não devolve `Unit` (é `Any?`), então leva
