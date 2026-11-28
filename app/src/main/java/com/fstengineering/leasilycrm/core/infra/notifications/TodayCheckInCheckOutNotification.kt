@@ -10,10 +10,9 @@ import androidx.core.app.NotificationCompat
 import androidx.core.graphics.toColorInt
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.application.models.OccupiedPeriodNotificationReadModel
+import com.fstengineering.leasilycrm.core.domain.utils.formatToTwoDigitsDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.constants.NAVIGATE_TO_STAYS_EXTRA
-import com.fstengineering.leasilycrm.core.presentation.utils.formatToTwoDigitsDateTime
-import com.fstengineering.leasilycrm.core.presentation.utils.presentationLabel
 
 object TodayCheckInCheckOutNotification {
     private const val CHANNEL_ID = "stays_reminder_channel"
@@ -55,7 +54,7 @@ object TodayCheckInCheckOutNotification {
             textId,
             status.tenantName,
             imovelTypeName,
-            context.getString(status.imovelType.presentationLabel()).lowercase(),
+            context.getString(imovelTypeLabel(status.imovelType)).lowercase(),
             status.proprietarioName,
             status.hourMinute.first.formatToTwoDigitsDateTime(),
             status.hourMinute.second.formatToTwoDigitsDateTime(),
@@ -89,5 +88,10 @@ object TodayCheckInCheckOutNotification {
             .build()
 
         return notification
+    }
+
+    private fun imovelTypeLabel(imovelType: ImovelType) = when (imovelType) {
+        ImovelType.Apartment -> R.string.apartment_property_type_text
+        ImovelType.House -> R.string.house_property_type_text
     }
 }
