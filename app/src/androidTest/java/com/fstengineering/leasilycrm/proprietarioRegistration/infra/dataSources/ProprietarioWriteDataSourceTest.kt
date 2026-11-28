@@ -1,7 +1,6 @@
 package com.fstengineering.leasilycrm.proprietarioRegistration.infra.dataSources
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.filters.LargeTest
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.proprietarioDetails.application.models.ProprietarioFileReadModel
 import com.fstengineering.leasilycrm.proprietarioDetails.application.models.ProprietarioReadModel
@@ -22,7 +21,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
-@LargeTest
 @RunWith(AndroidJUnit4::class)
 class ProprietarioWriteDataSourceTest : IntegrationTest() {
     private lateinit var sut: ProprietarioWriteDataSource

@@ -1,7 +1,6 @@
 package com.fstengineering.leasilycrm.atendimentoRegistration.infra.dataSources
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.filters.LargeTest
 import com.fstengineering.leasilycrm.atendimentoRegistration.application.models.AtendimentoReadModel
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
@@ -17,7 +16,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
-@LargeTest
 @RunWith(AndroidJUnit4::class)
 class AtendimentoRegistrationReadDataSourceTest : IntegrationTest() {
     private lateinit var sut: AtendimentoRegistrationReadDataSource
