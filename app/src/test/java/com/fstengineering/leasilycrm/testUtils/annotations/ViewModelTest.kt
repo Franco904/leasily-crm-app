@@ -10,4 +10,4 @@ import org.junit.jupiter.api.extension.ExtendWith
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.RUNTIME)
 @ExtendWith(MainDispatcherExtension::class)
-annotation class ViewModelCoroutineTest
+annotation class ViewModelTest

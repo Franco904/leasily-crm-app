@@ -13,12 +13,12 @@ Padrões comuns a todos os níveis de teste: ver [0002-all-tests.md](0002-all-te
 
 ## 1. Anotação obrigatória
 
-Use sempre `@ViewModelCoroutineTest` de `testUtils/annotations/`:
+Use sempre `@ViewModelTest` de `testUtils/annotations/`:
 
 ```kotlin
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class PeriodoOcupadoRegistrationViewModelTest {
     private val registerEstadiaUseCaseMock: RegisterEstadiaUseCase = mockk(relaxUnitFun = true)
     private val sut = PeriodoOcupadoRegistrationViewModel(

@@ -10,7 +10,7 @@ import com.fstengineering.leasilycrm.imovelDetails.application.models.dtos.Imove
 import com.fstengineering.leasilycrm.imovelDetails.infra.dataSources.ImovelDetailsReadDataSource
 import com.fstengineering.leasilycrm.imovelDetails.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.imovelDetails.presentation.models.ImovelUiState
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -25,7 +25,7 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class ImovelDetailsViewModelTest {
     private val imovelDetailsReadDataSourceMock: ImovelDetailsReadDataSource =
         mockk(relaxUnitFun = true)

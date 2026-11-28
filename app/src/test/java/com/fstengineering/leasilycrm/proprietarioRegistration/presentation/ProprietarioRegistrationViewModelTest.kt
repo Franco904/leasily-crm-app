@@ -13,7 +13,7 @@ import com.fstengineering.leasilycrm.proprietarioRegistration.infra.dataSources.
 import com.fstengineering.leasilycrm.proprietarioRegistration.presentation.models.ProprietarioDraftFormUiState
 import com.fstengineering.leasilycrm.proprietarioRegistration.presentation.models.ProprietarioField
 import com.fstengineering.leasilycrm.proprietarioRegistration.presentation.models.ProprietarioFileUiState
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -28,7 +28,7 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class ProprietarioRegistrationViewModelTest {
     private val proprietarioWriteDataSourceMock: ProprietarioWriteDataSource =
         mockk(relaxUnitFun = true)
