@@ -76,7 +76,7 @@ fun ImovelRegistrationStep1Screen(
     val proprietarios by parentViewModel.proprietarios.collectAsStateWithLifecycle()
     val pastNeighborhoods by parentViewModel.pastNeighborhoods.collectAsStateWithLifecycle()
 
-    val scrollToFieldChannel = remember { Channel<ImovelStep1Field>() }
+    val scrollToFieldChannel = remember { Channel<ImovelStep1Field>(Channel.BUFFERED) }
     val scrollToFieldFlow = remember(scrollToFieldChannel) { scrollToFieldChannel.receiveAsFlow() }
 
     var mustShowConfirmLeaveRegistrationDialog by remember { mutableStateOf(false) }

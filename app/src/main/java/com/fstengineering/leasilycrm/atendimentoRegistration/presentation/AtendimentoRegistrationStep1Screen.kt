@@ -67,7 +67,7 @@ fun AtendimentoRegistrationStep1Screen(
     val neighborhoodFormError by stepViewModel.neighborhoodFormError.collectAsStateWithLifecycle()
     val pastNeighborhoods by parentViewModel.pastNeighborhoods.collectAsStateWithLifecycle()
 
-    val scrollToFieldChannel = remember { Channel<AtendimentoStep1Field>() }
+    val scrollToFieldChannel = remember { Channel<AtendimentoStep1Field>(Channel.BUFFERED) }
     val scrollToFieldFlow = remember(scrollToFieldChannel) { scrollToFieldChannel.receiveAsFlow() }
 
     var isRegisteringNewPreferredNeighborhood by rememberSaveable { mutableStateOf(false) }

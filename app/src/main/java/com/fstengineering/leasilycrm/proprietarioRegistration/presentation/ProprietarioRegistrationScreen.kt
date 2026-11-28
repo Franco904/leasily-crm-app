@@ -63,7 +63,7 @@ fun ProprietarioRegistrationScreen(
     val draftForm by viewModel.draftFormUiState.collectAsStateWithLifecycle()
     val formErrors by viewModel.formErrors.collectAsStateWithLifecycle()
 
-    val scrollToFieldChannel = remember { Channel<ProprietarioField>() }
+    val scrollToFieldChannel = remember { Channel<ProprietarioField>(Channel.BUFFERED) }
     val scrollToFieldFlow = remember(scrollToFieldChannel) { scrollToFieldChannel.receiveAsFlow() }
 
     var mustShowConfirmLeaveRegistrationDialog by remember { mutableStateOf(false) }

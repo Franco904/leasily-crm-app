@@ -56,7 +56,7 @@ fun ImovelRegistrationStep2Screen(
     val draftForm by parentViewModel.draftFormUiState.collectAsStateWithLifecycle()
     val formErrors by stepViewModel.formErrors.collectAsStateWithLifecycle()
 
-    val scrollToFieldChannel = remember { Channel<ImovelStep2Field>() }
+    val scrollToFieldChannel = remember { Channel<ImovelStep2Field>(Channel.BUFFERED) }
     val scrollToFieldFlow = remember(scrollToFieldChannel) { scrollToFieldChannel.receiveAsFlow() }
 
     var mustShowConfirmLeaveRegistrationDialog by remember { mutableStateOf(false) }

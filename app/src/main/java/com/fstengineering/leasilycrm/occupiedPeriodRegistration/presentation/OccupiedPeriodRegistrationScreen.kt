@@ -82,7 +82,7 @@ fun OccupiedPeriodRegistrationScreen(
 
     var isSearching by rememberSaveable { mutableStateOf(false) }
 
-    val scrollToFieldChannel = remember { Channel<OccupiedPeriodField>() }
+    val scrollToFieldChannel = remember { Channel<OccupiedPeriodField>(Channel.BUFFERED) }
     val scrollToFieldFlow = remember(scrollToFieldChannel) { scrollToFieldChannel.receiveAsFlow() }
 
     var listStatus by rememberSaveable { mutableStateOf(OccupiedPeriodRegistrationListState.ShowingMainForm) }
