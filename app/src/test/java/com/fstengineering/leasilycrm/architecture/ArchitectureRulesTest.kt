@@ -12,6 +12,7 @@ import com.fstengineering.leasilycrm.architecture.rules.TestDeclarationsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestFileRule
 import com.fstengineering.leasilycrm.architecture.rules.TestImportsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestNamesRule
+import com.fstengineering.leasilycrm.architecture.rules.UiEventRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestDaoRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestGroupsRule
@@ -198,6 +199,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o contrato público das telas quando o código evolui`() {
             val result = ViewModelContractRule.violations(Konsist.scopeFromProject())
+
+            result shouldBeEqualTo emptyList()
+        }
+
+        @Test
+        fun `Deve manter os eventos das telas sem descarte quando o código evolui`() {
+            val result = UiEventRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }

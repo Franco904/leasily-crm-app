@@ -1,0 +1,235 @@
+package com.fstengineering.leasilycrm.architecture.rules
+
+import com.lemonappdev.konsist.api.Konsist
+import org.amshove.kluent.shouldBeEmpty
+import org.amshove.kluent.shouldBeEqualTo
+import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.Nested
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
+import java.io.File
+
+class UiEventRuleTest {
+    @Nested
+    @DisplayName("violations")
+    inner class ViolationsTests {
+        @Test
+        fun `Deve reportar o canal e o envio quando o evento pode travar a tela`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    private val _a = Channel<UiEvent>()\n" +
+                    "    private val _b = Channel<UiEvent>(Channel.RENDEZVOUS)\n" +
+                    "    fun init() { launch { _a.send(UiEvent.ShowA) } }\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "FooViewModel.kt: a tela não deve usar `send`; emita com `trySend`",
+                "FooViewModel.kt: o canal da tela deve ser `Channel(Channel.BUFFERED)`",
+            )
+        }
+
+        @Test
+        fun `Deve aceitar o canal quando ele tem buffer e o evento é emitido sem suspender`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)\n" +
+                    "    val uiEvents = _uiEvents.receiveAsFlow()\n" +
+                    "    fun init() {\n" +
+                    "        watch().collectLatest { _uiEvents.trySend(UiEvent.ShowA) }\n" +
+                    "        parent.uiEvents.collectWithLifecycle(lifecycle) { }\n" +
+                    "        parentEvents\n" +
+                    "            .collect { }\n" +
+                    "    }\n" +
+                    "    sealed interface UiEvent {\n" +
+                    "        data object ShowA : UiEvent\n" +
+                    "        data class RequestB(val a: Int) : UiEvent\n" +
+                    "    }\n" +
+                    "    private companion object { const val A = 1 }\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve reportar a coleta quando ela pode descartar evento ou ignora o ciclo de vida`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooScreen",
+                "fun a() {\n" +
+                    "    viewModel.uiEvents.collect { }\n" +
+                    "    parent\n" +
+                    "        .uiEvents\n" +
+                    "        .collectLatest { }\n" +
+                    "    scrollToFieldFlow.collectLatest { }\n" +
+                    "    handle(viewModel.uiEvents)\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "FooScreen.kt: `uiEvents` deve ser lido só por `uiEvents.collectWithLifecycle`",
+                "FooScreen.kt: o fluxo de eventos não deve usar `collectLatest`, que descarta eventos; use `collect`",
+            )
+        }
+
+        @Test
+        fun `Deve reportar a coleta de estado quando a tela não descarta o valor antigo`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    fun init() {\n" +
+                    "        watch(a(1))\n" +
+                    "            .collect { }\n" +
+                    "    }\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "FooViewModel.kt: a tela deve coletar estado com `collectLatest`; `collect` é só para fluxo de eventos",
+            )
+        }
+
+        @Test
+        fun `Deve reportar o evento quando ele não é uma interface selada dentro da tela`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "Loose",
+                "class UiEvent\n",
+            )
+            plant(
+                dir,
+                "foo.presentation",
+                "Plural",
+                "sealed interface UiEvents\n",
+            )
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    interface UiEvent\n" +
+                    "}\n",
+            )
+
+            plant(
+                dir,
+                "foo.presentation",
+                "Detached",
+                "sealed interface UiEvent\n" +
+                    "class Holder { sealed interface UiEvent }\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("Detached.kt", "FooViewModel.kt", "Loose.kt", "Plural.kt").map {
+                "$it: o evento deve ser `sealed interface UiEvent` aninhado na tela (ou o do `core`)"
+            }
+        }
+
+        @Test
+        fun `Deve reportar o membro do evento quando o nome não começa por um verbo do conjunto`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    sealed interface UiEvent {\n" +
+                    "        data object Snackbar : UiEvent\n" +
+                    "        data class ShowA(val a: Int) : UiEvent\n" +
+                    "    }\n" +
+                    "}\n",
+            )
+            plant(
+                dir,
+                "core.presentation.models",
+                "UiEvent",
+                "sealed interface UiEvent {\n" +
+                    "    data object Showcase : UiEvent\n" +
+                    "    data object BottomSheet : UiEvent\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                verb("FooViewModel.kt", "Snackbar"),
+                verb("UiEvent.kt", "BottomSheet"),
+                verb("UiEvent.kt", "Showcase"),
+            )
+        }
+
+        @Test
+        fun `Deve reportar a ordem quando o evento ou o objeto companheiro não fecham a tela`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    sealed interface UiEvent\n" +
+                    "    fun init() { }\n" +
+                    "}\n",
+            )
+            plant(
+                dir,
+                "foo.presentation",
+                "BarViewModel",
+                "class BarViewModel : ViewModel() {\n" +
+                    "    private companion object { }\n" +
+                    "    sealed interface UiEvent\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("BarViewModel.kt", "FooViewModel.kt").map {
+                "$it: a tela deve terminar em `UiEvent` e, depois dele, só no `companion object`"
+            }
+        }
+    }
+
+    private fun scopeOf(dir: File) = Konsist.scopeFromExternalDirectory(dir.absolutePath)
+
+    private fun plant(dir: File, pkg: String, name: String, content: String) {
+        val full = "com.fstengineering.leasilycrm.$pkg"
+        File(dir, "src/main/java/${full.replace('.', '/')}/$name.kt")
+            .also { it.parentFile.mkdirs() }
+            .writeText("package $full\n\n$content\n")
+    }
+
+    private fun verb(file: String, name: String) =
+        "$file: o evento `$name` deve começar por Show, Close, Finish, Navigate, Request, " +
+            "Scroll, Register, Validate, Exit ou Edit"
+}
