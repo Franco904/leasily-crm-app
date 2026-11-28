@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.Color
 fun customColor(
     lightColor: Color,
     darkColor: Color,
-) = if (isSystemInDarkTheme()) darkColor else lightColor
+): Color = if (isSystemInDarkTheme()) darkColor else lightColor
 
 val cyan
     @Composable get() = customColor(

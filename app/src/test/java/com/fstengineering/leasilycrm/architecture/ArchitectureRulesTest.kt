@@ -1,11 +1,13 @@
 package com.fstengineering.leasilycrm.architecture
 
 import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
+import com.fstengineering.leasilycrm.architecture.rules.ComposableRule
 import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.InternalVisibilityRule
 import com.fstengineering.leasilycrm.architecture.rules.ManifestRule
+import com.fstengineering.leasilycrm.architecture.rules.ModifierRule
 import com.fstengineering.leasilycrm.architecture.rules.ModulePackagesRule
 import com.fstengineering.leasilycrm.architecture.rules.ParcelableRule
 import com.fstengineering.leasilycrm.architecture.rules.PresentationModelsRule
@@ -216,6 +218,20 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter as declarações visíveis ao app ou privadas quando o código evolui`() {
             val ruleViolations = InternalVisibilityRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os composables reutilizáveis quando o código evolui`() {
+            val ruleViolations = ComposableRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o encadeamento de Modifier no formato quando o código evolui`() {
+            val ruleViolations = ModifierRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }

@@ -51,4 +51,9 @@ object TestSources {
     fun code(file: KoFileDeclaration) = code(file.text)
 
     fun code(text: String) = commentsAndLiterals.replace(text, " ")
+
+    /** Como [code], mantendo as quebras de linha: a posição no texto continua dando a linha. */
+    fun codeKeepingLines(text: String) = commentsAndLiterals.replace(text) { match ->
+        " " + "\n".repeat(match.value.count { it == '\n' })
+    }
 }

@@ -385,7 +385,7 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 
 - **Ordem**: estado primeiro, callbacks depois, `modifier` como primeiro parâmetro default.
 - **`modifier: Modifier = Modifier` é obrigatório em todo `@Composable` não-`private` que emite
-  UI, exceto `*Screen`** — mesmo quando a função não tem uso óbvio pra ele hoje. Sem isso o
+  UI, exceto `*Screen` e `*Theme`** (não são posicionados pelo chamador) — mesmo quando a função não tem uso óbvio pra ele hoje. Sem isso o
   Composable não é reutilizável nem posicionável pelo chamador. **Opcional em `@Composable`
   privado**: call site único e
   conhecido no mesmo arquivo, ajustável sem quebrar contrato externo — acrescenta quando surge
