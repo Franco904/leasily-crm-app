@@ -7,11 +7,14 @@ object UnitTestImportsRule {
     private const val ROOT = "com.fstengineering.leasilycrm"
 
     private val domainBannedPrefixes = listOf("android.", "androidx.", "io.mockk.")
+    private val userInterfaceLibraries =
+        listOf("androidx.activity", "androidx.compose", "androidx.fragment", "androidx.navigation")
     private val domainBannedLayers = setOf("infra", "application", "presentation")
 
     /**
      * O teste de domínio não deve importar android, androidx, mockk, infra, application nem
-     * presentation, e nenhum teste de unidade deve importar Room ou `AppDatabase`.
+     * presentation. Nenhum teste de unidade deve importar Room, `AppDatabase` nem as bibliotecas
+     * de interface do Android (activity, compose, fragment e navigation).
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.
@@ -31,6 +34,10 @@ object UnitTestImportsRule {
             import.startsWith("androidx.room") || import.substringAfterLast('.') == "AppDatabase" ->
                 "$name: teste de unidade não deve importar `$import` " +
                     "(banco só em androidTest)"
+
+            userInterfaceLibraries.any { import == it || import.startsWith("$it.") } ->
+                "$name: teste de unidade não deve importar `$import` " +
+                    "(interface só em androidTest)"
 
             else -> null
         }
