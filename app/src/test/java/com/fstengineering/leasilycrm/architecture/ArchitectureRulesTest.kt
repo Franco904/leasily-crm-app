@@ -5,6 +5,7 @@ import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.ModulePackagesRule
+import com.fstengineering.leasilycrm.architecture.rules.ParcelableRule
 import com.fstengineering.leasilycrm.architecture.rules.PresentationModelsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.TestDeclarationsRule
@@ -174,6 +175,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter os models de tela imutáveis e só com estado quando o código evolui`() {
             val result = PresentationModelsRule.violations(Konsist.scopeFromProject())
+
+            result shouldBeEqualTo emptyList()
+        }
+
+        @Test
+        fun `Deve manter a serialização dos models gerada quando o código evolui`() {
+            val result = ParcelableRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }
