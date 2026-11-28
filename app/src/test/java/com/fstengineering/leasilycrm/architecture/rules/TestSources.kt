@@ -41,6 +41,12 @@ object TestSources {
         return pkg == TEST_UTILS_PACKAGE || pkg.startsWith("$TEST_UTILS_PACKAGE.")
     }
 
+    /** Literais de texto do arquivo, com as aspas; comentários ficam de fora. */
+    fun literals(file: KoFileDeclaration) = commentsAndLiterals.findAll(file.text)
+        .map { it.value }
+        .filter { it.startsWith("\"") }
+        .toList()
+
     /** Só código: comentário, literal de texto e nome entre crases não usam a API, apenas a citam. */
     fun code(file: KoFileDeclaration) = commentsAndLiterals.replace(file.text, " ")
 }

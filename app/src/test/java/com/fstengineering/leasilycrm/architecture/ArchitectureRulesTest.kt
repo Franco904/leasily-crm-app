@@ -3,6 +3,7 @@ package com.fstengineering.leasilycrm.architecture
 import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
 import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
+import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.MissingTestGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.ModulePackagesRule
 import com.fstengineering.leasilycrm.architecture.rules.TestApisRule
@@ -56,6 +57,13 @@ class ArchitectureRulesTest {
     @Test
     fun `Deve manter cada teste no JUnit do seu nível e nas asserções do kluent quando o código de teste evolui`() {
         val result = TestImportsRule.violations(Konsist.scopeFromProject())
+
+        result shouldBeEqualTo emptyList()
+    }
+
+    @Test
+    fun `Deve manter os testes instrumentados nas APIs do seu nível quando o código de teste evolui`() {
+        val result = InstrumentedTestApisRule.violations(Konsist.scopeFromProject())
 
         result shouldBeEqualTo emptyList()
     }

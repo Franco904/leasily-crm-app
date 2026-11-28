@@ -24,18 +24,17 @@ Prefira sempre testes unitários (`test/`) quando possível — são mais rápid
 
 ## 2. Framework
 
-- **JUnit 4** (`org.junit.Before`, `org.junit.Test`) — padrão para `androidTest/`; JUnit 5 não
-  entra aqui.
-- **Asserções:** só `kluent` (`shouldBe`, `shouldBeLessOrEqualTo`, `shouldNotBeNull`, etc.).
-- **Context:** só `ApplicationProvider.getApplicationContext<Context>()`.
+- **JUnit 4** (`org.junit.Before`, `org.junit.Test`) e `kluent`: ver
+  [0002](0002-all-tests.md) §2.2.
+- **Context:** só `ApplicationProvider.getApplicationContext<Context>()`
+  (`InstrumentationRegistry`, `getInstrumentation` e `targetContext` não existem aqui).
 - **Coroutines:** só `runBlocking(Dispatchers.Default)` para suspending calls (sem `runTest`).
-- **Faker e builders:** `testUtils/` de `app/src/androidTest/java/com/fstengineering/leasilycrm/`;
-  `Faker(` é construído só lá.
+- **Faker e builders:** `testUtils/` de `app/src/androidTest/java/com/fstengineering/leasilycrm/`.
 
 **Todo teste estende `IntegrationTest`**, que sobe o Koin com um banco Room in-memory novo e um
 `AppDateTimeProvider` fake a cada caso e fecha o banco no `@After`. O banco é real e isolado por
-caso de teste; nunca compartilhe estado entre casos. `inMemoryDatabaseBuilder`,
-`@BeforeClass`, `@AfterClass` e `@ClassRule` ficam fora das classes de teste.
+caso de teste; nunca compartilhe estado entre casos. `inMemoryDatabaseBuilder`, `databaseBuilder`
+e `.close()` (de qualquer objeto) só existem em `IntegrationTest.kt`.
 
 ```kotlin
 class EstadiaReadDataSourceTest : IntegrationTest() {
@@ -63,9 +62,10 @@ efeitos** (assert):
    estado necessário — mesmo em teste de integração, contornar a interface do SUT para verificar um
    estado que ela já expõe é um mau teste (ver [0002-all-tests.md](0002-all-tests.md) §3).
 2. **SQL cru é só para o arrange.** `execSQL` (DDL e DML, como `CREATE TRIGGER` para forçar uma
-   falha) devolve `Unit` e não observa nada. Leitura crua (`rawQuery`, `query(` em
-   `SupportSQLiteDatabase`/`openHelper`, literal `SELECT`/`PRAGMA`) não existe: o efeito de uma
-   escrita se observa pelo método de consulta de um DataSource de leitura.
+   falha) devolve `Unit` e não observa nada. Leitura crua não existe: `rawQuery`, `query(` (nome
+   vetado para qualquer função chamada aqui), `simpleQueryFor*` e literal que começa com
+   `SELECT`/`PRAGMA`. O efeito de uma escrita se observa pelo método de consulta de um DataSource
+   de leitura.
 
 ```kotlin
 @Test
@@ -85,9 +85,10 @@ fun deveTornarEstadiaRecuperavelAposInsercao(): Unit = runBlocking(Dispatchers.D
 
 - Se a consulta sob teste não define `ORDER BY` explícito, a ordem de retorno não é garantida — não
   é contrato do SQLite, é comportamento incidental do engine.
-- Acesso posicional (`[n]`, `.get(n)`, `.elementAt`, `.last()`, `.first()`) para validar itens de
-  uma lista não existe. A única exceção é `.first()` aplicado direto a `watch*(...)`, que lê o
-  primeiro valor do Flow. Sem `ORDER BY`, compare sem ordem — via `Set` ou matcher sem ordem:
+- Acesso posicional (`[0]`, `.get(0)`, `.elementAt`, `first()`, `last()` e seus `OrNull`) não
+  existe. `.first()` só deve ser aplicado direto a `watch*(...)`, onde lê o primeiro valor do Flow:
+  um helper recebe o valor já lido. Sem `ORDER BY`, compare sem ordem — via `Set` ou matcher sem
+  ordem:
 
 ```kotlin
 result.map { it.imovelId to it.checkIn }.toSet() shouldBeEqualTo setOf(expected1, expected2)
