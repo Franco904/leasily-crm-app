@@ -4,7 +4,7 @@ import com.fstengineering.leasilycrm.clientes.application.models.ClienteReadMode
 import com.fstengineering.leasilycrm.clientes.presentation.models.ClienteListItemUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ClienteUiState
 
-fun ClienteReadModel.toClienteListItemUiState() = ClienteListItemUiState(
+fun ClienteReadModel.toClienteListItemUiState(): ClienteListItemUiState = ClienteListItemUiState(
     cliente = ClienteUiState(
         id = id,
         name = name,

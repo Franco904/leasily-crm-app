@@ -14,7 +14,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.collections.immutable.toPersistentMap
 
-fun ImovelReadModel.toUiState() = ImovelDraftFormUiState.Loaded(
+fun ImovelReadModel.toUiState(): ImovelDraftFormUiState.Loaded = ImovelDraftFormUiState.Loaded(
     id = id,
     createDateTime = createDateTime,
     proprietario = proprietario?.toUiState(),
@@ -81,7 +81,7 @@ private fun ImovelFileReadModel.toUiState() = ImovelFileUiState(
     isMainPicture = isMainPicture,
 )
 
-fun ProprietarioReadModel.toUiState() = ProprietarioUiState(
+fun ProprietarioReadModel.toUiState(): ProprietarioUiState = ProprietarioUiState(
     id = id,
     name = name,
 )

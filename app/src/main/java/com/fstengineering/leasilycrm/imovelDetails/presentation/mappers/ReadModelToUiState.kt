@@ -14,7 +14,7 @@ import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.collections.immutable.toPersistentMap
 
-fun ImovelReadModel.toUiState() = ImovelUiState.Loaded(
+fun ImovelReadModel.toUiState(): ImovelUiState.Loaded = ImovelUiState.Loaded(
     id = id,
     type = type,
     address = ImovelAddressUiState(

@@ -30,7 +30,7 @@ fun OccupiedPeriodFormUiState.Loaded.Stay.toCommandModel(): StayCommandModel {
     )
 }
 
-fun OccupiedPeriodFormUiState.Loaded.UnavailablePeriod.toCommandModel() =
+fun OccupiedPeriodFormUiState.Loaded.UnavailablePeriod.toCommandModel(): UnavailablePeriodCommandModel =
     UnavailablePeriodCommandModel(
         id = id,
         createDateTime = createDateTime,
@@ -40,7 +40,7 @@ fun OccupiedPeriodFormUiState.Loaded.UnavailablePeriod.toCommandModel() =
         observations = observations,
     )
 
-fun StayFileUiState.toCommandModel() = StayFileCommandModel(
+fun StayFileUiState.toCommandModel(): StayFileCommandModel = StayFileCommandModel(
     id = id,
     uriString = uriString,
     name = name,

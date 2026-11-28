@@ -19,7 +19,7 @@ fun ImovelPeriodosOcupadosReadModel.toUiState(): ImovelPeriodosOcupadosUiState.L
     )
 }
 
-fun ImovelOccupiedDateReadModel.toUiState() = ImovelOccupiedDateUiState(
+fun ImovelOccupiedDateReadModel.toUiState(): ImovelOccupiedDateUiState = ImovelOccupiedDateUiState(
     dayOfMonth = date.dayOfMonth.toString(),
     year = date.year,
     firstHalfPeriodIndex = firstHalfPeriodIndex,
