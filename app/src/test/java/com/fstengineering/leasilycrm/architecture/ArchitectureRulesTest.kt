@@ -16,6 +16,7 @@ import com.fstengineering.leasilycrm.architecture.rules.TestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.TestDeclarationsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestFileRule
 import com.fstengineering.leasilycrm.architecture.rules.TestImportsRule
+import com.fstengineering.leasilycrm.architecture.rules.TestMocksRule
 import com.fstengineering.leasilycrm.architecture.rules.TestNamesRule
 import com.fstengineering.leasilycrm.architecture.rules.UiEventRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestApisRule
@@ -74,6 +75,13 @@ class ArchitectureRulesTest {
     @Nested
     @DisplayName("Padrões comuns de teste (0002)")
     inner class CommonTestGuidelineTests {
+        @Test
+        fun `Deve manter os mocks só nas fronteiras quando o código evolui`() {
+            val ruleViolations = TestMocksRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
         @Test
         fun `Deve manter os nomes dos testes no template quando o código de teste evolui`() {
             val ruleViolations = TestNamesRule.violations(Konsist.scopeFromProject())

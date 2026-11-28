@@ -164,6 +164,10 @@ Use mock apenas em **fronteiras do sistema**:
 
 **Fronteiras de camada:** UseCases (`WriteEstadiaUseCase`) e Repositories/DataSources (`EstadiaRepository`) são fronteiras do sistema do ponto de vista de quem os consome — a camada de apresentação não controla a infraestrutura. Mockáveis em testes de ViewModel e UseCase.
 
+**O tipo do projeto mockado é parâmetro do construtor do SUT** (ou de função do arquivo testado,
+quando o alvo não é classe), e todo `mockk` escreve o tipo (`mockk<T>()` ou na propriedade): o
+teste de arquitetura lê o tipo escrito. Tipo externo ao projeto e tipo função ficam livres.
+
 Não use mock em:
 - Classes e colaboradores internos da mesma camada
 - Qualquer coisa que você controla integralmente dentro do mesmo módulo
