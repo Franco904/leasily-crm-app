@@ -6,11 +6,10 @@ import com.fstengineering.leasilycrm.BuildConfig
 import com.fstengineering.leasilycrm.core.application.services.UserSessionService
 import com.fstengineering.leasilycrm.core.di.qualifiers.encryptedPreferencesQualifier
 import com.fstengineering.leasilycrm.core.infra.adapters.ConnectivityAdapter
-import com.fstengineering.leasilycrm.core.infra.api.UserApiImpl
-import com.fstengineering.leasilycrm.core.infra.api.classifyNetworkFailures
+import com.fstengineering.leasilycrm.core.infra.api.UserApi
 import com.fstengineering.leasilycrm.core.infra.api.cookies.UserSessionCookieStorage
-import com.fstengineering.leasilycrm.core.infra.api.interfaces.UserApi
-import com.fstengineering.leasilycrm.core.infra.api.validateSession
+import com.fstengineering.leasilycrm.core.infra.api.extensions.classifyNetworkFailures
+import com.fstengineering.leasilycrm.core.infra.api.extensions.validateSession
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
@@ -69,5 +68,5 @@ val apiModule = module {
         }
     }
 
-    single<UserApi> { UserApiImpl(client = get()) }
+    single { UserApi(client = get()) }
 }

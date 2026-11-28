@@ -244,7 +244,7 @@ Não faz CommandModel → Agregado (é `application/`,
 - `core/infra/localStorage/{plain,encrypted}` para chave-valor (DataStore): `PlainLocalStorage`,
   `EncryptedLocalStorage`; os serializers mantêm `*Serializer`. Do módulo:
   `<modulo>/infra/localStorage/ClientesLocalStorage`.
-- `core/infra/sharedStorage/SharedStorage`, `core/infra/api/` (`UserApi`, `RemoteRequest`,
+- `core/infra/sharedStorage/SharedStorage`, `core/infra/api/` (`UserApi`, `extensions/`,
   `requestDtos/`, `responseDtos/`) e `core/infra/inMemory/InMemoryStorage`: classes concretas.
 - Tipo de infra (`UseCase`, `Service`, `DataSource`, `Adapter`, `Repository`, `Provider`,
   `LocalStorage`, `SharedStorage`, `Worker`) só é instanciado em `core/di/**` e no composition

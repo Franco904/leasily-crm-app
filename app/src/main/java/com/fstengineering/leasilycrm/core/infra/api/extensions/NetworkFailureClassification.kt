@@ -1,4 +1,4 @@
-package com.fstengineering.leasilycrm.core.infra.api
+package com.fstengineering.leasilycrm.core.infra.api.extensions
 
 import com.fstengineering.leasilycrm.core.infra.adapters.ConnectivityAdapter
 import io.ktor.client.HttpClientConfig

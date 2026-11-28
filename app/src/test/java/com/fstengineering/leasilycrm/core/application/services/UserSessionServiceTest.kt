@@ -5,7 +5,7 @@ import com.fstengineering.leasilycrm.core.application.services.UserSessionServic
 import com.fstengineering.leasilycrm.core.application.stores.UserSessionSharedStore
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
-import com.fstengineering.leasilycrm.core.infra.api.interfaces.UserApi
+import com.fstengineering.leasilycrm.core.infra.api.UserApi
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk

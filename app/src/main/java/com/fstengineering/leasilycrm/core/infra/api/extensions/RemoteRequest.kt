@@ -1,4 +1,4 @@
-package com.fstengineering.leasilycrm.core.infra.api
+package com.fstengineering.leasilycrm.core.infra.api.extensions
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.infra.utils.onBoundary
