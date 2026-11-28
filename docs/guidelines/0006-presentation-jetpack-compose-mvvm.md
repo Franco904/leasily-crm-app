@@ -28,11 +28,14 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 
 - **`presentation/models` só declara `UiState` (e `enum class`).** Estratégia de apresentação
   (`*DataPropertiesStrategy`) vive em `presentation/utils`; `UiEvent` aninhado fica no ViewModel
-  (ver "Eventos"). Todo `@Composable` e declaração do app é público ou `private`: `internal` não
-  existe, porque o app é um módulo Gradle só.
+  (ver "Eventos"). No módulo sem camadas (`settings`), os pacotes `models` e `mappers` do módulo
+  valem como `presentation/models` e `presentation/mappers`. Todo `@Composable` e declaração do app
+  é público ou `private`: `internal` não existe, porque o app é um módulo Gradle só.
 
 - **Estado exposto sempre via `MutableStateFlow` privado + `StateFlow` público** (`.asStateFlow()`).
   Nunca exponha o `MutableStateFlow` diretamente — o Composable não deve poder emitir estado.
+  O `uiState` deve declarar o tipo (`StateFlow<T>`), porque o teste de arquitetura lê o tipo
+  escrito.
 
   ```kotlin
   private val _uiState = MutableStateFlow<PeriodoOcupadoRegistrationUiState>(PeriodoOcupadoRegistrationUiState.Loading)
@@ -135,7 +138,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   o ViewModel recebe `route: Destinations.X` no construtor. `toRoute()` depende de `Bundle` e não
   roda em teste JVM; recebendo a rota pronta, o teste só instancia `Destinations.X(...)`. **Nunca**
   repasse argumentos da rota pela `Screen` até um método do ViewModel (pass-through), nem crie
-  `ViewModelProvider.Factory` própria.
+  `ViewModelProvider.Factory` própria. `toRoute()` só deve aparecer nos pacotes `di` e no
+  composition root, que lê a rota para montar a navegação.
 
   ```kotlin
   // di/ViewModelModule.kt
