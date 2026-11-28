@@ -117,12 +117,13 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   recriação de Activity/recomposição (rotação, por exemplo — este app não usa
   `android:configChanges`, ver nota abaixo), cancelando no meio uma chamada
   de banco/rede em andamento. `viewModelScope` sobrevive porque o `ViewModel` sobrevive. Decorrência
-  direta: o `launch` de um `rememberCoroutineScope`/`lifecycleScope` só chama membros de estado
-  de UI terminados em `State` (`snackbarHostState`, `sheetState`, `scrollState`); serviço externo,
-  como o Credential Manager, é chamado pelo ViewModel (`CredentialManagerAdapter`), com a
-  `Activity` vinda do `CurrentActivityTracker` na infra. **O ViewModel nunca expõe `suspend fun`** — quem dispara a corrotina é sempre o próprio
-  ViewModel (`fun algo() { viewModelScope.launch { ... } }`), a Activity/Composable só chama funções
-  síncronas.
+  direta: `lifecycleScope` não é usado, e o `launch` de um `rememberCoroutineScope` só move estado
+  de UI (`snackbarHostState`, `sheetState`, rolagem), sem citar `ViewModel` nem colaborador
+  (`*DataSource`, `*Adapter`, `*UseCase`, `*Storage`). Serviço externo, como o Credential Manager,
+  é chamado pelo ViewModel (`CredentialManagerAdapter`), com a `Activity` vinda do
+  `CurrentActivityTracker` na infra. **O ViewModel nunca expõe `suspend fun`** — quem dispara a
+  corrotina é sempre o próprio ViewModel (`fun algo() { viewModelScope.launch { ... } }`), a
+  Activity/Composable só chama funções síncronas.
 
 - **Todo método público do ViewModel retorna `Unit`.** A UI se comunica com o ViewModel só por
   chamada de método (entrada) e observa `StateFlow` (estado) ou `Channel` (evento one-shot) para

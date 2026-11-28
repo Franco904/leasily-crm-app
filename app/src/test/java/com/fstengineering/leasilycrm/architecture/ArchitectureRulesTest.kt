@@ -19,6 +19,7 @@ import com.fstengineering.leasilycrm.architecture.rules.TestImportsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestMocksRule
 import com.fstengineering.leasilycrm.architecture.rules.TestNamesRule
 import com.fstengineering.leasilycrm.architecture.rules.UiEventRule
+import com.fstengineering.leasilycrm.architecture.rules.UiScopeRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestDaoRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestGroupsRule
@@ -248,6 +249,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a dependência entre camadas quando o código evolui`() {
             val ruleViolations = LayerImportRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o trabalho das telas fora do escopo de composição quando o código evolui`() {
+            val ruleViolations = UiScopeRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
