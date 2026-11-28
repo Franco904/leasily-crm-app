@@ -110,7 +110,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 ```
 
-- **JUnit 5** + **MockK** + asserções só `kluent` (sem `Assertions.*` nem `kotlin.test`).
+- **JUnit 5** + **MockK**; asserções: ver [0002](0002-all-tests.md) §2.2.
 - Criar mocks: `mockk(relaxUnitFun = true)`. Ele dispensa o stub de função que devolve `Unit`; o
   resto o teste declara. `relaxed = true` não existe aqui: devolve valores padrão e enfraquece o
   teste. Lambda `suspend () -> Unit` não devolve `Unit` (é `Any?`), então leva

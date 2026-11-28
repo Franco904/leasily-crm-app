@@ -7,6 +7,7 @@ import com.lemonappdev.konsist.api.declaration.KoFunctionDeclaration
 /** Critérios comuns às regras de teste: onde o arquivo mora, o que é teste e o que é código. */
 object TestSources {
     private const val ARCHITECTURE_PACKAGE = "com.fstengineering.leasilycrm.architecture"
+    private const val TEST_UTILS_PACKAGE = "com.fstengineering.leasilycrm.testUtils"
 
     private val commentsAndLiterals = Regex(
         """\"\"\"[\s\S]*?\"\"\"|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\])'|/\*[\s\S]*?\*/|//[^\n]*|`[^`\n]*`""",
@@ -33,6 +34,11 @@ object TestSources {
     fun isArchitecture(file: KoFileDeclaration): Boolean {
         val pkg = file.packagee?.name.orEmpty()
         return pkg == ARCHITECTURE_PACKAGE || pkg.startsWith("$ARCHITECTURE_PACKAGE.")
+    }
+
+    fun isTestUtils(file: KoFileDeclaration): Boolean {
+        val pkg = file.packagee?.name.orEmpty()
+        return pkg == TEST_UTILS_PACKAGE || pkg.startsWith("$TEST_UTILS_PACKAGE.")
     }
 
     /** Só código: comentário, literal de texto e nome entre crases não usam a API, apenas a citam. */

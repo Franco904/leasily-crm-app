@@ -10,6 +10,7 @@ import com.fstengineering.leasilycrm.architecture.rules.TestDaoRule
 import com.fstengineering.leasilycrm.architecture.rules.TestDeclarationsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestFileRule
 import com.fstengineering.leasilycrm.architecture.rules.TestGroupsRule
+import com.fstengineering.leasilycrm.architecture.rules.TestImportsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestNamesRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestImportsRule
@@ -48,6 +49,13 @@ class ArchitectureRulesTest {
     @Test
     fun `Deve manter os testes sem APIs proibidas quando o código de teste evolui`() {
         val result = TestApisRule.violations(Konsist.scopeFromProject())
+
+        result shouldBeEqualTo emptyList()
+    }
+
+    @Test
+    fun `Deve manter cada teste no JUnit do seu nível e nas asserções do kluent quando o código de teste evolui`() {
+        val result = TestImportsRule.violations(Konsist.scopeFromProject())
 
         result shouldBeEqualTo emptyList()
     }
