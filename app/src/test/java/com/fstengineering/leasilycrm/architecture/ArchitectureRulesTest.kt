@@ -19,6 +19,7 @@ import com.fstengineering.leasilycrm.architecture.rules.UnitTestImportsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestMissingGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestViewModelRule
 import com.fstengineering.leasilycrm.architecture.rules.ViewModelBaseRule
+import com.fstengineering.leasilycrm.architecture.rules.ViewModelContractRule
 import com.fstengineering.leasilycrm.architecture.rules.ViewModelStateRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEqualTo
@@ -190,6 +191,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o estado das telas privado para escrita quando o código evolui`() {
             val result = ViewModelStateRule.violations(Konsist.scopeFromProject())
+
+            result shouldBeEqualTo emptyList()
+        }
+
+        @Test
+        fun `Deve manter o contrato público das telas quando o código evolui`() {
+            val result = ViewModelContractRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }
