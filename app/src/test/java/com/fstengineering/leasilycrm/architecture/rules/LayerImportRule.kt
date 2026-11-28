@@ -6,6 +6,8 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object LayerImportRule {
     private const val ROOT = "com.fstengineering.leasilycrm."
+    private const val CORE = "core"
+    private const val DI = "di"
     private const val DOMAIN = "domain"
     private const val APPLICATION = "application"
     private const val PRESENTATION = "presentation"
@@ -21,7 +23,9 @@ object LayerImportRule {
      * O `domain/` deve importar só o domínio, `kotlin`, coleções imutáveis, `java.time` e
      * `java.math`, e só ter os subpacotes do conjunto fechado. `application/` e `infra/` não
      * devem importar `presentation/`. `presentation/` não deve importar `infra.api`. Tipo `*Orm`
-     * ou `*Projection` não deve ser importado fora de `infra/`.
+     * ou `*Projection` não deve ser importado por `domain/`, `application/` nem `presentation/`.
+     * Módulo sem pasta de camada vale como `presentation/`; `di` e a raiz de composição ficam
+     * fora.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.
@@ -30,7 +34,7 @@ object LayerImportRule {
         .filter { ProductionSources.isProduction(it) }
         .flatMap { file ->
             val segments = file.packagee?.name.orEmpty().removePrefix(ROOT).split('.')
-            val layer = segments.firstOrNull { it in layers } ?: return@flatMap emptyList()
+            val layer = layerOf(segments) ?: return@flatMap emptyList()
 
             importViolations(file, layer) + listOfNotNull(packageViolation(file, segments, layer))
         }
@@ -44,7 +48,7 @@ object LayerImportRule {
     private fun isAllowed(layer: String, imported: String): Boolean {
         val isProject = imported.startsWith(ROOT)
         val segments = imported.removePrefix(ROOT).split('.')
-        val target = segments.firstOrNull { it in layers }.takeIf { isProject }
+        val target = layerOf(segments.dropLast(1)).takeIf { isProject }
         if (layer != INFRA && isProject && storageType.containsMatchIn(imported)) return false
 
         return when (layer) {
@@ -52,6 +56,18 @@ object LayerImportRule {
             PRESENTATION -> target != INFRA || segments.getOrNull(segments.indexOf(INFRA) + 1) != "api"
             else -> target != PRESENTATION
         }
+    }
+
+    /**
+     * Camada do pacote abaixo da raiz. No módulo sem pasta de camada (`settings`, `root`, a raiz
+     * de `home`), o que não é `di` vale como `presentation`.
+     */
+    private fun layerOf(segments: List<String>): String? {
+        segments.firstOrNull { it in layers }?.let { return it }
+        val module = segments.firstOrNull().orEmpty()
+        val isModule = module.firstOrNull()?.isLowerCase() == true && module != CORE
+
+        return PRESENTATION.takeIf { isModule && DI !in segments }
     }
 
     private fun packageViolation(

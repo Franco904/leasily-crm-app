@@ -32,6 +32,7 @@ object UiEventRule {
     private val eventsCollection =
         Regex("""([\w.]+)\s*\.\s*uiEvents\s*\.\s*collectWithLifecycle\s*\(""")
     private val effectCall = Regex("""\bLaunchedEffect\s*\(""")
+    private val namedArgument = Regex("""^lifecycle\s*=\s*""")
     private val initCall = Regex("""\binit\s*\(""")
     private val suspendingSend = Regex("""\.\s*send\s*\(""")
     private val anyCollector = Regex("""\.\s*collect\b""")
@@ -131,6 +132,7 @@ object UiEventRule {
             .mapNotNull { collection ->
                 val screen = collection.groupValues[1]
                 val lifecycle = arguments(code, collection.range.last).first.firstOrNull()
+                    ?.replaceFirst(namedArgument, "")
                     ?: return@mapNotNull null
                 val isOwnEffect = effects.any {
                     collection.range.first in it.body &&

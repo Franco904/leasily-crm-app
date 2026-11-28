@@ -88,6 +88,24 @@ class LayerImportRuleTest {
         }
 
         @Test
+        fun `Deve reportar o import quando o módulo sem camadas é a origem ou o alvo`(
+            @TempDir dir: File,
+        ) {
+            plant(dir, "settings", "A", "$ROOT.core.infra.api.UserApi")
+            plant(dir, "home", "B", "$ROOT.core.infra.dataSources.FooOrm")
+            plant(dir, "foo.infra", "C", "$ROOT.settings.SettingsViewModel")
+            plant(dir, "settings.di", "D", "$ROOT.core.infra.api.UserApi")
+
+            val result = LayerImportRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                forbidden("A.kt", "presentation", "$ROOT.core.infra.api.UserApi"),
+                forbidden("B.kt", "presentation", "$ROOT.core.infra.dataSources.FooOrm"),
+                forbidden("C.kt", "infra", "$ROOT.settings.SettingsViewModel"),
+            )
+        }
+
+        @Test
         fun `Deve reportar o pacote quando o arquivo do domínio está fora do conjunto`(
             @TempDir dir: File,
         ) {

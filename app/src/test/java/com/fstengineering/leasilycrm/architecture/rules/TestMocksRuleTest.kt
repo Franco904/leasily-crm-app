@@ -61,6 +61,34 @@ class TestMocksRuleTest {
         }
 
         @Test
+        fun `Deve reportar o mock quando o tipo se esconde em apelido, genérico ou classe aninhada`(
+            @TempDir dir: File,
+        ) {
+            plant(dir, "main", "Foo", "class Foo { data class Event(val a: Local) }\nclass Local<T>\n")
+            plant(
+                dir,
+                "test",
+                "FooTest",
+                "import $ROOT.foo.Local as External\n" +
+                    "class FooTest {\n" +
+                    "    private val a: Local<() -> Unit> = mockk()\n" +
+                    "    private val b = mockk<External>()\n" +
+                    "    private val c = mockkClass(Local::class)\n" +
+                    "}\n",
+            )
+
+            val result = TestMocksRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "FooTest.kt: `External` não deve ser mockado: o teste só substitui o que o alvo " +
+                    "recebe no construtor",
+                "FooTest.kt: `Local` não deve ser mockado: o teste só substitui o que o alvo " +
+                    "recebe no construtor",
+                "FooTest.kt: o `mockk` deve declarar o tipo, em `mockk<T>()` ou na propriedade",
+            )
+        }
+
+        @Test
         fun `Deve aceitar o mock quando ele é fronteira do alvo ou externo ao projeto`(
             @TempDir dir: File,
         ) {
@@ -77,6 +105,8 @@ class TestMocksRuleTest {
                     "    private val c = mockk<Context>()\n" +
                     "    private val d: suspend () -> Unit = mockk()\n" +
                     "    private val e: Argument = mockk()\n" +
+                    "    private lateinit var f: Dependency\n" +
+                    "    fun setUp() { f = mockk() }\n" +
                     "    // mockk<Local>()\n" +
                     "}\n",
             )

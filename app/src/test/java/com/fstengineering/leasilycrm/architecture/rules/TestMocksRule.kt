@@ -8,18 +8,21 @@ import com.lemonappdev.konsist.api.provider.KoNameProvider
 
 object TestMocksRule {
     private const val ROOT = "com.fstengineering.leasilycrm."
-    private val mockCall = Regex("""(?<![\w.])mockk\s*(?=[<(])""")
+    private val mockCall = Regex("""(?<![\w.])mockk(Class)?\s*(?=[<(])""")
     private val genericType = Regex("""^<\s*([\w.]+)""")
     private val declaredType = Regex("""\b(?:val|var)\s+\w+\s*:\s*([\w.]+)[^=\n]*=\s*$""")
     private val annotatedMock = Regex(
         """@(?:\w+:)?(?:Relaxed)?MockK\b(?:\([^)]*\))?[\s\w]*?\b(?:val|var)\s+\w+\s*:\s*([\w.]+)""",
     )
-    private val functionType = Regex("""\b(?:val|var)\s+\w+\s*:[^=\n]*->[^=\n]*=\s*$""")
+    private val functionType = Regex(
+        """\b(?:val|var)\s+\w+\s*:\s*\(*\s*(?:suspend\s+)?(?:[\w.]+\.)?\([^=\n]*->[^=\n]*=\s*$""",
+    )
+    private val assignment = Regex("""\b(\w+)\s*=\s*$""")
 
     /**
      * Todo `mockk` do teste deve declarar o tipo, e o tipo do projeto mockado deve ser parâmetro
      * do construtor de uma classe do arquivo testado (`FooTest` testa `Foo.kt`, no mesmo pacote)
-     * ou de uma função dele.
+     * ou de uma função de topo dele. `mockkClass` não declara o tipo que a regra lê.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.
@@ -61,7 +64,7 @@ object TestMocksRule {
         .map { key(file, it) }
 
     private fun parameterTypes(file: KoFileDeclaration): Set<String> {
-        val constructors = file.classes(includeNested = true)
+        val constructors = file.classes(includeNested = false)
             .flatMap { it.primaryConstructor?.parameters.orEmpty() }
         val functions = file.functions(includeNested = false, includeLocal = false)
             .flatMap { it.parameters }
@@ -75,17 +78,27 @@ object TestMocksRule {
     private fun mockedTypes(file: KoFileDeclaration): List<String?> {
         val code = TestSources.code(file)
         val calls = mockCall.findAll(code).mapNotNull { call ->
+            if (call.groupValues[1].isNotEmpty()) return@mapNotNull Found(null)
             val before = code.substring(0, call.range.first)
             val generic = genericType.find(code.substring(call.range.last + 1))
             when {
                 generic != null -> Found(generic.groupValues[1])
                 functionType.containsMatchIn(before) -> null
-                else -> Found(declaredType.find(before)?.groupValues?.get(1))
+                else -> Found(
+                    declaredType.find(before)?.groupValues?.get(1) ?: assignedType(code, before)
+                )
             }
         }
 
         return calls.map { it.type }.toList() +
             annotatedMock.findAll(code).map { it.groupValues[1] }
+    }
+
+    /** Tipo escrito na propriedade que recebe o mock depois de declarada. */
+    private fun assignedType(code: String, before: String): String? {
+        val name = assignment.find(before)?.groupValues?.get(1) ?: return null
+        val property = Regex("""\b(?:val|var)\s+$name\s*:\s*([\w.]+)""")
+        return property.find(code)?.groupValues?.get(1)
     }
 
     private class Found(val type: String?)
@@ -97,6 +110,8 @@ object TestMocksRule {
     ): Boolean {
         if (type.startsWith(ROOT)) return true
         val head = type.substringBefore('.')
+        val alias = Regex("""(?m)^import\s+([\w.]+)\s+as\s+$head\b""").find(file.text)
+        if (alias != null) return alias.groupValues[1].startsWith(ROOT)
         val imported = file.imports.map { it.name }.firstOrNull { it.endsWith(".$head") }
         if (imported != null) return imported.startsWith(ROOT)
 

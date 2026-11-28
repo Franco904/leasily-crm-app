@@ -22,7 +22,7 @@ class UiScopeRuleTest {
             val result = UiScopeRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
-                "FooActivity.kt: `lifecycleScope` não deve ser usado; lance no `viewModelScope`",
+                "FooActivity.kt: `lifecycleScope` e `MainScope` não são usados; lance no `viewModelScope`",
             )
         }
 
@@ -33,7 +33,10 @@ class UiScopeRuleTest {
             plant(
                 dir,
                 "FooScreen",
-                "fun a(reader: ImovelReadDataSource, parent: CoroutineScope) {\n" +
+                "@Composable\n" +
+                    "fun a(reader: ImovelReadDataSource, parent: CoroutineScope) {\n" +
+                    "    val manager = koinInject<CredentialManagerAdapter>()\n" +
+                    "    parent.launch { manager.choose() }\n" +
                     "    val scope = rememberCoroutineScope()\n" +
                     "    scope.launch { viewModel.save() }\n" +
                     "    parent.launch(block = parentViewModel::load)\n" +
@@ -46,6 +49,7 @@ class UiScopeRuleTest {
 
             result shouldBeEqualTo listOf(
                 "credentialAdapter",
+                "manager",
                 "parentViewModel",
                 "reader",
                 "viewModel",
@@ -73,6 +77,14 @@ class UiScopeRuleTest {
                 dir,
                 "FooViewModel",
                 "fun b() { viewModelScope.launch { reader.getImovel() } }\n",
+            )
+
+            plant(
+                dir,
+                "FooReceiver",
+                "class FooReceiver(private val scope: CoroutineScope) {\n" +
+                    "    fun c() { scope.launch { dataSource.get() } }\n" +
+                    "}\n",
             )
 
             val result = UiScopeRule.violations(scopeOf(dir))

@@ -45,7 +45,9 @@ class ComposableRuleTest {
                 dir,
                 "Child",
                 "@Composable\n" +
-                    "private fun Child(a: State<Int>, b: MutableState<String>?, c: IntState) { }\n",
+                    "private fun Child(a: State<Int>, b: MutableState<String>?, c: IntState) { }\n" +
+                    "@Composable\n" +
+                    "private fun Other(d: Lifecycle.State, e: Address.State) { }\n",
             )
 
             val result = ComposableRule.violations(scopeOf(dir))

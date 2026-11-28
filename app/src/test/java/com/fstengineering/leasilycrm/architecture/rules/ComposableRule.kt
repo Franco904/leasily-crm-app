@@ -10,7 +10,10 @@ object ComposableRule {
     private val material2 = Regex("""^androidx\.compose\.material\.(?!icons\b)""")
     private val unawareCollect = Regex("""\bcollectAsState\b""")
     private val stateType =
-        Regex("""^(?:[\w.]+\.)?(?:Mutable)?(?:Int|Long|Float|Double)?State(?:<.*>)?\??$""")
+        Regex(
+            """^(?:androidx\.compose\.runtime\.)?""" +
+                """(?:(?:Mutable)?State<.*>|(?:Mutable)?(?:Int|Long|Float|Double)State)\??$""",
+        )
 
     /** Nome que dispensa `modifier`: a tela ocupa a janela e o tema não desenha. */
     private val unplaceable = Regex(""".*(?:Screen|Theme)$""")

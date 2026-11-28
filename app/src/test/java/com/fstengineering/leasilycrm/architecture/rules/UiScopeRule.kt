@@ -7,16 +7,19 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object UiScopeRule {
     private const val COLLABORATOR = "(?:DataSource|Adapter|UseCase|Storage)"
-    private val lifecycleScope = Regex("""\blifecycleScope\b""")
-    private val scopeName = Regex(
-        """\b(\w+)\s*(?:=\s*rememberCoroutineScope\s*\(|:\s*CoroutineScope\b)""",
+    private val lifecycleScope = Regex("""\b(?:lifecycleScope|MainScope)\b""")
+    private val composedScope = Regex("""\b(\w+)\s*=\s*rememberCoroutineScope\s*\(""")
+    private val receivedScope = Regex("""\b(\w+)\s*:\s*CoroutineScope\b""")
+    private val composable = Regex("""@Composable\b""")
+    private val injectedCollaborator = Regex(
+        """\b(\w+)\s*(?:=|\bby)\s*(?:koinInject|inject|get)\s*<\s*\w*$COLLABORATOR\b""",
     )
     private val typedCollaborator = Regex("""\b(\w+)\s*:\s*\w*$COLLABORATOR\b""")
     private val namedCollaborator =
         Regex("""\b(?:\w*[vV]iewModel|\w*$COLLABORATOR|[dD]ataSource|[aA]dapter|[uU]seCase)\b""")
 
     /**
-     * A produção não deve usar `lifecycleScope`, e o `launch` de um escopo de composição
+     * A produção não deve usar `lifecycleScope` nem `MainScope`, e o `launch` de um escopo de composição
      * (`rememberCoroutineScope` ou `CoroutineScope` recebido) não deve citar `ViewModel` nem
      * colaborador (`*DataSource`, `*Adapter`, `*UseCase`, `*Storage`): o escopo é cancelado na
      * recriação da tela.
@@ -30,16 +33,21 @@ object UiScopeRule {
         .sorted()
 
     private fun lifecycleViolations(file: KoFileDeclaration) = listOfNotNull(
-        ("${file.nameWithExtension}: `lifecycleScope` não deve ser usado; lance no " +
+        ("${file.nameWithExtension}: `lifecycleScope` e `MainScope` não são usados; lance no " +
             "`viewModelScope`")
             .takeIf { lifecycleScope.containsMatchIn(TestSources.code(file)) },
     )
 
     private fun launchViolations(file: KoFileDeclaration): List<String> {
         val code = TestSources.code(file)
-        val scopes = scopeName.findAll(code).map { it.groupValues[1] }.toSet() +
+        val received = receivedScope.takeIf { composable.containsMatchIn(code) }
+            ?.findAll(code)
+            .orEmpty()
+        val scopes = (composedScope.findAll(code) + received).map { it.groupValues[1] }.toSet() +
             "rememberCoroutineScope\\s*\\(\\s*\\)"
-        val collaborators = typedCollaborator.findAll(code).map { it.groupValues[1] }.toSet()
+        val collaborators = (typedCollaborator.findAll(code) + injectedCollaborator.findAll(code))
+            .map { it.groupValues[1] }
+            .toSet()
         val launch =
             Regex("""(?<![.\w])(?:${scopes.joinToString("|")})\s*\.\s*(?:launch|async)\b""")
 
