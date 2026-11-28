@@ -56,7 +56,7 @@ inner class InvokeTests {
   Módulo sem contexto na tabela (`home`, `settings`, `root`) é contexto próprio. O pacote
   `testUtils` de `test/` e `androidTest/` é infra de teste: importa qualquer módulo e qualquer
   teste o importa.
-- **Raiz de composição**, por papel, pode importar qualquer módulo: o pacote raiz
+- **Composition root**, por papel, pode importar qualquer módulo: o pacote raiz
   (`DestinationHandling.kt`, `Destinations.kt`, `MainActivity.kt`, `LeasilyCrmApplication.kt`),
   `core/di/**` (só pacotes `.di`) e a classe `@Database` (só classes `@Dao`). O `core` não
   importa módulo fora disso.

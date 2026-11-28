@@ -53,7 +53,7 @@ são exatamente os pacotes de primeiro nível.
 próprio na tabela (`home`, `settings`, `root`) conta como contexto à parte. Nos testes, o
 `testUtils` é infra de teste: importa qualquer módulo e qualquer teste o importa.
 
-**Raiz de composição**, por papel, é o que pode importar qualquer módulo: o pacote raiz
+**Composition root**, por papel, é o que pode importar qualquer módulo: o pacote raiz
 (`DestinationHandling.kt`, `Destinations.kt`, `MainActivity.kt`, `LeasilyCrmApplication.kt`),
 `core/di/**` e a classe `@Database`. O `core` não importa módulo fora disso.
 

@@ -74,7 +74,7 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
 - **Koin por papel, lista fechada**: `by inject()`, `KoinComponent`, `get()` e `GlobalContext` só
   em `di/`, `@Dao`, classes que o Android instancia (`Application`, `Activity`,
   `BroadcastReceiver`) e `object` de `core/infra/adapters` (acesso estático sem construtor; hoje o
-  `ExceptionLogger`). `koinViewModel`/`koinInject` só na raiz de composição. Em classe de teste
+  `ExceptionLogger`). `koinViewModel`/`koinInject` só no composition root. Em classe de teste
   unitário com mock a dependência entra pelo construtor.
 
 ## Main-safety + Captura/Logging/Mapeamento de erro de biblioteca externa
@@ -247,8 +247,8 @@ Não faz CommandModel → Agregado (é `application/`,
 - `core/infra/sharedStorage/SharedStorage`, `core/infra/api/` (`UserApi`, `RemoteRequest`,
   `requestDtos/`, `responseDtos/`) e `core/infra/inMemory/InMemoryStorage`: classes concretas.
 - Tipo de infra (`UseCase`, `Service`, `DataSource`, `Adapter`, `Repository`, `Provider`,
-  `LocalStorage`, `SharedStorage`, `Worker`) só é instanciado em `core/di/**` e na raiz de
-  composição.
+  `LocalStorage`, `SharedStorage`, `Worker`) só é instanciado em `core/di/**` e no composition
+  root.
 
 ## Módulos diferentes sobre o mesmo agregado
 

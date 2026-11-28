@@ -4,7 +4,7 @@ import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 /**
- * 0003 §2, raiz de composição por papel, com membros fechados: o pacote raiz, o pacote
+ * 0003 §2, composition root por papel, com membros fechados: o pacote raiz, o pacote
  * `core.di` (só pacotes `.di` dos módulos) e a classe `@Database` (só classes `@Dao` dos módulos).
  * Os membros ficam fora da [ContextBoundaryRule].
  */
@@ -21,7 +21,7 @@ object CompositionRootRule {
     private val rootPackageImports = setOf("Destinations", "R", "BuildConfig")
 
     /**
-     * O pacote raiz só tem os arquivos da raiz de composição; dos módulos, `core.di` importa só
+     * O pacote raiz só tem os arquivos do composition root; dos módulos, `core.di` importa só
      * pacotes `.di` e a classe `@Database`, que é única, só classes `@Dao`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
@@ -37,7 +37,7 @@ object CompositionRootRule {
         val rootPackage = scope.files
             .filter { isProductionRootPackage(it) && it.nameWithExtension !in rootPackageFiles }
             .map {
-                "${it.nameWithExtension}: o pacote raiz deve ter só a raiz de composição " +
+                "${it.nameWithExtension}: o pacote raiz deve ter só o composition root " +
                     "(${rootPackageFiles.sorted().joinToString()})"
             }
         val coreDi = scope.files
@@ -71,7 +71,7 @@ object CompositionRootRule {
     }
 
     /**
-     * Membro da raiz de composição: pode importar qualquer módulo, nos limites do seu papel. Só
+     * Membro do composition root: pode importar qualquer módulo, nos limites do seu papel. Só
      * código de produção: o teste de um membro segue a fronteira de contexto.
      */
     fun isMember(file: KoFileDeclaration): Boolean =

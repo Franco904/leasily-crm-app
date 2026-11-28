@@ -129,7 +129,7 @@ class ArchitectureRulesTest {
         }
 
         @Test
-        fun `Deve manter a raiz de composição nos membros e imports do seu papel quando o código evolui`() {
+        fun `Deve manter o composition root nos membros e imports do seu papel quando o código evolui`() {
             val result = CompositionRootRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()

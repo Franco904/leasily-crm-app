@@ -14,7 +14,7 @@ class CompositionRootRuleTest {
     @DisplayName("violations")
     inner class ViolationsTests {
         @Test
-        fun `Deve aceitar a raiz de composição quando cada membro importa o que o papel permite`(
+        fun `Deve aceitar o composition root quando cada membro importa o que o papel permite`(
             @TempDir dir: File,
         ) {
             plantRootPackage(dir)
@@ -42,7 +42,7 @@ class CompositionRootRuleTest {
         }
 
         @Test
-        fun `Deve reportar o arquivo do pacote raiz quando ele não é membro da raiz de composição`(
+        fun `Deve reportar o arquivo do pacote raiz quando ele não é membro do composition root`(
             @TempDir dir: File,
         ) {
             plantRootPackage(dir)
@@ -156,7 +156,7 @@ class CompositionRootRuleTest {
     @DisplayName("isMember")
     inner class IsMemberTests {
         @Test
-        fun `Deve incluir o arquivo na raiz de composição quando ele é do pacote raiz, do core di ou da classe Database`(
+        fun `Deve incluir o arquivo no composition root quando ele é do pacote raiz, do core di ou da classe Database`(
             @TempDir dir: File,
         ) {
             plantRootPackage(dir)
@@ -178,7 +178,7 @@ class CompositionRootRuleTest {
         }
 
         @Test
-        fun `Deve deixar o arquivo fora da raiz de composição quando ele é do restante do core e do pacote raiz`(
+        fun `Deve deixar o arquivo fora do composition root quando ele é do restante do core e do pacote raiz`(
             @TempDir dir: File,
         ) {
             plant(dir, "main", ROOT, "Utils")
@@ -224,7 +224,7 @@ class CompositionRootRuleTest {
         const val ROOT = "com.fstengineering.leasilycrm"
         const val DAO_CLASS = "@androidx.room.Dao abstract class ImoveisReadDataSource"
         const val DATABASE_CLASS = "@androidx.room.Database abstract class AppDatabase"
-        const val ROOT_PACKAGE_MESSAGE = "o pacote raiz deve ter só a raiz de composição " +
+        const val ROOT_PACKAGE_MESSAGE = "o pacote raiz deve ter só o composition root " +
             "(DestinationHandling.kt, Destinations.kt, LeasilyCrmApplication.kt, MainActivity.kt)"
         const val CORE_DI_MESSAGE = "`core/di` deve importar dos módulos só pacotes `.di`, não"
     }
