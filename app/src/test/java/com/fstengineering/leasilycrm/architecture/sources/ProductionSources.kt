@@ -1,4 +1,4 @@
-package com.fstengineering.leasilycrm.architecture.rules
+package com.fstengineering.leasilycrm.architecture.sources
 
 import com.lemonappdev.konsist.api.declaration.KoClassDeclaration
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
@@ -32,7 +32,7 @@ object ProductionSources {
 
     /**
      * Classes do arquivo que estendem `ViewModel`. Só a herança direta existe: a
-     * [ViewModelContractRule] proíbe tela que possa ser estendida.
+     * `ViewModelContractRule` proíbe tela que possa ser estendida.
      */
     fun viewModels(file: KoFileDeclaration) =
         file.classes(includeNested = true).filter { isViewModelClass(it) }
