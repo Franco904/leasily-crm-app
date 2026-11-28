@@ -42,11 +42,11 @@ object ContextBoundaryRule {
         contexts: Map<String, String?>,
     ): Boolean {
         if (!import.startsWith("$ROOT.")) return true
-        val target = import.removePrefix("$ROOT.").substringBefore('.')
-        return when {
-            target in rootPackageImports -> true
-            target == TEST_INFRA && TestSources.isTest(file) -> true
-            target == module || target == CORE -> true
+
+        return when (val target = import.removePrefix("$ROOT.").substringBefore('.')) {
+            in rootPackageImports -> true
+            TEST_INFRA if TestSources.isTest(file) -> true
+            module, CORE -> true
             else -> contextOf(target, contexts) == contextOf(module, contexts)
         }
     }
