@@ -5,6 +5,7 @@ import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.ModulePackagesRule
+import com.fstengineering.leasilycrm.architecture.rules.PresentationModelsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.TestDeclarationsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestFileRule
@@ -166,6 +167,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter as telas independentes da aplicação quando o código evolui`() {
             val result = ViewModelBaseRule.violations(Konsist.scopeFromProject())
+
+            result shouldBeEqualTo emptyList()
+        }
+
+        @Test
+        fun `Deve manter os models de tela imutáveis e só com estado quando o código evolui`() {
+            val result = PresentationModelsRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }
