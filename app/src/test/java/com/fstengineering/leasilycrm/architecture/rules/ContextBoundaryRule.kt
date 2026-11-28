@@ -19,7 +19,7 @@ object ContextBoundaryRule {
      * `BuildConfig`. Os testes podem importar `testUtils`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
-     * respeitada. [contexts] é <módulo real → contexto da tabela do README>; módulo ausente ou sem
+     * respeitada. [contexts] é <módulo → contexto da tabela do README>; módulo ausente ou sem
      * contexto (`null`) é contexto próprio.
      */
     fun violations(scope: KoScope, contexts: Map<String, String?>): List<String> = scope.files
