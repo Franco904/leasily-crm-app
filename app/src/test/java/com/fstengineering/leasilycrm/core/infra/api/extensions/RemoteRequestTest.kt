@@ -23,7 +23,7 @@ class RemoteRequestTest {
     @DisplayName("requestBackend")
     inner class RequestBackendTests {
         @Test
-        fun `Deve retornar erro de sem internet quando a requisição falha por rede, dado que o aparelho está sem conexão`() =
+        fun `Deve retornar erro de sem internet quando a requisição falha com a falha de sem internet`() =
             runTest {
                 val sut = createHttpClientFailingWithoutInternet()
 
@@ -34,7 +34,7 @@ class RemoteRequestTest {
             }
 
         @Test
-        fun `Deve retornar erro de timeout quando a requisição falha por rede, dado que o aparelho está conectado`() =
+        fun `Deve retornar erro de timeout quando a requisição falha por rede`() =
             runTest {
                 val result = sut.requestBackend(url = randomUrl(), method = HttpMethod.Get)
 

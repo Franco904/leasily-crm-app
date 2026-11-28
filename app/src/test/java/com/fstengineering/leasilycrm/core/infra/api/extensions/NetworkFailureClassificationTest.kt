@@ -8,6 +8,7 @@ import io.ktor.client.request.get
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
+import org.amshove.kluent.shouldBeFalse
 import org.amshove.kluent.shouldBeInstanceOf
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
@@ -41,7 +42,9 @@ class NetworkFailureClassificationTest {
 
                 val result = runCatching { sut.get(randomUrl()) }
 
-                result.exceptionOrNull().shouldBeInstanceOf<IOException>()
+                val failure = result.exceptionOrNull()
+                failure.shouldBeInstanceOf<IOException>()
+                (failure is NoInternetException).shouldBeFalse()
             }
     }
 
