@@ -186,6 +186,27 @@ class PresentationModelsRuleTest {
         }
 
         @Test
+        fun `Deve reportar o mapper quando ele é propriedade ou está em módulo sem camadas`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation.mappers",
+                "ReadModelToUiState",
+                "val A.toA get() = listOf(this)\n" +
+                    "private val b = 1\n",
+            )
+            plant(dir, "settings.mappers", "SettingsToUiState", "fun C.toC() = CUiState()")
+
+            val result = PresentationModelsRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "ReadModelToUiState.kt: o mapper `toA` deve ser função, não propriedade",
+                "SettingsToUiState.kt: o mapper `toC` deve declarar o tipo de retorno",
+            )
+        }
+
+        @Test
         fun `Deve reportar o mapper de tela quando ele devolve outra coleção instável`(
             @TempDir dir: File,
         ) {

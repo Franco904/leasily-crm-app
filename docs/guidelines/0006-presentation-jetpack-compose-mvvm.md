@@ -322,14 +322,16 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 
 - `presentation/mappers/`: **ReadModel → UiState** (container e sub-models).
   Extension function top-level, nome com o sufixo do destino:
-  `fun EstadiaReadModel.toEstadiaCardUiState()`.
+  `fun EstadiaReadModel.toEstadiaCardUiState(): EstadiaCardUiState`.
 - É aqui que o dado ganha forma de tela — o ViewModel chama o mapper, não monta o
   `UiState` campo a campo inline quando há transformação.
-- Mapper público declara o tipo de retorno: o teste de arquitetura lê o tipo escrito.
+- Mapper público é função (nunca propriedade) e declara o tipo de retorno: o teste de arquitetura
+  lê o tipo escrito.
 - Mapper que devolve coleção devolve o tipo imutável de
   `kotlinx.collections.immutable` (ver bullet de coleção em "ViewModel"), não `List`.
 - Write-side sem UseCase: **UiState → Agregado**, chamando a factory do agregado e devolvendo
-  `AppResult<Agregado>` (erro `ValidationErrors`; `fun ProprietarioDraftFormUiState.Loaded.toProprietario()`).
+  `AppResult<Agregado>` (erro `ValidationErrors`;
+  `fun ProprietarioDraftFormUiState.Loaded.toProprietario(): AppResult<Proprietario>`).
   Só reshape — a validação é da factory. Não há `CommandModel` nesse caso.
 - Não faz Orm → ReadModel (é `infra/`, `0009-infra-repositories-data-sources.md`) nem
   CommandModel → Agregado (é `application/`, `0007-application-use-cases.md`).

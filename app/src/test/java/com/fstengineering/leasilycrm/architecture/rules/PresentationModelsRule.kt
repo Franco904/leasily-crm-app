@@ -29,12 +29,12 @@ object PresentationModelsRule {
     )
 
     /**
-     * O pacote `presentation/models` (`models`, em módulo sem camadas) deve declarar no topo
+     * O pacote `presentation/models` (no módulo sem camadas, o seu `models`) deve declarar no topo
      * só estado de tela (`data class`, `sealed interface` ou `data object` terminados em
      * `UiState`) e `enum class`; o `UiEvent` de topo deve existir só no `core`. O model deve ser
-     * imutável e não deve conhecer modelo de leitura nem infra. O mapper de tela público deve declarar
-     * o tipo de retorno e devolver coleção imutável. Model de tela e de aplicação não devem
-     * usar `android.net`.
+     * imutável e não deve conhecer modelo de leitura nem infra. O mapper de tela público deve ser
+     * função, declarar o tipo de retorno e devolver coleção imutável. Model de tela e de aplicação
+     * não devem usar `android.net`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.
@@ -92,7 +92,14 @@ object PresentationModelsRule {
     private fun mapperViolations(file: KoFileDeclaration): List<String> {
         if (!ProductionSources.isPresentationMappers(file)) return emptyList()
 
-        return file.functions(includeNested = true, includeLocal = false)
+        val properties = file.properties(includeNested = false)
+            .filter { it.hasPublicOrDefaultModifier }
+            .map {
+                "${file.nameWithExtension}: o mapper `${it.name}` deve ser função, não " +
+                    "propriedade"
+            }
+
+        return properties + file.functions(includeNested = true, includeLocal = false)
             .filter { it.hasPublicOrDefaultModifier }
             .mapNotNull { function ->
                 val type = function.returnType?.name

@@ -30,7 +30,8 @@ fun OccupiedPeriodFormUiState.Loaded.Stay.toCommandModel(): StayCommandModel {
     )
 }
 
-fun OccupiedPeriodFormUiState.Loaded.UnavailablePeriod.toCommandModel(): UnavailablePeriodCommandModel =
+fun OccupiedPeriodFormUiState.Loaded.UnavailablePeriod.toCommandModel():
+    UnavailablePeriodCommandModel =
     UnavailablePeriodCommandModel(
         id = id,
         createDateTime = createDateTime,
