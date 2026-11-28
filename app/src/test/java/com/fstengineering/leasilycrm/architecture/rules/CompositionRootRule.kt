@@ -4,7 +4,7 @@ import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 /**
- * 0003 §2, composition root por papel, com membros fechados: o pacote raiz, o pacote
+ * README, composition root por papel, com membros fechados: o pacote raiz, o pacote
  * `core.di` (só pacotes `.di` dos módulos) e a classe `@Database` (só classes `@Dao` dos módulos).
  * Os membros ficam fora da [ContextBoundaryRule].
  */

@@ -37,6 +37,25 @@ class ArchitectureRulesTest {
 
             result shouldBeEqualTo emptyList()
         }
+
+        @Test
+        fun `Deve manter cada módulo na fronteira do seu contexto quando o código evolui`() {
+            val readme = File(Konsist.projectRootPath, "README.md").readText()
+
+            val result = ContextBoundaryRule.violations(
+                scope = Konsist.scopeFromProject(),
+                contexts = ReadmeModules.parse(readme),
+            )
+
+            result shouldBeEqualTo emptyList()
+        }
+
+        @Test
+        fun `Deve manter o composition root nos membros e imports do seu papel quando o código evolui`() {
+            val result = CompositionRootRule.violations(Konsist.scopeFromProject())
+
+            result shouldBeEqualTo emptyList()
+        }
     }
 
     @Nested
@@ -112,25 +131,6 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter os Daos fora dos testes de unidade quando o código de teste evolui`() {
             val result = UnitTestDaoRule.violations(Konsist.scopeFromProject())
-
-            result shouldBeEqualTo emptyList()
-        }
-
-        @Test
-        fun `Deve manter cada módulo na fronteira do seu contexto quando o código evolui`() {
-            val readme = File(Konsist.projectRootPath, "README.md").readText()
-
-            val result = ContextBoundaryRule.violations(
-                scope = Konsist.scopeFromProject(),
-                contexts = ReadmeModules.parse(readme),
-            )
-
-            result shouldBeEqualTo emptyList()
-        }
-
-        @Test
-        fun `Deve manter o composition root nos membros e imports do seu papel quando o código evolui`() {
-            val result = CompositionRootRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }

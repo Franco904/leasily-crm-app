@@ -4,7 +4,7 @@ import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 /**
- * 0003 §2, fronteira de contexto: o módulo só importa o próprio contexto, o `core` e, do pacote
+ * README, fronteira de contexto: o módulo deve importar só o próprio contexto, o `core` e, do pacote
  * raiz, `Destinations` (`R` e `BuildConfig` são gerados). O composition root fica de fora: o que
  * ele pode importar é da [CompositionRootRule].
  */
