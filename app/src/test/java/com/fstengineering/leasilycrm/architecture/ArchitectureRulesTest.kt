@@ -6,6 +6,7 @@ import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.InternalVisibilityRule
+import com.fstengineering.leasilycrm.architecture.rules.LayerImportRule
 import com.fstengineering.leasilycrm.architecture.rules.ManifestRule
 import com.fstengineering.leasilycrm.architecture.rules.ModifierRule
 import com.fstengineering.leasilycrm.architecture.rules.ModulePackagesRule
@@ -232,6 +233,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o encadeamento de Modifier no formato quando o código evolui`() {
             val ruleViolations = ModifierRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a dependência entre camadas quando o código evolui`() {
+            val ruleViolations = LayerImportRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
