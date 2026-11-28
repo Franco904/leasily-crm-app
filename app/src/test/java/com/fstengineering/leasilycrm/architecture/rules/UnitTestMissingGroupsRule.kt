@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.architecture.rules
 import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
-object MissingTestGroupsRule {
+object UnitTestMissingGroupsRule {
     /**
      * Todo método de [TestSubjects.publicMethods] deve ter um grupo `@Nested` com teste no arquivo
      * de teste de unidade do SUT. Propriedade não deve ser exigida, e SUT sem arquivo de teste com
@@ -32,12 +32,12 @@ object MissingTestGroupsRule {
 
         val grouped = testClass.classes(includeNested = false)
             .filter { it.hasAnnotationWithName("Nested") && TestSources.hasTests(it) }
-            .mapNotNull { TestGroupsRule.displayName(it) }
+            .mapNotNull { UnitTestGroupsRule.displayName(it) }
             .toSet()
 
         return (TestSubjects.publicMethods(subject) - grouped).map {
             "${file.nameWithExtension}: o método público `$it` do SUT deve ter um grupo " +
-                "`@Nested` `${TestGroupsRule.groupName(it)}` com teste"
+                "`@Nested` `${UnitTestGroupsRule.groupName(it)}` com teste"
         }
     }
 }

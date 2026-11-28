@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 
-class TestDaoRuleTest {
+class UnitTestDaoRuleTest {
     @Nested
     @DisplayName("violations")
     inner class ViolationsTests {
@@ -18,7 +18,7 @@ class TestDaoRuleTest {
             plant(dir, "main", "Foo", "@androidx.room.Dao abstract class Foo")
             plant(dir, "test", "FooTest", "class FooTest { $TEST }")
 
-            val result = TestDaoRule.violations(scopeOf(dir))
+            val result = UnitTestDaoRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf("FooTest.kt: `Foo` é @Dao e deve ser testado só em androidTest")
         }
@@ -28,7 +28,7 @@ class TestDaoRuleTest {
             plant(dir, "main", "Foo", "@androidx.room.Dao interface Foo")
             plant(dir, "test", "FooTest", "class FooTest { $TEST }")
 
-            val result = TestDaoRule.violations(scopeOf(dir))
+            val result = UnitTestDaoRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf("FooTest.kt: `Foo` é @Dao e deve ser testado só em androidTest")
         }
@@ -38,7 +38,7 @@ class TestDaoRuleTest {
             plant(dir, "main", "Foo", "@androidx.room.Dao abstract class Foo")
             plant(dir, "androidTest", "FooTest", "class FooTest { $TEST }")
 
-            val result = TestDaoRule.violations(scopeOf(dir))
+            val result = UnitTestDaoRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -48,7 +48,7 @@ class TestDaoRuleTest {
             plant(dir, "main", "Foo", "class Foo")
             plant(dir, "test", "FooTest", "class FooTest { $TEST }")
 
-            val result = TestDaoRule.violations(scopeOf(dir))
+            val result = UnitTestDaoRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -60,7 +60,7 @@ class TestDaoRuleTest {
             plant(dir, "main", "Foo", "class Foo { @androidx.room.Dao interface Inner }")
             plant(dir, "test", "FooTest", "class FooTest { $TEST }")
 
-            val result = TestDaoRule.violations(scopeOf(dir))
+            val result = UnitTestDaoRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf("FooTest.kt: `Foo` é @Dao e deve ser testado só em androidTest")
         }
@@ -72,7 +72,7 @@ class TestDaoRuleTest {
             plant(dir, "main", "Foo", "class Foo { @androidx.room.Dao abstract class Inner }")
             plant(dir, "test", "FooTest", "class FooTest { $TEST }")
 
-            val result = TestDaoRule.violations(scopeOf(dir))
+            val result = UnitTestDaoRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf("FooTest.kt: `Foo` é @Dao e deve ser testado só em androidTest")
         }
@@ -82,7 +82,7 @@ class TestDaoRuleTest {
             plant(dir, "main", "Foo", "@androidx.room.Dao abstract class Foo")
             plant(dir, "test", "FooTest", "class FooTest")
 
-            val result = TestDaoRule.violations(scopeOf(dir))
+            val result = UnitTestDaoRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -91,7 +91,7 @@ class TestDaoRuleTest {
         fun `Deve ignorar o teste quando o SUT não existe em produção`(@TempDir dir: File) {
             plant(dir, "test", "FooTest", "class FooTest { $TEST }")
 
-            val result = TestDaoRule.violations(scopeOf(dir))
+            val result = UnitTestDaoRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -103,7 +103,7 @@ class TestDaoRuleTest {
             plant(dir, "test", "ZetaTest", "class ZetaTest { $TEST }")
             plant(dir, "test", "AlfaTest", "class AlfaTest { $TEST }")
 
-            val result = TestDaoRule.violations(scopeOf(dir))
+            val result = UnitTestDaoRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
                 "AlfaTest.kt: `Alfa` é @Dao e deve ser testado só em androidTest",

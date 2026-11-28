@@ -2,7 +2,7 @@ package com.fstengineering.leasilycrm.architecture.rules
 
 import com.lemonappdev.konsist.api.container.KoScope
 
-object TestDaoRule {
+object UnitTestDaoRule {
     /**
      * O teste de unidade não deve ter como SUT um arquivo que declara classe ou interface `@Dao`.
      *

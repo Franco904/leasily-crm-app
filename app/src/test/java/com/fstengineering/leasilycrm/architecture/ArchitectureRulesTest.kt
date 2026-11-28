@@ -4,17 +4,17 @@ import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
 import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
-import com.fstengineering.leasilycrm.architecture.rules.MissingTestGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.ModulePackagesRule
 import com.fstengineering.leasilycrm.architecture.rules.TestApisRule
-import com.fstengineering.leasilycrm.architecture.rules.TestDaoRule
 import com.fstengineering.leasilycrm.architecture.rules.TestDeclarationsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestFileRule
-import com.fstengineering.leasilycrm.architecture.rules.TestGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestImportsRule
 import com.fstengineering.leasilycrm.architecture.rules.TestNamesRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestApisRule
+import com.fstengineering.leasilycrm.architecture.rules.UnitTestDaoRule
+import com.fstengineering.leasilycrm.architecture.rules.UnitTestGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestImportsRule
+import com.fstengineering.leasilycrm.architecture.rules.UnitTestMissingGroupsRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEqualTo
 import org.junit.jupiter.api.DisplayName
@@ -83,14 +83,14 @@ class ArchitectureRulesTest {
     inner class UnitTestGuidelineTests {
         @Test
         fun `Deve agrupar os testes por método público do SUT quando o código de teste evolui`() {
-            val result = TestGroupsRule.violations(Konsist.scopeFromProject())
+            val result = UnitTestGroupsRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }
 
         @Test
         fun `Deve cobrir cada método público do SUT com um grupo de testes quando o código de teste evolui`() {
-            val result = MissingTestGroupsRule.violations(Konsist.scopeFromProject())
+            val result = UnitTestMissingGroupsRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }
@@ -111,7 +111,7 @@ class ArchitectureRulesTest {
 
         @Test
         fun `Deve manter os Daos fora dos testes de unidade quando o código de teste evolui`() {
-            val result = TestDaoRule.violations(Konsist.scopeFromProject())
+            val result = UnitTestDaoRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }

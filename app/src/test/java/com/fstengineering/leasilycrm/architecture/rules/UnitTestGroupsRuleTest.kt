@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 
-class TestGroupsRuleTest {
+class UnitTestGroupsRuleTest {
     @Nested
     @DisplayName("violations")
     inner class ViolationsTests {
@@ -20,7 +20,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {}\n fun baz() {} }")
             plantTest(dir, group("bar", "BarTests") + group("baz", "BazTests"))
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -32,7 +32,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "class Foo { public fun bar() {} }")
             plantTest(dir, group("bar", "BarTests"))
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -47,7 +47,7 @@ class TestGroupsRuleTest {
             )
             plantTest(dir, group("parse", "ParseTests") + group("build", "BuildTests"))
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -59,7 +59,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "class Foo : Base() { protected override fun bar() {} }")
             plantTest(dir, group("bar", "BarTests"))
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -71,7 +71,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "object Foo { val bar: Int = 1 }")
             plantTest(dir, group("bar", "BarTests"))
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -83,7 +83,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "fun String.toBar(): String = this")
             plantTest(dir, group("toBar", "ToBarTests"))
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -104,7 +104,7 @@ class TestGroupsRuleTest {
                     group("interno", "InternoTests"),
             )
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
                 "FooTest.kt: `@DisplayName(\"interno\")` deve nomear um método ou propriedade pública do SUT",
@@ -117,7 +117,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {}\n fun bar(x: Int) {} }")
             plantTest(dir, group("bar", "BarTests"))
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -127,7 +127,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {} }")
             plantTest(dir, "@org.junit.Test fun solto() {}")
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
                 "FooTest.kt: `solto` deve estar numa classe `@Nested` de método público do SUT",
@@ -139,7 +139,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {} }")
             plantTest(dir, "@org.junit.jupiter.api.DisplayName(\"bar\")\ninner class BarTests { $TEST }")
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf("FooTest.kt: `BarTests` tem testes e deve ser `@Nested`")
         }
@@ -149,7 +149,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {} }")
             plantTest(dir, "@org.junit.jupiter.api.Nested\ninner class BarTests { $TEST }")
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
                 "FooTest.kt: `BarTests` deve ter `@DisplayName` com o nome do método",
@@ -169,7 +169,7 @@ class TestGroupsRuleTest {
                     group("bar (caso feliz)", "BarTests"),
             )
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
                 "FooTest.kt: `@DisplayName(\"Foo.bar\")` deve nomear um método ou propriedade pública do SUT",
@@ -186,7 +186,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {} }")
             plantTest(dir, group("bar", "CasosDoBar"))
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf("FooTest.kt: `CasosDoBar` deve se chamar `BarTests`")
         }
@@ -196,7 +196,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {} }")
             plantTest(dir, group("bar", "BarTests") + group("bar", "OutroBarTests"))
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
                 "FooTest.kt: `OutroBarTests` deve se chamar `BarTests`",
@@ -212,7 +212,7 @@ class TestGroupsRuleTest {
                 group("bar", "BarTests", "inner class Fundo { $TEST }"),
             )
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf("FooTest.kt: `BarTests` não deve aninhar outra classe de teste")
         }
@@ -223,7 +223,7 @@ class TestGroupsRuleTest {
         ) {
             plant(dir, "test", "$ROOT.architecture", "FooRuleTest", "class FooRuleTest { $TEST }")
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -235,7 +235,7 @@ class TestGroupsRuleTest {
             plantSubject(dir, "class Foo { fun bar() {} }")
             plantTest(dir, group("bar", "BarTests") + "private fun createSut() = Unit")
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -250,7 +250,7 @@ class TestGroupsRuleTest {
                 group("bar", "BarTests", "inner class Fundo { inner class Mais { $TEST } }"),
             )
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf("FooTest.kt: `BarTests` não deve aninhar outra classe de teste")
         }
@@ -262,7 +262,7 @@ class TestGroupsRuleTest {
             plant(dir, "main", "$ROOT.architecture", "Foo", "class Foo { fun bar() {} }")
             plant(dir, "test", "$ROOT.architecture", "FooTest", "class FooTest { $TEST }")
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -274,7 +274,7 @@ class TestGroupsRuleTest {
             plant(dir, "main", "a.b", "Foo", "class Foo { fun bar() {} }")
             plant(dir, "androidTest", "a.b", "FooTest", "class FooTest { $TEST }")
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -283,7 +283,7 @@ class TestGroupsRuleTest {
         fun `Deve ignorar o teste quando o SUT não existe em produção`(@TempDir dir: File) {
             plant(dir, "test", "a.b", "FooTest", "class FooTest { $TEST }")
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
         }
@@ -295,7 +295,7 @@ class TestGroupsRuleTest {
             plant(dir, "test", "a.b", "FooTest", "class FooTest { $TEST }")
             plant(dir, "test", "a.b", "AlfaTest", "class AlfaTest { $TEST }")
 
-            val result = TestGroupsRule.violations(scopeOf(dir))
+            val result = UnitTestGroupsRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
                 "AlfaTest.kt: `deveFazerQuandoPuder` deve estar numa classe `@Nested` de método público do SUT",
