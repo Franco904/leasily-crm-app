@@ -13,12 +13,12 @@ Padrões comuns a todos os níveis de teste: ver [0002-all-tests.md](0002-all-te
 
 ## 1. Anotação obrigatória
 
-Use sempre `@ViewModelCoroutineTest` de `testUtils/annotations/`:
+Use sempre `@ViewModelTest` de `testUtils/annotations/`:
 
 ```kotlin
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class PeriodoOcupadoRegistrationViewModelTest {
     private val registerEstadiaUseCaseMock: RegisterEstadiaUseCase = mockk(relaxUnitFun = true)
     private val sut = PeriodoOcupadoRegistrationViewModel(
@@ -38,28 +38,17 @@ class PeriodoOcupadoRegistrationViewModelTest {
 }
 ```
 
-Essa anotação combina:
-
-- `@ExtendWith(MainDispatcherExtension::class)` — substitui `Dispatchers.Main` pelo
-  `UnconfinedTestDispatcher`.
-
-Só a annotation carrega `@ExtendWith(MainDispatcherExtension)`. A instância é por método
-(`@TestInstance`, `@BeforeAll` e `@AfterAll` não existem em `test/`): mocks e SUT nascem novos a
-cada teste, então `clearAllMocks()` não é necessário. O teste importa só o JVM: nada de
-`androidx.compose`, `androidx.activity`, `androidx.fragment` nem `androidx.navigation`.
+Essa anotação caracteriza classes de teste e usa `@ExtendWith(MainDispatcherExtension::class)` para
+substituir `Dispatchers.Main` pelo `UnconfinedTestDispatcher`.
 
 ---
 
 ## 2. O que verificar
 
-- **Eventos (`uiEvents`):** sempre via Turbine — `uiEvents.test { awaitItem() }`.
-- **Estado (`uiState`):** leitura pontual vale: `.value` do `StateFlow` e operadores de um valor só
-  (`first`, `firstOrNull`, `last`, `single`, `toList`, `take`, `onEach`, `filterIsInstance`,
-  `combine`). O `MainDispatcherExtension` usa `UnconfinedTestDispatcher`, então o `.value` é
-  determinístico. A sequência `Loading` → `Loaded` pede Turbine.
-- **Coletor lançado fica de fora:** `collect`, `collectLatest`, `launchIn`, `stateIn`, `shareIn`,
-  `LiveData`, `Observer`, `observeForever` e `CompletableFuture` fogem do controle do teste.
-  `StandardTestDispatcher`, `Dispatchers.setMain` e `resetMain` vivem só em `testUtils/`.
+- **Eventos (`uiEvents`):** via Turbine — `uiEvents.test { awaitItem() }`.
+- **Estado (`uiState`):** o `.value` do `StateFlow` é determinístico, porque a anotação usa
+  `UnconfinedTestDispatcher`. A sequência `Loading` → `Loaded` pede Turbine. Leitura de `Flow` e
+  coletores: ver [0002](0002-all-tests.md) §2.2.
 - **Chamadas às dependências:** `coVerify { useCaseMock(...) }` — confirmar que o ViewModel delegou
   corretamente.
 - **Argumentos:** verificar os dados passados às dependências quando envolvem regras de negócio.

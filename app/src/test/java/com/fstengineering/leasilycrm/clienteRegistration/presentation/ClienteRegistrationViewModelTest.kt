@@ -11,7 +11,7 @@ import com.fstengineering.leasilycrm.clienteRegistration.presentation.models.Cli
 import com.fstengineering.leasilycrm.core.domain.providers.AppDateTimeProviderImpl
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -27,7 +27,7 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class ClienteRegistrationViewModelTest {
     private val clienteWriteDataSourceMock: ClienteWriteDataSource = mockk(relaxUnitFun = true)
     private val clienteRegistrationReadDataSourceMock: ClienteRegistrationReadDataSource =

@@ -15,6 +15,8 @@ import com.fstengineering.leasilycrm.architecture.rules.UnitTestDaoRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestImportsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestMissingGroupsRule
+import com.fstengineering.leasilycrm.architecture.rules.UnitTestViewModelRule
+import com.fstengineering.leasilycrm.architecture.rules.ViewModelBaseRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEqualTo
 import org.junit.jupiter.api.DisplayName
@@ -142,6 +144,28 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter os testes instrumentados nas APIs do seu nível quando o código de teste evolui`() {
             val result = InstrumentedTestApisRule.violations(Konsist.scopeFromProject())
+
+            result shouldBeEqualTo emptyList()
+        }
+    }
+
+    @Nested
+    @DisplayName("Testes de ViewModel (0005)")
+    inner class ViewModelTestGuidelineTests {
+        @Test
+        fun `Deve anotar os testes de tela com o dispatcher de teste quando o código de teste evolui`() {
+            val result = UnitTestViewModelRule.violations(Konsist.scopeFromProject())
+
+            result shouldBeEqualTo emptyList()
+        }
+    }
+
+    @Nested
+    @DisplayName("Apresentação (0006)")
+    inner class PresentationGuidelineTests {
+        @Test
+        fun `Deve manter as telas independentes da aplicação quando o código evolui`() {
+            val result = ViewModelBaseRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }

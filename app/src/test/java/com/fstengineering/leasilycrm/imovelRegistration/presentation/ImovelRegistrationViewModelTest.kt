@@ -16,7 +16,7 @@ import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.Propri
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.ImovelDraftFormUiState
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.ProprietarioUiState
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -32,7 +32,7 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class ImovelRegistrationViewModelTest {
     private val imovelRegistrationReadDataSourceMock: ImovelRegistrationReadDataSource =
         mockk(relaxUnitFun = true)

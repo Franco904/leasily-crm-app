@@ -23,6 +23,9 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 
 ## ViewModel
 
+- **A base é `ViewModel`:** `AndroidViewModel` não existe no projeto, porque prende o estado da
+  tela à `Application`.
+
 - **`presentation/models` só declara `UiState` (e `enum class`).** Estratégia de apresentação
   (`*DataPropertiesStrategy`) vive em `presentation/utils`; `UiEvent` aninhado fica no ViewModel
   (ver "Eventos"). Todo `@Composable` e declaração do app é público ou `private`: `internal` não

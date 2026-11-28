@@ -10,7 +10,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ClienteStatus
 import com.fstengineering.leasilycrm.core.presentation.models.ClienteOrderType
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -29,7 +29,7 @@ import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import kotlin.time.Duration.Companion.milliseconds
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class HospedesViewModelTest {
     private val clientesReadDataSourceMock: ClientesReadDataSource = mockk(relaxUnitFun = true)
     private val clienteWriteDataSourceMock: ClienteWriteDataSource = mockk(relaxUnitFun = true)

@@ -9,7 +9,7 @@ import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
 import com.fstengineering.leasilycrm.imoveis.application.models.dtos.ImovelReadModel
 import com.fstengineering.leasilycrm.imoveis.infra.dataSources.ImoveisReadDataSource
 import com.fstengineering.leasilycrm.imoveis.presentation.models.ImoveisUiState
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -28,7 +28,7 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class ImoveisViewModelTest {
     private val imoveisReadDataSourceMock: ImoveisReadDataSource = mockk(relaxUnitFun = true)
     private val imovelSharedWriteDataSourceMock: ImovelSharedWriteDataSource =

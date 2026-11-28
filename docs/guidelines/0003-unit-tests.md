@@ -105,8 +105,9 @@ import org.junit.jupiter.api.extension.ExtendWith
   resto o teste declara. `relaxed = true` não existe aqui: devolve valores padrão e enfraquece o
   teste. Lambda `suspend () -> Unit` não devolve `Unit` (é `Any?`), então leva
   `coEvery { … } just runs`. MockK mocka classe concreta — não crie interface só para testar.
-- Coroutines: `runTest { }` para suspending functions (`runBlocking` não existe em `test/`);
-  `@ExtendWith(MainDispatcherExtension::class)` quando o SUT usa `Dispatchers.Main`.
+- Coroutines: `runTest { }` para suspending functions (`runBlocking` não existe em `test/`).
+- Interface Android (`androidx.activity`, `compose`, `fragment`, `navigation`) não se importa em
+  `test/`: pertence ao `androidTest/`.
 - ViewModel: ver [0005-presentation-tests.md](0005-presentation-tests.md).
 
 ---

@@ -13,7 +13,7 @@ import com.fstengineering.leasilycrm.imovelOcupacao.application.models.queries.I
 import com.fstengineering.leasilycrm.imovelOcupacao.application.useCases.WatchImovelOcupacaoUseCase
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.models.ImovelPeriodosOcupadosUiState
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -32,7 +32,7 @@ import org.junit.jupiter.api.Test
 import java.time.LocalDate
 import java.time.YearMonth
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class ImovelOcupacaoViewModelTest {
     private val watchImovelOcupacaoMock: WatchImovelOcupacaoUseCase = mockk(relaxUnitFun = true)
     private val dateProviderMock: AppDateProvider = mockk(relaxUnitFun = true)

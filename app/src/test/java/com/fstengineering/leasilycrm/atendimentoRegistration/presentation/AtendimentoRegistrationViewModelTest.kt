@@ -13,7 +13,7 @@ import com.fstengineering.leasilycrm.core.domain.providers.AppDateTimeProviderIm
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ClienteSharedReadDataSource
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -29,7 +29,7 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class AtendimentoRegistrationViewModelTest {
     private val atendimentoRegistrationReadDataSourceMock: AtendimentoRegistrationReadDataSource =
         mockk(relaxUnitFun = true)

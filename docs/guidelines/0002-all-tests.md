@@ -80,6 +80,12 @@ teste. A fonte de aleatoriedade (`kotlin.random`, `java.util.Random`, `ThreadLoc
 
 - Cada nível tem um JUnit: `test/` só JUnit 5, `androidTest/` só JUnit 4.
 - **Asserções:** só `kluent`.
+- **Flow:** leitura pontual vale (`.value`, `first()` e demais operadores que o próprio teste
+  aguarda); para acompanhar emissões, use Turbine (`test { awaitItem() }`). Coletor lançado
+  (`collect`, `launchIn` e afins), `LiveData` e `CompletableFuture` não existem: fogem do controle
+  do teste. `uiEvents` só se lê por `uiEvents.test { }`.
+- **Dispatcher:** quem troca o dispatcher (`setMain`, `resetMain`, `StandardTestDispatcher`,
+  `MainDispatcherExtension`) vive só em `testUtils/`.
 
 ---
 

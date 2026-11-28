@@ -116,7 +116,7 @@ class CompositionRootRuleTest {
             plant(dir, "main", "$ROOT.core.infra.database", "AppDatabase", body = DATABASE_CLASS)
             plant(
                 dir, "test", "$ROOT.core.di", "DependencyInjectionTest",
-                imports = listOf("$ROOT.testUtils.annotations.ViewModelCoroutineTest"),
+                imports = listOf("$ROOT.testUtils.annotations.ViewModelTest"),
             )
             plant(
                 dir, "androidTest", "$ROOT.core.infra.database", "FixtureDatabase",

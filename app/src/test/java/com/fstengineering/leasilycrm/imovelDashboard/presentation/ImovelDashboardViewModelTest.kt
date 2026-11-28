@@ -13,7 +13,7 @@ import com.fstengineering.leasilycrm.imovelDashboard.application.models.queries.
 import com.fstengineering.leasilycrm.imovelDashboard.application.useCases.WatchImovelUseCase
 import com.fstengineering.leasilycrm.imovelDashboard.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.imovelDashboard.presentation.models.ImovelUiState
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelCoroutineTest
+import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -26,7 +26,7 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
-@ViewModelCoroutineTest
+@ViewModelTest
 class ImovelDashboardViewModelTest {
     private val watchImovelMock: WatchImovelUseCase = mockk(relaxUnitFun = true)
     private val imovelSharedWriteDataSourceMock: ImovelSharedWriteDataSource =

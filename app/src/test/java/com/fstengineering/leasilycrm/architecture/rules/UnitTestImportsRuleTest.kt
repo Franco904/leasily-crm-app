@@ -14,6 +14,43 @@ class UnitTestImportsRuleTest {
     @DisplayName("violations")
     inner class ViolationsTests {
         @Test
+        fun `Deve reportar o teste quando importa interface Android`(@TempDir dir: File) {
+            val imports = listOf(
+                "androidx.activity.ComponentActivity",
+                "androidx.compose.ui.Modifier",
+                "androidx.fragment.app.Fragment",
+                "androidx.navigation.NavController",
+            )
+            plant(dir, "$ROOT.core.presentation", "FooTest", imports = imports)
+            plant(dir, "$ROOT.core.presentation", "BarTest", imports = listOf("androidx.compose.*"))
+
+            val result = UnitTestImportsRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo (imports.map { "FooTest.kt" to it } +
+                ("BarTest.kt" to "androidx.compose"))
+                .map { (file, import) ->
+                    "$file: teste de unidade não deve importar `$import` " +
+                        "(interface só em androidTest)"
+                }
+                .sorted()
+        }
+
+        @Test
+        fun `Deve aceitar o teste quando importa androidx fora da interface`(@TempDir dir: File) {
+            plant(
+                dir, "$ROOT.core.infra", "FooTest",
+                imports = listOf(
+                    "androidx.datastore.core.CorruptionException",
+                    "androidx.navigationevent.NavigationEvent",
+                ),
+            )
+
+            val result = UnitTestImportsRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
         fun `Deve aceitar o teste quando só importa bibliotecas de teste e código de produção`(
             @TempDir dir: File,
         ) {

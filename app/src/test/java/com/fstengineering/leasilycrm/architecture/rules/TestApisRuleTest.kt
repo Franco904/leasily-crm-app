@@ -312,6 +312,105 @@ class TestApisRuleTest {
         }
 
         @Test
+        fun `Deve reportar o teste quando lança um coletor fora do controle do teste`(
+            @TempDir dir: File,
+        ) {
+            val apis = listOf(
+                "collect", "collectLatest", "collectIndexed", "launchIn", "stateIn", "shareIn",
+                "produceIn", "observeForever", "LiveData", "MutableLiveData", "Observer",
+                "CompletableFuture",
+            )
+            apis.forEach { plant(dir, "src/test/$it.kt", "class Planted { fun f() = flow.$it() }") }
+            plant(dir, "src/androidTest/Instrumented.kt", "fun f() = flow.collect { }")
+
+            val result = TestApisRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo (apis.map { "$it.kt" to it } + ("Instrumented.kt" to "collect"))
+                .map { (file, api) ->
+                    "$file: teste não deve usar `$api`; observe o Flow com Turbine"
+                }
+                .sorted()
+        }
+
+        @Test
+        fun `Deve aceitar o teste quando lê o fluxo sem coletor lançado`(@TempDir dir: File) {
+            plant(
+                dir,
+                "src/test/Planted.kt",
+                """
+                fun f() {
+                    flow.first()
+                    flow.toList()
+                    flow.take(2).onEach { }
+                    rule.collectAsState()
+                    val observer: ContentObserver? = null
+                    sut.uiEvents.test { awaitItem() }
+                    sut.uiEvents.test(timeout = 1.seconds) { awaitItem() }
+                    sut.uiEvents
+                        .test { awaitItem() }
+                }
+                """.trimIndent(),
+            )
+
+            val result = TestApisRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve reportar o teste quando lê os eventos de interface fora do Turbine`(
+            @TempDir dir: File,
+        ) {
+            val reads = mapOf(
+                "First" to "sut.uiEvents.first()",
+                "Alias" to "val events = sut.uiEvents",
+                "Similar" to "sut.uiEvents.testIn(this)",
+            )
+            reads.forEach { (name, read) ->
+                plant(dir, "src/test/$name.kt", "fun f() { $read }")
+            }
+
+            val result = TestApisRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo reads.keys.sorted().map {
+                "$it.kt: teste não deve ler `uiEvents` fora do Turbine; use `uiEvents.test { }`"
+            }
+        }
+
+        @Test
+        fun `Deve reportar o teste quando troca o dispatcher fora da infra de teste`(
+            @TempDir dir: File,
+        ) {
+            val apis = listOf(
+                "StandardTestDispatcher", "setMain", "resetMain", "MainDispatcherExtension",
+            )
+            apis.forEach { plant(dir, "src/test/$it.kt", "class Planted { val a = $it() }") }
+
+            val result = TestApisRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo apis.map {
+                "$it.kt: teste não deve usar `$it`; anote a classe com `@ViewModelTest`"
+            }.sorted()
+        }
+
+        @Test
+        fun `Deve aceitar a troca do dispatcher quando o arquivo é da infra de teste`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "src/test/Extension.kt",
+                "package com.fstengineering.leasilycrm.testUtils.extensions\n\n" +
+                    "class MainDispatcherExtension {\n" +
+                    "    fun f() = Dispatchers.setMain(StandardTestDispatcher())\n}",
+            )
+
+            val result = TestApisRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
         fun `Deve reportar em ordem alfabética quando há mais de uma violação`(@TempDir dir: File) {
             plant(dir, "src/androidTest/Zeta.kt", "class Zeta { fun f() = verifyOrder { } }")
             plant(dir, "src/test/Alfa.kt", "class Alfa { fun f() = verifySequence { } }")

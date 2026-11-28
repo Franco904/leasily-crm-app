@@ -77,7 +77,7 @@ class TestFileRuleTest {
 
         @Test
         fun `Deve ignorar o arquivo quando ele não tem teste`(@TempDir dir: File) {
-            plant(dir, "test", "a.b", "ViewModelCoroutineTest", "annotation class ViewModelCoroutineTest")
+            plant(dir, "test", "a.b", "ViewModelTest", "annotation class ViewModelTest")
 
             val result = TestFileRule.violations(scopeOf(dir))
 

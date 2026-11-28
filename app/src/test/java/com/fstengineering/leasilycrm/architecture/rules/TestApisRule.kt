@@ -18,6 +18,19 @@ object TestApisRule {
 
     private val languageAssertion = Regex("""(?<![.\w])assert(?=\s*[({])""")
 
+    private val launchedCollectors = listOf(
+        Regex(
+            """\b(collect|collectLatest|collectIndexed|launchIn|stateIn|shareIn|produceIn|""" +
+                """observeForever|LiveData|MutableLiveData|Observer|CompletableFuture)\b""",
+        ),
+    )
+    private val uiEventsOutsideTurbine =
+        Regex("""\buiEvents\b(?!\s*\.test\s*[({])""")
+
+    private val dispatcherSwaps = listOf(
+        Regex("""\b(StandardTestDispatcher|setMain|resetMain|MainDispatcherExtension)\b"""),
+    )
+
     private val randomSources = listOf(
         Regex("""\bkotlin\.random\.(\w+|\*)"""),
         Regex("""\bjava\.util\.Random\b"""),
@@ -30,8 +43,9 @@ object TestApisRule {
 
     /**
      * O teste não deve usar mock estático, de objeto ou de construtor, verificar chamadas por
-     * limite ou ordem, usar reflection, ciclo de vida por classe nem o `assert` da linguagem. Só o
-     * pacote `testUtils` deve usar fonte de aleatoriedade.
+     * limite ou ordem, usar reflection, ciclo de vida por classe, coletor lançado nem o `assert`
+     * da linguagem, e deve ler `uiEvents` só por `uiEvents.test`. Só o pacote `testUtils` deve
+     * usar fonte de aleatoriedade e trocar o dispatcher.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.
@@ -41,19 +55,34 @@ object TestApisRule {
         .flatMap { file ->
             val name = file.nameWithExtension
             val apis = usedApis(file, bannedApis).map { "$name: teste não deve usar `$it`" }
-            val random = if (TestSources.isTestUtils(file)) {
-                emptyList()
+            val collectors = usedApis(file, launchedCollectors).map {
+                "$name: teste não deve usar `$it`; observe o Flow com Turbine"
+            }
+            val events = if (uiEventsOutsideTurbine.containsMatchIn(TestSources.code(file))) {
+                listOf(
+                    "$name: teste não deve ler `uiEvents` fora do Turbine; use `uiEvents.test { }`",
+                )
             } else {
-                usedApis(file, randomSources).map {
-                    "$name: teste não deve usar `$it`; gere o valor pelo `faker` de testUtils"
-                }
+                emptyList()
             }
             val assertions = usedApis(file, listOf(languageAssertion)).map {
                 "$name: teste não deve usar `$it`; asserte com o kluent"
             }
-            apis + random + assertions
+            apis + collectors + events + assertions + testUtilsOnlyViolations(file)
         }
         .sorted()
+
+    private fun testUtilsOnlyViolations(file: KoFileDeclaration): List<String> {
+        if (TestSources.isTestUtils(file)) return emptyList()
+        val name = file.nameWithExtension
+        val random = usedApis(file, randomSources).map {
+            "$name: teste não deve usar `$it`; gere o valor pelo `faker` de testUtils"
+        }
+        val dispatchers = usedApis(file, dispatcherSwaps).map {
+            "$name: teste não deve usar `$it`; anote a classe com `@ViewModelTest`"
+        }
+        return random + dispatchers
+    }
 
     private fun usedApis(file: KoFileDeclaration, apis: List<Regex>): List<String> {
         val code = TestSources.code(file)
