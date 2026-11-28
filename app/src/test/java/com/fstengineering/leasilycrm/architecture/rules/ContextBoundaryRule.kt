@@ -15,8 +15,8 @@ object ContextBoundaryRule {
     private val rootPackageImports = setOf("Destinations", "R", "BuildConfig")
 
     /**
-     * Import de módulo de outro contexto, ou do pacote raiz além de `Destinations`, `R` e
-     * `BuildConfig`. Os testes podem importar `testUtils`.
+     * O módulo não deve importar módulo de outro contexto nem, do pacote raiz, algo além de
+     * `Destinations`, `R` e `BuildConfig`; o teste também pode importar `testUtils`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada. [contexts] é <módulo → contexto da tabela do README>; módulo ausente ou sem

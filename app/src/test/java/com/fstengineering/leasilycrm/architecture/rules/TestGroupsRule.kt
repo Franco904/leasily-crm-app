@@ -6,9 +6,9 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object TestGroupsRule {
     /**
-     * Nos testes de unidade, todo teste fica num grupo `@Nested`, sem outro aninhado, único por
-     * método: `@DisplayName` nomeia um membro público do SUT e a classe se chama como ele, com
-     * sufixo `Tests`. Testes de arquitetura ficam fora.
+     * No teste de unidade, todo teste deve ficar num grupo `@Nested`, único por método e sem outra
+     * classe de teste aninhada. O `@DisplayName` deve nomear um membro público do SUT, e a classe
+     * deve ter esse nome com sufixo `Tests`. Testes em /architecture ficam fora da regra.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

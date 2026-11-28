@@ -29,9 +29,9 @@ object TestApisRule {
     )
 
     /**
-     * Em todos os testes: sem mock estático, de objeto ou de construtor, verificação por limite ou
-     * ordem de chamadas, reflection, ciclo de vida por classe nem `assert` da linguagem. Fonte de
-     * aleatoriedade só no pacote `testUtils`.
+     * O teste não deve usar mock estático, de objeto ou de construtor, verificar chamadas por
+     * limite ou ordem, usar reflection, ciclo de vida por classe nem o `assert` da linguagem. Só o
+     * pacote `testUtils` deve usar fonte de aleatoriedade.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

@@ -6,8 +6,8 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 object MissingTestGroupsRule {
     /**
      * Todo método de [TestSubjects.publicMethods] deve ter um grupo `@Nested` com teste no arquivo
-     * de teste de unidade do SUT. Propriedade não é exigida, e SUT sem arquivo de teste com ao
-     * menos um `@Test` não é cobrado.
+     * de teste de unidade do SUT. Propriedade não deve ser exigida, e SUT sem arquivo de teste com
+     * ao menos um `@Test` não deve ser cobrado.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

@@ -27,10 +27,10 @@ object InstrumentedTestApisRule {
     private val endAccess = Regex("""\b(first|firstOrNull|last|lastOrNull)\s*\(\s*\)""")
 
     /**
-     * Nos testes instrumentados: classe com teste estende `IntegrationTest`; banco montado e
-     * `close` chamado só nela; `Context` sem instrumentação; coroutine só em
-     * `runBlocking(Dispatchers.Default)`; sem leitura por SQL cru nem acesso a item pela posição,
-     * salvo o `first()` direto de `watch…(…)`.
+     * No teste instrumentado, a classe com teste deve estender `IntegrationTest`, e só ela deve
+     * montar o banco e chamar `close`. O teste não deve obter o `Context` pela instrumentação,
+     * rodar coroutine fora de `runBlocking(Dispatchers.Default)`, ler o banco por SQL cru nem
+     * acessar item pela posição (o `first()` direto de `watch…(…)` é permitido).
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.
