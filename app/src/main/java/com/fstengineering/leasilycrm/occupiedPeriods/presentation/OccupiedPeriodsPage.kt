@@ -119,7 +119,9 @@ fun OccupiedPeriodsPage(
 
     LaunchedEffect(Unit) {
         viewModel.init()
+    }
 
+    LaunchedEffect(viewModel, lifecycleOwner.lifecycle) {
         viewModel.uiEvents.collectWithLifecycle(lifecycleOwner.lifecycle) { uiEvent ->
             when (uiEvent) {
                 is ShowError -> {

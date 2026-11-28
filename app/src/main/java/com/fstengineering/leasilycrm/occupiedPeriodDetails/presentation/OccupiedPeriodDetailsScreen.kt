@@ -85,7 +85,9 @@ fun OccupiedPeriodDetailsScreen(
 
     LaunchedEffect(Unit) {
         viewModel.init(stayId = occupiedPeriodId)
+    }
 
+    LaunchedEffect(viewModel, lifecycle) {
         viewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
             when (uiEvent) {
                 is ShowError -> {

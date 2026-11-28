@@ -61,7 +61,9 @@ fun ProfileScreen(
 
     LaunchedEffect(Unit) {
         viewModel.init()
+    }
 
+    LaunchedEffect(viewModel, lifecycle) {
         viewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
             when (uiEvent) {
                 is ProfileViewModel.UiEvent.ShowError -> {

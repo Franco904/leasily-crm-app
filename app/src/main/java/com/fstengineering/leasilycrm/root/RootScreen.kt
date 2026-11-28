@@ -22,7 +22,6 @@ import com.fstengineering.leasilycrm.core.infra.utils.hasNotificationPermission
 import com.fstengineering.leasilycrm.core.presentation.composables.AppCircularProgressIndicator
 import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
 import com.fstengineering.leasilycrm.root.RootViewModel.UiEvent.NavigateToFirstDestination
-import kotlinx.coroutines.launch
 
 @Composable
 fun RootScreen(
@@ -41,26 +40,26 @@ fun RootScreen(
     LaunchedEffect(Unit) {
         viewModel.init()
 
-        launch {
-            viewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
-                when (uiEvent) {
-                    is NavigateToFirstDestination -> {
-                        val firstDestination = when {
-                            uiEvent.isSessionAlive || BuildConfig.SKIP_AUTH -> {
-                                Destinations.Home(startedFromStayNotificationPopUp)
-                            }
-
-                            else -> Destinations.SignIn(hasSessionExpired = false)
-                        }
-
-                        onNavigateToFirstDestination(firstDestination)
-                    }
-                }
-            }
-        }
-
         if (!context.hasNotificationPermission()) {
             viewModel.uncheckAppNotificationSettings()
+        }
+    }
+
+    LaunchedEffect(viewModel, lifecycle) {
+        viewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
+            when (uiEvent) {
+                is NavigateToFirstDestination -> {
+                    val firstDestination = when {
+                        uiEvent.isSessionAlive || BuildConfig.SKIP_AUTH -> {
+                            Destinations.Home(startedFromStayNotificationPopUp)
+                        }
+
+                        else -> Destinations.SignIn(hasSessionExpired = false)
+                    }
+
+                    onNavigateToFirstDestination(firstDestination)
+                }
+            }
         }
     }
 

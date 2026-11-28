@@ -73,7 +73,7 @@ fun ImovelRegistrationStep4Screen(
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(parentViewModel, lifecycle) {
         parentViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
             when (uiEvent) {
                 is ImovelRegistrationViewModel.UiEvent.ShowErrorBottomSheet -> {

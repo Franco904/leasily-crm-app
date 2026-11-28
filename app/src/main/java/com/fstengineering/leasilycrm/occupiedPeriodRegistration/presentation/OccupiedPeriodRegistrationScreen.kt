@@ -122,7 +122,9 @@ fun OccupiedPeriodRegistrationScreen(
             tenantId = tenantId,
             isUnavailablePeriod = isUnavailablePeriod,
         )
+    }
 
+    LaunchedEffect(viewModel, lifecycle) {
         viewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
             when (uiEvent) {
                 is OccupiedPeriodRegistrationViewModel.UiEvent.ShowError -> {
