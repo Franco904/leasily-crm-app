@@ -8,7 +8,7 @@ val profileViewModelModule = module {
     viewModel {
         ProfileViewModel(
             writeUser = get(),
-            clearGoogleCredentialState = get(),
+            credentialManager = get(),
             userSessionService = get(),
             userQueryRepository = get(),
         )

@@ -11,8 +11,10 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 - Pode tocar em `domain/` para validação parcial de campo (perda
   de foco, edição de form field, formulário em etapas) e, no write-side sem UseCase, para
   construir o agregado pela factory (`Agregado.parse`) a partir do `UiState`.
-- `presentation/` não importa `infra.adapters`: biblioteca de plataforma (Credential Manager,
-  Keystore) entra por UseCase. `Orm` e projeções nunca saem de `infra/`.
+- `presentation/` usa `infra/` direto, inclusive `infra.adapters`: UseCase, Application Service
+  ou Repository só entram quando reduzem complexidade, nunca como proxy fixo. Ficam de fora
+  `infra.api` (a tela lê e grava no aparelho) e os tipos `*Orm` e `*Projection`, que nunca saem de
+  `infra/`.
 - ViewModel expõe estado via `StateFlow`; o Composable observa. MVP não entra em
   código novo.
 - **Toolkit Compose + Material Design 3**: componentes de `androidx.compose.material3`
@@ -117,7 +119,7 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   de banco/rede em andamento. `viewModelScope` sobrevive porque o `ViewModel` sobrevive. Decorrência
   direta: o `launch` de um `rememberCoroutineScope`/`lifecycleScope` só chama membros de estado
   de UI terminados em `State` (`snackbarHostState`, `sheetState`, `scrollState`); serviço externo,
-  como o Credential Manager, é chamado por UseCase (`ChooseGoogleAccountUseCase`), com a
+  como o Credential Manager, é chamado pelo ViewModel (`CredentialManagerAdapter`), com a
   `Activity` vinda do `CurrentActivityTracker` na infra. **O ViewModel nunca expõe `suspend fun`** — quem dispara a corrotina é sempre o próprio
   ViewModel (`fun algo() { viewModelScope.launch { ... } }`), a Activity/Composable só chama funções
   síncronas.

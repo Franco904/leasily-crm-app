@@ -11,10 +11,10 @@ import com.fstengineering.leasilycrm.core.domain.utils.ValidationErrors
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.domain.utils.toDomainErrors
+import com.fstengineering.leasilycrm.core.infra.adapters.CredentialManagerAdapter
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
 import com.fstengineering.leasilycrm.profile.application.models.commands.UserCommandModel
 import com.fstengineering.leasilycrm.profile.application.repositories.UserQueryRepository
-import com.fstengineering.leasilycrm.profile.application.useCases.ClearGoogleCredentialStateUseCase
 import com.fstengineering.leasilycrm.profile.application.useCases.WriteUserUseCase
 import com.fstengineering.leasilycrm.profile.domain.valueObjects.Creci
 import com.fstengineering.leasilycrm.profile.presentation.mappers.toProfileUiState
@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
 
 class ProfileViewModel(
     private val writeUser: WriteUserUseCase,
-    private val clearGoogleCredentialState: ClearGoogleCredentialStateUseCase,
+    private val credentialManager: CredentialManagerAdapter,
     private val userSessionService: UserSessionService,
     private val userQueryRepository: UserQueryRepository,
 ) : ViewModel() {
@@ -115,7 +115,7 @@ class ProfileViewModel(
 
     fun signOutUser() {
         viewModelScope.launch {
-            clearGoogleCredentialState()
+            credentialManager.clearGoogleCredentialState()
                 .onError { error ->
                     _uiEvents.trySend(UiEvent.ShowSignOutError(error))
 

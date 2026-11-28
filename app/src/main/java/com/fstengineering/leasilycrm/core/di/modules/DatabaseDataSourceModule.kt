@@ -1,8 +1,7 @@
 package com.fstengineering.leasilycrm.core.di.modules
 
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
-import com.fstengineering.leasilycrm.core.infra.adapters.DatabaseAdapterImpl
-import com.fstengineering.leasilycrm.core.infra.adapters.interfaces.DatabaseAdapter
+import com.fstengineering.leasilycrm.core.infra.adapters.DatabaseAdapter
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.AppDatabase
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ImovelDatabaseDataSourceImpl
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.StayDatabaseDataSourceImpl
@@ -21,7 +20,7 @@ val databaseDataSourceModule = module {
     single { get<AppDatabase>().clienteSharedReadDataSource() }
     single { get<AppDatabase>().atendimentoSharedWriteDataSource() }
 
-    single<DatabaseAdapter> { DatabaseAdapterImpl(db = get()) }
+    single { DatabaseAdapter(db = get()) }
 
     single<UserAnalyticsDatabaseDataSource> {
         UserAnalyticsDatabaseDataSourceImpl(dao = get())

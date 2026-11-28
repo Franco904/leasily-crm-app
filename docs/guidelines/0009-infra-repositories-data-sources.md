@@ -169,7 +169,7 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
        `Consumed`, o reenvio sobrescreve o mesmo objeto — o erro "enviado duas vezes" deixa de
        existir.
 - Atomicidade **cross-agregado** é do **UseCase** (`0007-application-use-cases.md`), orquestrando
-  `WriteDataSource`s de agregados distintos numa transação (`DatabaseAdapter.withTransaction`) —
+  `WriteDataSource`s de agregados distintos numa transação (`DatabaseAdapter.transaction`) —
   nunca de um DataSource ou Repository amplo cobrindo vários agregados.
 
 ### Read-side

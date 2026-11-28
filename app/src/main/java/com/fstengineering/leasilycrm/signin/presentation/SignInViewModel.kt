@@ -7,8 +7,8 @@ import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
+import com.fstengineering.leasilycrm.core.infra.adapters.CredentialManagerAdapter
 import com.fstengineering.leasilycrm.signin.application.models.commands.IdToken
-import com.fstengineering.leasilycrm.signin.application.useCases.ChooseGoogleAccountUseCase
 import com.fstengineering.leasilycrm.signin.application.useCases.SignInUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -16,14 +16,14 @@ import kotlinx.coroutines.launch
 
 class SignInViewModel(
     private val signIn: SignInUseCase,
-    private val chooseGoogleAccount: ChooseGoogleAccountUseCase,
+    private val credentialManager: CredentialManagerAdapter,
 ) : ViewModel() {
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents = _uiEvents.receiveAsFlow()
 
     fun onSignInSelect(mustEnableAutoSelect: Boolean) {
         viewModelScope.launch {
-            val idToken = chooseGoogleAccount(mustEnableAutoSelect)
+            val idToken = credentialManager.chooseGoogleAccount(mustEnableAutoSelect)
                 .fold(
                     onError = { error ->
                         _uiEvents.trySend(
