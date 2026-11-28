@@ -8,8 +8,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.fstengineering.leasilycrm.core.domain.constants.APARTMENT_PROPERTY_TYPE_ID
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
+import com.fstengineering.leasilycrm.core.infra.utils.presentationLabel
 import com.fstengineering.leasilycrm.core.presentation.composables.details.IconValueDetailsItem
-import com.fstengineering.leasilycrm.core.presentation.utils.presentationLabel
 
 @Composable
 fun ImovelTypeDetailsItem(
