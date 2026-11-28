@@ -1,6 +1,7 @@
 package com.fstengineering.leasilycrm.clienteDetails.infra.dataSources
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.cash.turbine.test
 import com.fstengineering.leasilycrm.clienteDetails.application.models.ClienteReadModel
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
@@ -12,11 +13,8 @@ import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeCliente
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelId
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelWithMainPicture
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeout
 import org.amshove.kluent.shouldBeEqualTo
 import org.amshove.kluent.shouldBeInstanceOf
 import org.amshove.kluent.shouldBeNull
@@ -118,14 +116,8 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
         runBlocking(Dispatchers.Default) {
             val clienteId = db.saveFakeCliente()
             val atendimentoId = db.saveFakeAtendimento(clienteId, isFinished = false)
-            val emissions = Channel<ClienteReadModel?>(Channel.UNLIMITED)
-            val collecting = launch {
-                sut.watchCliente(clienteId).collect { result ->
-                    emissions.send((result as AppResult.Success).data)
-                }
-            }
-            try {
-                withTimeout(2_000) { emissions.receive() }
+            sut.watchCliente(clienteId).test {
+                awaitItem()
 
                 db.saveFakeAtendimento(
                     clienteId,
@@ -133,11 +125,11 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
                     interacoesTitles = listOf("Ligação")
                 )
 
-                val cliente = withTimeout(2_000) { emissions.receive() }.shouldNotBeNull()
+                val cliente = awaitItem().shouldBeInstanceOf<AppResult.Success<*>>()
+                    .data.shouldNotBeNull().shouldBeInstanceOf<ClienteReadModel>()
                 cliente.atendimentos.single().interacoes.map { it.title } shouldBeEqualTo
                     listOf("Ligação")
-            } finally {
-                collecting.cancel()
+                cancelAndIgnoreRemainingEvents()
             }
         }
 

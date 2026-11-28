@@ -185,6 +185,7 @@ dependencies {
     androidTestImplementation(project.dependencies.platform(libs.koin.bom))
     androidTestImplementation(libs.koin.test.junit4)
     androidTestImplementation(libs.kluent.android)
+    androidTestImplementation(libs.turbine)
 
     testImplementation(libs.junit5.engine)
     testRuntimeOnly(libs.junit5.launcher)
