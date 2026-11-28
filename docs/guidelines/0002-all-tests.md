@@ -79,8 +79,7 @@ teste. A fonte de aleatoriedade (`kotlin.random`, `java.util.Random`, `ThreadLoc
 ## 2.2 Framework
 
 - Cada nível tem um JUnit: `test/` só JUnit 5, `androidTest/` só JUnit 4.
-- **Asserções:** só `kluent` (sem `Assertions.*`, `Assumptions`, `org.junit.Assert`,
-  `kotlin.test`, Hamcrest, AssertJ, Truth nem o `assert` da linguagem).
+- **Asserções:** só `kluent`.
 
 ---
 
