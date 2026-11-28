@@ -95,12 +95,13 @@ fun ImovelRegistrationStep3Screen(
         }
 
         launch {
-            stepViewModel.uiEvents.collect { uiEvent ->
+            stepViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
                 when (uiEvent) {
                     is ImovelRegistrationStep3ViewModel.UiEvent.FinishImovelPriceValidation -> {
-                        if (imovelPriceForm == null) return@collect
+                        if (imovelPriceForm == null) return@collectWithLifecycle
                         val loadedForm =
-                            draftForm as? ImovelDraftFormUiState.Loaded ?: return@collect
+                            draftForm as? ImovelDraftFormUiState.Loaded
+                                ?: return@collectWithLifecycle
 
                         val newPrice = imovelPriceForm!!.toSavedUiState()
                         val allPrices =

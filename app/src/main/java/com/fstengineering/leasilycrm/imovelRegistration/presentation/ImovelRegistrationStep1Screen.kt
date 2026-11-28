@@ -111,7 +111,7 @@ fun ImovelRegistrationStep1Screen(
         }
 
         launch {
-            stepViewModel.uiEvents.collect { uiEvent ->
+            stepViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
                 when (uiEvent) {
                     is ImovelRegistrationStep1ViewModel.UiEvent.ScrollToField -> {
                         scrollToFieldChannel.trySend(uiEvent.field)

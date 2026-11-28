@@ -52,6 +52,7 @@ import com.fstengineering.leasilycrm.core.presentation.models.OccupiedPeriodFilt
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
 import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.presentation.utils.capitalizeFirst
+import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
 import com.fstengineering.leasilycrm.core.presentation.utils.getMonthLabelByNumber
 import com.fstengineering.leasilycrm.core.presentation.utils.itemsIndexed
 import com.fstengineering.leasilycrm.core.presentation.utils.strategies.DefaultErrorBottomSheetDataPropertiesStrategy
@@ -119,7 +120,7 @@ fun OccupiedPeriodsPage(
     LaunchedEffect(Unit) {
         viewModel.init()
 
-        viewModel.uiEvents.collect { uiEvent ->
+        viewModel.uiEvents.collectWithLifecycle(lifecycleOwner.lifecycle) { uiEvent ->
             when (uiEvent) {
                 is ShowError -> {
                     val errorData = uiEvent.error.toBottomSheetData(
@@ -129,7 +130,7 @@ fun OccupiedPeriodsPage(
                 }
 
                 is FinishOccupiedPeriodDelete -> {
-                    if (occupiedPeriodToDelete == null) return@collect
+                    if (occupiedPeriodToDelete == null) return@collectWithLifecycle
 
                     val messageId =
                         if (occupiedPeriodToDelete!!.isUnavailablePeriod) R.string.delete_unavailable_period_success_message
