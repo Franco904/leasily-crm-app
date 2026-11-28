@@ -10,7 +10,11 @@ object UnitTestImportsRule {
     private val domainBannedLayers = setOf("infra", "application", "presentation")
 
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * Nos testes de unidade: teste de domínio sem android, androidx, mockk, infra, application nem
+     * presentation; nenhum teste importa Room ou `AppDatabase`.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> = scope.files
         .filter { TestSources.isUnit(it) }

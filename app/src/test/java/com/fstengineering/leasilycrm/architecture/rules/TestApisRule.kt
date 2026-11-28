@@ -29,7 +29,12 @@ object TestApisRule {
     )
 
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * Em todos os testes: sem mock estático, de objeto ou de construtor, verificação por limite ou
+     * ordem de chamadas, reflection, ciclo de vida por classe nem `assert` da linguagem. Fonte de
+     * aleatoriedade só no pacote `testUtils`.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> = scope.files
         .filter { TestSources.isTest(it) }

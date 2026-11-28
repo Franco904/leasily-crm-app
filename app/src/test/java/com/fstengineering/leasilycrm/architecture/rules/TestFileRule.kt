@@ -5,7 +5,12 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object TestFileRule {
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * Arquivo com testes termina em `Test`, declara a classe de mesmo nome como única classe de
+     * teste e espelha, no mesmo pacote, um arquivo de `main` (testes de arquitetura ficam fora do
+     * espelhamento).
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> {
         val productionFiles = scope.files

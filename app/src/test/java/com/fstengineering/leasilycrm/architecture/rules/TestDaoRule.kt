@@ -4,7 +4,10 @@ import com.lemonappdev.konsist.api.container.KoScope
 
 object TestDaoRule {
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * Teste de unidade cujo SUT declara uma classe ou interface `@Dao`.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> {
         val productionFiles = TestSubjects.productionFiles(scope)

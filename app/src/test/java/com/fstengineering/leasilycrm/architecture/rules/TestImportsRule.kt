@@ -22,7 +22,11 @@ object TestImportsRule {
     private const val JUNIT_5 = "org.junit.jupiter."
 
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * Imports de teste: asserções só do kluent; `test/` usa só JUnit 5 e `androidTest/`, só
+     * JUnit 4.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> = scope.files
         .filter { TestSources.isTest(it) }

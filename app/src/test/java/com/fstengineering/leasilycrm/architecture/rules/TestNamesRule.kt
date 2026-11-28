@@ -9,7 +9,11 @@ object TestNamesRule {
     private val codeInDescription = Regex("[._=()]|[a-zà-ú][A-Z]")
 
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * Nome de teste no template do nível (`Deve … quando …` em `test/`, `deve…Quando…` em
+     * `androidTest/`) e, em `test/`, sem código na descrição.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> = scope.functions()
         .filter { TestSources.isTestFunction(it) }

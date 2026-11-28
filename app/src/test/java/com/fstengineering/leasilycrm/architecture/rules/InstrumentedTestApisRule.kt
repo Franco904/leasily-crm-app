@@ -27,7 +27,13 @@ object InstrumentedTestApisRule {
     private val endAccess = Regex("""\b(first|firstOrNull|last|lastOrNull)\s*\(\s*\)""")
 
     /**
-     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra respeitada.
+     * Nos testes instrumentados: classe com teste estende `IntegrationTest`; banco montado e
+     * `close` chamado só nela; `Context` sem instrumentação; coroutine só em
+     * `runBlocking(Dispatchers.Default)`; sem leitura por SQL cru nem acesso a item pela posição,
+     * salvo o `first()` direto de `watch…(…)`.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
      */
     fun violations(scope: KoScope): List<String> = scope.files
         .filter { TestSources.isInstrumented(it) }
