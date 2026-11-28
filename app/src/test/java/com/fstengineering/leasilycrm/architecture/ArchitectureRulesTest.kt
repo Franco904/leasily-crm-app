@@ -4,6 +4,7 @@ import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
 import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
+import com.fstengineering.leasilycrm.architecture.rules.InternalVisibilityRule
 import com.fstengineering.leasilycrm.architecture.rules.ModulePackagesRule
 import com.fstengineering.leasilycrm.architecture.rules.ParcelableRule
 import com.fstengineering.leasilycrm.architecture.rules.PresentationModelsRule
@@ -206,6 +207,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter os eventos das telas sem descarte quando o código evolui`() {
             val result = UiEventRule.violations(Konsist.scopeFromProject())
+
+            result shouldBeEqualTo emptyList()
+        }
+
+        @Test
+        fun `Deve manter as declarações visíveis ao app ou privadas quando o código evolui`() {
+            val result = InternalVisibilityRule.violations(Konsist.scopeFromProject())
 
             result shouldBeEqualTo emptyList()
         }

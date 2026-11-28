@@ -1,0 +1,27 @@
+package com.fstengineering.leasilycrm.architecture.rules
+
+import com.lemonappdev.konsist.api.container.KoScope
+
+object InternalVisibilityRule {
+    private val modifier = Regex(
+        """(?<![.\w])internal(?=\s+(?:@|(?:fun|val|var|class|object|interface|data|sealed|enum|""" +
+            """const|lateinit|override|suspend|inline|operator|infix|annotation|value|abstract|""" +
+            """open|final|companion|typealias|constructor|private|protected|tailrec|external|""" +
+            """expect|actual|set|get)\b))""",
+    )
+
+    /**
+     * Nenhum arquivo, de produção ou de teste, deve usar o modificador `internal`: o app é um
+     * módulo Gradle só.
+     *
+     * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
+     * respeitada.
+     */
+    fun violations(scope: KoScope): List<String> = scope.files
+        .filter { modifier.containsMatchIn(TestSources.code(it)) }
+        .map {
+            "${it.nameWithExtension}: `internal` não deve ser usado; o app é um módulo só: use " +
+                "público ou `private`"
+        }
+        .sorted()
+}
