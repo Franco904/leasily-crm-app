@@ -7,11 +7,13 @@ import com.lemonappdev.konsist.api.declaration.KoFunctionDeclaration
 object ViewModelContractRule {
     private val initBlock = Regex("""\binit\s*\{""")
     private val getterName = Regex("""get[A-Z]\w*""")
-    private val factory = Regex("""\bViewModelProvider\s*\.\s*(?:NewInstance)?Factory\b""")
+    private val factory = Regex(
+        """\bViewModelProvider\s*\.\s*(?:NewInstance)?Factory\b|\bviewModelFactory\b""",
+    )
     private val routeConversion = Regex("""\btoRoute\b""")
 
     /**
-     * A tela não deve ter bloco `init` nem declarar função `get…`, e o seu método público deve
+     * A tela não deve ser `abstract`, `open` ou `sealed`, ter bloco `init` nem declarar função `get…`, e o seu método público deve
      * ter corpo em bloco, retornar `Unit` e não ser `suspend`. O app não deve declarar
      * `ViewModelProvider.Factory`, e `toRoute` deve ficar nos pacotes `di` e no composition root.
      *
@@ -22,13 +24,21 @@ object ViewModelContractRule {
         .filter { ProductionSources.isProduction(it) }
         .flatMap { file ->
             val screen = if (ProductionSources.isViewModel(file)) {
-                initViolations(file) + methodViolations(file) + getterViolations(file)
+                baseViolations(file) + initViolations(file) + methodViolations(file) +
+                    getterViolations(file)
             } else {
                 emptyList()
             }
             screen + factoryViolations(file) + routeViolations(file)
         }
         .sorted()
+
+    private fun baseViolations(file: KoFileDeclaration) = ProductionSources.viewModels(file)
+        .filter { it.hasAbstractModifier || it.hasOpenModifier || it.hasSealedModifier }
+        .map {
+            "${file.nameWithExtension}: a tela `${it.name}` não deve ser base de outra; " +
+                "estenda `ViewModel` direto e extraia o que é comum para uma classe própria"
+        }
 
     private fun initViolations(file: KoFileDeclaration) =
         if (initBlock.containsMatchIn(TestSources.code(file))) {

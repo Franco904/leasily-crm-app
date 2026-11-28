@@ -7,7 +7,7 @@ object InternalVisibilityRule {
         """(?<![.\w])internal(?=\s+(?:@|(?:fun|val|var|class|object|interface|data|sealed|enum|""" +
             """const|lateinit|override|suspend|inline|operator|infix|annotation|value|abstract|""" +
             """open|final|companion|typealias|constructor|private|protected|tailrec|external|""" +
-            """expect|actual|set|get)\b))""",
+            """expect|actual|set|get|inner)\b))""",
     )
 
     /**

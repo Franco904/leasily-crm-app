@@ -157,6 +157,96 @@ class ViewModelStateRuleTest {
 
             result.shouldBeEmpty()
         }
+
+        @Test
+        fun `Deve reportar a tela quando a base é escrita por extenso`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "BarViewModel",
+                "class BarViewModel : androidx.lifecycle.ViewModel() {\n" +
+                    "    val a = MutableStateFlow(1)\n" +
+                    "}\n",
+            )
+
+            val result = ViewModelStateRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(exposed("a").replace("Foo", "Bar"))
+        }
+
+        @Test
+        fun `Deve reportar o fluxo mutável quando a tela o expõe por outro nome`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    private val _a = MutableStateFlow(1)\n" +
+                    "    val a = _a\n" +
+                    "    val b get() = this._a\n" +
+                    "    val c: StateFlow<Int> = _a\n" +
+                    "    val d: StateFlow<Int> get() {\n" +
+                    "        return _a\n" +
+                    "    }\n" +
+                    "}\n",
+            )
+
+            val result = ViewModelStateRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("a", "b", "c", "d").map { exposed(it) }
+        }
+
+        @Test
+        fun `Deve aceitar o fluxo derivado quando ele expõe só a leitura`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    private val _a = MutableStateFlow(1)\n" +
+                    "    val a = _a.asStateFlow()\n" +
+                    "    val b = _a.map { it }\n" +
+                    "    val c get() = _a.value\n" +
+                    "    fun init() {\n" +
+                    "        val local = _a\n" +
+                    "        if (_a.value <= 1 || _a.value != 2 || _a.value >= 3) return\n" +
+                    "    }\n" +
+                    "}\n",
+            )
+
+            val result = ViewModelStateRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve reportar a escrita quando a tela altera o valor sem atualização atômica`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    fun init() {\n" +
+                    "        _a.value += 1\n" +
+                    "        _b.value++\n" +
+                    "        _c.emit(1)\n" +
+                    "        _d.tryEmit(1)\n" +
+                    "    }\n" +
+                    "}\n",
+            )
+
+            val result = ViewModelStateRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(written("_a"), written("_b"), emitted("emit"), emitted("tryEmit"))
+        }
     }
 
     private fun scopeOf(dir: File) = Konsist.scopeFromExternalDirectory(dir.absolutePath)
@@ -177,4 +267,8 @@ class ViewModelStateRuleTest {
     private fun state(viewModel: String) =
         "$viewModel.kt: `uiState` deve declarar o tipo `StateFlow<T>`, com `T` `sealed interface` " +
             "que tem `Loading` e `Loaded`"
+
+    private fun emitted(api: String) =
+        "FooViewModel.kt: a tela não deve usar `$api`; use `update { }` no estado e `trySend` " +
+            "no evento"
 }

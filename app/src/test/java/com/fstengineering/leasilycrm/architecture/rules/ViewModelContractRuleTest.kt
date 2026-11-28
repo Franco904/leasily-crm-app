@@ -154,6 +154,45 @@ class ViewModelContractRuleTest {
 
             result.shouldBeEmpty()
         }
+
+        @Test
+        fun `Deve reportar a fábrica quando ela é criada pela função de montagem`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "Factory",
+                "val a = viewModelFactory { }\n",
+            )
+
+            val result = ViewModelContractRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "Factory.kt: o app não deve declarar `ViewModelProvider.Factory`; registre a tela no módulo de injeção",
+            )
+        }
+
+        @Test
+        fun `Deve reportar a tela quando ela pode ser base de outra`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "abstract class A : ViewModel()\n" +
+                    "open class B : ViewModel()\n" +
+                    "sealed class C : androidx.lifecycle.ViewModel()\n",
+            )
+
+            val result = ViewModelContractRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("A", "B", "C").map {
+                "FooViewModel.kt: a tela `$it` não deve ser base de outra; estenda `ViewModel` " +
+                    "direto e extraia o que é comum para uma classe própria"
+            }
+        }
     }
 
     private fun scopeOf(dir: File) = Konsist.scopeFromExternalDirectory(dir.absolutePath)

@@ -4,6 +4,7 @@ import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoClassDeclaration
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 import com.lemonappdev.konsist.api.declaration.KoInterfaceDeclaration
+import com.lemonappdev.konsist.api.declaration.KoObjectDeclaration
 import com.lemonappdev.konsist.api.provider.KoContainingDeclarationProvider
 import com.lemonappdev.konsist.api.provider.KoNameProvider
 
@@ -19,9 +20,13 @@ object UiEventRule {
     /** O verbo é a primeira palavra inteira do nome: `Showcase` não começa por `Show`. */
     private val verbName = Regex("""(?:${verbs.joinToString("|")})(?![a-z])\w*""")
     private val eventName = Regex("""\w*UiEvents?""")
-    private val unbufferedChannel = Regex(
-        """\bChannel\s*(?:<[^()=]*>)?\s*\((?!\s*(?:capacity\s*=\s*)?Channel\.BUFFERED\b)""",
-    )
+    private val channelType = Regex("""\bChannel\b\s*(?=[<(])""")
+    private val bufferedArguments =
+        Regex("""^\(\s*(?:capacity\s*=\s*)?Channel\.BUFFERED\s*,?\s*\)""")
+    private val sharedFlow = Regex("""\bMutableSharedFlow\b""")
+    private val scopeLaunch = Regex("""\blaunchIn\b""")
+    private val published = Regex("""\breceiveAsFlow\b""")
+    private val lifecycleCall = Regex("""(?<!>)\.\s*collectWithLifecycle\s*\(""")
     private val suspendingSend = Regex("""\.\s*send\s*\(""")
     private val anyCollector = Regex("""\.\s*collect\b""")
     private val eventCollectLatest = Regex(
@@ -31,12 +36,13 @@ object UiEventRule {
         Regex("""(?<!\bval )\buiEvents\b(?!\s*\.\s*collectWithLifecycle\b)""")
 
     /**
-     * O canal da tela deve ser `Channel(Channel.BUFFERED)`, emitido com `trySend`. A tela deve
-     * coletar com `collectLatest`, salvo fluxo de nome terminado em `Events`, que não deve usar
-     * `collectLatest` (nem `scrollToFieldFlow`). `uiEvents` deve ser lido só por
-     * `collectWithLifecycle`. O evento deve ser `sealed interface UiEvent` aninhado na tela (ou o
-     * do `core`), com membros iniciados por um verbo do conjunto, e fechar a classe antes só do
-     * `companion object`.
+     * Todo canal deve ser `Channel(Channel.BUFFERED)`, sem outro argumento. A tela deve emitir
+     * com `trySend`, publicar o fluxo do canal só como `uiEvents`, não usar `MutableSharedFlow`
+     * nem `launchIn` e coletar com `collectLatest`, salvo fluxo de nome terminado em `Events`,
+     * que não deve usar `collectLatest` (nem `scrollToFieldFlow`). `uiEvents` deve ser lido só
+     * por `collectWithLifecycle`, que deve receber só o ciclo de vida. O evento deve ser `sealed
+     * interface UiEvent` aninhado na tela (ou o do `core`), com membros declarados no seu corpo e
+     * iniciados por um verbo do conjunto, e fechar a classe antes só do `companion object`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.
@@ -45,24 +51,84 @@ object UiEventRule {
         .filter { ProductionSources.isProduction(it) }
         .flatMap { file ->
             val screen = if (ProductionSources.isViewModel(file)) {
-                channelViolations(file) + stateCollectViolations(file) + orderViolations(file)
+                screenFlowViolations(file) + stateCollectViolations(file) + orderViolations(file)
             } else {
                 emptyList()
             }
-            screen + collectionViolations(file) + declarationViolations(file) + verbViolations(file)
+            screen + channelViolations(file) + collectionViolations(file) +
+                lifecycleViolations(file) + declarationViolations(file) + memberViolations(file) +
+                verbViolations(file)
         }
         .sorted()
 
-    private fun channelViolations(file: KoFileDeclaration): List<String> {
-        val code = TestSources.code(file)
-        val channel = "${file.nameWithExtension}: o canal da tela deve ser " +
-            "`Channel(Channel.BUFFERED)`"
-        val send = "${file.nameWithExtension}: a tela não deve usar `send`; emita com `trySend`"
+    private fun channelViolations(file: KoFileDeclaration) = listOfNotNull(
+        "${file.nameWithExtension}: o canal deve ser `Channel(Channel.BUFFERED)`"
+            .takeIf { hasUnbufferedChannel(TestSources.code(file)) },
+    )
 
-        return listOfNotNull(
-            channel.takeIf { unbufferedChannel.containsMatchIn(code) },
-            send.takeIf { suspendingSend.containsMatchIn(code) },
+    private fun hasUnbufferedChannel(code: String) = channelType.findAll(code).any {
+        val call = skipTypeArguments(code.substring(it.range.last + 1))
+        call.startsWith("(") && !bufferedArguments.containsMatchIn(call)
+    }
+
+    /** O que vem depois do `<…>` inicial, em qualquer profundidade; o `>` de `->` não fecha. */
+    private fun skipTypeArguments(text: String): String {
+        if (!text.startsWith("<")) return text
+        var depth = 0
+        for ((index, char) in text.withIndex()) {
+            if (char == '<') depth++
+            if (char == '>' && text[index - 1] != '-' && --depth == 0) {
+                return text.substring(index + 1).trimStart()
+            }
+        }
+        return ""
+    }
+
+    private fun screenFlowViolations(file: KoFileDeclaration): List<String> {
+        val code = TestSources.code(file)
+        val name = file.nameWithExtension
+        val apis = listOfNotNull(
+            "$name: a tela não deve usar `send`; emita com `trySend`"
+                .takeIf { suspendingSend.containsMatchIn(code) },
+            "$name: a tela não deve usar `MutableSharedFlow`; emita evento por `Channel`"
+                .takeIf { sharedFlow.containsMatchIn(code) },
+            "$name: a tela não deve usar `launchIn`; colete com `collectLatest`"
+                .takeIf { scopeLaunch.containsMatchIn(code) },
         )
+        val renamed = ProductionSources.viewModels(file)
+            .flatMap { it.properties(includeNested = false) }
+            .filter { !it.hasPrivateModifier && it.name != "uiEvents" }
+            .filter { published.containsMatchIn(TestSources.code(it.text)) }
+            .map { "$name: o fluxo de eventos `${it.name}` deve se chamar `uiEvents`" }
+
+        return apis + renamed
+    }
+
+    private fun lifecycleViolations(file: KoFileDeclaration): List<String> {
+        val code = TestSources.code(file)
+        val passesMore = lifecycleCall.findAll(code)
+            .any { hasSecondArgument(code.substring(it.range.last + 1)) }
+        if (!passesMore) return emptyList()
+
+        return listOf(
+            "${file.nameWithExtension}: `collectWithLifecycle` deve receber só o ciclo de vida; " +
+                "o estado mínimo é `STARTED`",
+        )
+    }
+
+    /** Vírgula no nível da chamada seguida de algo além do fecha-parêntese. */
+    private fun hasSecondArgument(arguments: String): Boolean {
+        var depth = 0
+        for ((index, char) in arguments.withIndex()) {
+            when {
+                char in "([{" -> depth++
+                char in ")]}" && depth == 0 -> return false
+                char in ")]}" -> depth--
+                char == ',' && depth == 0 ->
+                    return !arguments.substring(index + 1).trimStart().startsWith(")")
+            }
+        }
+        return false
     }
 
     private fun stateCollectViolations(file: KoFileDeclaration): List<String> {
@@ -108,7 +174,8 @@ object UiEventRule {
     private fun isScreenEvent(declaration: Any): Boolean {
         if (!isSealedEvent(declaration)) return false
         val container = (declaration as KoContainingDeclarationProvider).containingDeclaration
-        return (container as? KoClassDeclaration)?.hasParentWithName("ViewModel") == true
+        val screen = container as? KoClassDeclaration ?: return false
+        return ProductionSources.isViewModelClass(screen)
     }
 
     private fun isKernelEvent(file: KoFileDeclaration, declaration: Any): Boolean {
@@ -120,9 +187,31 @@ object UiEventRule {
     private fun isSealedEvent(declaration: Any) = declaration is KoInterfaceDeclaration &&
         declaration.name == EVENT && declaration.hasSealedModifier
 
+    /** Todo subtipo de um `UiEvent` deve estar no corpo da interface. */
+    private fun memberViolations(file: KoFileDeclaration): List<String> {
+        val subtypes = file.classes(includeNested = true)
+            .filter { subtype -> subtype.parents().any { isEventName(it.name) } }
+            .map { it.name to it.containingDeclaration } +
+            file.objects(includeNested = true)
+                .filter { subtype -> subtype.parents().any { isEventName(it.name) } }
+                .map { it.name to it.containingDeclaration }
+
+        return subtypes
+            .filterNot { (_, container) -> (container as? KoInterfaceDeclaration)?.name == EVENT }
+            .map { (name, _) ->
+                "${file.nameWithExtension}: o evento `$name` deve ser declarado dentro do " +
+                    "`UiEvent`"
+            }
+    }
+
+    private fun isEventName(parent: String) = parent.substringAfterLast('.') == EVENT
+
     private fun verbViolations(file: KoFileDeclaration) = file.interfaces(includeNested = true)
         .filter { it.name == EVENT }
         .flatMap { it.declarations(includeNested = false, includeLocal = false) }
+        .filter {
+            it is KoClassDeclaration || it is KoInterfaceDeclaration || it is KoObjectDeclaration
+        }
         .filterIsInstance<KoNameProvider>()
         .filterNot { verbName.matches(it.name) }
         .map {

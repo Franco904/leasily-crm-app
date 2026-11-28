@@ -24,7 +24,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 ## ViewModel
 
 - **A base é `ViewModel`:** `AndroidViewModel` não existe no projeto, porque prende o estado da
-  tela à `Application`.
+  tela à `Application`. Toda tela estende `ViewModel` direto: ela não é `abstract`, `open` nem
+  `sealed`, e o que 2+ telas compartilham vai para uma classe própria.
 
 - **`presentation/models` só declara `UiState` (e `enum class`).** Estratégia de apresentação
   (`*DataPropertiesStrategy`) vive em `presentation/utils`; `UiEvent` aninhado fica no ViewModel
@@ -105,7 +106,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 - **Coleta de `Flow` no ViewModel: `collectLatest` para estado e busca, `collect` para evento.**
   Estado persistente (`watch*`, `searchInput`) só renderiza o último valor, então o valor novo
   cancela o processamento do anterior (uma busca nova cancela a que está em andamento). Evento de
-  UI (`uiEvents`, snackbar, navegação) não pode ser descartado: usa `collect`.
+  UI (`uiEvents`, snackbar, navegação) não pode ser descartado: usa `collect`. O ViewModel não usa
+  `launchIn`.
 
 - **Corrotinas que tocam persistência ou serviço externo demorado sempre em `viewModelScope`** —
   nunca `lifecycleScope` (Activity/Fragment) nem `rememberCoroutineScope` (Composable) para esse
@@ -240,7 +242,9 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   tela) são emitidos do ViewModel via `Channel(Channel.BUFFERED)` e escutados no Composable com
   `collectWithLifecycle` (`core/presentation/utils/FlowExtensions.kt`) — coleta só com a tela ao
   menos em `STARTED`, sem entregar evento com a tela em segundo plano. Nunca `.collectLatest` em
-  evento, que pode descartar eventos emitidos em rajada durante uma recomposição.
+  evento, que pode descartar eventos emitidos em rajada durante uma recomposição. O ViewModel
+  publica o fluxo do canal só como `uiEvents` e não usa `MutableSharedFlow`; a chamada de
+  `collectWithLifecycle` passa só o ciclo de vida.
 
   ```kotlin
   // ViewModel
@@ -263,7 +267,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
       capacidade 0, então `send` suspende até haver um coletor. Um evento emitido de `init()` ou de
       qualquer ponto antes de o Composable anexar o `collect` travaria a coroutine emissora e ainda
       acoplaria a ordem de emissão à existência do coletor. `BUFFERED` (64 posições) desacopla:
-      o evento fica retido até ser consumido.
+      o evento fica retido até ser consumido. Vale para todo `Channel` do app, inclusive o criado no
+      Composable, e sem outro argumento (`onBufferOverflow` descarta evento).
     - **Emita com `trySend`, não `send`.** Com buffer, `trySend` não suspende, dispensa contexto de
       coroutine (pode sair direto de um método `fun` comum) e o `ChannelResult` é descartável — o
       buffer só transbordaria com 64 eventos de UI não consumidos, cenário inexistente. Reserve `send`

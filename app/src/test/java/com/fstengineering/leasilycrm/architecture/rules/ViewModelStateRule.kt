@@ -6,13 +6,14 @@ import com.lemonappdev.konsist.api.provider.KoNameProvider
 
 object ViewModelStateRule {
     private val mutableFlow = Regex("""\bMutable(State|Shared)Flow\b""")
-    private val directWrite = Regex("""(\w+)\s*\.\s*value\s*=(?!=)""")
+    private val directWrite = Regex("""(\w+)\s*\.\s*value\s*(?:[-+*/%]?=(?!=)|\+\+|--)""")
+    private val emission = Regex("""\.\s*((?:try)?[eE]mit)\s*\(""")
     private val stateFlowType = Regex("""^StateFlow<(\w+)>$""")
     private val requiredStates = listOf("Loading", "Loaded")
 
     /**
-     * A tela deve manter o `MutableStateFlow` e o `MutableSharedFlow` privados, não deve
-     * atribuir `.value` e deve declarar `uiState` como `StateFlow<T>`, com `T` `sealed
+     * A tela deve manter o `MutableStateFlow` e o `MutableSharedFlow` privados, inclusive sob
+     * outro nome, não deve atribuir `.value` nem emitir com `emit`, e deve declarar `uiState` como `StateFlow<T>`, com `T` `sealed
      * interface` que tem `Loading` e `Loaded`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
@@ -32,14 +33,24 @@ object ViewModelStateRule {
         return scope.files
             .filter { ProductionSources.isViewModel(it) }
             .flatMap {
-                exposedViolations(it) + writeViolations(it) + stateViolations(it, stateInterfaces)
+                exposedViolations(it) + writeViolations(it) + emissionViolations(it) +
+                    stateViolations(it, stateInterfaces)
             }
             .sorted()
     }
 
     private fun exposedViolations(file: KoFileDeclaration) = ProductionSources.viewModels(file)
-        .flatMap { it.properties(includeNested = false) }
-        .filter { !it.hasPrivateModifier && mutableFlow.containsMatchIn(it.text) }
+        .flatMap { screen ->
+            val properties = screen.properties(includeNested = false)
+            val mutable = properties.filter { mutableFlow.containsMatchIn(it.text) }
+            val aliases = mutable.map { it.name }
+                .map { Regex("""(?:=|\breturn)\s*(?:this\.)?$it\b(?!\s*\.)""") }
+
+            properties.filter { property ->
+                !property.hasPrivateModifier &&
+                    (property in mutable || aliases.any { it.containsMatchIn(property.text) })
+            }
+        }
         .map {
             "${file.nameWithExtension}: o fluxo mutável `${it.name}` deve ser privado; exponha " +
                 "`asStateFlow()`"
@@ -52,6 +63,16 @@ object ViewModelStateRule {
             .map {
                 "${file.nameWithExtension}: a tela não deve atribuir `$it.value`; use " +
                     "`$it.update { }`"
+            }
+            .toList()
+
+    private fun emissionViolations(file: KoFileDeclaration) =
+        emission.findAll(TestSources.code(file))
+            .map { it.groupValues[1] }
+            .distinct()
+            .map {
+                "${file.nameWithExtension}: a tela não deve usar `$it`; use `update { }` no " +
+                    "estado e `trySend` no evento"
             }
             .toList()
 

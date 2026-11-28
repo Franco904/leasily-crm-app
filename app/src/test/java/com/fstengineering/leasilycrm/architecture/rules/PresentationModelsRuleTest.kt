@@ -139,6 +139,54 @@ class PresentationModelsRuleTest {
                     "`presentation/mappers`"
             }
         }
+
+        @Test
+        fun `Deve reportar o model quando ele usa outra coleção instável`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation.models",
+                "FooUiState",
+                "import com.fstengineering.leasilycrm.core.infra.*\n" +
+                    "data class FooUiState(val a: IntArray, val b: kotlin.collections.List<Int>) {\n" +
+                    "    val c get() = buildList { add(arrayOf(1)) }\n" +
+                    "}\n",
+            )
+
+            val result = PresentationModelsRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "FooUiState.kt: o model de tela não deve conhecer " +
+                    "`com.fstengineering.leasilycrm.core.infra.*`; transforme em " +
+                    "`presentation/mappers`",
+            ) + listOf("IntArray", "List", "arrayOf", "buildList")
+                .map { mutable("FooUiState.kt", it) }
+        }
+
+        @Test
+        fun `Deve reportar o mapper de tela quando ele devolve outra coleção instável`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation.mappers",
+                "ReadModelToUiState",
+                "fun A.toA(): Array<A> = TODO()\n" +
+                    "fun B.toB(): Sequence<B> = TODO()\n" +
+                    "fun C.toC(): kotlin.collections.List<C> = TODO()\n",
+            )
+
+            val result = PresentationModelsRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "toA" to "Array<A>",
+                "toB" to "Sequence<B>",
+                "toC" to "kotlin.collections.List<C>",
+            ).map { (mapper, type) ->
+                "ReadModelToUiState.kt: o mapper `$mapper` deve devolver coleção de `kotlinx.collections.immutable`, não `$type`"
+            }
+        }
     }
 
     private fun scopeOf(dir: File) = Konsist.scopeFromExternalDirectory(dir.absolutePath)

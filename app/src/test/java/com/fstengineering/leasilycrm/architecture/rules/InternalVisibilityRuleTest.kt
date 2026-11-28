@@ -55,6 +55,22 @@ class InternalVisibilityRuleTest {
 
             result.shouldBeEmpty()
         }
+
+        @Test
+        fun `Deve reportar o arquivo quando restringe a classe interna`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "A",
+                "class A { internal inner class B }\n",
+            )
+
+            val result = InternalVisibilityRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(forbidden("A.kt"))
+        }
     }
 
     private fun scopeOf(dir: File) = Konsist.scopeFromExternalDirectory(dir.absolutePath)

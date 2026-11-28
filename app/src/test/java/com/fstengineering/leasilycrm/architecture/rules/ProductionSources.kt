@@ -1,5 +1,6 @@
 package com.fstengineering.leasilycrm.architecture.rules
 
+import com.lemonappdev.konsist.api.declaration.KoClassDeclaration
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 /** Critérios comuns às regras de produção: onde o arquivo mora e em que pacote está. */
@@ -29,9 +30,15 @@ object ProductionSources {
     /** Arquivo de produção que declara ao menos uma classe que estende `ViewModel`. */
     fun isViewModel(file: KoFileDeclaration) = isProduction(file) && viewModels(file).isNotEmpty()
 
-    /** Classes do arquivo que estendem `ViewModel`; herança indireta, por base do projeto, escapa. */
+    /**
+     * Classes do arquivo que estendem `ViewModel`. Só a herança direta existe: a
+     * [ViewModelContractRule] proíbe tela que possa ser estendida.
+     */
     fun viewModels(file: KoFileDeclaration) =
-        file.classes(includeNested = true).filter { it.hasParentWithName("ViewModel") }
+        file.classes(includeNested = true).filter { isViewModelClass(it) }
+
+    fun isViewModelClass(declaration: KoClassDeclaration) =
+        declaration.hasParentWithName("ViewModel", "androidx.lifecycle.ViewModel")
 
     private fun segmentsBelowRoot(file: KoFileDeclaration): List<String> {
         val pkg = file.packagee?.name.orEmpty()

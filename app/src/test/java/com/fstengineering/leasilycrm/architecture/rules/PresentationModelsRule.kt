@@ -7,16 +7,22 @@ object PresentationModelsRule {
     private const val UI_EVENT_PACKAGE = "com.fstengineering.leasilycrm.core.presentation.models"
 
     private val unstableCollection =
-        """(?<![\w.])(?:List|Set|Map|Collection|Iterable)(?=\s*<)"""
+        """(?:(?<![\w.])|(?<=kotlin\.collections\.))""" +
+            """(?:List|Set|Map|Collection|Iterable)(?=\s*<)"""
     private val mutableApis = Regex(
         """\bvar\b|\bMutable\w+|\bmutable\w*Of\b|\b(?:ArrayList|HashMap|HashSet|LinkedHash\w+)\b|""" +
             """\b(?:listOf|setOf|mapOf|emptyList|emptySet|emptyMap|toList|toSet|toMap)\b|""" +
+            """\b(?:\w*Array|arrayOf|\w+ArrayOf|arrayListOf|hashMapOf|hashSetOf|linkedMapOf|""" +
+            """linkedSetOf|buildList|buildMap|buildSet|Sequence)\b|""" +
             unstableCollection,
     )
-    private val unstableReturn = Regex("""$unstableCollection|\bMutable(?:List|Set|Map)\b""")
+    private val unstableReturn = Regex(
+        """$unstableCollection|\bMutable(?:List|Set|Map|Collection|Iterable)\b|""" +
+            """\b(?:\w*Array|\w*Array[Ll]ist|Sequence)\b""",
+    )
     private val androidUri = Regex("""\bandroid\.net\.""")
     private val outerLayer = Regex(
-        """\bcom\.fstengineering\.leasilycrm(?:\.\w+)*?\.(?:application\.models|infra)(?:\.\w+)+|""" +
+        """\bcom\.fstengineering\.leasilycrm(?:\.\w+)*?\.(?:application\.models|infra)(?:\.(?:\w+|\*))+|""" +
             """\b\w*ReadModel\b""",
     )
 

@@ -32,7 +32,7 @@ class UiEventRuleTest {
 
             result shouldBeEqualTo listOf(
                 "FooViewModel.kt: a tela não deve usar `send`; emita com `trySend`",
-                "FooViewModel.kt: o canal da tela deve ser `Channel(Channel.BUFFERED)`",
+                unbuffered("FooViewModel.kt"),
             )
         }
 
@@ -218,6 +218,165 @@ class UiEventRuleTest {
                 "$it: a tela deve terminar em `UiEvent` e, depois dele, só no `companion object`"
             }
         }
+
+        @Test
+        fun `Deve reportar o canal quando ele está sem buffer em qualquer arquivo ou descarta evento`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooScreen",
+                "val a = Channel<Int>()\n",
+            )
+            plant(
+                dir,
+                "foo.presentation",
+                "BarScreen",
+                "val b = Channel<() -> Unit>()\n",
+            )
+            plant(
+                dir,
+                "foo.presentation",
+                "BazScreen",
+                "val c = Channel<Map<Int, List<Int>>>(Channel.BUFFERED, BufferOverflow.DROP_OLDEST)\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("BarScreen.kt", "BazScreen.kt", "FooScreen.kt").map { unbuffered(it) }
+        }
+
+        @Test
+        fun `Deve aceitar o canal quando ele só declara o buffer`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooScreen",
+                "val a = Channel<() -> Unit>(Channel.BUFFERED)\n" +
+                    "val b = Channel<Int>(\n" +
+                    "    capacity = Channel.BUFFERED,\n" +
+                    ")\n" +
+                    "val c: ReceiveChannel<Int> = open()\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve reportar a tela quando ela publica evento por outro fluxo ou outro nome`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    private val _a = MutableSharedFlow<Int>()\n" +
+                    "    val events = _channel.receiveAsFlow()\n" +
+                    "    fun init() {\n" +
+                    "        watch().onEach { }.launchIn(viewModelScope)\n" +
+                    "    }\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "FooViewModel.kt: a tela não deve usar `MutableSharedFlow`; emita evento por `Channel`",
+                "FooViewModel.kt: a tela não deve usar `launchIn`; colete com `collectLatest`",
+                "FooViewModel.kt: o fluxo de eventos `events` deve se chamar `uiEvents`",
+            )
+        }
+
+        @Test
+        fun `Deve reportar a coleta quando ela troca o estado mínimo do ciclo de vida`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooScreen",
+                "fun a() {\n" +
+                    "    viewModel.uiEvents.collectWithLifecycle(lifecycle, Lifecycle.State.CREATED) { }\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                "FooScreen.kt: `collectWithLifecycle` deve receber só o ciclo de vida; o estado mínimo é `STARTED`",
+            )
+        }
+
+        @Test
+        fun `Deve aceitar a coleta quando ela recebe só o ciclo de vida`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooScreen",
+                "fun <T> Flow<T>.collectWithLifecycle(\n" +
+                    "    lifecycle: Lifecycle,\n" +
+                    "    minActiveState: Lifecycle.State = Lifecycle.State.STARTED,\n" +
+                    ") { }\n" +
+                    "fun a() {\n" +
+                    "    viewModel.uiEvents.collectWithLifecycle(owner(a, b).lifecycle,) { x, y -> }\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve aceitar o evento quando o membro tem propriedade comum`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    sealed interface UiEvent {\n" +
+                    "        val id: Int\n" +
+                    "        data class ShowA(override val id: Int) : UiEvent\n" +
+                    "    }\n" +
+                    "}\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve reportar o membro do evento quando ele é declarado fora do corpo`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooViewModel",
+                "class FooViewModel : ViewModel() {\n" +
+                    "    data object Snackbar : UiEvent\n" +
+                    "    sealed interface UiEvent\n" +
+                    "}\n" +
+                    "data object Toast : FooViewModel.UiEvent\n",
+            )
+
+            val result = UiEventRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("Snackbar", "Toast").map {
+                "FooViewModel.kt: o evento `$it` deve ser declarado dentro do `UiEvent`"
+            }
+        }
     }
 
     private fun scopeOf(dir: File) = Konsist.scopeFromExternalDirectory(dir.absolutePath)
@@ -232,4 +391,7 @@ class UiEventRuleTest {
     private fun verb(file: String, name: String) =
         "$file: o evento `$name` deve começar por Show, Close, Finish, Navigate, Request, " +
             "Scroll, Register, Validate, Exit ou Edit"
+
+    private fun unbuffered(file: String) =
+        "$file: o canal deve ser `Channel(Channel.BUFFERED)`"
 }
