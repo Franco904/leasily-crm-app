@@ -11,7 +11,6 @@ import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeAtendimento
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeCliente
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelId
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.amshove.kluent.shouldBeEqualTo
@@ -144,7 +143,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
     fun deveOrdenarPelaAtualizacaoMaisRecenteQuandoOrdenacaoEPelaUltimaAtualizacao(): Unit =
         runBlocking(Dispatchers.Default) {
             val primeiro = db.saveFakeCliente(name = "Alice")
-            delay(20)
+            appDateTimeProvider.currentDateTime = appDateTimeProvider.now().plusDays(1)
             val segundo = db.saveFakeCliente(name = "Bruno")
 
             val clientes = sut.watchClientes(orderTypeId = 2).first().successData()
