@@ -165,6 +165,27 @@ class PresentationModelsRuleTest {
         }
 
         @Test
+        fun `Deve reportar o mapper de tela quando ele não declara o tipo de retorno`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "foo.presentation.mappers",
+                "ReadModelToUiState",
+                "fun A.toA() = listOf(this)\n" +
+                    "fun B.toB() = BUiState()\n" +
+                    "fun C.toC(): CUiState = CUiState()\n" +
+                    "private fun D.toD() = DUiState()\n",
+            )
+
+            val result = PresentationModelsRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("toA", "toB").map {
+                "ReadModelToUiState.kt: o mapper `$it` deve declarar o tipo de retorno"
+            }
+        }
+
+        @Test
         fun `Deve reportar o mapper de tela quando ele devolve outra coleção instável`(
             @TempDir dir: File,
         ) {

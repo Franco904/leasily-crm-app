@@ -32,8 +32,8 @@ object PresentationModelsRule {
      * O pacote `presentation/models` (`models`, em módulo sem camadas) deve declarar no topo
      * só estado de tela (`data class`, `sealed interface` ou `data object` terminados em
      * `UiState`) e `enum class`; o `UiEvent` de topo deve existir só no `core`. O model deve ser
-     * imutável e não deve conhecer modelo de leitura nem infra. O mapper de tela público com tipo
-     * de retorno declarado deve devolver coleção imutável. Model de tela e de aplicação não devem
+     * imutável e não deve conhecer modelo de leitura nem infra. O mapper de tela público deve declarar
+     * o tipo de retorno e devolver coleção imutável. Model de tela e de aplicação não devem
      * usar `android.net`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
@@ -95,7 +95,9 @@ object PresentationModelsRule {
         return file.functions(includeNested = true, includeLocal = false)
             .filter { it.hasPublicOrDefaultModifier }
             .mapNotNull { function ->
-                val type = function.returnType?.name ?: return@mapNotNull null
+                val type = function.returnType?.name
+                    ?: return@mapNotNull "${file.nameWithExtension}: o mapper " +
+                        "`${function.name}` deve declarar o tipo de retorno"
                 if (!unstableReturn.containsMatchIn(type)) return@mapNotNull null
                 "${file.nameWithExtension}: o mapper `${function.name}` deve devolver coleção de " +
                     "`kotlinx.collections.immutable`, não `$type`"

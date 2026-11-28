@@ -325,6 +325,7 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   `fun EstadiaReadModel.toEstadiaCardUiState()`.
 - É aqui que o dado ganha forma de tela — o ViewModel chama o mapper, não monta o
   `UiState` campo a campo inline quando há transformação.
+- Mapper público declara o tipo de retorno: o teste de arquitetura lê o tipo escrito.
 - Mapper que devolve coleção devolve o tipo imutável de
   `kotlinx.collections.immutable` (ver bullet de coleção em "ViewModel"), não `List`.
 - Write-side sem UseCase: **UiState → Agregado**, chamando a factory do agregado e devolvendo
