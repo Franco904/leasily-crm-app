@@ -44,7 +44,7 @@ class HomeViewModel(
             userQueryRepository.watchUserProfilePictureUrl().collectLatest { result ->
                 result
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                    .onSuccess { picUrl -> _userProfilePictureUrl.value = picUrl }
+                    .onSuccess { picUrl -> _userProfilePictureUrl.update { picUrl } }
             }
         }
     }
