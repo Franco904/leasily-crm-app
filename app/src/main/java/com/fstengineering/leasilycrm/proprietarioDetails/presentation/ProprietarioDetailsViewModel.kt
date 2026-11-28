@@ -13,6 +13,7 @@ import com.fstengineering.leasilycrm.proprietarioRegistration.infra.dataSources.
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -31,7 +32,7 @@ class ProprietarioDetailsViewModel(
 
     private val _uiState =
         MutableStateFlow<ProprietarioUiState>(ProprietarioUiState.Loading)
-    val uiState = _uiState.asStateFlow()
+    val uiState: StateFlow<ProprietarioUiState> = _uiState.asStateFlow()
 
     private var watchProprietarioJob: Job? = null
     private var isLoaded = false
