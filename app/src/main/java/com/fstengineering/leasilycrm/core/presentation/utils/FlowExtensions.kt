@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
  * coleta a cada retomada e cancelando-a a cada parada (via [repeatOnLifecycle]).
  *
  * Encapsula o par `repeatOnLifecycle { collect { } }` usado para consumir `Flow` de eventos one-shot
- * de ViewModel numa `@Composable` (ver `docs/guidelines/0007`), evitando que emissões sejam
+ * de ViewModel numa `@Composable` (ver `docs/guidelines/0006`), evitando que emissões sejam
  * entregues com a tela em segundo plano. Deve ser chamada de dentro de um `LaunchedEffect`.
  */
 suspend fun <T> Flow<T>.collectWithLifecycle(
