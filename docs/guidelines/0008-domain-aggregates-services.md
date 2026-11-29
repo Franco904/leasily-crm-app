@@ -28,10 +28,12 @@ Convenções para a camada `domain/`: o núcleo isolado de regra de negócio.
   invariante de negócio em mapper, UseCase, ViewModel ou DataSource é proibido: a invariante
   tem um dono só.
 - **Comportamento no agregado**, não num objeto utilitário anêmico ao lado dele (e.g. `Validator`).
-  Métodos nomeiam operações do domínio; agregado e Value Object são imutáveis (sem `var`), e a
-  "mutação" devolve uma nova instância.
+  Métodos nomeiam operações do domínio; agregado e Value Object são imutáveis (sem `var`,
+  inclusive local, nem propriedade de coleção mutável ou array), e a "mutação" devolve uma nova
+  instância.
 - **Fronteira de consistência**: 1 agregado = 1 fronteira transacional. Referência
-  a outro agregado é por identidade, não por objeto aninhado.
+  a outro agregado é por identidade, não por objeto aninhado: entidade não referencia
+  `domain/entities` de outro módulo.
 - Agregado vs. Entidade não tem marcador no código — a distinção é pacote +
   termo do `GLOSSARY.md`. O agregado é a raiz que o resto da app referencia e que o
   `Repository` persiste (`0009-infra-repositories-data-sources.md`).

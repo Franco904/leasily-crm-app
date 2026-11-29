@@ -11,6 +11,7 @@ import com.fstengineering.leasilycrm.architecture.rules.CoroutineContextRule
 import com.fstengineering.leasilycrm.architecture.rules.CrashRule
 import com.fstengineering.leasilycrm.architecture.rules.DomainErrorRule
 import com.fstengineering.leasilycrm.architecture.rules.DomainIsolationRule
+import com.fstengineering.leasilycrm.architecture.rules.DomainModelRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.InternalVisibilityRule
 import com.fstengineering.leasilycrm.architecture.rules.LayerImportRule
@@ -353,6 +354,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o domínio puro quando o código evolui`() {
             val ruleViolations = DomainIsolationRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter as entidades e os Value Objects no formato quando o código evolui`() {
+            val ruleViolations = DomainModelRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
