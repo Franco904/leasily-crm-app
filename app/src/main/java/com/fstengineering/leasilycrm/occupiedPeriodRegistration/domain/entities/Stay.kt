@@ -98,22 +98,30 @@ class Stay private constructor(
 
             if (commission == null) errors.add(DomainError.StayCommission.Required)
 
-            if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            if (
+                errors.isNotEmpty() ||
+                imovelId == null ||
+                tenantId == null ||
+                period == null ||
+                commission == null
+            ) {
+                return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            }
 
             val parsed = Stay(
                 id = id,
                 createDateTime = createDateTime,
-                imovelId = requireNotNull(imovelId),
-                tenantId = requireNotNull(tenantId),
+                imovelId = imovelId,
+                tenantId = tenantId,
                 vehicleMake = vehicleMake,
                 vehicleColor = vehicleColor,
                 vehicleLicensePlate = vehicleLicensePlate,
                 guestsCount = Quantidade.of(guests),
-                period = requireNotNull(period),
+                period = period,
                 isAutoCheckIn = isAutoCheckIn,
                 isAutoCheckOut = isAutoCheckOut,
                 totalPrice = totalPrice?.let { Amount.of(it) },
-                commission = Amount.of(requireNotNull(commission)),
+                commission = Amount.of(commission),
                 files = parsedFiles.toPersistentList(),
                 observations = observations,
             )

@@ -70,7 +70,7 @@ fun ProprietarioFormField(
         AnimatedVisibility(proprietario != null) {
             Column {
                 Spacer(modifier = Modifier.height(16.dp))
-                ProprietarioSelectCard(proprietario = proprietario!!)
+                proprietario?.let { ProprietarioSelectCard(proprietario = it) }
             }
         }
         Spacer(modifier = Modifier.height(12.dp))

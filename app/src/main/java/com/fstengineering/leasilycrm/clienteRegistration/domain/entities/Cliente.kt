@@ -49,13 +49,15 @@ class Cliente private constructor(
             val parsedEmail = email?.let { Email.parse(it) }
                 ?.fold(onError = { errors.addAll(it.toDomainErrors()); null }, onSuccess = { it })
 
-            if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            if (errors.isNotEmpty() || parsedName == null) {
+                return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            }
 
             val parsed = Cliente(
                 id = id,
                 createDateTime = createDateTime,
                 tag = tag,
-                name = requireNotNull(parsedName),
+                name = parsedName,
                 city = city,
                 identityDocument = identityDocument,
                 phone = parsedPhone,

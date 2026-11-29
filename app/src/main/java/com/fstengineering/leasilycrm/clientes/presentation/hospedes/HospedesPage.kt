@@ -106,10 +106,12 @@ fun HospedesPage(
     }
 
     Column {
-        if (!isSearchingHospede && currentHospedeFilter != null) {
+        val selectedFilterType = currentHospedeFilter
+
+        if (!isSearchingHospede && selectedFilterType != null) {
             Spacer(modifier = Modifier.height(16.dp))
             HospedeFilterButtonGroup(
-                selectedFilterType = currentHospedeFilter!!,
+                selectedFilterType = selectedFilterType,
                 onFilterTypeSelect = viewModel::onHospedeFilterTypeChange,
                 modifier = Modifier
                     .padding(horizontal = 16.dp)

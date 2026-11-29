@@ -48,16 +48,14 @@ fun DateRangePickerDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    if (dateRangePickerState.selectedStartDateMillis == null
-                        || dateRangePickerState.selectedEndDateMillis == null
-                    ) {
+                    val startDateMillis = dateRangePickerState.selectedStartDateMillis
+                    val endDateMillis = dateRangePickerState.selectedEndDateMillis
+
+                    if (startDateMillis == null || endDateMillis == null) {
                         return@TextButton
                     }
 
-                    val selectedDates = Pair(
-                        dateRangePickerState.selectedStartDateMillis!!,
-                        dateRangePickerState.selectedEndDateMillis!!,
-                    )
+                    val selectedDates = Pair(startDateMillis, endDateMillis)
 
                     onDateRangeSelected(selectedDates)
                     onDismiss()

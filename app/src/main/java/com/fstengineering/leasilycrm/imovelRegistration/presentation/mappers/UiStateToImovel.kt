@@ -65,9 +65,11 @@ fun ImovelDraftFormUiState.Loaded.toImovel(): AppResult<Imovel> {
     )
         .fold(onError = { errors.addAll(0, it.toDomainErrors()); null }, onSuccess = { it })
 
-    if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+    if (errors.isNotEmpty() || imovel == null) {
+        return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+    }
 
-    return AppResult.Success(data = requireNotNull(imovel))
+    return AppResult.Success(data = imovel)
 }
 
 private fun ImovelPriceUiState.toImovelPrice() = ImovelPrice.parse(

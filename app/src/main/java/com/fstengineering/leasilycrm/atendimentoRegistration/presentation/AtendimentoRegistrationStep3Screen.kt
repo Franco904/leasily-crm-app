@@ -1,7 +1,6 @@
 package com.fstengineering.leasilycrm.atendimentoRegistration.presentation
 
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
@@ -13,13 +12,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -34,6 +31,7 @@ import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.viewModels.AtendimentoRegistrationStep3ViewModel
 import com.fstengineering.leasilycrm.core.presentation.composables.FullScreenLoadingIndicator
 import com.fstengineering.leasilycrm.core.presentation.composables.InteracaoDetailsBottomSheet
+import com.fstengineering.leasilycrm.core.presentation.composables.SystemBarsTheme
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmLeaveRegistrationDialog
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
 import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
@@ -52,12 +50,9 @@ fun AtendimentoRegistrationStep3Screen(
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val activity = LocalActivity.current!!
     val focusManager = LocalFocusManager.current
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
-    val surfaceColor = MaterialTheme.colorScheme.surface
 
     val draftForm by parentViewModel.draftFormUiState.collectAsStateWithLifecycle()
     val loadedDraftForm = draftForm as? AtendimentoDraftFormUiState.Loaded
@@ -141,11 +136,10 @@ fun AtendimentoRegistrationStep3Screen(
         }
     }
 
-    @Suppress("DEPRECATION")
-    SideEffect {
-        activity.window.statusBarColor = surfaceColor.toArgb()
-        activity.window.navigationBarColor = surfaceColor.toArgb()
-    }
+    SystemBarsTheme(
+        statusBar = MaterialTheme.colorScheme.surface,
+        navigationBar = MaterialTheme.colorScheme.surface,
+    )
 
     BackHandler {
         parentViewModel.onExit()
@@ -207,10 +201,10 @@ fun AtendimentoRegistrationStep3Screen(
             )
         }
 
-        if (interacaoToView != null) {
+        interacaoToView?.let { interacao ->
             InteracaoDetailsBottomSheet(
                 sheetState = sheetState,
-                interacao = interacaoToView!!.toBottomSheetUiState(),
+                interacao = interacao.toBottomSheetUiState(),
                 onDismissRequest = { interacaoToView = null },
             )
         }

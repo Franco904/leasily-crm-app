@@ -59,7 +59,7 @@ fun ImovelReadModel.toUiState(): ImovelCardUiState {
 }
 
 fun TenantReadModel.toUiState(): ClienteUiState = ClienteUiState(
-    id = requireNotNull(id),
+    id = id,
     name = name,
     city = city,
 )

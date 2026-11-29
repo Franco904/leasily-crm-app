@@ -1,6 +1,5 @@
 package com.fstengineering.leasilycrm.occupiedPeriodDetails.presentation
 
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -9,20 +8,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.FullScreenLoadingIndicator
+import com.fstengineering.leasilycrm.core.presentation.composables.SystemBarsTheme
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmDeleteStayDialog
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmRegisterStayCheckOutDialog
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.NoAppToShowFileContentDialog
@@ -58,9 +56,6 @@ fun OccupiedPeriodDetailsScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val activity = LocalActivity.current!!
-
-    val surfaceColor = MaterialTheme.colorScheme.surface
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val loaded = uiState as? OccupiedPeriodDetailsUiState.Loaded
@@ -132,11 +127,10 @@ fun OccupiedPeriodDetailsScreen(
         }
     }
 
-    @Suppress("DEPRECATION")
-    SideEffect {
-        activity.window.statusBarColor = surfaceColor.toArgb()
-        activity.window.navigationBarColor = surfaceColor.toArgb()
-    }
+    SystemBarsTheme(
+        statusBar = MaterialTheme.colorScheme.surface,
+        navigationBar = MaterialTheme.colorScheme.surface,
+    )
 
     Scaffold(
         topBar = {
@@ -206,7 +200,7 @@ fun OccupiedPeriodDetailsScreen(
                         cameFromImovel = cameFromImovel,
                         cameFromTenant = cameFromTenant,
                         onViewImovelDashboard = { onViewImovelDashboard(loaded.imovel.id) },
-                        onViewTenantDetails = { onViewTenantDetails(loaded.tenantId!!) },
+                        onViewTenantDetails = { loaded.tenantId?.let(onViewTenantDetails) },
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding)

@@ -38,11 +38,9 @@ fun DatePickerDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    if (datePickerState.selectedDateMillis == null) {
-                        return@TextButton
-                    }
-
-                    val selectedDate = datePickerState.selectedDateMillis!!.toDate()
+                    val selectedDateMillis = datePickerState.selectedDateMillis
+                        ?: return@TextButton
+                    val selectedDate = selectedDateMillis.toDate()
 
                     onDateSelected(selectedDate)
                     onDismiss()

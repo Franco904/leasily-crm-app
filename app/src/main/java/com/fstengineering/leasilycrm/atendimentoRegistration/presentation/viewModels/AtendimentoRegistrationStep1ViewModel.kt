@@ -58,19 +58,19 @@ class AtendimentoRegistrationStep1ViewModel : ViewModel() {
             _formErrors.update { AtendimentoStep1ErrorUiState() }
             delay(150.milliseconds)
 
-            if (atendimentoForm.needValidation) {
-                atendimentoForm.validate()
+            val seaProximityTypeId = atendimentoForm.preferredSeaProximityTypeId
+
+            if (seaProximityTypeId != null) {
+                atendimentoForm.validate(seaProximityTypeId)
             } else {
                 _uiEvents.trySend(UiEvent.ValidateSuccess)
             }
         }
     }
 
-    private fun AtendimentoDraftFormUiState.Loaded.validate() {
-        requireNotNull(preferredSeaProximityTypeId)
-
+    private fun AtendimentoDraftFormUiState.Loaded.validate(seaProximityTypeId: Long) {
         val parsingResults = ImovelSeaProximityType.parse(
-            id = preferredSeaProximityTypeId,
+            id = seaProximityTypeId,
             distanceToSea = preferredDistanceToSea,
         )
 

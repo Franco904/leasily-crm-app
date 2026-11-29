@@ -59,11 +59,13 @@ fun StayImovelFormField(
         AnimatedVisibility(stayImovel != null) {
             Column {
                 Spacer(modifier = Modifier.height(16.dp))
-                ImovelCard(
-                    imovel = stayImovel!!,
-                    hasMoreOptionsMenu = false,
-                    hasCharacteristicsChipsRow = false,
-                )
+                stayImovel?.let {
+                    ImovelCard(
+                        imovel = it,
+                        hasMoreOptionsMenu = false,
+                        hasCharacteristicsChipsRow = false,
+                    )
+                }
             }
         }
         Spacer(modifier = Modifier.height(12.dp))

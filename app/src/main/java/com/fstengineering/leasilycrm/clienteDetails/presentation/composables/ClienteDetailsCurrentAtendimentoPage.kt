@@ -135,7 +135,8 @@ fun ClienteDetailsCurrentAtendimentoPage(
                     lastSentImovel = currentAtendimento.lastSentImovel,
                     onViewAll = onViewAllSentImoveis,
                     onViewSentImovelDetails = {
-                        onViewSentImovelDetails(currentAtendimento.lastSentImovel!!.id)
+                        currentAtendimento.lastSentImovel
+                            ?.let { onViewSentImovelDetails(it.id) }
                     },
                     modifier = Modifier
                         .bringIntoViewRequester(sentImoveisBringIntoViewRequester)
@@ -147,7 +148,7 @@ fun ClienteDetailsCurrentAtendimentoPage(
                     lastInteracao = currentAtendimento.lastInteracao,
                     onViewAll = onViewAllInteracoes,
                     onViewInteracaoDetails = {
-                        onViewInteracaoDetails(currentAtendimento.lastInteracao!!)
+                        currentAtendimento.lastInteracao?.let(onViewInteracaoDetails)
                     },
                     modifier = Modifier
                         .bringIntoViewRequester(interacoesBringIntoViewRequester)

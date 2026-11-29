@@ -85,7 +85,7 @@ class ReadmeModulesTest {
         @Test
         fun `Deve falhar quando o README não tem a seção de estrutura do projeto`() {
             invoking { ReadmeModules.parse("## Outra seção") } shouldThrow
-                IllegalStateException::class
+                AssertionError::class
         }
 
         @Test
@@ -96,7 +96,7 @@ class ReadmeModulesTest {
                 | `core` |
             """.trimIndent()
 
-            invoking { ReadmeModules.parse(readme) } shouldThrow IllegalStateException::class
+            invoking { ReadmeModules.parse(readme) } shouldThrow AssertionError::class
         }
     }
 }

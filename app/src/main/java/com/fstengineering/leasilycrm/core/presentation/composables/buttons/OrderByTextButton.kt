@@ -77,7 +77,7 @@ fun OrderByTextButton(
                 DropdownMenuItem(
                     text = {
                         Text(
-                            text = it.text!!,
+                            text = it.text,
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier
@@ -95,6 +95,6 @@ fun OrderByTextButton(
 }
 
 data class OrderByMenuOption(
-    val text: String? = null,
+    val text: String,
     val onClick: () -> Unit = {},
 )

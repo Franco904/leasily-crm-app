@@ -24,12 +24,14 @@ class Interacao private constructor(
             if (date == null) errors.add(DomainError.InteracaoDate.Required)
             if (title.isNullOrBlank()) errors.add(DomainError.InteracaoTitle.Required)
 
-            if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            if (errors.isNotEmpty() || date == null || title == null) {
+                return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            }
 
             val parsed = Interacao(
                 id = id,
-                date = requireNotNull(date),
-                title = requireNotNull(title),
+                date = date,
+                title = title,
                 description = description,
             )
 

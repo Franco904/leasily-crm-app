@@ -63,9 +63,11 @@ sealed class ImovelSeaProximityType(val id: Long) {
                 }
             }
 
-            if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            if (errors.isNotEmpty() || parsed == null) {
+                return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            }
 
-            return AppResult.Success(data = requireNotNull(parsed))
+            return AppResult.Success(data = parsed)
         }
     }
 }
