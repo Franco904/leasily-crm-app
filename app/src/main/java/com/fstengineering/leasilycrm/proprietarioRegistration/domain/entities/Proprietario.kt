@@ -48,12 +48,14 @@ class Proprietario private constructor(
             val parsedPaymentKey = paymentKey?.let { PaymentKey.parse(it) }
                 ?.fold(onError = { errors.addAll(it.toDomainErrors()); null }, onSuccess = { it })
 
-            if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            if (errors.isNotEmpty() || parsedName == null) {
+                return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            }
 
             val parsed = Proprietario(
                 id = id,
                 createDateTime = createDateTime,
-                name = requireNotNull(parsedName),
+                name = parsedName,
                 phone = parsedPhone,
                 email = parsedEmail,
                 paymentKey = parsedPaymentKey,

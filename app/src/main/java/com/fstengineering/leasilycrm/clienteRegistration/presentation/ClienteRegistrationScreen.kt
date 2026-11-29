@@ -1,7 +1,6 @@
 package com.fstengineering.leasilycrm.clienteRegistration.presentation
 
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -11,14 +10,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
@@ -34,6 +31,7 @@ import com.fstengineering.leasilycrm.clienteRegistration.presentation.composable
 import com.fstengineering.leasilycrm.clienteRegistration.presentation.models.ClienteDraftFormUiState
 import com.fstengineering.leasilycrm.clienteRegistration.presentation.models.ClienteField
 import com.fstengineering.leasilycrm.core.presentation.composables.FullScreenLoadingIndicator
+import com.fstengineering.leasilycrm.core.presentation.composables.SystemBarsTheme
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmLeaveRegistrationDialog
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
 import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
@@ -50,10 +48,7 @@ fun ClienteRegistrationScreen(
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val activity = LocalActivity.current!!
     val focusManager = LocalFocusManager.current
-
-    val surfaceColor = MaterialTheme.colorScheme.surface
 
     val draftForm by viewModel.draftFormUiState.collectAsStateWithLifecycle()
     val formErrors by viewModel.formErrors.collectAsStateWithLifecycle()
@@ -105,11 +100,10 @@ fun ClienteRegistrationScreen(
         }
     }
 
-    @Suppress("DEPRECATION")
-    SideEffect {
-        activity.window.statusBarColor = surfaceColor.toArgb()
-        activity.window.navigationBarColor = surfaceColor.toArgb()
-    }
+    SystemBarsTheme(
+        statusBar = MaterialTheme.colorScheme.surface,
+        navigationBar = MaterialTheme.colorScheme.surface,
+    )
 
     BackHandler {
         viewModel.onExit()

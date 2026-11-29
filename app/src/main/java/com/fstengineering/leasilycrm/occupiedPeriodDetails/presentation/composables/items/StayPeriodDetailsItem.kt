@@ -59,7 +59,7 @@ fun StayPeriodDetailsItem(
                     month = monthYear.month,
                     year = monthYear.year,
                     periodDailiesCount = if (isUnavailablePeriod) null else periodDailiesCount,
-                    occupiedPeriods = monthYear to stayDates,
+                    occupiedPeriods = stayDates,
                     singlePeriodColor = defaultPeriodColor,
                 )
             }

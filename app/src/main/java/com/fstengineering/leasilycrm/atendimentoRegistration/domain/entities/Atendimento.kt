@@ -92,7 +92,9 @@ class Atendimento private constructor(
             val isAnyNeighborhoodEmpty = preferredNeighborhoods.any { it.isBlank() }
             if (isAnyNeighborhoodEmpty) errors.add(DomainError.Neighborhood.Required)
 
-            if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            if (errors.isNotEmpty() || clienteId == null) {
+                return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            }
 
             val parsed = Atendimento(
                 id = id,
@@ -117,7 +119,7 @@ class Atendimento private constructor(
                 observations = observations,
                 imoveisEnviadosIds = imoveisEnviadosIds,
                 interacoes = interacoes,
-                clienteId = requireNotNull(clienteId),
+                clienteId = clienteId,
             )
 
             return AppResult.Success(data = parsed)

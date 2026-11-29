@@ -17,6 +17,7 @@ import kotlinx.coroutines.runBlocking
 import org.amshove.kluent.shouldBeEqualTo
 import org.amshove.kluent.shouldBeInstanceOf
 import org.amshove.kluent.shouldContainSame
+import org.amshove.kluent.shouldNotBeNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,7 +71,8 @@ class AtendimentoWriteDataSourceTest : IntegrationTest() {
 
             sut.save(atendimento).shouldBeInstanceOf<AppResult.Error>()
 
-            db.atendimentoRegistrationReadDataSource().getAtendimento(atendimento.id!!)
+            db.atendimentoRegistrationReadDataSource()
+                .getAtendimento(atendimento.id.shouldNotBeNull())
                 .shouldBeInstanceOf<AppResult.Error>()
         }
 

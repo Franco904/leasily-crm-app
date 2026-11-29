@@ -132,11 +132,13 @@ fun OccupiedPeriodsPage(
                 }
 
                 is FinishOccupiedPeriodDelete -> {
-                    if (occupiedPeriodToDelete == null) return@collectWithLifecycle
+                    val deletedPeriod = occupiedPeriodToDelete ?: return@collectWithLifecycle
 
-                    val messageId =
-                        if (occupiedPeriodToDelete!!.isUnavailablePeriod) R.string.delete_unavailable_period_success_message
-                        else R.string.delete_stay_success_message
+                    val messageId = if (deletedPeriod.isUnavailablePeriod) {
+                        R.string.delete_unavailable_period_success_message
+                    } else {
+                        R.string.delete_stay_success_message
+                    }
 
                     onUiEvent(UiEvent.ShowSnackBar(messageId))
                     viewModel.onDeleteStay(stay = null)
@@ -313,9 +315,9 @@ fun OccupiedPeriodsPage(
                 }
             }
         }
-        if (occupiedPeriodToDelete != null) {
+        occupiedPeriodToDelete?.let { periodToDelete ->
             ConfirmDeleteStayDialog(
-                isUnavailablePeriod = occupiedPeriodToDelete!!.isUnavailablePeriod,
+                isUnavailablePeriod = periodToDelete.isUnavailablePeriod,
                 onConfirmDelete = viewModel::deleteStay,
                 onCancel = { viewModel.onDeleteStay(stay = null) },
             )

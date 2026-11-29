@@ -105,7 +105,7 @@ fun OccupiedDatesCalendarsSection(
         OccupiedPeriodsCalendar(
             month = yearMonth.month,
             year = yearMonth.year,
-            occupiedPeriods = yearMonth to occupiedDatesStates,
+            occupiedPeriods = occupiedDatesStates,
             onViewPeriod = onViewPeriod,
         )
     }

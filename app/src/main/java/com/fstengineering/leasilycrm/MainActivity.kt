@@ -157,10 +157,10 @@ class MainActivity : ComponentActivity() {
                                 .consumeWindowInsets(innerPadding)
                         )
 
-                        if (errorBottomSheetData != null) {
+                        errorBottomSheetData?.let { data ->
                             AppErrorBottomSheet(
                                 sheetState = sheetState,
-                                errorBottomSheetData = errorBottomSheetData!!,
+                                errorBottomSheetData = data,
                                 onDismissRequest = { errorBottomSheetData = null },
                                 onUiEvent = { uiEvent -> onUiEvent(uiEvent) }
                             )

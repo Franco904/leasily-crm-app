@@ -1,7 +1,6 @@
 package com.fstengineering.leasilycrm.atendimentoRegistration.presentation
 
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
@@ -12,14 +11,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -31,6 +28,7 @@ import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.fields.AtendimentoStep1Field
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.viewModels.AtendimentoRegistrationStep1ViewModel
 import com.fstengineering.leasilycrm.core.presentation.composables.FullScreenLoadingIndicator
+import com.fstengineering.leasilycrm.core.presentation.composables.SystemBarsTheme
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmLeaveRegistrationDialog
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
 import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
@@ -51,10 +49,7 @@ fun AtendimentoRegistrationStep1Screen(
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val activity = LocalActivity.current!!
     val focusManager = LocalFocusManager.current
-
-    val surfaceColor = MaterialTheme.colorScheme.surface
 
     val draftForm by parentViewModel.draftFormUiState.collectAsStateWithLifecycle()
     val loadedDraftForm = draftForm as? AtendimentoDraftFormUiState.Loaded
@@ -90,19 +85,20 @@ fun AtendimentoRegistrationStep1Screen(
                 }
 
                 is AtendimentoRegistrationStep1ViewModel.UiEvent.FinishSearchedNeighborhoodSave -> {
-                    if (neighborhoodForm == null || loadedDraftForm == null) return@collectWithLifecycle
+                    val neighborhood = neighborhoodForm
+                    if (neighborhood == null || loadedDraftForm == null) return@collectWithLifecycle
 
                     val atendimentoSearchedNeighborhoods =
                         loadedDraftForm.preferredNeighborhoods.toPersistentList()
 
                     val newPreferredNeighborhoods =
                         if (isRegisteringNewPreferredNeighborhood) {
-                            atendimentoSearchedNeighborhoods.add(neighborhoodForm!!)
+                            atendimentoSearchedNeighborhoods.add(neighborhood)
                         } else {
                             atendimentoSearchedNeighborhoods.mutate {
-                                val i = atendimentoSearchedNeighborhoods
-                                    .indexOf(neighborhoodFormBeforeEdit!!)
-                                it[i] = neighborhoodForm!!
+                                val before = neighborhoodFormBeforeEdit ?: return@mutate
+                                val i = atendimentoSearchedNeighborhoods.indexOf(before)
+                                it[i] = neighborhood
                             }
                         }
 
@@ -140,11 +136,10 @@ fun AtendimentoRegistrationStep1Screen(
         }
     }
 
-    @Suppress("DEPRECATION")
-    SideEffect {
-        activity.window.statusBarColor = surfaceColor.toArgb()
-        activity.window.navigationBarColor = surfaceColor.toArgb()
-    }
+    SystemBarsTheme(
+        statusBar = MaterialTheme.colorScheme.surface,
+        navigationBar = MaterialTheme.colorScheme.surface,
+    )
 
     BackHandler {
         parentViewModel.onExit()
@@ -212,9 +207,11 @@ fun AtendimentoRegistrationStep1Screen(
             }
         }
 
-        if (neighborhoodForm != null && loadedDraftForm != null) {
+        val dialogNeighborhood = neighborhoodForm
+
+        if (dialogNeighborhood != null && loadedDraftForm != null) {
             AtendimentoPreferredNeighborhoodRegistrationDialog(
-                neighborhood = neighborhoodForm!!,
+                neighborhood = dialogNeighborhood,
                 onNeighborhoodChange = stepViewModel::onNeighborhoodChange,
                 pastNeighborhoods = pastNeighborhoods,
                 error = neighborhoodFormError,

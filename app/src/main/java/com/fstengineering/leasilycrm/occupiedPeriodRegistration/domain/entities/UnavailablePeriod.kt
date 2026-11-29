@@ -44,13 +44,15 @@ class UnavailablePeriod private constructor(
             }
                 ?.fold(onError = { errors.addAll(it.toDomainErrors()); null }, onSuccess = { it })
 
-            if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            if (errors.isNotEmpty() || imovelId == null || period == null) {
+                return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            }
 
             val parsed = UnavailablePeriod(
                 id = id,
                 createDateTime = createDateTime,
-                imovelId = requireNotNull(imovelId),
-                period = requireNotNull(period),
+                imovelId = imovelId,
+                period = period,
                 observations = observations,
             )
 

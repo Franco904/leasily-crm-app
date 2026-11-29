@@ -16,6 +16,7 @@ import org.amshove.kluent.shouldBeEqualTo
 import org.amshove.kluent.shouldBeInstanceOf
 import org.amshove.kluent.shouldBeNull
 import org.amshove.kluent.shouldContainSame
+import org.amshove.kluent.shouldNotBeNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -62,9 +63,9 @@ class ImovelRegistrationReadDataSourceTest : IntegrationTest() {
             readModel.id shouldBeEqualTo 5L
             readModel.proprietario?.id shouldBeEqualTo proprietarioId
             readModel.neighborhood shouldBeEqualTo imovel.neighborhood
-            readModel.characteristics!! shouldContainSame characteristics
-            readModel.prices!!.single().amount shouldBeEqualTo price.amount.value
-            readModel.files!!.single().uriString shouldBeEqualTo file.uriString
+            readModel.characteristics.shouldNotBeNull() shouldContainSame characteristics
+            readModel.prices.shouldNotBeNull().single().amount shouldBeEqualTo price.amount.value
+            readModel.files.shouldNotBeNull().single().uriString shouldBeEqualTo file.uriString
         }
 
     @Test

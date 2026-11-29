@@ -5,12 +5,11 @@ import kotlinx.collections.immutable.persistentListOf
 
 /**
  * Erros de domínio carregados por um erro devolvido por uma factory de domínio: o próprio
- * [DomainError] ou a lista de um [ValidationErrors]. Uma factory só devolve esses dois; qualquer
- * outro erro é bug e derruba o app (`0011`, passo 4).
+ * [DomainError] ou a lista de um [ValidationErrors]. Um [ApplicationError] não carrega erro de
+ * domínio: a lista vem vazia.
  */
 fun BaseError.toDomainErrors(): ImmutableList<DomainError> = when (this) {
     is DomainError -> persistentListOf(this)
     is ValidationErrors -> errors
-    is ApplicationError ->
-        error("Factory de domínio devolveu um erro que não é de domínio: $this")
+    is ApplicationError -> persistentListOf()
 }

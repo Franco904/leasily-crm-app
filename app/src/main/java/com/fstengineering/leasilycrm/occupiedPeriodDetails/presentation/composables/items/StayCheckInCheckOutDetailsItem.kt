@@ -89,12 +89,14 @@ fun StayCheckInCheckOutDetailsItem(
                     }
             )
             Spacer(modifier = Modifier.width(4.dp))
-            if (checkInHourMinute.toList().all { it != null }) {
+            val (checkInHour, checkInMinute) = checkInHourMinute
+
+            if (checkInHour != null && checkInMinute != null) {
                 Text(
                     text = stringResource(
                         R.string.stay_details_check_in_check_out_time,
-                        checkInHourMinute.first!!.formatToTwoDigitsDateTime(),
-                        checkInHourMinute.second!!.formatToTwoDigitsDateTime(),
+                        checkInHour.formatToTwoDigitsDateTime(),
+                        checkInMinute.formatToTwoDigitsDateTime(),
                         if (isAutoCheckIn) stringResource(R.string.stay_auto_check_in_suffix_text) else "",
                     ),
                     style = MaterialTheme.typography.bodyMedium,
@@ -125,12 +127,14 @@ fun StayCheckInCheckOutDetailsItem(
                     }
             )
             Spacer(modifier = Modifier.width(4.dp))
-            if (checkOutHourMinute.toList().all { it != null }) {
+            val (checkOutHour, checkOutMinute) = checkOutHourMinute
+
+            if (checkOutHour != null && checkOutMinute != null) {
                 Text(
                     text = stringResource(
                         R.string.stay_details_check_in_check_out_time,
-                        checkOutHourMinute.first!!.formatToTwoDigitsDateTime(),
-                        checkOutHourMinute.second!!.formatToTwoDigitsDateTime(),
+                        checkOutHour.formatToTwoDigitsDateTime(),
+                        checkOutMinute.formatToTwoDigitsDateTime(),
                         if (isAutoCheckOut) stringResource(R.string.stay_auto_check_out_suffix_text) else "",
                     ),
                     style = MaterialTheme.typography.bodyMedium,

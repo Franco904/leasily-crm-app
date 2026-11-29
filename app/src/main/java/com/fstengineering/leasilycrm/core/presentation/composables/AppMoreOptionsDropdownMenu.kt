@@ -64,7 +64,7 @@ fun AppMoreOptionsDropdownMenu(
                     },
                     text = {
                         Text(
-                            text = it.text!!,
+                            text = it.text.orEmpty(),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier

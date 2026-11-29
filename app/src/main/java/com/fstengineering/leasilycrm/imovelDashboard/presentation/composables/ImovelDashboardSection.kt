@@ -132,9 +132,7 @@ fun ImovelDashboardSection(
         OccupiedPeriodsCalendar(
             month = currentYearMonth.month,
             year = currentYearMonth.year,
-            occupiedPeriods = currentYearMonth to occupiedPeriods
-                .map { it.toCalendarState() }
-                .toPersistentList(),
+            occupiedPeriods = occupiedPeriods.map { it.toCalendarState() }.toPersistentList(),
             onViewPeriod = onViewStay,
             actions = {
                 if (occupiedPeriods.isNotEmpty()) {

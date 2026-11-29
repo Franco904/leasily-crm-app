@@ -10,12 +10,17 @@ data class ImovelPriceDraftFormUiState(
     val endDate: AppDate? = null,
     val amount: AppDecimal? = null,
 ) {
-    fun toSavedUiState() = ImovelPriceUiState(
-        id = id,
-        startDate = requireNotNull(startDate),
-        endDate = requireNotNull(endDate),
-        amount = requireNotNull(amount),
-    )
+    /** Preço pronto para salvar, ou `null` enquanto faltar a data inicial, a final ou o valor. */
+    fun toSavedUiState(): ImovelPriceUiState? {
+        if (startDate == null || endDate == null || amount == null) return null
+
+        return ImovelPriceUiState(
+            id = id,
+            startDate = startDate,
+            endDate = endDate,
+            amount = amount,
+        )
+    }
 
     companion object {
         fun fromSavedUiState(saved: ImovelPriceUiState) = ImovelPriceDraftFormUiState(

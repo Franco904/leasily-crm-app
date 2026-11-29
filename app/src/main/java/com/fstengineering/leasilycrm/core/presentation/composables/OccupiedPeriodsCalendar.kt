@@ -57,7 +57,6 @@ import androidx.compose.ui.zIndex
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.domain.constants.UNAVAILABLE_PERIOD_INDEX
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
-import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCalendarOccupiedDateUiState
 import com.fstengineering.leasilycrm.core.presentation.models.MoreOptionsMenuOptionUiState
 import com.fstengineering.leasilycrm.core.presentation.theme.AppTheme
@@ -78,7 +77,7 @@ fun OccupiedPeriodsCalendar(
     year: Int,
     modifier: Modifier = Modifier,
     periodDailiesCount: Int? = null,
-    occupiedPeriods: Pair<AppYearMonth, ImmutableList<ImovelCalendarOccupiedDateUiState>>? = null,
+    occupiedPeriods: ImmutableList<ImovelCalendarOccupiedDateUiState> = persistentListOf(),
     singlePeriodColor: Color? = null,
     onViewPeriod: ((Long) -> Unit)? = null,
     actions: (@Composable RowScope.() -> Unit)? = null,
@@ -133,7 +132,7 @@ fun OccupiedPeriodsCalendar(
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
-            if (occupiedPeriods?.second.isNullOrEmpty()) {
+            if (occupiedPeriods.isEmpty()) {
                 CurrentMonthPeriodsEmptySection(
                     modifier = Modifier
                         .padding(start = 16.dp)
@@ -219,7 +218,7 @@ fun OccupiedDatesSection(
     daysOfWeekLabels: ImmutableList<String>,
     firstDayOfWeek: Int,
     daysOfMonth: ImmutableList<String>,
-    occupiedPeriods: Pair<AppYearMonth, ImmutableList<ImovelCalendarOccupiedDateUiState>>?,
+    occupiedPeriods: ImmutableList<ImovelCalendarOccupiedDateUiState>,
     singlePeriodColor: Color?,
     now: AppDate,
     month: Int,
@@ -257,13 +256,11 @@ fun OccupiedDatesSection(
         }
 
         items(daysOfMonth) { day ->
-            val selectedDaysOfMonth = occupiedPeriods?.second?.map { it.dayOfMonth }
-
             val isToday = day.toIntOrNull() == now.dayOfMonth
                 && month == now.month
                 && year == now.year
 
-            if (occupiedPeriods == null || day !in selectedDaysOfMonth!!) {
+            if (occupiedPeriods.none { it.dayOfMonth == day }) {
                 UnselectedCalendarDate(
                     day = day,
                     daysOfMonth = daysOfMonth,
@@ -272,7 +269,7 @@ fun OccupiedDatesSection(
                 )
             } else {
                 SelectedCalendarDate(
-                    selectedDate = occupiedPeriods.second.find { it.dayOfMonth == day },
+                    selectedDate = occupiedPeriods.find { it.dayOfMonth == day },
                     day = day,
                     daysOfMonth = daysOfMonth,
                     isToday = isToday,
@@ -479,21 +476,19 @@ fun OccupiedDateCircle(
     ) {
         Box(modifier = modifier.size(28.dp)) {
             Canvas(modifier = Modifier.fillMaxSize()) {
-                when (firstHalfPeriodIndex) {
-                    null -> {}
-                    UNAVAILABLE_PERIOD_INDEX -> {
-                        unavailablePeriodDateSemiCircleFirstHalf(outlineVariantColor = firstHalfPeriodColor!!)
+                firstHalfPeriodColor?.let { color ->
+                    if (firstHalfPeriodIndex == UNAVAILABLE_PERIOD_INDEX) {
+                        unavailablePeriodDateSemiCircleFirstHalf(outlineVariantColor = color)
+                    } else {
+                        occupiedDateSemiCircleFirstHalf(firstHalfColor = color)
                     }
-
-                    else -> occupiedDateSemiCircleFirstHalf(firstHalfColor = firstHalfPeriodColor!!)
                 }
-                when (secondHalfPeriodIndex) {
-                    null -> {}
-                    UNAVAILABLE_PERIOD_INDEX -> {
-                        unavailablePeriodDateSemiCircleSecondHalf(outlineVariantColor = secondHalfPeriodColor!!)
+                secondHalfPeriodColor?.let { color ->
+                    if (secondHalfPeriodIndex == UNAVAILABLE_PERIOD_INDEX) {
+                        unavailablePeriodDateSemiCircleSecondHalf(outlineVariantColor = color)
+                    } else {
+                        occupiedDateSemiCircleSecondHalf(secondHalfColor = color)
                     }
-
-                    else -> occupiedDateSemiCircleSecondHalf(secondHalfColor = secondHalfPeriodColor!!)
                 }
             }
         }
@@ -543,171 +538,168 @@ fun OccupiedPeriodsCalendarPreview(
         OccupiedPeriodsCalendar(
             month = 1,
             year = 2026,
-            occupiedPeriods = Pair(
-                AppYearMonth.of(2025, 1),
-                persistentListOf(
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "4",
-                        firstHalfPeriodIndex = null,
-                        secondHalfPeriodIndex = -1,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "5",
-                        firstHalfPeriodIndex = -1,
-                        secondHalfPeriodIndex = -1,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "6",
-                        firstHalfPeriodIndex = -1,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "7",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "8",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "9",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "10",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "11",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "12",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "13",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "14",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "15",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "16",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "17",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "18",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "19",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "20",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "21",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "22",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "23",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "24",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "25",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "26",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "27",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "28",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "29",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = 0,
-                        periodId = 0,
-                    ),
-                    ImovelCalendarOccupiedDateUiState(
-                        dayOfMonth = "30",
-                        firstHalfPeriodIndex = 0,
-                        secondHalfPeriodIndex = null,
-                        periodId = 0,
-                    ),
+            occupiedPeriods = persistentListOf(
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "4",
+                    firstHalfPeriodIndex = null,
+                    secondHalfPeriodIndex = -1,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "5",
+                    firstHalfPeriodIndex = -1,
+                    secondHalfPeriodIndex = -1,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "6",
+                    firstHalfPeriodIndex = -1,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "7",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "8",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "9",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "10",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "11",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "12",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "13",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "14",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "15",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "16",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "17",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "18",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "19",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "20",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "21",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "22",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "23",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "24",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "25",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "26",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "27",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "28",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "29",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = 0,
+                    periodId = 0,
+                ),
+                ImovelCalendarOccupiedDateUiState(
+                    dayOfMonth = "30",
+                    firstHalfPeriodIndex = 0,
+                    secondHalfPeriodIndex = null,
+                    periodId = 0,
                 ),
             ),
             singlePeriodColor = MaterialTheme.colorScheme.secondaryContainer,

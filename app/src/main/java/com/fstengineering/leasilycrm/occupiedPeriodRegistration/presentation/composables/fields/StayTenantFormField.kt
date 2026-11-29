@@ -59,7 +59,7 @@ fun StayTenantFormField(
         AnimatedVisibility(stayTenant != null) {
             Column {
                 Spacer(modifier = Modifier.height(16.dp))
-                ClienteCard(cliente = stayTenant!!)
+                stayTenant?.let { ClienteCard(cliente = it) }
             }
         }
         Spacer(modifier = Modifier.height(12.dp))

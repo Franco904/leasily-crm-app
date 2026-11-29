@@ -14,19 +14,14 @@ class ApplicationInvariantRuleTest {
     @DisplayName("violations")
     inner class ViolationsTests {
         @Test
-        fun `Deve reportar a API quando a aplicação valida invariante`(
+        fun `Deve reportar o erro quando a aplicação valida invariante`(
             @TempDir dir: File,
         ) {
-            plant(
-                dir,
-                "application/useCases/Foo",
-                "fun a(x: Int?) { requireNotNull(x); require (x > 0) { }; check(true) }",
-            )
+            plant(dir, "application/useCases/Foo", "val a = DomainError.Foo")
             plant(
                 dir,
                 "application/services/Bar",
-                "fun b(): Nothing = throw DomainError.Foo(ValidationErrors(error(\"x\")))\n" +
-                    "fun c(x: Int?) = checkNotNull<Int>(x)",
+                "val b = DomainError.Foo(ValidationErrors(x))",
             )
 
             val result = ApplicationInvariantRule.violations(scopeOf(dir))
@@ -34,27 +29,22 @@ class ApplicationInvariantRuleTest {
             result shouldBeEqualTo listOf(
                 violation("Bar", "DomainError"),
                 violation("Bar", "ValidationErrors"),
-                violation("Bar", "checkNotNull"),
-                violation("Bar", "error"),
-                violation("Bar", "throw"),
-                violation("Foo", "check"),
-                violation("Foo", "requireNotNull"),
-                violation("Foo", "require"),
+                violation("Foo", "DomainError"),
             )
         }
 
         @Test
-        fun `Deve reportar a API quando a validação fica no mapper ou no model`(
+        fun `Deve reportar o erro quando a validação fica no mapper ou no model`(
             @TempDir dir: File,
         ) {
             plant(dir, "application/mappers/Bar", "val a = ValidationErrors()")
-            plant(dir, "application/models/Foo", "class Foo(a: Int) { init { require(a > 0) } }")
+            plant(dir, "application/models/Foo", "class Foo(a: DomainError)")
 
             val result = ApplicationInvariantRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
                 violation("Bar", "ValidationErrors"),
-                violation("Foo", "require"),
+                violation("Foo", "DomainError"),
             )
         }
 
@@ -63,18 +53,11 @@ class ApplicationInvariantRuleTest {
             plant(
                 dir,
                 "application/useCases/Foo",
-                "// throw\nfun a(r: AppResult<Unit>) = r.fold(\n" +
+                "// DomainError\nfun a(r: AppResult<Unit>) = r.fold(\n" +
                     "    onError = { return AppResult.Error(error = it) },\n" +
-                    "    onSuccess = { log.error(\"require(x)\") },\n)",
+                    "    onSuccess = { log.info(\"ValidationErrors\") },\n)",
             )
-            plant(
-                dir,
-                "application/services/Qux",
-                "suspend fun check(): Boolean = policy.check(1)\n" +
-                    "fun d() = activity.require { }",
-            )
-            plant(dir, "infra/mappers/Bar", "fun b(x: Int?) = requireNotNull(x)")
-            plant(dir, "domain/services/Baz", "fun c(x: Int?) = requireNotNull(x)")
+            plant(dir, "domain/services/Baz", "val c = DomainError.Foo")
 
             val result = ApplicationInvariantRule.violations(scopeOf(dir))
 

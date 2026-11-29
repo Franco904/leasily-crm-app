@@ -40,12 +40,14 @@ class ImovelPrice private constructor(
                         onError = { errors.addAll(it.toDomainErrors()); null },
                         onSuccess = { it })
 
-            if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            if (errors.isNotEmpty() || period == null || amount == null) {
+                return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            }
 
             val parsed = ImovelPrice(
                 id = id,
-                period = requireNotNull(period),
-                amount = Amount.of(requireNotNull(amount)),
+                period = period,
+                amount = Amount.of(amount),
             )
 
             return AppResult.Success(data = parsed)

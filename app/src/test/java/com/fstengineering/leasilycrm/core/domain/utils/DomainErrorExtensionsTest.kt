@@ -1,9 +1,8 @@
 package com.fstengineering.leasilycrm.core.domain.utils
 
 import kotlinx.collections.immutable.persistentListOf
-import org.amshove.kluent.invoking
+import org.amshove.kluent.shouldBeEmpty
 import org.amshove.kluent.shouldBeEqualTo
-import org.amshove.kluent.shouldThrow
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -31,10 +30,10 @@ class DomainErrorExtensionsTest {
         }
 
         @Test
-        fun `Deve falhar quando o erro não é de domínio, pois a factory nunca o devolve`() {
+        fun `Deve devolver lista vazia quando o erro não é de domínio`() {
             val sut: BaseError = ApplicationError.Unknown
 
-            invoking { sut.toDomainErrors() } shouldThrow IllegalStateException::class
+            sut.toDomainErrors().shouldBeEmpty()
         }
     }
 }

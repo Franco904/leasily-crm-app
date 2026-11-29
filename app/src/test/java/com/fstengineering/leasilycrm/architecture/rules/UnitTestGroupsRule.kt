@@ -1,6 +1,7 @@
 package com.fstengineering.leasilycrm.architecture.rules
 
 import com.fstengineering.leasilycrm.architecture.sources.TestSources
+import com.fstengineering.leasilycrm.architecture.sources.TestSubjects
 import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoClassDeclaration
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration

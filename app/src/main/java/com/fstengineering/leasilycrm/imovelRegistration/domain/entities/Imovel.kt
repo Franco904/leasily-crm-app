@@ -98,15 +98,23 @@ class Imovel private constructor(
                 errors.add(DomainError.ImovelOtherFields.MoreThanOneMainPictureFile)
             }
 
-            if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            if (
+                errors.isNotEmpty() ||
+                proprietarioId == null ||
+                type == null ||
+                neighborhood == null ||
+                streetAddress == null
+            ) {
+                return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+            }
 
             val parsed = Imovel(
                 id = id,
                 createDateTime = createDateTime,
-                proprietarioId = requireNotNull(proprietarioId),
-                type = requireNotNull(type),
-                neighborhood = requireNotNull(neighborhood),
-                streetAddress = requireNotNull(streetAddress),
+                proprietarioId = proprietarioId,
+                type = type,
+                neighborhood = neighborhood,
+                streetAddress = streetAddress,
                 cepPostalCode = cepPostalCode,
                 number = number,
                 addressLine2 = addressLine2,

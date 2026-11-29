@@ -59,9 +59,9 @@ Faltando qualquer item, não é mascaramento — é **engolir o erro**: o chamad
 foi cumprida quando não foi. Sinais típicos: `(result as? AppResult.Success)?.data ?: <valor>`,
 `onError = { <valor> }` ou `catch { log(e) }` sem degradação declarada na interface.
 
-> **Linha do banco com campo obrigatório nulo** é dado vindo de sistema externo, não invariante
-> violado (passo 4): o mapper de `infra/` retorna `null` e o DataSource descarta (`.mapNotNull`) ou
-> degrada o item. Isso é mascaramento — vale só com (b) e (c).
+> **Linha do banco com campo obrigatório nulo** é dado vindo de sistema externo: o mapper de
+> `infra/` retorna `null` e o DataSource descarta (`.mapNotNull`) ou degrada o item. Isso é
+> mascaramento — vale só com (b) e (c).
 
 ### 3. Agregar
 
@@ -140,12 +140,26 @@ indevidamente como fluxo de controle:
 Quando não há recuperação significativa, não trate.
 
 > **Critério**: crashar é obrigatório quando continuar pode **produzir ou propagar estado
-> corrompido** — um invariante de domínio foi violado. Perder a operação em andamento é preferível a
-> persistir ou sincronizar dado errado.
+> corrompido**. Perder a operação em andamento é preferível a persistir ou sincronizar dado errado.
 
-- Invariantes de domínio são verificados com `check`/`require` e **nunca** viram retorno
-  de erro nem são mascarados. Regra de negócio esperada não é invariante: volta como `DomainError`
+- **Só `infra/` deve crashar o app:** `throw`, `require`, `check`, `requireNotNull`, `checkNotNull`,
+  `error` e `TODO` não devem aparecer fora dela. Ademais, nenhum código, nem teste, nem `infra/`
+  deve usar `!!` (NPE).
+- Fora de `infra/`, o nulo é tratado (`?.`, `?:`, smart cast) e o estado inválido é impedido pelo
+  tipo (passo 1) ou recusado pela factory como `DomainError`
   ([0008](0008-domain-aggregates-services.md#erros-de-domínio)).
+
+```kotlin
+// BOM: o `if` de saída inclui o nulo e o compilador faz o smart cast
+if (errors.isNotEmpty() || parsedName == null) {
+    return AppResult.Error(ValidationErrors(errors.toPersistentList()))
+}
+Cliente(name = parsedName)
+
+// RUIM: crash fora de infra/
+Cliente(name = requireNotNull(parsedName))
+```
+
 - O `block` do agregador de borda (`onDatabase { }`, `asDatabaseFlowResult()`, …) contém **apenas**
   a conversa com o mundo externo (e mapeamento mecânico do que voltou). Lógica de domínio —
   validação, cálculo, decisão — dentro dele teria seus bugs convertidos em `Unknown` e escondidos do
@@ -156,14 +170,14 @@ Quando não há recuperação significativa, não trate.
   `OutOfMemoryError`), nada o captura e o processo cai (passo 4).
 
 ```kotlin
-// BOM: borda só fala com o mundo externo; agregado (e seus check/require) fora dela
+// BOM: borda só fala com o mundo externo; o agregado fica fora dela
 onDatabase { queryEstadia(estadiaId) }
     .fold(
         onError = { error -> AppResult.Error(error) },
         onSuccess = { orm -> orm.toEstadia().registerCheckIn(now) },
     )
 
-// RUIM: invariante violado dentro do agregado vira "Erro ao carregar" em vez de crash
+// RUIM: bug do agregado vira "Erro ao carregar" e some do monitoramento
 onDatabase {
     queryEstadia(estadiaId).toEstadia().registerCheckIn(now)
 }

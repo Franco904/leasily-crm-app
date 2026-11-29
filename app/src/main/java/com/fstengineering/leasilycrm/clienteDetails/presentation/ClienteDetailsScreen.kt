@@ -1,7 +1,6 @@
 package com.fstengineering.leasilycrm.clienteDetails.presentation
 
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
@@ -19,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -27,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -51,6 +48,7 @@ import com.fstengineering.leasilycrm.clienteDetails.presentation.models.ClienteD
 import com.fstengineering.leasilycrm.clienteDetails.presentation.models.InteracaoUiState
 import com.fstengineering.leasilycrm.core.presentation.composables.FullScreenLoadingIndicator
 import com.fstengineering.leasilycrm.core.presentation.composables.InteracaoDetailsBottomSheet
+import com.fstengineering.leasilycrm.core.presentation.composables.SystemBarsTheme
 import com.fstengineering.leasilycrm.core.presentation.composables.cards.ImovelCard
 import com.fstengineering.leasilycrm.core.presentation.composables.cards.InteracaoCard
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmDeleteAtendimentoDialog
@@ -80,9 +78,6 @@ fun ClienteDetailsScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val activity = LocalActivity.current!!
-
-    val surfaceColor = MaterialTheme.colorScheme.surface
 
     val lazyListState = rememberLazyListState()
     val sheetState = rememberModalBottomSheetState()
@@ -144,11 +139,10 @@ fun ClienteDetailsScreen(
         }
     }
 
-    @Suppress("DEPRECATION")
-    SideEffect {
-        activity.window.statusBarColor = surfaceColor.toArgb()
-        activity.window.navigationBarColor = surfaceColor.toArgb()
-    }
+    SystemBarsTheme(
+        statusBar = MaterialTheme.colorScheme.surface,
+        navigationBar = MaterialTheme.colorScheme.surface,
+    )
 
     BackHandler {
         when {
@@ -389,13 +383,13 @@ fun ClienteDetailsScreen(
             }
         }
 
-        if (interacaoToView != null) {
+        interacaoToView?.let { interacao ->
             InteracaoDetailsBottomSheet(
                 sheetState = sheetState,
                 interacao = InteracaoBottomSheetUiState(
-                    date = interacaoToView!!.date,
-                    title = interacaoToView!!.title,
-                    description = interacaoToView!!.description,
+                    date = interacao.date,
+                    title = interacao.title,
+                    description = interacao.description,
                 ),
                 onDismissRequest = { interacaoToView = null },
             )
