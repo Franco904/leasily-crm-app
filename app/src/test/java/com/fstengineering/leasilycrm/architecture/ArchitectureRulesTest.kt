@@ -13,6 +13,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.Except
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ExceptionLoggerRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.LayerImportRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.LibraryImportRule
+import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.MapperRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ModelPackageRule
 import com.fstengineering.leasilycrm.architecture.rules.r0002CommonTestGuideline.TestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.r0002CommonTestGuideline.TestDeclarationsRule
@@ -159,6 +160,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter as bibliotecas externas na sua fronteira quando o código evolui`() {
             val ruleViolations = LibraryImportRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os mappers no formato quando o código evolui`() {
+            val ruleViolations = MapperRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
