@@ -30,8 +30,7 @@ Convenções para a camada `application/`: orquestração da intenção de negó
   inline no UseCase (e.g. derivação trivial de parâmetro antes de passar adiante — coalescing,
   default, normalização de nulo — `comissao = comissaoEstadia ?: comissaoPadraoImovel`).
   A camada `application/` inteira não valida: não deve citar `DomainError` nem
-  `ValidationErrors`, nem usar `throw`, `require`, `check` ou `error`. O erro vem da factory ou da
-  `infra/` e é só repassado.
+  `ValidationErrors`. O erro vem da factory ou da `infra/` e é só repassado.
 - **Nomenclatura**: `<VerboInglês><TermoDeDomínio>UseCase` — verbo em inglês,
   substantivo palavra por palavra do `GLOSSARY.md`. Ex.: `RegisterCheckInUseCase`,
   `WriteEstadiaUseCase`. Não `RegistrarCheckIn…`, não `…StayUseCase`. O verbo vem do conjunto

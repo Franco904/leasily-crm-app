@@ -74,8 +74,8 @@ Convenções para a camada `domain/`: o núcleo isolado de regra de negócio.
   que precisa da lista de violações usa `error.toDomainErrors()` ou `is ValidationErrors`.
   `DomainError`, `ValidationErrors` e `ApplicationError` herdam de `BaseError`
   (`sealed interface`, `core/domain/utils/`) — a UI faz `when` exaustivo sobre o erro.
-- Invariante violado (bug: estado que a factory nunca deveria ter construído) não é erro de domínio:
-  `check`/`require` e crash (`0011-error-handling.md`, passo 4).
+- A factory é a única porta de construção: o tipo do agregado deve impedir o estado inválido, mas
+  sem crashar o app (`0011-error-handling.md`, passo 4).
 - Antes de criar um caso de erro, tente defini-lo fora da existência (`0011-error-handling.md`,
   passo 1) — um tipo que não admite
   o valor inválido elimina o erro e o teste dele. Ex.: `Quantidade.of(n)` trunca em 0; `Amount` descarta o sinal com
