@@ -132,6 +132,9 @@ As convenções de cada camada — responsabilidades, dependências permitidas, 
 | `infra/`        | tudo, menos `presentation/`                                                         |
 | `presentation/` | tudo, menos `infra.api` e os tipos `*Orm` e `*Projection`                           |
 
+Em módulo sem pasta de camada (`settings`, `root`, a raiz de `home`), o que não é `di` vale como
+`presentation/`.
+
 Os subpacotes de `domain/` formam um conjunto fechado: `entities`, `valueObjects`, `services`,
 `providers`, `utils` e `constants`.
 

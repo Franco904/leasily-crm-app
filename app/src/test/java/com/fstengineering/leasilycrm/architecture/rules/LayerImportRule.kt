@@ -20,10 +20,11 @@ object LayerImportRule {
     private val storageType = Regex("""\w(?:Orm|Projection)$""")
 
     /**
-     * O `domain/` deve importar só o domínio, `kotlin`, coleções imutáveis, `java.time` e
-     * `java.math`, e só ter os subpacotes do conjunto fechado. `application/` e `infra/` não
-     * devem importar `presentation/`. `presentation/` não deve importar `infra.api`. Tipo `*Orm`
-     * ou `*Projection` não deve ser importado por `domain/`, `application/` nem `presentation/`.
+     * O `domain/` deve importar só o domínio, `kotlin`, coleções imutáveis e APIs de primitivos,
+     * data e hora, matemática e aleatoriedade, e só ter os subpacotes do conjunto fechado.
+     * `application/` e `infra/` não devem importar `presentation/`. `presentation/` não deve
+     * importar `infra.api`. Tipo `*Orm` ou `*Projection` não deve ser importado por `domain/`,
+     * `application/` nem `presentation/`.
      * Módulo sem pasta de camada vale como `presentation/`; `di` e a raiz de composição ficam
      * fora.
      *

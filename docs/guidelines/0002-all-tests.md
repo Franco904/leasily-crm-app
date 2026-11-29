@@ -156,25 +156,27 @@ fun `Deve tornar Estadia recuperável após inserção`() = runTest {
 
 ## 4. Quando Usar Mock
 
-Use mock apenas em **fronteiras do sistema**:
+Use mock apenas em **fronteiras do sistema**, como:
 
 - Back-end Ktor (sincronização) e Firebase — comunicação com serviços externos
 - Banco SQLite (DAOs Room) — quando o comportamento não depende de persistência real (testes unitários JVM)
 - Android `Context`, DataStore, Keystore, sistema de arquivos
 
-**Fronteiras de camada:** UseCases (`WriteEstadiaUseCase`) e Repositories/DataSources (`EstadiaRepository`) são fronteiras do sistema do ponto de vista de quem os consome — a camada de apresentação não controla a infraestrutura. Mockáveis em testes de ViewModel e UseCase.
+**Fronteiras de camada:** UseCases e Repositories/DataSources são fronteiras do sistema do ponto
+de vista de quem os consome — a camada de apresentação não controla a infraestrutura; portanto,
+mocke os colaboradores.
 
-**O tipo do projeto mockado é parâmetro do construtor do SUT** (ou de função de topo do arquivo
-testado), e todo `mockk` escreve o tipo (`mockk<T>()` ou na propriedade): o
-teste de arquitetura lê o tipo escrito. Tipo externo ao projeto e tipo função ficam livres.
+**O tipo mockado é parâmetro do construtor do SUT** (ou de função de topo do arquivo testado), e
+todo `mockk` escreve o tipo (`mockk<T>()` ou na propriedade). Tipo externo ao projeto e tipo
+função ficam livres.
 
 Não use mock em:
 - Classes e colaboradores internos da mesma camada
 - Qualquer coisa que você controla integralmente dentro do mesmo módulo
 
-**`mockkStatic`, `mockkObject` e `mockkConstructor` não existem aqui**: instrumentam o bytecode da
-classe e degradam o desempenho da suíte inteira. Se o teste precisa deles, o SUT chama uma API
-estática de plataforma fora da fronteira — mova a chamada para a borda (ex.: `Uri` só no
+**`mockkStatic`, `mockkObject` e `mockkConstructor` não devem ser adotados**: instrumentam o
+bytecode da classe e degradam o desempenho da suíte inteira. Se o teste precisa deles, o SUT chama
+uma API estática de plataforma fora da fronteira — mova a chamada para a borda (ex.: `Uri` só no
 Composable e no DataSource de arquivo, `0006`) ou resolva por uma dependência que a JVM
 substitui (ex.: o backend do `ExceptionLogger` cai em no-op quando o Koin não sobe, `0009`).
 
