@@ -48,10 +48,16 @@ class Stay private constructor(
             isAutoCheckOut: Boolean,
             totalPrice: AppDecimal?,
             commission: AppDecimal?,
-            files: ImmutableList<StayFile>,
+            files: ImmutableList<AppResult<StayFile>>,
             observations: String?,
         ): AppResult<Stay> {
             val errors = mutableListOf<DomainError>()
+            val parsedFiles = files.mapNotNull { file ->
+                file.fold(
+                    onError = { errors.addAll(it.toDomainErrors()); null },
+                    onSuccess = { it },
+                )
+            }
 
             if (imovelId == null) errors.add(DomainError.StayImovel.Required)
             if (tenantId == null) errors.add(DomainError.StayTenant.Required)
@@ -108,7 +114,7 @@ class Stay private constructor(
                 isAutoCheckOut = isAutoCheckOut,
                 totalPrice = totalPrice?.let { Amount.of(it) },
                 commission = Amount.of(requireNotNull(commission)),
-                files = files,
+                files = parsedFiles.toPersistentList(),
                 observations = observations,
             )
 
