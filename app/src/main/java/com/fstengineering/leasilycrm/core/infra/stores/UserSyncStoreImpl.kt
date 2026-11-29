@@ -1,6 +1,5 @@
 package com.fstengineering.leasilycrm.core.infra.stores
 
-import com.fstengineering.leasilycrm.core.application.models.UserRetryInfoWriteModel
 import com.fstengineering.leasilycrm.core.application.stores.UserSyncStore
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
@@ -25,13 +24,13 @@ class UserSyncStoreImpl(
             )
 
         val syncStateId = prefs?.userSyncStateId
-        val writeModel = UserRetryInfoWriteModel(prefs?.creciNumber)
+        val creciNumber = prefs?.creciNumber
 
         if (syncStateId != SyncState.PendingSync.id) {
             return AppResult.Success(data = Unit) // no update needed
         }
 
-        remoteDataSource.updateUser(updateUserDto = UpdateUserDto(writeModel.creci))
+        remoteDataSource.updateUser(updateUserDto = UpdateUserDto(creciNumber))
             .onError { remoteBackendError ->
                 encryptedLocalStorage.savePreferences { prefs ->
                     prefs.copy(userSyncStateId = SyncState.PendingSync.id)
