@@ -2,6 +2,7 @@ package com.fstengineering.leasilycrm.architecture
 
 import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
 import com.fstengineering.leasilycrm.architecture.rules.ApplicationInvariantRule
+import com.fstengineering.leasilycrm.architecture.rules.ApplicationModelsRule
 import com.fstengineering.leasilycrm.architecture.rules.ComposableRule
 import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
@@ -309,6 +310,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a invariante fora da aplicação quando o código evolui`() {
             val ruleViolations = ApplicationInvariantRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os models de aplicação só com dado quando o código evolui`() {
+            val ruleViolations = ApplicationModelsRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
