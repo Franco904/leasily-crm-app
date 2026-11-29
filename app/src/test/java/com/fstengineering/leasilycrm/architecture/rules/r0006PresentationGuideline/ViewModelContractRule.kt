@@ -1,6 +1,7 @@
 package com.fstengineering.leasilycrm.architecture.rules.r0006PresentationGuideline
 
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.CompositionRootRule
+import com.fstengineering.leasilycrm.architecture.sources.ExpressionBody
 import com.fstengineering.leasilycrm.architecture.sources.ProductionSources
 import com.fstengineering.leasilycrm.architecture.sources.TestSources
 import com.lemonappdev.konsist.api.container.KoScope
@@ -56,7 +57,7 @@ object ViewModelContractRule {
     private fun methodViolations(file: KoFileDeclaration) = ProductionSources.viewModels(file)
         .flatMap { it.functions(includeNested = false, includeLocal = false) }
         .filter { it.hasPublicOrDefaultModifier }
-        .filter { it.hasSuspendModifier || returnsValue(it) || hasExpressionBody(it) }
+        .filter { it.hasSuspendModifier || returnsValue(it) || ExpressionBody.isIn(it) }
         .map {
             "${file.nameWithExtension}: o método público `${it.name}` deve ter corpo em bloco, " +
                 "retornar `Unit` e não ser `suspend`"
@@ -64,22 +65,6 @@ object ViewModelContractRule {
 
     private fun returnsValue(function: KoFunctionDeclaration) =
         function.returnType?.name.let { it != null && it != "Unit" }
-
-    /** `=` depois dos parâmetros e antes do corpo; o valor default fica entre os parênteses. */
-    private fun hasExpressionBody(function: KoFunctionDeclaration): Boolean {
-        val signature = TestSources.code(function.text).substringAfter("fun ")
-        var depth = 0
-        var closed = false
-        for (char in signature) {
-            when {
-                char == '(' && !closed -> depth++
-                char == ')' && !closed -> closed = --depth == 0
-                closed && char == '{' -> return false
-                closed && char == '=' -> return true
-            }
-        }
-        return false
-    }
 
     private fun getterViolations(file: KoFileDeclaration) = ProductionSources.viewModels(file)
         .flatMap { it.functions(includeNested = false, includeLocal = false) }
