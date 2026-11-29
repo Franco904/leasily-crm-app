@@ -143,7 +143,7 @@ Quando não há recuperação significativa, não trate.
 > corrompido** — um invariante de domínio foi violado. Perder a operação em andamento é preferível a
 > persistir ou sincronizar dado errado.
 
-- Invariantes de domínio e aplicação são verificados com `check`/`require` e **nunca** viram retorno
+- Invariantes de domínio são verificados com `check`/`require` e **nunca** viram retorno
   de erro nem são mascarados. Regra de negócio esperada não é invariante: volta como `DomainError`
   ([0008](0008-domain-aggregates-services.md#erros-de-domínio)).
 - O `block` do agregador de borda (`onDatabase { }`, `asDatabaseFlowResult()`, …) contém **apenas**
