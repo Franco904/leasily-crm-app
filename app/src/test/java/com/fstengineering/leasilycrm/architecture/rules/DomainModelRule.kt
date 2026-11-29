@@ -11,7 +11,6 @@ object DomainModelRule {
     private const val ROOT = "com.fstengineering.leasilycrm."
     private const val ENTITIES = "entities"
     private const val VALUE_OBJECTS = "valueObjects"
-    private val variable = Regex("""\bvar\b""")
     private val entityReference =
         Regex("""\b${Regex.escape(ROOT)}(\w+)\.domain\.entities\.(\w+|\*)""")
 
@@ -21,8 +20,8 @@ object DomainModelRule {
      * `companion object` que retorna `AppResult` dela e sem outra função do `companion` que a
      * devolva. Em `domain/valueObjects`, o mesmo vale para quem declara `parse` ou devolve
      * `AppResult` de si; o subtipo de um `sealed` assim também deve ter construtor privado. Os
-     * dois pacotes são imutáveis: sem `var` e sem propriedade de [MutableState]. Entidade de
-     * outro módulo deve ser referenciada por identidade.
+     * dois pacotes são imutáveis: sem propriedade `var` nem de [MutableState] (locais de função
+     * são permitidas). Entidade de outro módulo deve ser referenciada por identidade.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.
@@ -117,12 +116,12 @@ object DomainModelRule {
                 .flatMap { it.properties(includeNested = false) } +
             file.properties(includeNested = false)
         val parameters = classes.flatMap { it.primaryConstructor?.parameters.orEmpty() }
-        val isMutable = variable.containsMatchIn(ExecutableCode.of(file.text)) ||
+        val isMutable = members.any { it.isVar } ||
             members.any { MutableState.holder.containsMatchIn(ExecutableCode.of(it.text)) } ||
             parameters.any { MutableState.holder.containsMatchIn(it.type.name) }
 
         return ("${file.nameWithExtension}: entidade e Value Object devem ser imutáveis: sem " +
-            "`var` nem coleção mutável").takeIf { isMutable }
+            "propriedade `var` nem de coleção mutável").takeIf { isMutable }
     }
 
     private fun referenceViolations(file: KoFileDeclaration): List<String> {

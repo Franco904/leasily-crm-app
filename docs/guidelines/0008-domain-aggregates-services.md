@@ -28,8 +28,8 @@ Convenções para a camada `domain/`: o núcleo isolado de regra de negócio.
   invariante de negócio em mapper, UseCase, ViewModel ou DataSource é proibido: a invariante
   tem um dono só.
 - **Comportamento no agregado**, não num objeto utilitário anêmico ao lado dele (e.g. `Validator`).
-  Métodos nomeiam operações do domínio; agregado e Value Object são imutáveis (sem `var`,
-  inclusive local, nem propriedade de coleção mutável ou array), e a "mutação" devolve uma nova
+  Métodos nomeiam operações do domínio; agregado e Value Object são imutáveis (sem propriedade
+  `var` nem de coleção mutável ou array; locais de função podem), e a "mutação" devolve uma nova
   instância.
 - **Fronteira de consistência**: 1 agregado = 1 fronteira transacional. Referência
   a outro agregado é por identidade, não por objeto aninhado: entidade não referencia

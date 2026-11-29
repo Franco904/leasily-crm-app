@@ -123,6 +123,70 @@ class DomainModelRuleTest {
         }
 
         @Test
+        fun `Deve aceitar o var quando é local de função`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/domain/entities/Foo",
+                """
+                class Foo private constructor(val a: Long) {
+                    val next: Long
+                        get() {
+                            var count = a
+                            return count
+                        }
+
+                    init {
+                        var checked = a
+                    }
+
+                    fun total(): Long {
+                        var sum = 0L
+                        return sum
+                    }
+
+                    companion object {
+                        fun parse(a: Long): AppResult<Foo> {
+                            var normalized = a
+                            return AppResult.Success(Foo(normalized))
+                        }
+                    }
+                }
+                """.trimIndent(),
+            )
+
+            val result = DomainModelRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve reportar o modelo quando a propriedade é var, em qualquer nível`(
+            @TempDir dir: File,
+        ) {
+            val declarations = listOf(
+                "class Aa { var a = 0 }",
+                "class Bb { private var a: Long = 0 }",
+                "class Cc { companion object { var a = 0 } }",
+                "class Dd { class Nested { var a = 0 } }",
+                "interface Ee { var a: Long }",
+                "var topLevel = 0",
+                "data class Gg(private var a: Long)",
+                "class Hh { lateinit var a: String }",
+            )
+            val names = listOf("Aa", "Bb", "Cc", "Dd", "Ee", "Ff", "Gg", "Hh")
+            names.zip(declarations).forEach { (name, declaration) ->
+                plant(dir, "main", "foo/domain/valueObjects/$name", declaration)
+            }
+
+            val result = DomainModelRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo names.map { mutability(it) }
+        }
+
+        @Test
         fun `Deve reportar o modelo quando é mutável`(
             @TempDir dir: File,
         ) {
@@ -344,7 +408,8 @@ class DomainModelRuleTest {
         "$file.kt: `$name` $requirement"
 
     private fun mutability(file: String) =
-        "$file.kt: entidade e Value Object devem ser imutáveis: sem `var` nem coleção mutável"
+        "$file.kt: entidade e Value Object devem ser imutáveis: sem propriedade `var` nem de " +
+            "coleção mutável"
 
     private companion object {
         const val DATA = "não deve ser `data class`: o `copy` escapa da factory"
