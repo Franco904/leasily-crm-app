@@ -11,13 +11,13 @@ class SignInUseCase(
     private val userSessionStore: UserSessionStore,
 ) {
     suspend operator fun invoke(command: IdToken): AppResult<Unit> {
-        val signInResultWriteModel = userSessionGateway.signIn(idToken = command.idToken)
+        val signInResultReadModel = userSessionGateway.signIn(idToken = command.idToken)
             .fold(
                 onError = { return AppResult.Error(error = it) },
                 onSuccess = { it },
             )
 
-        userSessionStore.storeSignedInUser(signInResult = signInResultWriteModel)
+        userSessionStore.storeSignedInUser(signInResult = signInResultReadModel)
 
         return AppResult.Success(data = Unit)
     }
