@@ -6,15 +6,11 @@ import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object ApplicationInvariantRule {
-    private val validation = Regex(
-        """\b(?:DomainError|ValidationErrors|throw)\b|""" +
-            """(?<![.\w])(?<!fun )(?:require|check)(?:NotNull)?(?=\s*[({<])|""" +
-            """(?<![.\w])(?<!fun )error(?=\s*\()""",
-    )
+    private val validation = Regex("""\b(?:DomainError|ValidationErrors)\b""")
 
     /**
-     * `application/` não deve citar `DomainError` nem `ValidationErrors`, nem usar `throw`,
-     * `require`, `check` ou `error`: a invariante é validada pela factory do domínio.
+     * `application/` não deve citar `DomainError` nem `ValidationErrors`: a invariante é validada
+     * pela factory do domínio. As APIs de crash são da [CrashRule].
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

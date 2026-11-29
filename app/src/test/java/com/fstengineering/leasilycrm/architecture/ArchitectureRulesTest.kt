@@ -7,6 +7,7 @@ import com.fstengineering.leasilycrm.architecture.rules.ComposableRule
 import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.CoroutineContextRule
+import com.fstengineering.leasilycrm.architecture.rules.CrashRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.InternalVisibilityRule
 import com.fstengineering.leasilycrm.architecture.rules.LayerImportRule
@@ -91,6 +92,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a troca de contexto na infra quando o código evolui`() {
             val ruleViolations = CoroutineContextRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o crash na infra quando o código evolui`() {
+            val ruleViolations = CrashRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
