@@ -8,6 +8,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ClockR
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.CoroutineContextRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.CrashRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.DomainErrorRule
+import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ExceptionCatchRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.LayerImportRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ModelPackageRule
 import com.fstengineering.leasilycrm.architecture.rules.r0002CommonTestGuideline.TestApisRule
@@ -127,6 +128,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a dependência entre camadas quando o código evolui`() {
             val ruleViolations = LayerImportRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a captura de exceção fora do domínio, da aplicação e do banco quando o código evolui`() {
+            val ruleViolations = ExceptionCatchRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
