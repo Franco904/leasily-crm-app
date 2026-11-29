@@ -4,6 +4,7 @@ import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.ModulePackagesRule
+import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.BaseErrorRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ClockRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.CoroutineContextRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.CrashRule
@@ -130,6 +131,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a dependência entre camadas quando o código evolui`() {
             val ruleViolations = LayerImportRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o catálogo de erros fechado e sem causa quando o código evolui`() {
+            val ruleViolations = BaseErrorRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
