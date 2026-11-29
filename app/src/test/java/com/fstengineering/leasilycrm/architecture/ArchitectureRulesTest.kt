@@ -315,7 +315,7 @@ class ArchitectureRulesTest {
         }
 
         @Test
-        fun `Deve manter os models de aplicação só com dado quando o código evolui`() {
+        fun `Deve manter os models de aplicação no formato da camada quando o código evolui`() {
             val ruleViolations = ApplicationModelsRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
