@@ -393,6 +393,83 @@ class DomainModelRuleTest {
                 "Foo.kt: a entidade deve referenciar a de outro módulo por identidade, sem importar `Bar`",
             )
         }
+
+        @Test
+        fun `Deve aceitar a propriedade calculada quando usa estado mutável local`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/domain/valueObjects/Foo",
+                """
+                class Foo {
+                    val a: Int
+                        get() {
+                            var count = 0
+                            val seen = mutableListOf<Int>()
+                            return count
+                        }
+                    val b: Int get() = mutableListOf<Int>().size
+                }
+                """.trimIndent(),
+            )
+
+            val result = DomainModelRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve reportar o modelo quando a propriedade guarda ou expõe estado mutável`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/domain/valueObjects/Aa",
+                """
+                class Aa {
+                    val a = mutableListOf<Int>()
+                }
+                """.trimIndent(),
+            )
+            plant(
+                dir,
+                "main",
+                "foo/domain/valueObjects/Bb",
+                """
+                class Bb {
+                    val a: MutableList<Int> get() = cache
+                }
+                """.trimIndent(),
+            )
+            plant(
+                dir,
+                "main",
+                "foo/domain/valueObjects/Cc",
+                """
+                class Cc {
+                    val a by lazy { mutableListOf<Int>() }
+                }
+                """.trimIndent(),
+            )
+            plant(
+                dir,
+                "main",
+                "foo/domain/valueObjects/Dd",
+                """
+                class Dd {
+                    val a: List<Int> = mutableListOf()
+                        get() = field.toList()
+                }
+                """.trimIndent(),
+            )
+
+            val result = DomainModelRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("Aa", "Bb", "Cc", "Dd").map { mutability(it) }
+        }
     }
 
     private fun scopeOf(dir: File) = Konsist.scopeFromExternalDirectory(dir.absolutePath)

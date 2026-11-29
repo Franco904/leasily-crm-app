@@ -8,8 +8,6 @@ import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object DomainServiceRule {
-    private val variable = Regex("""\bvar\b""")
-
     /**
      * `domain/services` deve declarar no topo só `object`, sem propriedade `var` nem de
      * [MutableState] (estado compartilhado entre chamadas; locais de função são livres). O teste
@@ -52,8 +50,7 @@ object DomainServiceRule {
             .takeIf {
                 file.objects(includeNested = true)
                     .flatMap { it.properties(includeNested = false) }
-                    .map { ExecutableCode.of(it.text) }
-                    .any { variable.containsMatchIn(it) || MutableState.holder.containsMatchIn(it) }
+                    .any { it.isVar || MutableState.isHeldBy(it) }
             }
 
     private fun mockViolations(file: KoFileDeclaration, services: Set<String>): List<String> {

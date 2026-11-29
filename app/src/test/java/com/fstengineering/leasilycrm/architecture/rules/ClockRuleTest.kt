@@ -33,6 +33,9 @@ class ClockRuleTest {
                 "main",
                 "core/domain/valueObjects/Bar",
                 """
+                import java.util.Date
+                import java.util.GregorianCalendar
+
                 fun e() = Date()
                 fun f() = GregorianCalendar()
                 fun g() = Clock.systemUTC()
@@ -193,6 +196,59 @@ class ClockRuleTest {
             val result = ClockRule.violations(scopeOf(dir))
 
             result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve aceitar o nome quando é de uma classe do projeto`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/presentation/Foo",
+                """
+                class Date
+                class GregorianCalendar()
+                fun a() = Date()
+                fun b() = GregorianCalendar()
+                """.trimIndent(),
+            )
+            plant(
+                dir,
+                "main",
+                "foo/presentation/Bar",
+                """
+                import com.fstengineering.leasilycrm.foo.presentation.Date
+
+                fun c() = Date()
+                """.trimIndent(),
+            )
+
+            val result = ClockRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve reportar a data atual quando o nome é qualificado`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/presentation/Foo",
+                """
+                fun a() = java.util.Date()
+                fun b() = java.util.GregorianCalendar()
+                """.trimIndent(),
+            )
+
+            val result = ClockRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                violation("Foo", "java.util.Date()"),
+                violation("Foo", "java.util.GregorianCalendar()"),
+            )
         }
     }
 

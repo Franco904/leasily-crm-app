@@ -12,6 +12,10 @@ object ClockRule {
     private const val RENAMABLE = "java\\.time\\.(?:$TIME_TYPES|Clock)|" +
         "java\\.util\\.(?:Calendar|Date|GregorianCalendar)"
 
+    /** Tipos de `java.util` que nascem com a data atual; o nome solto exige o import. */
+    private const val CURRENT_TYPES = "Date|GregorianCalendar"
+    private val currentTypeImport = Regex("""\bimport\s+java\.util\.($CURRENT_TYPES|\*)(?![\w.])""")
+
     /** O provedor criado fora da injeção, onde o teste não o substitui. */
     private val compositionDefault =
         Regex("""staticCompositionLocalOf\s*<[^<>]*>\s*\{\s*\w+ProviderImpl\(\)\s*\}""")
@@ -19,8 +23,7 @@ object ClockRule {
         // `now` dos tipos de `java.time`, chamado ou referenciado
         """(?<![\w.])(?:java\.time\.)?(?:$TIME_TYPES)\s*(?:\.|::)\s*now\b|""" +
             """\bCalendar\s*(?:\.|::)\s*getInstance\b|""" +
-            """\bGregorianCalendar\s*\(\s*\)|""" +
-            """(?<![\w.])(?<!fun )(?:java\.util\.)?Date\s*\(\s*\)|""" +
+            """\bjava\.util\.(?:$CURRENT_TYPES)\s*\(\s*\)|""" +
             """\bSystem\s*(?:\.|::)\s*currentTimeMillis\b|""" +
             """\bClock\s*(?:\.|::)\s*(?:system\w*|System\b)|""" +
             // import que permitiria ler o relógio por outro nome
@@ -49,7 +52,7 @@ object ClockRule {
                 .findAll(code.replace(compositionDefault, " "))
                 .filterNot { code.substring(0, it.range.first).endsWith("class ") }
 
-            (clockRead.findAll(code) + creations)
+            (clockRead.findAll(code) + currentTypeCreations(code) + creations)
                 .map { it.value.replace(spaces, "$1") }
                 .distinct()
                 .map {
@@ -59,4 +62,14 @@ object ClockRule {
                 .toList()
         }
         .sorted()
+
+    private fun currentTypeCreations(code: String): Sequence<MatchResult> {
+        val imported = currentTypeImport.findAll(code)
+            .map { it.groupValues[1] }
+            .flatMap { if (it == "*") CURRENT_TYPES.split('|') else listOf(it) }
+            .toSet()
+
+        return imported.asSequence()
+            .flatMap { Regex("""(?<![\w.])$it\s*\(\s*\)""").findAll(code) }
+    }
 }

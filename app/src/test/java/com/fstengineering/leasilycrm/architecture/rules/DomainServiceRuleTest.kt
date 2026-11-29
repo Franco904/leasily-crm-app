@@ -295,6 +295,32 @@ class DomainServiceRuleTest {
 
             result.shouldBeEmpty()
         }
+
+        @Test
+        fun `Deve aceitar a propriedade calculada quando usa estado mutável local`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/domain/services/FooService",
+                """
+                object FooService {
+                    val a: Int
+                        get() {
+                            var count = 0
+                            val seen = mutableListOf<Int>()
+                            return count
+                        }
+                    val b: Int get() = mutableListOf<Int>().size
+                }
+                """.trimIndent(),
+            )
+
+            val result = DomainServiceRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
     }
 
     private fun scopeOf(dir: File) = Konsist.scopeFromExternalDirectory(dir.absolutePath)

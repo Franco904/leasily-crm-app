@@ -117,7 +117,7 @@ object DomainModelRule {
             file.properties(includeNested = false)
         val parameters = classes.flatMap { it.primaryConstructor?.parameters.orEmpty() }
         val isMutable = members.any { it.isVar } ||
-            members.any { MutableState.holder.containsMatchIn(ExecutableCode.of(it.text)) } ||
+            members.any { MutableState.isHeldBy(it) } ||
             parameters.any { MutableState.holder.containsMatchIn(it.type.name) }
 
         return ("${file.nameWithExtension}: entidade e Value Object devem ser imutáveis: sem " +
