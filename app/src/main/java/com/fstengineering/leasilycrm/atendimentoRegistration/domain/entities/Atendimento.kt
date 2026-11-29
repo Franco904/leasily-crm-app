@@ -11,6 +11,7 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelSeaProximityType
+import com.fstengineering.leasilycrm.core.domain.valueObjects.Neighborhood
 import com.fstengineering.leasilycrm.core.domain.valueObjects.Quantidade
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toPersistentList
@@ -89,8 +90,9 @@ class Atendimento private constructor(
                         onSuccess = { it })
             }
 
-            val isAnyNeighborhoodEmpty = preferredNeighborhoods.any { it.isBlank() }
-            if (isAnyNeighborhoodEmpty) errors.add(DomainError.Neighborhood.Required)
+            val isAnyNeighborhoodInvalid =
+                preferredNeighborhoods.any { Neighborhood.parse(it) is AppResult.Error }
+            if (isAnyNeighborhoodInvalid) errors.add(DomainError.Neighborhood.Required)
 
             if (errors.isNotEmpty() || clienteId == null) {
                 return AppResult.Error(ValidationErrors(errors.toPersistentList()))
