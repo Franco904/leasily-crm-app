@@ -28,6 +28,7 @@ import com.fstengineering.leasilycrm.architecture.rules.UnitTestGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestImportsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestMissingGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestViewModelRule
+import com.fstengineering.leasilycrm.architecture.rules.UseCaseRule
 import com.fstengineering.leasilycrm.architecture.rules.ViewModelBaseRule
 import com.fstengineering.leasilycrm.architecture.rules.ViewModelContractRule
 import com.fstengineering.leasilycrm.architecture.rules.ViewModelStateRule
@@ -290,6 +291,17 @@ class ArchitectureRulesTest {
             val ruleViolations = ManifestRule.violations(manifests)
 
             manifests.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Aplicação (0007)")
+    inner class ApplicationGuidelineTests {
+        @Test
+        fun `Deve manter os casos de uso no formato da camada quando o código evolui`() {
+            val ruleViolations = UseCaseRule.violations(Konsist.scopeFromProject())
+
             ruleViolations.shouldBeEmpty()
         }
     }
