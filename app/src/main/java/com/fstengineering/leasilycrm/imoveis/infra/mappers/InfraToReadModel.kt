@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.imoveis.infra.mappers
 
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
-import com.fstengineering.leasilycrm.imoveis.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.imoveis.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imoveis.infra.projections.ImovelCardProjection
 
 fun ImovelCardProjection.toReadModel() = ImovelReadModel(

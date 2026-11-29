@@ -6,7 +6,7 @@ import androidx.room.Transaction
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.ImovelCompound
 import com.fstengineering.leasilycrm.core.infra.utils.asDatabaseFlowResult
-import com.fstengineering.leasilycrm.imovelDetails.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelDetails.infra.mappers.toReadModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull

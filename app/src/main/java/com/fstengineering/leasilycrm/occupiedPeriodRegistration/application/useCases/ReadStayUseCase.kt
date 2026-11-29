@@ -3,8 +3,8 @@ package com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.use
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.mappers.toIntervals
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.StayReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.queries.StayArgs
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayArgs
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.ImovelQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.OccupiedPeriodQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.TenantQueryRepository

@@ -1,6 +1,6 @@
 package com.fstengineering.leasilycrm.core.application.useCases
 
-import com.fstengineering.leasilycrm.core.application.models.commands.UndoCheckOutCommand
+import com.fstengineering.leasilycrm.core.application.models.UndoCheckOutCommand
 import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedCommandRepository
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.onError

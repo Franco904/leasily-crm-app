@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.imoveis.presentation.mappers
 
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
-import com.fstengineering.leasilycrm.imoveis.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.imoveis.application.models.ImovelReadModel
 
 fun ImovelReadModel.toUiState(): ImovelCardUiState {
     val numberText = if (number != null) ", $number" else ""

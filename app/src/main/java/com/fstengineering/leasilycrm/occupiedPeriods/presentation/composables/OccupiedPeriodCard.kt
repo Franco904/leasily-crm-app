@@ -42,7 +42,7 @@ import com.fstengineering.leasilycrm.core.presentation.composables.AppMoreOption
 import com.fstengineering.leasilycrm.core.presentation.composables.CheckInCheckOutChipLabel
 import com.fstengineering.leasilycrm.core.presentation.models.MoreOptionsMenuOptionUiState
 import com.fstengineering.leasilycrm.core.presentation.utils.rememberNow
-import com.fstengineering.leasilycrm.occupiedPeriods.application.models.dtos.OccupiedPeriodListReadModel
+import com.fstengineering.leasilycrm.occupiedPeriods.application.models.OccupiedPeriodListReadModel
 import kotlinx.collections.immutable.toPersistentList
 
 @Composable

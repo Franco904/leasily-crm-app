@@ -7,9 +7,9 @@ import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ImovelSharedWriteDataSource
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ImovelReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ProprietarioReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.queries.ImovelArgs
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelArgs
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ProprietarioReadModel
 import com.fstengineering.leasilycrm.imovelDashboard.application.useCases.WatchImovelUseCase
 import com.fstengineering.leasilycrm.imovelDashboard.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.imovelDashboard.presentation.models.ImovelUiState

@@ -2,15 +2,15 @@ package com.fstengineering.leasilycrm.occupiedPeriodDetails.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fstengineering.leasilycrm.core.application.models.commands.RegisterCheckOutCommand
-import com.fstengineering.leasilycrm.core.application.models.commands.UndoCheckOutCommand
+import com.fstengineering.leasilycrm.core.application.models.RegisterCheckOutCommand
+import com.fstengineering.leasilycrm.core.application.models.UndoCheckOutCommand
 import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedCommandRepository
 import com.fstengineering.leasilycrm.core.application.useCases.RegisterStayCheckOutUseCase
 import com.fstengineering.leasilycrm.core.application.useCases.UndoRegisterStayCheckOutUseCase
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
-import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.models.queries.OccupiedPeriodArgs
+import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.models.OccupiedPeriodArgs
 import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.repositories.OccupiedPeriodQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.useCases.WatchOccupiedPeriodUseCase
 import com.fstengineering.leasilycrm.occupiedPeriodDetails.presentation.mappers.toUiState

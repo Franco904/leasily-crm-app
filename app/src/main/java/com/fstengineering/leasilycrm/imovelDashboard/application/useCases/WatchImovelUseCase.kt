@@ -8,9 +8,9 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelPeriodoOcupado
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ClienteSharedReadDataSource
 import com.fstengineering.leasilycrm.imovelDashboard.application.mappers.toReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ImovelOccupiedDateReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ImovelReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.queries.ImovelArgs
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelArgs
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelOccupiedDateReadModel
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelDashboard.infra.dataSources.ImovelDashboardReadDataSource
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf

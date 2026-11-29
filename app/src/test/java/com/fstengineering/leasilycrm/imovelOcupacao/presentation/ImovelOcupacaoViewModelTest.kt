@@ -7,9 +7,9 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
-import com.fstengineering.leasilycrm.imovelOcupacao.application.models.dtos.ImovelOccupiedDateReadModel
-import com.fstengineering.leasilycrm.imovelOcupacao.application.models.dtos.ImovelPeriodosOcupadosReadModel
-import com.fstengineering.leasilycrm.imovelOcupacao.application.models.queries.ImovelOcupacaoArgs
+import com.fstengineering.leasilycrm.imovelOcupacao.application.models.ImovelOccupiedDateReadModel
+import com.fstengineering.leasilycrm.imovelOcupacao.application.models.ImovelOcupacaoArgs
+import com.fstengineering.leasilycrm.imovelOcupacao.application.models.ImovelPeriodosOcupadosReadModel
 import com.fstengineering.leasilycrm.imovelOcupacao.application.useCases.WatchImovelOcupacaoUseCase
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.models.ImovelPeriodosOcupadosUiState

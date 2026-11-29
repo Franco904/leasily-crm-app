@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.ImovelReadModel
 import kotlinx.collections.immutable.ImmutableList
 
 interface ImovelQueryRepository {

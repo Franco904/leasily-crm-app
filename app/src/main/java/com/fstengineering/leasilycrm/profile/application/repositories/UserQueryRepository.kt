@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.profile.application.repositories
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.profile.application.models.dtos.UserReadModel
+import com.fstengineering.leasilycrm.profile.application.models.UserReadModel
 import kotlinx.coroutines.flow.Flow
 
 interface UserQueryRepository {

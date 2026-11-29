@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.profile.application.useCases
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.profile.application.mappers.toEntity
-import com.fstengineering.leasilycrm.profile.application.models.commands.UserCommandModel
+import com.fstengineering.leasilycrm.profile.application.models.UserCommandModel
 import com.fstengineering.leasilycrm.profile.application.repositories.UserCommandRepository
 
 class WriteUserUseCase(

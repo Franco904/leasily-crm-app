@@ -6,7 +6,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.infra.utils.asDatabaseFlowResult
 import com.fstengineering.leasilycrm.core.infra.utils.escapeLike
 import com.fstengineering.leasilycrm.core.infra.utils.onDatabase
-import com.fstengineering.leasilycrm.imoveis.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.imoveis.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imoveis.infra.mappers.toReadModel
 import com.fstengineering.leasilycrm.imoveis.infra.projections.ImovelCardProjection
 import kotlinx.coroutines.flow.Flow

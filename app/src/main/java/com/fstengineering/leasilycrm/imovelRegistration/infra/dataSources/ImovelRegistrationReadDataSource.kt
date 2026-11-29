@@ -5,7 +5,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.infra.utils.onDatabase
-import com.fstengineering.leasilycrm.imovelRegistration.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.infra.mappers.toReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.infra.projections.ImovelRegistrationProjection
 

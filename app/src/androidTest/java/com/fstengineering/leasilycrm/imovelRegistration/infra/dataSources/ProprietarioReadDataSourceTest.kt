@@ -2,7 +2,7 @@ package com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.imovelRegistration.application.models.dtos.ProprietarioReadModel
+import com.fstengineering.leasilycrm.imovelRegistration.application.models.ProprietarioReadModel
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeProprietario
 import kotlinx.coroutines.Dispatchers

@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.imovelDashboard.application.mappers
 
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelOccupiedDate
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ImovelOccupiedDateReadModel
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelOccupiedDateReadModel
 
 fun ImovelOccupiedDate.toReadModel(tenantName: String?) =
     ImovelOccupiedDateReadModel(

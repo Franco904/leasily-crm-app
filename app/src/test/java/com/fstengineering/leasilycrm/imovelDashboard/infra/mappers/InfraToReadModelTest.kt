@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.imovelDashboard.infra.mappers
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelPeriodoOcupado
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ProprietarioReadModel
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ProprietarioReadModel
 import com.fstengineering.leasilycrm.imovelDashboard.infra.projections.ImovelDashboardProjection
 import com.fstengineering.leasilycrm.imovelDashboard.infra.projections.PeriodoOcupadoProjection
 import com.fstengineering.leasilycrm.imovelDashboard.infra.projections.ProprietarioProjection

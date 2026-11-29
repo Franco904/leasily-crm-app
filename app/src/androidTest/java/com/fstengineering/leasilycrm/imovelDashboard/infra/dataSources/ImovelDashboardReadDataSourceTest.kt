@@ -6,8 +6,8 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelPeriodoOcupado
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.StayEntity
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ImovelSummaryReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ProprietarioReadModel
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelSummaryReadModel
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ProprietarioReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.faker

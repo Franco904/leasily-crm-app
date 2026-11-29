@@ -2,7 +2,7 @@ package com.fstengineering.leasilycrm.occupiedPeriodRegistration.infra.repositor
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.TenantReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.TenantReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.TenantQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.infra.dataSources.ClienteReadDataSource
 import kotlinx.collections.immutable.ImmutableList

@@ -5,11 +5,11 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.St
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.StayFileEntity
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.ImovelCompound
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.StayCompound
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.ImovelReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.OccupiedPeriodReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.StayFileReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.StayRawReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.UnavailablePeriodRawReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.ImovelReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.OccupiedPeriodReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayFileReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayRawReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.UnavailablePeriodRawReadModel
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentList
 

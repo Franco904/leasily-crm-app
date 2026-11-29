@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.use
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.mappers.toEntity
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.commands.UnavailablePeriodCommandModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.UnavailablePeriodCommandModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.OccupiedPeriodCommandRepository
 
 class WriteUnavailablePeriodUseCase(

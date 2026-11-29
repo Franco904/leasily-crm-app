@@ -1,8 +1,8 @@
 package com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.mappers
 
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.commands.StayCommandModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.commands.StayFileCommandModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.commands.UnavailablePeriodCommandModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayCommandModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayFileCommandModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.UnavailablePeriodCommandModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.domain.entities.Stay
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.domain.entities.StayFile
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.domain.entities.UnavailablePeriod

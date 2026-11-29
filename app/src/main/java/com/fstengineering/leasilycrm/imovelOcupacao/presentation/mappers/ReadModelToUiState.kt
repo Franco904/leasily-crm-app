@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.imovelOcupacao.presentation.mappers
 
-import com.fstengineering.leasilycrm.imovelOcupacao.application.models.dtos.ImovelOccupiedDateReadModel
-import com.fstengineering.leasilycrm.imovelOcupacao.application.models.dtos.ImovelPeriodosOcupadosReadModel
+import com.fstengineering.leasilycrm.imovelOcupacao.application.models.ImovelOccupiedDateReadModel
+import com.fstengineering.leasilycrm.imovelOcupacao.application.models.ImovelPeriodosOcupadosReadModel
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.models.ImovelOccupiedDateUiState
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.models.ImovelPeriodosOcupadosUiState
 import kotlinx.collections.immutable.persistentMapOf

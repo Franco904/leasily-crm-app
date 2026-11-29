@@ -3,9 +3,9 @@ package com.fstengineering.leasilycrm.occupiedPeriodRegistration.infra.repositor
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.StayDatabaseDataSource
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.OccupiedPeriodReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.StayRawReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.UnavailablePeriodRawReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.OccupiedPeriodReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayRawReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.UnavailablePeriodRawReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.OccupiedPeriodQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.infra.mappers.toCheckInCheckOutReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.infra.mappers.toStayRawReadModel

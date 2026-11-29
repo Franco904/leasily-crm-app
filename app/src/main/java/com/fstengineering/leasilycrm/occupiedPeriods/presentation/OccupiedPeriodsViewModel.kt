@@ -2,8 +2,8 @@ package com.fstengineering.leasilycrm.occupiedPeriods.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fstengineering.leasilycrm.core.application.models.commands.RegisterCheckOutCommand
-import com.fstengineering.leasilycrm.core.application.models.commands.UndoCheckOutCommand
+import com.fstengineering.leasilycrm.core.application.models.RegisterCheckOutCommand
+import com.fstengineering.leasilycrm.core.application.models.UndoCheckOutCommand
 import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedCommandRepository
 import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedQueryRepository
 import com.fstengineering.leasilycrm.core.application.useCases.RegisterStayCheckOutUseCase
@@ -12,7 +12,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.presentation.models.OccupiedPeriodFilterType
-import com.fstengineering.leasilycrm.occupiedPeriods.application.models.dtos.OccupiedPeriodListReadModel
+import com.fstengineering.leasilycrm.occupiedPeriods.application.models.OccupiedPeriodListReadModel
 import com.fstengineering.leasilycrm.occupiedPeriods.application.repositories.OccupiedPeriodQueryRepository
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf

@@ -5,7 +5,7 @@ import androidx.room.Query
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.infra.utils.escapeLike
 import com.fstengineering.leasilycrm.core.infra.utils.onDatabase
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.TenantReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.TenantReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.infra.projections.ClienteProjection
 
 /** Leitura dos Clientes selecionáveis como Hóspede no cadastro de Estadia. */

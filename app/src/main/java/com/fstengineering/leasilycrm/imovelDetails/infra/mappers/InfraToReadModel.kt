@@ -5,9 +5,9 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPriceOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.ImovelCompound
-import com.fstengineering.leasilycrm.imovelDetails.application.models.dtos.ImovelFileReadModel
-import com.fstengineering.leasilycrm.imovelDetails.application.models.dtos.ImovelPriceReadModel
-import com.fstengineering.leasilycrm.imovelDetails.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelFileReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelPriceReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelReadModel
 import kotlinx.collections.immutable.toPersistentList
 
 fun ImovelCompound.toReadModel(): ImovelReadModel {

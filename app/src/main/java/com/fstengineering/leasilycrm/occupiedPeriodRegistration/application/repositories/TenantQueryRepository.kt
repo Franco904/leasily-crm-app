@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.TenantReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.TenantReadModel
 import kotlinx.collections.immutable.ImmutableList
 
 interface TenantQueryRepository {
