@@ -8,18 +8,21 @@ import androidx.credentials.GetCredentialRequest
 import com.fstengineering.leasilycrm.BuildConfig
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
-import com.fstengineering.leasilycrm.core.infra.adapters.interfaces.CredentialManagerAdapter
 import com.fstengineering.leasilycrm.core.infra.utils.CryptoUtils
 import com.fstengineering.leasilycrm.core.infra.utils.onBoundary
 import com.fstengineering.leasilycrm.core.infra.utils.toApplicationError
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 
-class CredentialManagerAdapterImpl(
+class CredentialManagerAdapter(
     private val connectivityAdapter: ConnectivityAdapter,
     private val currentActivityTracker: CurrentActivityTracker,
-) : CredentialManagerAdapter {
-    override suspend fun chooseGoogleAccount(
+) {
+    /**
+     * Id token da conta escolhida.
+     * `ApplicationError.Unknown` quando o app não tem tela em primeiro plano.
+     */
+    suspend fun chooseGoogleAccount(
         mustEnableAutoSelect: Boolean,
     ): AppResult<String> {
         val activityContext = currentActivityTracker.current() ?: return noActivityError()
@@ -96,7 +99,11 @@ class CredentialManagerAdapterImpl(
         return if (connectivityAdapter.isDeviceConnectedToInternet()) error else ApplicationError.NoInternet
     }
 
-    override suspend fun clearGoogleCredentialState(): AppResult<Unit> {
+    /**
+     * Esquece a conta selecionada, para que o próximo login volte a pedir a escolha.
+     * `ApplicationError.Unknown` quando o app não tem tela em primeiro plano.
+     */
+    suspend fun clearGoogleCredentialState(): AppResult<Unit> {
         val activityContext = currentActivityTracker.current() ?: return noActivityError()
 
         val credentialManager = CredentialManager.create(activityContext)

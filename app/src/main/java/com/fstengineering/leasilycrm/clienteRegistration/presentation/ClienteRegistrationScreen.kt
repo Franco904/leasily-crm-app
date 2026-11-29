@@ -62,7 +62,7 @@ fun ClienteRegistrationScreen(
     val pastCities by viewModel.pastCities.collectAsStateWithLifecycle()
     val pastContactOrigins by viewModel.pastContactOrigins.collectAsStateWithLifecycle()
 
-    val scrollToFieldChannel = remember { Channel<ClienteField>() }
+    val scrollToFieldChannel = remember { Channel<ClienteField>(Channel.BUFFERED) }
     val scrollToFieldFlow = remember(scrollToFieldChannel) { scrollToFieldChannel.receiveAsFlow() }
 
     var mustShowConfirmLeaveRegistrationDialog by rememberSaveable { mutableStateOf(false) }

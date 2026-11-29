@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.core.application.services
 
 import com.fstengineering.leasilycrm.core.application.stores.UserSessionSharedStore
-import com.fstengineering.leasilycrm.core.infra.api.interfaces.UserApi
+import com.fstengineering.leasilycrm.core.infra.api.UserApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow

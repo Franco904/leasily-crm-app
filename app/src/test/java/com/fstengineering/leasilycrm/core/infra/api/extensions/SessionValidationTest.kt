@@ -1,4 +1,4 @@
-package com.fstengineering.leasilycrm.core.infra.api
+package com.fstengineering.leasilycrm.core.infra.api.extensions
 
 import com.fstengineering.leasilycrm.core.infra.constants.SIGN_IN_ROUTE
 import com.fstengineering.leasilycrm.core.infra.constants.SIGN_OUT_ROUTE

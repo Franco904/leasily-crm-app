@@ -4,7 +4,7 @@ import com.fstengineering.leasilycrm.BuildConfig
 import com.fstengineering.leasilycrm.clienteRegistration.domain.entities.Cliente
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ClienteOrm
-import com.fstengineering.leasilycrm.core.presentation.utils.normalizeEncoding
+import com.fstengineering.leasilycrm.core.infra.utils.normalizeEncoding
 
 fun Cliente.toClienteOrm(now: AppDateTime): ClienteOrm {
     return ClienteOrm(

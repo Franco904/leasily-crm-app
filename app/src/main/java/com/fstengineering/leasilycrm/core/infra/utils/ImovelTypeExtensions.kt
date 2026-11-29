@@ -1,4 +1,4 @@
-package com.fstengineering.leasilycrm.core.presentation.utils
+package com.fstengineering.leasilycrm.core.infra.utils
 
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType

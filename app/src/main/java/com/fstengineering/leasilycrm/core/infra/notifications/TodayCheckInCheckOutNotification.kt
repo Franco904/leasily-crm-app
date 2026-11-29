@@ -12,8 +12,8 @@ import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.application.models.OccupiedPeriodNotificationReadModel
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.constants.NAVIGATE_TO_STAYS_EXTRA
-import com.fstengineering.leasilycrm.core.presentation.utils.formatToTwoDigitsDateTime
-import com.fstengineering.leasilycrm.core.presentation.utils.presentationLabel
+import com.fstengineering.leasilycrm.core.infra.utils.formatToTwoDigitsDateTime
+import com.fstengineering.leasilycrm.core.infra.utils.presentationLabel
 
 object TodayCheckInCheckOutNotification {
     private const val CHANNEL_ID = "stays_reminder_channel"

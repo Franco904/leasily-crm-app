@@ -8,7 +8,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
-import com.fstengineering.leasilycrm.core.presentation.utils.formatToTwoDigitsDateTime
+import com.fstengineering.leasilycrm.core.infra.utils.formatToTwoDigitsDateTime
 
 @Composable
 fun AtendimentoLastUpdateDateDetailsItem(

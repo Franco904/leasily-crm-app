@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fstengineering.leasilycrm.core.application.stores.SettingsSharedStore
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
+import com.fstengineering.leasilycrm.settings.mappers.toSettingsUiState
 import com.fstengineering.leasilycrm.settings.models.SettingsUiState
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,7 +36,7 @@ class SettingsViewModel(
     private fun watchSettings() {
         viewModelScope.launch {
             settingsSharedStore.watch().collectLatest { settings ->
-                _settingsUiState.update { SettingsUiState.Loaded.fromReadModel(settings) }
+                _settingsUiState.update { settings.toSettingsUiState() }
             }
         }
     }

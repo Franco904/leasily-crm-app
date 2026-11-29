@@ -11,8 +11,10 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 - Pode tocar em `domain/` para validação parcial de campo (perda
   de foco, edição de form field, formulário em etapas) e, no write-side sem UseCase, para
   construir o agregado pela factory (`Agregado.parse`) a partir do `UiState`.
-- `presentation/` não importa `infra.adapters`: biblioteca de plataforma (Credential Manager,
-  Keystore) entra por UseCase. `Orm` e projeções nunca saem de `infra/`.
+- `presentation/` usa `infra/` direto, inclusive `infra.adapters`: UseCase, Application Service
+  ou Repository só entram quando reduzem complexidade, nunca como proxy fixo. Ficam de fora
+  `infra.api` (a tela lê e grava no aparelho) e os tipos `*Orm` e `*Projection`, que nunca saem de
+  `infra/`.
 - ViewModel expõe estado via `StateFlow`; o Composable observa. MVP não entra em
   código novo.
 - **Toolkit Compose + Material Design 3**: componentes de `androidx.compose.material3`
@@ -24,15 +26,19 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 ## ViewModel
 
 - **A base é `ViewModel`:** `AndroidViewModel` não existe no projeto, porque prende o estado da
-  tela à `Application`.
+  tela à `Application`. Toda tela estende `ViewModel` direto: ela não é `abstract`, `open` nem
+  `sealed`, e o que 2+ telas compartilham vai para uma classe própria.
 
 - **`presentation/models` só declara `UiState` (e `enum class`).** Estratégia de apresentação
   (`*DataPropertiesStrategy`) vive em `presentation/utils`; `UiEvent` aninhado fica no ViewModel
-  (ver "Eventos"). Todo `@Composable` e declaração do app é público ou `private`: `internal` não
-  existe, porque o app é um módulo Gradle só.
+  (ver "Eventos"). No módulo sem camadas (`settings`), os pacotes `models` e `mappers` do módulo
+  valem como `presentation/models` e `presentation/mappers`. Todo `@Composable` e declaração do app
+  é público ou `private`: `internal` não existe, porque o app é um módulo Gradle só.
 
 - **Estado exposto sempre via `MutableStateFlow` privado + `StateFlow` público** (`.asStateFlow()`).
   Nunca exponha o `MutableStateFlow` diretamente — o Composable não deve poder emitir estado.
+  O `uiState` deve declarar o tipo (`StateFlow<T>`), porque o teste de arquitetura lê o tipo
+  escrito.
 
   ```kotlin
   private val _uiState = MutableStateFlow<PeriodoOcupadoRegistrationUiState>(PeriodoOcupadoRegistrationUiState.Loading)
@@ -102,19 +108,19 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 - **Coleta de `Flow` no ViewModel: `collectLatest` para estado e busca, `collect` para evento.**
   Estado persistente (`watch*`, `searchInput`) só renderiza o último valor, então o valor novo
   cancela o processamento do anterior (uma busca nova cancela a que está em andamento). Evento de
-  UI (`uiEvents`, snackbar, navegação) não pode ser descartado: usa `collect`.
+  UI (`uiEvents`, snackbar, navegação) não pode ser descartado: usa `collect`. O ViewModel não usa
+  `launchIn`.
 
 - **Corrotinas que tocam persistência ou serviço externo demorado sempre em `viewModelScope`** —
   nunca `lifecycleScope` (Activity/Fragment) nem `rememberCoroutineScope` (Composable) para esse
   tipo de trabalho. `lifecycleScope`/`rememberCoroutineScope` são cancelados e recriados a cada
-  recriação de Activity/recomposição (rotação, por exemplo — este app não usa
-  `android:configChanges`, ver nota abaixo), cancelando no meio uma chamada
+  recriação de Activity/recomposição, cancelando no meio uma chamada
   de banco/rede em andamento. `viewModelScope` sobrevive porque o `ViewModel` sobrevive. Decorrência
-  direta: o `launch` de um `rememberCoroutineScope`/`lifecycleScope` só chama membros de estado
-  de UI terminados em `State` (`snackbarHostState`, `sheetState`, `scrollState`); serviço externo,
-  como o Credential Manager, é chamado por UseCase (`ChooseGoogleAccountUseCase`), com a
-  `Activity` vinda do `CurrentActivityTracker` na infra. **O ViewModel nunca expõe `suspend fun`** — quem dispara a corrotina é sempre o próprio
-  ViewModel (`fun algo() { viewModelScope.launch { ... } }`), a Activity/Composable só chama funções
+  direta: `lifecycleScope` e `MainScope` não são usados, e o `launch` de um `rememberCoroutineScope` só move estado
+  de UI (`snackbarHostState`, `sheetState`, rolagem), sem citar `ViewModel` nem colaborador
+  (`*DataSource`, `*Adapter`, `*UseCase`, `*Storage`). **O ViewModel nunca expõe `suspend fun`** —
+  quem dispara a corrotina é sempre o próprio ViewModel
+  (`fun algo() { viewModelScope.launch { ... } }`), a Activity/Composable só chama funções
   síncronas.
 
 - **Todo método público do ViewModel retorna `Unit`.** A UI se comunica com o ViewModel só por
@@ -135,7 +141,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   o ViewModel recebe `route: Destinations.X` no construtor. `toRoute()` depende de `Bundle` e não
   roda em teste JVM; recebendo a rota pronta, o teste só instancia `Destinations.X(...)`. **Nunca**
   repasse argumentos da rota pela `Screen` até um método do ViewModel (pass-through), nem crie
-  `ViewModelProvider.Factory` própria.
+  `ViewModelProvider.Factory` própria. `toRoute()` só deve aparecer nos pacotes `di` e no
+  composition root, que lê a rota para montar a navegação.
 
   ```kotlin
   // di/ViewModelModule.kt
@@ -236,7 +243,11 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   tela) são emitidos do ViewModel via `Channel(Channel.BUFFERED)` e escutados no Composable com
   `collectWithLifecycle` (`core/presentation/utils/FlowExtensions.kt`) — coleta só com a tela ao
   menos em `STARTED`, sem entregar evento com a tela em segundo plano. Nunca `.collectLatest` em
-  evento, que pode descartar eventos emitidos em rajada durante uma recomposição.
+  evento, que pode descartar eventos emitidos em rajada durante uma recomposição. O ViewModel
+  publica o fluxo do canal só como `uiEvents` e não usa `MutableSharedFlow`; a chamada de
+  `collectWithLifecycle` passa só o ciclo de vida. Cada coleta tem o seu efeito,
+  `LaunchedEffect(viewModel, lifecycle)`, com as chaves iguais à tela coletada e ao ciclo de vida;
+  `init()` fica em outro efeito.
 
   ```kotlin
   // ViewModel
@@ -259,7 +270,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
       capacidade 0, então `send` suspende até haver um coletor. Um evento emitido de `init()` ou de
       qualquer ponto antes de o Composable anexar o `collect` travaria a coroutine emissora e ainda
       acoplaria a ordem de emissão à existência do coletor. `BUFFERED` (64 posições) desacopla:
-      o evento fica retido até ser consumido.
+      o evento fica retido até ser consumido. Vale para todo `Channel` do app, inclusive o criado no
+      Composable, e sem outro argumento (`onBufferOverflow` descarta evento).
     - **Emita com `trySend`, não `send`.** Com buffer, `trySend` não suspende, dispensa contexto de
       coroutine (pode sair direto de um método `fun` comum) e o `ChannelResult` é descartável — o
       buffer só transbordaria com 64 eventos de UI não consumidos, cenário inexistente. Reserve `send`
@@ -313,13 +325,16 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 
 - `presentation/mappers/`: **ReadModel → UiState** (container e sub-models).
   Extension function top-level, nome com o sufixo do destino:
-  `fun EstadiaReadModel.toEstadiaCardUiState()`.
+  `fun EstadiaReadModel.toEstadiaCardUiState(): EstadiaCardUiState`.
 - É aqui que o dado ganha forma de tela — o ViewModel chama o mapper, não monta o
   `UiState` campo a campo inline quando há transformação.
+- Mapper público é função (nunca propriedade) e declara o tipo de retorno: o teste de arquitetura
+  lê o tipo escrito.
 - Mapper que devolve coleção devolve o tipo imutável de
   `kotlinx.collections.immutable` (ver bullet de coleção em "ViewModel"), não `List`.
 - Write-side sem UseCase: **UiState → Agregado**, chamando a factory do agregado e devolvendo
-  `AppResult<Agregado>` (erro `ValidationErrors`; `fun ProprietarioDraftFormUiState.Loaded.toProprietario()`).
+  `AppResult<Agregado>` (erro `ValidationErrors`;
+  `fun ProprietarioDraftFormUiState.Loaded.toProprietario(): AppResult<Proprietario>`).
   Só reshape — a validação é da factory. Não há `CommandModel` nesse caso.
 - Não faz Orm → ReadModel (é `infra/`, `0009-infra-repositories-data-sources.md`) nem
   CommandModel → Agregado (é `application/`, `0007-application-use-cases.md`).
@@ -369,10 +384,9 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 
 - **Ordem**: estado primeiro, callbacks depois, `modifier` como primeiro parâmetro default.
 - **`modifier: Modifier = Modifier` é obrigatório em todo `@Composable` não-`private` que emite
-  UI, exceto `*Screen`** — mesmo quando a função não tem uso óbvio pra ele hoje. Sem isso o
-  Composable não é reutilizável nem posicionável pelo chamador. **Opcional em `@Composable`
-  privado**: call site único e
-  conhecido no mesmo arquivo, ajustável sem quebrar contrato externo — acrescenta quando surge
+  UI, exceto `*Screen` e `*Theme`** (não são posicionados pelo chamador) — mesmo quando a função
+  não tem uso óbvio pra ele hoje. Sem isso o Composable não é reutilizável nem posicionável pelo
+  chamador. **Opcional em `@Composable` privado**: call site único e conhecido no mesmo arquivo, ajustável sem quebrar contrato externo — acrescenta quando surge
   necessidade real (reuso em 2+ lugares, ou posicionamento que o único chamador não resolve).
 - **No call site, `modifier` é sempre o último argumento.**
 

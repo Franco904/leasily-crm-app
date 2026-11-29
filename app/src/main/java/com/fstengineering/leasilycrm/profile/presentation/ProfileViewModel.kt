@@ -11,15 +11,17 @@ import com.fstengineering.leasilycrm.core.domain.utils.ValidationErrors
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.domain.utils.toDomainErrors
+import com.fstengineering.leasilycrm.core.infra.adapters.CredentialManagerAdapter
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
 import com.fstengineering.leasilycrm.profile.application.models.commands.UserCommandModel
 import com.fstengineering.leasilycrm.profile.application.repositories.UserQueryRepository
-import com.fstengineering.leasilycrm.profile.application.useCases.ClearGoogleCredentialStateUseCase
 import com.fstengineering.leasilycrm.profile.application.useCases.WriteUserUseCase
 import com.fstengineering.leasilycrm.profile.domain.valueObjects.Creci
+import com.fstengineering.leasilycrm.profile.presentation.mappers.toProfileUiState
 import com.fstengineering.leasilycrm.profile.presentation.models.ProfileUiState
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -28,7 +30,7 @@ import kotlinx.coroutines.launch
 
 class ProfileViewModel(
     private val writeUser: WriteUserUseCase,
-    private val clearGoogleCredentialState: ClearGoogleCredentialStateUseCase,
+    private val credentialManager: CredentialManagerAdapter,
     private val userSessionService: UserSessionService,
     private val userQueryRepository: UserQueryRepository,
 ) : ViewModel() {
@@ -38,7 +40,7 @@ class ProfileViewModel(
     val uiEvents = _uiEvents.receiveAsFlow()
 
     private val _uiState = MutableStateFlow<ProfileUiState>(ProfileUiState.Loading)
-    val uiState = _uiState.asStateFlow()
+    val uiState: StateFlow<ProfileUiState> = _uiState.asStateFlow()
 
     private val _creciFieldError = MutableStateFlow<Int?>(null)
     val creciFieldError = _creciFieldError.asStateFlow()
@@ -56,7 +58,7 @@ class ProfileViewModel(
             userQueryRepository.watch().collectLatest { result ->
                 result
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                    .onSuccess { user -> _uiState.update { ProfileUiState.Loaded.fromReadModel(user) } }
+                    .onSuccess { user -> _uiState.update { user.toProfileUiState() } }
             }
         }
     }
@@ -113,7 +115,7 @@ class ProfileViewModel(
 
     fun signOutUser() {
         viewModelScope.launch {
-            clearGoogleCredentialState()
+            credentialManager.clearGoogleCredentialState()
                 .onError { error ->
                     _uiEvents.trySend(UiEvent.ShowSignOutError(error))
 

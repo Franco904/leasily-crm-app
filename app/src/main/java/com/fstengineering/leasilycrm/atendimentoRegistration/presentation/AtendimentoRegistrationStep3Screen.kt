@@ -41,7 +41,6 @@ import com.fstengineering.leasilycrm.core.presentation.utils.strategies.DefaultE
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toBottomSheetData
 import kotlinx.collections.immutable.mutate
 import kotlinx.collections.immutable.toPersistentList
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -79,65 +78,63 @@ fun AtendimentoRegistrationStep3Screen(
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
-    LaunchedEffect(Unit) {
-        launch {
-            parentViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
-                when (uiEvent) {
-                    is AtendimentoRegistrationViewModel.UiEvent.ShowErrorBottomSheet -> {
-                        val errorData = uiEvent.error.toBottomSheetData(
-                            DefaultErrorBottomSheetDataPropertiesStrategy,
-                        )
-                        onUiEvent(UiEvent.ShowErrorBottomSheet(errorData))
-                    }
+    LaunchedEffect(stepViewModel, lifecycle) {
+        stepViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
+            when (uiEvent) {
+                is AtendimentoRegistrationStep3ViewModel.UiEvent.FinishInteracaoCreate -> {
+                    if (loadedInteracaoForm == null) return@collectWithLifecycle
+                    if (loadedDraftForm?.interacoes == null) return@collectWithLifecycle
 
-                    is AtendimentoRegistrationViewModel.UiEvent.CloseScreenWithSnackbar -> {
-                        onLeaveRegistration()
-                        onUiEvent(UiEvent.ShowSnackBar(uiEvent.messageId))
-                    }
+                    val newInteracoes = loadedDraftForm.interacoes
+                        .toPersistentList()
+                        .add(loadedInteracaoForm)
 
-                    is AtendimentoRegistrationViewModel.UiEvent.Exit -> {
-                        if (uiEvent.needConfirmation) mustShowConfirmLeaveRegistrationDialog = true
-                        else {
-                            mustShowConfirmLeaveRegistrationDialog = false
-                            onLeaveRegistration()
+                    parentViewModel.onAtendimentoFormChange(loadedDraftForm.copy(interacoes = newInteracoes))
+                    stepViewModel.clearInteracaoForm()
+
+                    onUiEvent(UiEvent.ShowSnackBar(R.string.create_assistance_interaction_success_message))
+                }
+
+                is AtendimentoRegistrationStep3ViewModel.UiEvent.FinishInteracaoEdit -> {
+                    if (loadedInteracaoForm == null) return@collectWithLifecycle
+                    if (loadedDraftForm?.interacoes == null) return@collectWithLifecycle
+
+                    val newInteracoes = loadedDraftForm.interacoes
+                        .toPersistentList()
+                        .mutate { list ->
+                            val i = list.indexOf(stepViewModel.interacaoFormBeforeEdit)
+                            list[i] = loadedInteracaoForm
                         }
-                    }
+
+                    parentViewModel.onAtendimentoFormChange(loadedDraftForm.copy(interacoes = newInteracoes))
+                    stepViewModel.clearInteracaoForm()
+
+                    onUiEvent(UiEvent.ShowSnackBar(uiEvent.messageId))
                 }
             }
         }
+    }
 
-        launch {
-            stepViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
-                when (uiEvent) {
-                    is AtendimentoRegistrationStep3ViewModel.UiEvent.FinishInteracaoCreate -> {
-                        if (loadedInteracaoForm == null) return@collectWithLifecycle
-                        if (loadedDraftForm?.interacoes == null) return@collectWithLifecycle
+    LaunchedEffect(parentViewModel, lifecycle) {
+        parentViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
+            when (uiEvent) {
+                is AtendimentoRegistrationViewModel.UiEvent.ShowErrorBottomSheet -> {
+                    val errorData = uiEvent.error.toBottomSheetData(
+                        DefaultErrorBottomSheetDataPropertiesStrategy,
+                    )
+                    onUiEvent(UiEvent.ShowErrorBottomSheet(errorData))
+                }
 
-                        val newInteracoes = loadedDraftForm.interacoes
-                            .toPersistentList()
-                            .add(loadedInteracaoForm)
+                is AtendimentoRegistrationViewModel.UiEvent.CloseScreenWithSnackbar -> {
+                    onLeaveRegistration()
+                    onUiEvent(UiEvent.ShowSnackBar(uiEvent.messageId))
+                }
 
-                        parentViewModel.onAtendimentoFormChange(loadedDraftForm.copy(interacoes = newInteracoes))
-                        stepViewModel.clearInteracaoForm()
-
-                        onUiEvent(UiEvent.ShowSnackBar(R.string.create_assistance_interaction_success_message))
-                    }
-
-                    is AtendimentoRegistrationStep3ViewModel.UiEvent.FinishInteracaoEdit -> {
-                        if (loadedInteracaoForm == null) return@collectWithLifecycle
-                        if (loadedDraftForm?.interacoes == null) return@collectWithLifecycle
-
-                        val newInteracoes = loadedDraftForm.interacoes
-                            .toPersistentList()
-                            .mutate { list ->
-                                val i = list.indexOf(stepViewModel.interacaoFormBeforeEdit)
-                                list[i] = loadedInteracaoForm
-                            }
-
-                        parentViewModel.onAtendimentoFormChange(loadedDraftForm.copy(interacoes = newInteracoes))
-                        stepViewModel.clearInteracaoForm()
-
-                        onUiEvent(UiEvent.ShowSnackBar(uiEvent.messageId))
+                is AtendimentoRegistrationViewModel.UiEvent.Exit -> {
+                    if (uiEvent.needConfirmation) mustShowConfirmLeaveRegistrationDialog = true
+                    else {
+                        mustShowConfirmLeaveRegistrationDialog = false
+                        onLeaveRegistration()
                     }
                 }
             }

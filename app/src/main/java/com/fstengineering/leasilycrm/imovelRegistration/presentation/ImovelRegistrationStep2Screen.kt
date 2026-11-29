@@ -35,7 +35,6 @@ import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.fiel
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.viewModels.ImovelRegistrationStep2ViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,48 +55,46 @@ fun ImovelRegistrationStep2Screen(
     val draftForm by parentViewModel.draftFormUiState.collectAsStateWithLifecycle()
     val formErrors by stepViewModel.formErrors.collectAsStateWithLifecycle()
 
-    val scrollToFieldChannel = remember { Channel<ImovelStep2Field>() }
+    val scrollToFieldChannel = remember { Channel<ImovelStep2Field>(Channel.BUFFERED) }
     val scrollToFieldFlow = remember(scrollToFieldChannel) { scrollToFieldChannel.receiveAsFlow() }
 
     var mustShowConfirmLeaveRegistrationDialog by remember { mutableStateOf(false) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
-    LaunchedEffect(Unit) {
-        launch {
-            parentViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
-                when (uiEvent) {
-                    is ImovelRegistrationViewModel.UiEvent.ShowErrorBottomSheet -> {
-                        val errorData = uiEvent.error.toBottomSheetData(
-                            DefaultErrorBottomSheetDataPropertiesStrategy,
-                        )
-                        onUiEvent(UiEvent.ShowErrorBottomSheet(errorData))
-                    }
+    LaunchedEffect(stepViewModel, lifecycle) {
+        stepViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
+            when (uiEvent) {
+                is ImovelRegistrationStep2ViewModel.UiEvent.ScrollToField -> {
+                    scrollToFieldChannel.trySend(uiEvent.field)
+                }
 
-                    is ImovelRegistrationViewModel.UiEvent.Exit -> {
-                        if (uiEvent.needConfirmation) mustShowConfirmLeaveRegistrationDialog = true
-                        else {
-                            mustShowConfirmLeaveRegistrationDialog = false
-                            onLeaveRegistration()
-                        }
-                    }
-
-                    else -> {}
+                is ImovelRegistrationStep2ViewModel.UiEvent.ValidateSuccess -> {
+                    onNext()
                 }
             }
         }
+    }
 
-        launch {
-            stepViewModel.uiEvents.collect { uiEvent ->
-                when (uiEvent) {
-                    is ImovelRegistrationStep2ViewModel.UiEvent.ScrollToField -> {
-                        scrollToFieldChannel.trySend(uiEvent.field)
-                    }
+    LaunchedEffect(parentViewModel, lifecycle) {
+        parentViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
+            when (uiEvent) {
+                is ImovelRegistrationViewModel.UiEvent.ShowErrorBottomSheet -> {
+                    val errorData = uiEvent.error.toBottomSheetData(
+                        DefaultErrorBottomSheetDataPropertiesStrategy,
+                    )
+                    onUiEvent(UiEvent.ShowErrorBottomSheet(errorData))
+                }
 
-                    is ImovelRegistrationStep2ViewModel.UiEvent.ValidateSuccess -> {
-                        onNext()
+                is ImovelRegistrationViewModel.UiEvent.Exit -> {
+                    if (uiEvent.needConfirmation) mustShowConfirmLeaveRegistrationDialog = true
+                    else {
+                        mustShowConfirmLeaveRegistrationDialog = false
+                        onLeaveRegistration()
                     }
                 }
+
+                else -> {}
             }
         }
     }

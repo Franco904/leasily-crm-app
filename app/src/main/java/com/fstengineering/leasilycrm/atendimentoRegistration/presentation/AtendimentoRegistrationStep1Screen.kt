@@ -40,7 +40,6 @@ import kotlinx.collections.immutable.mutate
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,7 +66,7 @@ fun AtendimentoRegistrationStep1Screen(
     val neighborhoodFormError by stepViewModel.neighborhoodFormError.collectAsStateWithLifecycle()
     val pastNeighborhoods by parentViewModel.pastNeighborhoods.collectAsStateWithLifecycle()
 
-    val scrollToFieldChannel = remember { Channel<AtendimentoStep1Field>() }
+    val scrollToFieldChannel = remember { Channel<AtendimentoStep1Field>(Channel.BUFFERED) }
     val scrollToFieldFlow = remember(scrollToFieldChannel) { scrollToFieldChannel.receiveAsFlow() }
 
     var isRegisteringNewPreferredNeighborhood by rememberSaveable { mutableStateOf(false) }
@@ -77,66 +76,66 @@ fun AtendimentoRegistrationStep1Screen(
 
     LaunchedEffect(Unit) {
         parentViewModel.init()
+    }
 
-        launch {
-            parentViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
-                when (uiEvent) {
-                    is AtendimentoRegistrationViewModel.UiEvent.ShowErrorBottomSheet -> {
-                        val errorData = uiEvent.error.toBottomSheetData(
-                            DefaultErrorBottomSheetDataPropertiesStrategy,
-                        )
-                        onUiEvent(UiEvent.ShowErrorBottomSheet(errorData))
-                    }
+    LaunchedEffect(stepViewModel, lifecycle) {
+        stepViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
+            when (uiEvent) {
+                is AtendimentoRegistrationStep1ViewModel.UiEvent.ScrollToField -> {
+                    scrollToFieldChannel.trySend(uiEvent.field)
+                }
 
-                    is AtendimentoRegistrationViewModel.UiEvent.Exit -> {
-                        if (uiEvent.needConfirmation) mustShowConfirmLeaveRegistrationDialog = true
-                        else {
-                            mustShowConfirmLeaveRegistrationDialog = false
-                            onLeaveRegistration()
+                is AtendimentoRegistrationStep1ViewModel.UiEvent.ValidateSuccess -> {
+                    onNext()
+                }
+
+                is AtendimentoRegistrationStep1ViewModel.UiEvent.FinishSearchedNeighborhoodSave -> {
+                    if (neighborhoodForm == null || loadedDraftForm == null) return@collectWithLifecycle
+
+                    val atendimentoSearchedNeighborhoods =
+                        loadedDraftForm.preferredNeighborhoods.toPersistentList()
+
+                    val newPreferredNeighborhoods =
+                        if (isRegisteringNewPreferredNeighborhood) {
+                            atendimentoSearchedNeighborhoods.add(neighborhoodForm!!)
+                        } else {
+                            atendimentoSearchedNeighborhoods.mutate {
+                                val i = atendimentoSearchedNeighborhoods
+                                    .indexOf(neighborhoodFormBeforeEdit!!)
+                                it[i] = neighborhoodForm!!
+                            }
                         }
-                    }
 
-                    else -> {}
+                    val newForm =
+                        loadedDraftForm.copy(preferredNeighborhoods = newPreferredNeighborhoods)
+                    parentViewModel.onAtendimentoFormChange(newForm)
+
+                    stepViewModel.onNeighborhoodChange(neighborhood = null)
+                    isRegisteringNewPreferredNeighborhood = false
                 }
             }
         }
+    }
 
-        launch {
-            stepViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
-                when (uiEvent) {
-                    is AtendimentoRegistrationStep1ViewModel.UiEvent.ScrollToField -> {
-                        scrollToFieldChannel.trySend(uiEvent.field)
-                    }
+    LaunchedEffect(parentViewModel, lifecycle) {
+        parentViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
+            when (uiEvent) {
+                is AtendimentoRegistrationViewModel.UiEvent.ShowErrorBottomSheet -> {
+                    val errorData = uiEvent.error.toBottomSheetData(
+                        DefaultErrorBottomSheetDataPropertiesStrategy,
+                    )
+                    onUiEvent(UiEvent.ShowErrorBottomSheet(errorData))
+                }
 
-                    is AtendimentoRegistrationStep1ViewModel.UiEvent.ValidateSuccess -> {
-                        onNext()
-                    }
-
-                    is AtendimentoRegistrationStep1ViewModel.UiEvent.FinishSearchedNeighborhoodSave -> {
-                        if (neighborhoodForm == null || loadedDraftForm == null) return@collectWithLifecycle
-
-                        val atendimentoSearchedNeighborhoods =
-                            loadedDraftForm.preferredNeighborhoods.toPersistentList()
-
-                        val newPreferredNeighborhoods =
-                            if (isRegisteringNewPreferredNeighborhood) {
-                                atendimentoSearchedNeighborhoods.add(neighborhoodForm!!)
-                            } else {
-                                atendimentoSearchedNeighborhoods.mutate {
-                                    val i = atendimentoSearchedNeighborhoods
-                                        .indexOf(neighborhoodFormBeforeEdit!!)
-                                    it[i] = neighborhoodForm!!
-                                }
-                            }
-
-                        val newForm =
-                            loadedDraftForm.copy(preferredNeighborhoods = newPreferredNeighborhoods)
-                        parentViewModel.onAtendimentoFormChange(newForm)
-
-                        stepViewModel.onNeighborhoodChange(neighborhood = null)
-                        isRegisteringNewPreferredNeighborhood = false
+                is AtendimentoRegistrationViewModel.UiEvent.Exit -> {
+                    if (uiEvent.needConfirmation) mustShowConfirmLeaveRegistrationDialog = true
+                    else {
+                        mustShowConfirmLeaveRegistrationDialog = false
+                        onLeaveRegistration()
                     }
                 }
+
+                else -> {}
             }
         }
     }

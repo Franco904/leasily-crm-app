@@ -2,7 +2,7 @@ package com.fstengineering.leasilycrm.core.infra.api
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
-import com.fstengineering.leasilycrm.core.infra.api.interfaces.UserApi
+import com.fstengineering.leasilycrm.core.infra.api.extensions.requestBackend
 import com.fstengineering.leasilycrm.core.infra.api.requestDtos.user.SignInRequestDto
 import com.fstengineering.leasilycrm.core.infra.api.requestDtos.user.UpdateUserDto
 import com.fstengineering.leasilycrm.core.infra.api.responseDtos.user.SignInUserResponseDto
@@ -13,10 +13,10 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.http.HttpMethod
 
-class UserApiImpl(
+class UserApi(
     private val client: HttpClient,
-) : UserApi {
-    override suspend fun signInUser(
+) {
+    suspend fun signInUser(
         signInRequestDto: SignInRequestDto,
     ): AppResult<SignInUserResponseDto> {
         return client.requestBackend(
@@ -30,7 +30,7 @@ class UserApiImpl(
             )
     }
 
-    override suspend fun signOutUser(): AppResult<Unit> {
+    suspend fun signOutUser(): AppResult<Unit> {
         return client.requestBackend(
             url = SIGN_OUT_ROUTE,
             method = HttpMethod.Get,
@@ -41,7 +41,7 @@ class UserApiImpl(
             )
     }
 
-    override suspend fun updateUser(
+    suspend fun updateUser(
         updateUserDto: UpdateUserDto,
     ): AppResult<Unit> {
         return client.requestBackend(

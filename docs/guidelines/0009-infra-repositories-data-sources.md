@@ -169,7 +169,7 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
        `Consumed`, o reenvio sobrescreve o mesmo objeto — o erro "enviado duas vezes" deixa de
        existir.
 - Atomicidade **cross-agregado** é do **UseCase** (`0007-application-use-cases.md`), orquestrando
-  `WriteDataSource`s de agregados distintos numa transação (`DatabaseAdapter.withTransaction`) —
+  `WriteDataSource`s de agregados distintos numa transação (`DatabaseAdapter.transaction`) —
   nunca de um DataSource ou Repository amplo cobrindo vários agregados.
 
 ### Read-side
@@ -244,7 +244,7 @@ Não faz CommandModel → Agregado (é `application/`,
 - `core/infra/localStorage/{plain,encrypted}` para chave-valor (DataStore): `PlainLocalStorage`,
   `EncryptedLocalStorage`; os serializers mantêm `*Serializer`. Do módulo:
   `<modulo>/infra/localStorage/ClientesLocalStorage`.
-- `core/infra/sharedStorage/SharedStorage`, `core/infra/api/` (`UserApi`, `RemoteRequest`,
+- `core/infra/sharedStorage/SharedStorage`, `core/infra/api/` (`UserApi`, `extensions/`,
   `requestDtos/`, `responseDtos/`) e `core/infra/inMemory/InMemoryStorage`: classes concretas.
 - Tipo de infra (`UseCase`, `Service`, `DataSource`, `Adapter`, `Repository`, `Provider`,
   `LocalStorage`, `SharedStorage`, `Worker`) só é instanciado em `core/di/**` e no composition

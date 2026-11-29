@@ -17,6 +17,7 @@ import com.fstengineering.leasilycrm.occupiedPeriodDetails.presentation.mappers.
 import com.fstengineering.leasilycrm.occupiedPeriodDetails.presentation.models.OccupiedPeriodDetailsUiState
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -37,7 +38,7 @@ class OccupiedPeriodDetailsViewModel(
 
     private val _uiState =
         MutableStateFlow<OccupiedPeriodDetailsUiState>(OccupiedPeriodDetailsUiState.Loading)
-    val uiState = _uiState.asStateFlow()
+    val uiState: StateFlow<OccupiedPeriodDetailsUiState> = _uiState.asStateFlow()
 
     var mustNotShowCheckOutDialog: Boolean = false
         private set

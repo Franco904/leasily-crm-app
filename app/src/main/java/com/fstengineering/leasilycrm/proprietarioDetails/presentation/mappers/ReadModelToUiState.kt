@@ -6,13 +6,14 @@ import com.fstengineering.leasilycrm.proprietarioDetails.presentation.models.Pro
 import com.fstengineering.leasilycrm.proprietarioDetails.presentation.models.ProprietarioUiState
 import kotlinx.collections.immutable.toPersistentList
 
-fun ProprietarioReadModel.toProprietarioUiState() = ProprietarioUiState.Loaded(
-    name = name,
-    phone = phone,
-    email = email,
-    paymentKey = paymentKey,
-    files = files.map { it.toProprietarioFileUiState() }.toPersistentList(),
-)
+fun ProprietarioReadModel.toProprietarioUiState(): ProprietarioUiState.Loaded =
+    ProprietarioUiState.Loaded(
+        name = name,
+        phone = phone,
+        email = email,
+        paymentKey = paymentKey,
+        files = files.map { it.toProprietarioFileUiState() }.toPersistentList(),
+    )
 
 private fun ProprietarioFileReadModel.toProprietarioFileUiState() = ProprietarioFileUiState(
     uriString = uriString,

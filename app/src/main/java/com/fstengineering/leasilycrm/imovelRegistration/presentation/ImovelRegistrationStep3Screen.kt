@@ -38,7 +38,6 @@ import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.Imov
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.ImovelPriceDraftFormUiState
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.viewModels.ImovelRegistrationStep3ViewModel
 import kotlinx.collections.immutable.toPersistentList
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,59 +69,58 @@ fun ImovelRegistrationStep3Screen(
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
-    LaunchedEffect(Unit) {
-        launch {
-            parentViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
-                when (uiEvent) {
-                    is ImovelRegistrationViewModel.UiEvent.ShowErrorBottomSheet -> {
-                        val errorData = uiEvent.error.toBottomSheetData(
-                            DefaultErrorBottomSheetDataPropertiesStrategy,
-                        )
-                        onUiEvent(UiEvent.ShowErrorBottomSheet(errorData))
-                    }
+    LaunchedEffect(stepViewModel, lifecycle) {
+        stepViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
+            when (uiEvent) {
+                is ImovelRegistrationStep3ViewModel.UiEvent.FinishImovelPriceValidation -> {
+                    if (imovelPriceForm == null) return@collectWithLifecycle
+                    val loadedForm =
+                        draftForm as? ImovelDraftFormUiState.Loaded
+                            ?: return@collectWithLifecycle
 
-                    is ImovelRegistrationViewModel.UiEvent.Exit -> {
-                        if (uiEvent.needConfirmation) mustShowConfirmLeaveRegistrationDialog = true
-                        else {
-                            mustShowConfirmLeaveRegistrationDialog = false
-                            onLeaveRegistration()
-                        }
-                    }
+                    val newPrice = imovelPriceForm!!.toSavedUiState()
+                    val allPrices =
+                        loadedForm.pricesByMonthYear.values.flatten().toMutableList()
 
-                    else -> {}
+                    val i =
+                        allPrices.indexOfFirst { it.startDate == imovelPriceFormStartDate }
+
+                    if (i != -1) allPrices[i] = newPrice
+                    else allPrices.add(newPrice)
+
+                    val newPrices =
+                        loadedForm.prices.updatePrices(allPrices.toPersistentList())
+                    val newForm = loadedForm.copy(prices = newPrices)
+
+                    parentViewModel.onImovelFormChange(newForm)
+                    stepViewModel.onImovelPriceFormChange(form = null)
+
+                    isRegisteringNewImovelPrice = false
+                    imovelPriceFormStartDate = null
                 }
             }
         }
+    }
 
-        launch {
-            stepViewModel.uiEvents.collect { uiEvent ->
-                when (uiEvent) {
-                    is ImovelRegistrationStep3ViewModel.UiEvent.FinishImovelPriceValidation -> {
-                        if (imovelPriceForm == null) return@collect
-                        val loadedForm =
-                            draftForm as? ImovelDraftFormUiState.Loaded ?: return@collect
+    LaunchedEffect(parentViewModel, lifecycle) {
+        parentViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
+            when (uiEvent) {
+                is ImovelRegistrationViewModel.UiEvent.ShowErrorBottomSheet -> {
+                    val errorData = uiEvent.error.toBottomSheetData(
+                        DefaultErrorBottomSheetDataPropertiesStrategy,
+                    )
+                    onUiEvent(UiEvent.ShowErrorBottomSheet(errorData))
+                }
 
-                        val newPrice = imovelPriceForm!!.toSavedUiState()
-                        val allPrices =
-                            loadedForm.pricesByMonthYear.values.flatten().toMutableList()
-
-                        val i =
-                            allPrices.indexOfFirst { it.startDate == imovelPriceFormStartDate }
-
-                        if (i != -1) allPrices[i] = newPrice
-                        else allPrices.add(newPrice)
-
-                        val newPrices =
-                            loadedForm.prices.updatePrices(allPrices.toPersistentList())
-                        val newForm = loadedForm.copy(prices = newPrices)
-
-                        parentViewModel.onImovelFormChange(newForm)
-                        stepViewModel.onImovelPriceFormChange(form = null)
-
-                        isRegisteringNewImovelPrice = false
-                        imovelPriceFormStartDate = null
+                is ImovelRegistrationViewModel.UiEvent.Exit -> {
+                    if (uiEvent.needConfirmation) mustShowConfirmLeaveRegistrationDialog = true
+                    else {
+                        mustShowConfirmLeaveRegistrationDialog = false
+                        onLeaveRegistration()
                     }
                 }
+
+                else -> {}
             }
         }
     }

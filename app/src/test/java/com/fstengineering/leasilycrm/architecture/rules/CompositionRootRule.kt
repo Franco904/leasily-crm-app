@@ -1,5 +1,6 @@
 package com.fstengineering.leasilycrm.architecture.rules
 
+import com.fstengineering.leasilycrm.architecture.sources.ProductionSources
 import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
@@ -79,17 +80,15 @@ object CompositionRootRule {
             isCoreDi(file) ||
             declaresDatabase(file)
 
-    private fun isProduction(file: KoFileDeclaration) = "/src/main/" in file.path
-
     private fun isProductionRootPackage(file: KoFileDeclaration) =
-        isProduction(file) && file.packagee?.name == ROOT
+        ProductionSources.isProduction(file) && file.packagee?.name == ROOT
 
     private fun isCoreDi(file: KoFileDeclaration): Boolean {
         val pkg = file.packagee?.name.orEmpty()
-        return isProduction(file) && (pkg == CORE_DI || pkg.startsWith("$CORE_DI."))
+        return ProductionSources.isProduction(file) && (pkg == CORE_DI || pkg.startsWith("$CORE_DI."))
     }
 
-    private fun declaresDatabase(file: KoFileDeclaration) = isProduction(file) &&
+    private fun declaresDatabase(file: KoFileDeclaration) = ProductionSources.isProduction(file) &&
         file.classes(includeNested = true).any { it.hasAnnotationWithName("Database") }
 
     /** Imports de módulos: abaixo da raiz, fora do `core` e das classes do pacote raiz. */

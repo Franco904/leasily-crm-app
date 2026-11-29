@@ -15,12 +15,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.fstengineering.leasilycrm.BuildConfig
 import com.fstengineering.leasilycrm.Destinations
 import com.fstengineering.leasilycrm.core.infra.utils.hasNotificationPermission
 import com.fstengineering.leasilycrm.core.presentation.composables.AppCircularProgressIndicator
+import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
 import com.fstengineering.leasilycrm.root.RootViewModel.UiEvent.NavigateToFirstDestination
-import kotlinx.coroutines.launch
 
 @Composable
 fun RootScreen(
@@ -34,29 +35,31 @@ fun RootScreen(
 
     val surfaceColor = MaterialTheme.colorScheme.surface
 
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+
     LaunchedEffect(Unit) {
         viewModel.init()
 
-        launch {
-            viewModel.uiEvents.collect { uiEvent ->
-                when (uiEvent) {
-                    is NavigateToFirstDestination -> {
-                        val firstDestination = when {
-                            uiEvent.isSessionAlive || BuildConfig.SKIP_AUTH -> {
-                                Destinations.Home(startedFromStayNotificationPopUp)
-                            }
-
-                            else -> Destinations.SignIn(hasSessionExpired = false)
-                        }
-
-                        onNavigateToFirstDestination(firstDestination)
-                    }
-                }
-            }
-        }
-
         if (!context.hasNotificationPermission()) {
             viewModel.uncheckAppNotificationSettings()
+        }
+    }
+
+    LaunchedEffect(viewModel, lifecycle) {
+        viewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
+            when (uiEvent) {
+                is NavigateToFirstDestination -> {
+                    val firstDestination = when {
+                        uiEvent.isSessionAlive || BuildConfig.SKIP_AUTH -> {
+                            Destinations.Home(startedFromStayNotificationPopUp)
+                        }
+
+                        else -> Destinations.SignIn(hasSessionExpired = false)
+                    }
+
+                    onNavigateToFirstDestination(firstDestination)
+                }
+            }
         }
     }
 

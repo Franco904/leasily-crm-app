@@ -27,6 +27,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.domain.valueObjects.toDecimalOrNull
@@ -35,6 +36,7 @@ import com.fstengineering.leasilycrm.core.presentation.composables.HospedesEmpty
 import com.fstengineering.leasilycrm.core.presentation.composables.ImoveisEmptySection
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmLeaveRegistrationDialog
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
+import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
 import com.fstengineering.leasilycrm.core.presentation.utils.strategies.DefaultErrorBottomSheetDataPropertiesStrategy
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toBottomSheetData
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.presentation.composables.OccupiedPeriodImovelSelectionList
@@ -80,7 +82,7 @@ fun OccupiedPeriodRegistrationScreen(
 
     var isSearching by rememberSaveable { mutableStateOf(false) }
 
-    val scrollToFieldChannel = remember { Channel<OccupiedPeriodField>() }
+    val scrollToFieldChannel = remember { Channel<OccupiedPeriodField>(Channel.BUFFERED) }
     val scrollToFieldFlow = remember(scrollToFieldChannel) { scrollToFieldChannel.receiveAsFlow() }
 
     var listStatus by rememberSaveable { mutableStateOf(OccupiedPeriodRegistrationListState.ShowingMainForm) }
@@ -111,6 +113,8 @@ fun OccupiedPeriodRegistrationScreen(
         }
     )
 
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+
     LaunchedEffect(Unit) {
         viewModel.init(
             occupiedPeriodId = stayId,
@@ -118,8 +122,10 @@ fun OccupiedPeriodRegistrationScreen(
             tenantId = tenantId,
             isUnavailablePeriod = isUnavailablePeriod,
         )
+    }
 
-        viewModel.uiEvents.collect { uiEvent ->
+    LaunchedEffect(viewModel, lifecycle) {
+        viewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
             when (uiEvent) {
                 is OccupiedPeriodRegistrationViewModel.UiEvent.ShowError -> {
                     val errorData = uiEvent.error.toBottomSheetData(
