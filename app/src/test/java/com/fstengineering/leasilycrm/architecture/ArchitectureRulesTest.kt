@@ -4,6 +4,7 @@ import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
 import com.fstengineering.leasilycrm.architecture.rules.ComposableRule
 import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
+import com.fstengineering.leasilycrm.architecture.rules.CoroutineContextRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.InternalVisibilityRule
 import com.fstengineering.leasilycrm.architecture.rules.LayerImportRule
@@ -68,6 +69,24 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o composition root nos membros e imports do seu papel quando o código evolui`() {
             val ruleViolations = CompositionRootRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Arquitetura transversal")
+    inner class CrossCuttingTests {
+        @Test
+        fun `Deve manter a troca de contexto na infra quando o código evolui`() {
+            val ruleViolations = CoroutineContextRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a dependência entre camadas quando o código evolui`() {
+            val ruleViolations = LayerImportRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
@@ -242,13 +261,6 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o encadeamento de Modifier no formato quando o código evolui`() {
             val ruleViolations = ModifierRule.violations(Konsist.scopeFromProject())
-
-            ruleViolations.shouldBeEmpty()
-        }
-
-        @Test
-        fun `Deve manter a dependência entre camadas quando o código evolui`() {
-            val ruleViolations = LayerImportRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
