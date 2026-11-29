@@ -62,7 +62,7 @@ private fun StayFileEntity.toReadModel() = StayFileReadModel(
 )
 
 fun ImovelCompound.toReadModel() = ImovelReadModel(
-    id = imovel.id,
+    id = requireNotNull(imovel.id),
     type = requireNotNull(ImovelType.fromId(imovel.typeId)),
     neighborhood = imovel.neighborhood,
     streetAddress = imovel.streetAddress,

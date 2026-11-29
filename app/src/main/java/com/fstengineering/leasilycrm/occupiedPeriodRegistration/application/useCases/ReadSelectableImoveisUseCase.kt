@@ -27,11 +27,7 @@ class ReadSelectableImoveisUseCase(
         val imovelWithOccupiedPeriods = imoveis
             .map { imovel ->
                 val occupiedPeriods =
-                    occupiedPeriodQueryRepository.getOccupiedPeriodsByImovelId(
-                        requireNotNull(
-                            imovel.id
-                        )
-                    )
+                    occupiedPeriodQueryRepository.getOccupiedPeriodsByImovelId(imovel.id)
                         .fold(
                             onError = { e -> return AppResult.Error(error = e) },
                             onSuccess = { it },

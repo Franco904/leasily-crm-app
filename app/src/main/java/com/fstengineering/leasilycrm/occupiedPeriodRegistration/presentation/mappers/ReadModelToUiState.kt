@@ -49,7 +49,7 @@ fun ImovelReadModel.toUiState(): ImovelCardUiState {
     val streetAddressAndNumber = "${streetAddress}$numberText"
 
     return ImovelCardUiState(
-        id = requireNotNull(id),
+        id = id,
         mainPictureUriString = mainPictureUriString,
         neighborhood = neighborhood,
         streetAddressAndNumber = streetAddressAndNumber,
