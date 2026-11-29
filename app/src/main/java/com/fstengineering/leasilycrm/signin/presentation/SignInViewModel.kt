@@ -8,7 +8,6 @@ import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.infra.adapters.CredentialManagerAdapter
-import com.fstengineering.leasilycrm.signin.application.models.IdToken
 import com.fstengineering.leasilycrm.signin.application.useCases.SignInUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -41,7 +40,7 @@ class SignInViewModel(
     }
 
     private suspend fun signInUser(idToken: String) {
-        signIn(command = IdToken(idToken))
+        signIn(idToken = idToken)
             .onError { error ->
                 _uiEvents.trySend(UiEvent.ShowError(error))
             }

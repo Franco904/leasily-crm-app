@@ -8,7 +8,6 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelPeriodoOcupado
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ClienteSharedReadDataSource
 import com.fstengineering.leasilycrm.imovelDashboard.application.mappers.toReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelArgs
 import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelOccupiedDateReadModel
 import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelDashboard.infra.dataSources.ImovelDashboardReadDataSource
@@ -25,11 +24,11 @@ class WatchImovelUseCase(
     private val dateProvider: AppDateProvider,
 ) {
     suspend operator fun invoke(
-        args: ImovelArgs,
+        imovelId: Long,
     ): Flow<AppResult<ImovelReadModel>> {
-        val imovelFlow = imovelDashboardReadDataSource.watchImovel(imovelId = args.id)
+        val imovelFlow = imovelDashboardReadDataSource.watchImovel(imovelId = imovelId)
         val occupiedPeriodsFlow =
-            imovelDashboardReadDataSource.watchPeriodosOcupados(imovelId = args.id)
+            imovelDashboardReadDataSource.watchPeriodosOcupados(imovelId = imovelId)
 
         return imovelFlow.combine(occupiedPeriodsFlow) { imovelResult, occupiedPeriodsResult ->
             imovelResult to occupiedPeriodsResult

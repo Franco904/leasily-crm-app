@@ -13,10 +13,7 @@ import com.fstengineering.leasilycrm.core.infra.sharedStorage.SharedStorage
 import com.fstengineering.leasilycrm.core.presentation.models.ClienteUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.SelectableImoveisArgs
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayArgs
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayCommandModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.UnavailablePeriodArgs
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.UnavailablePeriodCommandModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.ImovelQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.TenantQueryRepository
@@ -105,7 +102,7 @@ class OccupiedPeriodRegistrationViewModel(
     ) {
         viewModelScope.launch {
             if (isUnavailablePeriod) {
-                readUnavailablePeriod(UnavailablePeriodArgs(id = occupiedPeriodId))
+                readUnavailablePeriod(unavailablePeriodId = occupiedPeriodId)
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
                     .onSuccess { storedUnavailablePeriod ->
                         val draftForm = storedUnavailablePeriod.toUiState()
@@ -114,7 +111,7 @@ class OccupiedPeriodRegistrationViewModel(
                         formToEdit = occupiedPeriodId?.let { draftForm }
                     }
             } else {
-                readStay(StayArgs(id = occupiedPeriodId))
+                readStay(stayId = occupiedPeriodId)
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
                     .onSuccess { storedStay ->
                         val draftForm = storedStay.toUiState()
@@ -174,12 +171,7 @@ class OccupiedPeriodRegistrationViewModel(
             imovelSearchInput
                 .debounce(500.milliseconds)
                 .collectLatest { searchInput ->
-                    val args = SelectableImoveisArgs(
-                        matching = searchInput,
-                        stayId = stayId,
-                    )
-
-                    readSelectableImoveis(args)
+                    readSelectableImoveis(matching = searchInput, stayId = stayId)
                         .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
                         .onSuccess { matchingImoveis ->
                             val imoveis =

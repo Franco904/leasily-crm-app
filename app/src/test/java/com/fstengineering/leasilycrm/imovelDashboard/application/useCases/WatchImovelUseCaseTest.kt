@@ -9,7 +9,6 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelPeriodoOcupado
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ClienteSharedReadDataSource
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelArgs
 import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelSummaryReadModel
 import com.fstengineering.leasilycrm.imovelDashboard.application.models.ProprietarioReadModel
@@ -83,7 +82,7 @@ class WatchImovelUseCaseTest {
                 coEvery { clienteSharedReadDataSourceMock.getName(tenantId) } returns
                     AppResult.Success(tenantName)
 
-                val result = sut(ImovelArgs(imovel.id)).first()
+                val result = sut(imovel.id).first()
 
                 val imovelReadModel = result.shouldBeInstanceOf<AppResult.Success<*>>().data
                     .shouldBeInstanceOf<ImovelReadModel>()
@@ -122,7 +121,7 @@ class WatchImovelUseCaseTest {
             every { imovelDashboardReadDataSourceMock.watchPeriodosOcupados(imovel.id) } returns
                 flowOf(AppResult.Success(listOf(nextMonthEstadia)))
 
-            val result = sut(ImovelArgs(imovel.id)).first()
+            val result = sut(imovel.id).first()
 
             val imovelReadModel = result.shouldBeInstanceOf<AppResult.Success<*>>().data
                 .shouldBeInstanceOf<ImovelReadModel>()
@@ -150,7 +149,7 @@ class WatchImovelUseCaseTest {
                 coEvery { clienteSharedReadDataSourceMock.getName(otherTenantId) } returns
                     AppResult.Success(otherTenantName)
 
-                val result = sut(ImovelArgs(imovel.id)).first()
+                val result = sut(imovel.id).first()
 
                 val imovelReadModel = result.shouldBeInstanceOf<AppResult.Success<*>>().data
                     .shouldBeInstanceOf<ImovelReadModel>()
@@ -170,7 +169,7 @@ class WatchImovelUseCaseTest {
                 every { imovelDashboardReadDataSourceMock.watchPeriodosOcupados(imovel.id) } returns
                     flowOf(AppResult.Success(listOf(unavailablePeriod)))
 
-                val result = sut(ImovelArgs(imovel.id)).first()
+                val result = sut(imovel.id).first()
 
                 val imovelReadModel = result.shouldBeInstanceOf<AppResult.Success<*>>().data
                     .shouldBeInstanceOf<ImovelReadModel>()
@@ -192,7 +191,7 @@ class WatchImovelUseCaseTest {
             every { imovelDashboardReadDataSourceMock.watchPeriodosOcupados(imovel.id) } returns
                 flowOf(AppResult.Error(ApplicationError.Unknown))
 
-            val result = sut(ImovelArgs(imovel.id)).first()
+            val result = sut(imovel.id).first()
 
             result.shouldBeInstanceOf<AppResult.Error>().error shouldBeEqualTo
                 ApplicationError.Unknown
@@ -205,7 +204,7 @@ class WatchImovelUseCaseTest {
             every { imovelDashboardReadDataSourceMock.watchPeriodosOcupados(imovel.id) } returns
                 flowOf(AppResult.Success(emptyList()))
 
-            val result = sut(ImovelArgs(imovel.id)).first()
+            val result = sut(imovel.id).first()
 
             result.shouldBeInstanceOf<AppResult.Error>().error shouldBeEqualTo
                 ApplicationError.Unknown
@@ -222,7 +221,7 @@ class WatchImovelUseCaseTest {
             coEvery { clienteSharedReadDataSourceMock.getName(tenantId) } returns
                 AppResult.Error(ApplicationError.Unknown)
 
-            val result = sut(ImovelArgs(imovel.id)).first()
+            val result = sut(imovel.id).first()
 
             result.shouldBeInstanceOf<AppResult.Error>().error shouldBeEqualTo
                 ApplicationError.Unknown

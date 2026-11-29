@@ -2,8 +2,6 @@ package com.fstengineering.leasilycrm.occupiedPeriods.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fstengineering.leasilycrm.core.application.models.RegisterCheckOutCommand
-import com.fstengineering.leasilycrm.core.application.models.UndoCheckOutCommand
 import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedCommandRepository
 import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedQueryRepository
 import com.fstengineering.leasilycrm.core.application.useCases.RegisterStayCheckOutUseCase
@@ -210,10 +208,8 @@ class OccupiedPeriodsViewModel(
 
         viewModelScope.launch {
             registerStayCheckOutUseCase(
-                RegisterCheckOutCommand(
-                    stayId = stay.id,
-                    tenantId = stay.tenantId
-                )
+                stayId = stay.id,
+                tenantId = stay.tenantId,
             )
                 .onError { error ->
                     _uiEvents.trySend(UiEvent.ShowError(error))
@@ -239,10 +235,8 @@ class OccupiedPeriodsViewModel(
 
         viewModelScope.launch {
             undoRegisterStayCheckOutUseCase(
-                UndoCheckOutCommand(
-                    stayId = stay.id,
-                    tenantId = stay.tenantId
-                )
+                stayId = stay.id,
+                tenantId = stay.tenantId,
             )
                 .onError { error ->
                     _uiEvents.trySend(UiEvent.ShowError(error))
