@@ -10,6 +10,7 @@ import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.CoroutineContextRule
 import com.fstengineering.leasilycrm.architecture.rules.CrashRule
 import com.fstengineering.leasilycrm.architecture.rules.DomainErrorRule
+import com.fstengineering.leasilycrm.architecture.rules.DomainIsolationRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.InternalVisibilityRule
 import com.fstengineering.leasilycrm.architecture.rules.LayerImportRule
@@ -348,5 +349,12 @@ class ArchitectureRulesTest {
 
     @Nested
     @DisplayName("Domínio (0008)")
-    inner class DomainGuidelineTests {}
+    inner class DomainGuidelineTests {
+        @Test
+        fun `Deve manter o domínio puro quando o código evolui`() {
+            val ruleViolations = DomainIsolationRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+    }
 }
