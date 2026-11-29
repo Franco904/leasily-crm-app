@@ -1,4 +1,4 @@
-package com.fstengineering.leasilycrm.architecture.rules
+package com.fstengineering.leasilycrm.architecture.sources
 
 import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoBaseDeclaration
