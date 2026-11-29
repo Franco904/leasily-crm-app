@@ -29,7 +29,7 @@ data class StayReadModel(
             stayRaw: StayRawReadModel?,
             imovel: ImovelReadModel?,
             tenant: TenantReadModel?,
-        ) = StayReadModel(
+        ): StayReadModel = StayReadModel(
             id = stayRaw?.id,
             createDateTime = stayRaw?.createDateTime,
             imovel = imovel,

@@ -30,7 +30,7 @@ data class OccupiedPeriodReadModel(
     val files: ImmutableList<StayFileReadModel>,
     val occupiedDatesGrouped: ImmutableMap<AppYearMonth, ImmutableList<ImovelOccupiedDate>>,
 ) {
-    val isUnavailablePeriod get() = tenantId == null
+    val isUnavailablePeriod: Boolean get() = tenantId == null
 
     companion object {
         fun create(
@@ -38,7 +38,7 @@ data class OccupiedPeriodReadModel(
             imovel: ImovelReadModel,
             tenant: TenantReadModel?,
             occupiedDatesGrouped: ImmutableMap<AppYearMonth, ImmutableList<ImovelOccupiedDate>>,
-        ) = OccupiedPeriodReadModel(
+        ): OccupiedPeriodReadModel = OccupiedPeriodReadModel(
             id = raw.id,
             tenantId = raw.tenantId,
             imovel = imovel,

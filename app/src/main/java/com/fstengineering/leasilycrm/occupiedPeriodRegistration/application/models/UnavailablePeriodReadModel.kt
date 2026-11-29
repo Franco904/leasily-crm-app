@@ -14,7 +14,7 @@ data class UnavailablePeriodReadModel(
         fun create(
             unavailablePeriodRaw: UnavailablePeriodRawReadModel?,
             imovel: ImovelReadModel?,
-        ) = UnavailablePeriodReadModel(
+        ): UnavailablePeriodReadModel = UnavailablePeriodReadModel(
             id = unavailablePeriodRaw?.id,
             createDateTime = unavailablePeriodRaw?.createDateTime,
             imovel = imovel,
