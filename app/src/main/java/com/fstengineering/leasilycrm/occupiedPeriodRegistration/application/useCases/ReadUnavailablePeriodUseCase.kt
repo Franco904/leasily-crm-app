@@ -2,8 +2,7 @@ package com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.use
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.UnavailablePeriodReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.queries.UnavailablePeriodArgs
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.UnavailablePeriodReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.ImovelQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.OccupiedPeriodQueryRepository
 
@@ -12,10 +11,10 @@ class ReadUnavailablePeriodUseCase(
     private val imovelQueryRepository: ImovelQueryRepository,
 ) {
     suspend operator fun invoke(
-        args: UnavailablePeriodArgs,
+        unavailablePeriodId: Long?,
     ): AppResult<UnavailablePeriodReadModel> {
-        val unavailablePeriodRaw = args.id?.let {
-            occupiedPeriodQueryRepository.getUnavailablePeriodById(args.id)
+        val unavailablePeriodRaw = unavailablePeriodId?.let {
+            occupiedPeriodQueryRepository.getUnavailablePeriodById(unavailablePeriodId)
                 .fold(
                     onError = { e -> return AppResult.Error(error = e) },
                     onSuccess = { storedUnavailablePeriod -> storedUnavailablePeriod },

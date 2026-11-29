@@ -5,7 +5,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.StayDatabaseDataSource
 import com.fstengineering.leasilycrm.core.infra.localStorage.interfaces.LocalStorage
 import com.fstengineering.leasilycrm.core.infra.localStorage.plain.PlainPreferences
-import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.models.dtos.OccupiedPeriodRawReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.models.OccupiedPeriodRawReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.repositories.OccupiedPeriodQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodDetails.infra.mappers.toRawReadModel
 import kotlinx.coroutines.flow.Flow

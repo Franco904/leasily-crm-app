@@ -7,9 +7,8 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
-import com.fstengineering.leasilycrm.imovelOcupacao.application.models.dtos.ImovelOccupiedDateReadModel
-import com.fstengineering.leasilycrm.imovelOcupacao.application.models.dtos.ImovelPeriodosOcupadosReadModel
-import com.fstengineering.leasilycrm.imovelOcupacao.application.models.queries.ImovelOcupacaoArgs
+import com.fstengineering.leasilycrm.imovelOcupacao.application.models.ImovelOccupiedDateReadModel
+import com.fstengineering.leasilycrm.imovelOcupacao.application.models.ImovelPeriodosOcupadosReadModel
 import com.fstengineering.leasilycrm.imovelOcupacao.application.useCases.WatchImovelOcupacaoUseCase
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.models.ImovelPeriodosOcupadosUiState
@@ -49,7 +48,7 @@ class ImovelOcupacaoViewModelTest {
         fun `Deve informar falha quando a tela é aberta, dado que o armazenamento local falha`() =
             runTest {
                 val imovelId = faker.random.nextLong(bound = 9999)
-                coEvery { watchImovelOcupacaoMock(ImovelOcupacaoArgs(imovelId)) } returns
+                coEvery { watchImovelOcupacaoMock(imovelId) } returns
                     flowOf(AppResult.Error(ApplicationError.NoInternet))
                 val sut = createSut(imovelId)
 
@@ -65,14 +64,16 @@ class ImovelOcupacaoViewModelTest {
         fun `Deve carregar a ocupação do Imóvel uma única vez quando a tela é aberta mais de uma vez`() =
             runTest {
                 val imovelId = faker.random.nextLong(bound = 9999)
-                coEvery { watchImovelOcupacaoMock(ImovelOcupacaoArgs(imovelId)) } returns
+                coEvery { watchImovelOcupacaoMock(imovelId) } returns
                     flowOf(AppResult.Error(ApplicationError.NoInternet))
                 val sut = createSut(imovelId)
 
                 sut.init()
                 sut.init()
 
-                coVerify(exactly = 1) { watchImovelOcupacaoMock(ImovelOcupacaoArgs(imovelId)) }
+                coVerify(exactly = 1) {
+                    watchImovelOcupacaoMock(imovelId)
+                }
             }
     }
 
@@ -85,7 +86,7 @@ class ImovelOcupacaoViewModelTest {
             val currentYearMonth = AppYearMonth(YearMonth.of(2026, 3))
             val chosenYearMonth = AppYearMonth(YearMonth.of(2027, 1))
             val chosenDate = createOccupiedDate(LocalDate.of(2027, 1, 5))
-            coEvery { watchImovelOcupacaoMock(ImovelOcupacaoArgs(imovelId)) } returns flowOf(
+            coEvery { watchImovelOcupacaoMock(imovelId) } returns flowOf(
                 AppResult.Success(
                     ImovelPeriodosOcupadosReadModel(
                         occupiedPeriods = persistentMapOf(

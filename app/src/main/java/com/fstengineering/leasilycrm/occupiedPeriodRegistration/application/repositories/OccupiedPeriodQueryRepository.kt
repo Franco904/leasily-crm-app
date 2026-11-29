@@ -1,9 +1,9 @@
 package com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.OccupiedPeriodReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.StayRawReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.UnavailablePeriodRawReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.OccupiedPeriodReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayRawReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.UnavailablePeriodRawReadModel
 import kotlinx.collections.immutable.ImmutableList
 
 interface OccupiedPeriodQueryRepository {

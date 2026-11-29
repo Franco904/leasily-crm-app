@@ -18,9 +18,8 @@ Convenções para a camada `application/`: orquestração da intenção de negó
 
 - **Fatiado por intenção/ator de negócio** — nunca por agregado, nunca por tela.
   "O que o profissional está tentando fazer", não "a entidade X" nem "a tela Y".
-- **Um ponto de entrada público** (`operator fun invoke` ou um único método
-  nomeado). Módulo profundo: superfície mínima, orquestração escondida
-  (ver `0010-interface-design.md`).
+- **Um ponto de entrada público**: exatamente um `operator fun invoke`. Módulo profundo:
+  superfície mínima, orquestração escondida (ver `0010-interface-design.md`).
 - **Sem interface, sem `Impl`.** Single-module sem polimorfismo de runtime ⇒ a
   interface teria profundidade zero (`0010-interface-design.md`, YAGNI).
 - **Coroutine-native**: `suspend`, sem `withContext` próprio — main-safety é
@@ -30,13 +29,18 @@ Convenções para a camada `application/`: orquestração da intenção de negó
   válido não se repete aqui. Pequenos passos de orquestração, não invariante de negócio, podem ficar
   inline no UseCase (e.g. derivação trivial de parâmetro antes de passar adiante — coalescing,
   default, normalização de nulo — `comissao = comissaoEstadia ?: comissaoPadraoImovel`).
+  A camada `application/` inteira não valida: não deve citar `DomainError` nem
+  `ValidationErrors`, nem usar `throw`, `require`, `check` ou `error`. O erro vem da factory ou da
+  `infra/` e é só repassado.
 - **Nomenclatura**: `<VerboInglês><TermoDeDomínio>UseCase` — verbo em inglês,
   substantivo palavra por palavra do `GLOSSARY.md`. Ex.: `RegisterCheckInUseCase`,
   `WriteEstadiaUseCase`. Não `RegistrarCheckIn…`, não `…StayUseCase`. O verbo vem do conjunto
   fechado `Read`, `Write`, `Watch`, `Register`, `Undo`, `Sign`.
-- **Uma função pública** (`operator fun invoke`), classe sem supertipo, em `application/useCases/`.
-  Função com 4+ parâmetros primitivos recebe um `CommandModel`/`QueryModel`.
-- **`withContext` e `Dispatchers.*` ficam em `infra/` e `di/`**; transação (`DatabaseAdapter`,
+- **Classe sem supertipo**, em `application/useCases/`. O `invoke` recebe até 3 parâmetros
+  diretos; com 4+, recebe um único `CommandModel`/`QueryModel`. A classe não é `data` e não
+  expõe propriedade nem tipo aninhado; `useCases/` não guarda outra declaração.
+- **`withContext`, `flowOn`, `runBlocking`, `Dispatchers`, `CoroutineDispatcher` e
+  `asCoroutineDispatcher` ficam em `infra/` e `di/`**; transação (`DatabaseAdapter`,
   `withTransaction`) só em `application/` e `di/`.
 
 ## Application Service
@@ -94,11 +98,12 @@ A assimetria existe para **reduzir** o custo do lado de leitura, não para enriq
 
 - **Só existe com UseCase** — é a entrada dele; sem UseCase, o mapper de `presentation/` vai
   direto do `UiState` ao agregado. **Criar quando** a operação write-side (com UseCase) tem 4+
-  parâmetros primitivos, ou grupos de parâmetros que variam juntos. Abaixo disso: argumentos diretos no `invoke()`.
+  parâmetros. Abaixo disso: argumentos diretos no `invoke()`. Model com menos de 4 propriedades só
+  existe como tipo de uma propriedade de outro model.
 - **Não eliminar** um CommandModel só porque hoje é idêntico ao `UiState` — a
   pergunta é se há razão de divergência futura (o `UiState` acumula estado de
   apresentação, e.g. `isSubmitting`, erro por campo).
-- Imutável, sem comportamento. Convertido em agregado por um mapper de
+- Imutável. Convertido em agregado por um mapper de
   `application/mappers/`.
 - **Nome da classe carrega o sufixo `CommandModel`.**
 - **Mora em `application/models/`**, junto com `ReadModel` e `QueryModel` — um
@@ -109,26 +114,24 @@ A assimetria existe para **reduzir** o custo do lado de leitura, não para enriq
 
 ## QueryModel
 
-- **Criar quando** o critério de busca/filtro do read-side tem 4+ parâmetros
-  primitivos, ou grupos de parâmetros que variam juntos, e atravessa camada
-  (`presentation` → `application` → `infra`). Abaixo disso: `filtro`/`id` ou
-  outros argumentos diretos no método do `ReadDataSource`.
-- Imutável, sem comportamento — mesmo espírito do `CommandModel`, mas para o
+- **Criar quando** o critério de busca/filtro do read-side tem 4+ parâmetros e atravessa camada
+  (`presentation` → `application` → `infra`). Abaixo disso: `filtro`/`id` ou outros argumentos
+  diretos no `invoke()` e no método do `ReadDataSource`.
+- Imutável — mesmo espírito do `CommandModel`, mas para o
   read-side.
 - **Nome da classe carrega o sufixo `QueryModel`**.
 - **Mora em `application/models/`**, junto com `ReadModel` e `CommandModel`.
 
 ## ReadModel
 
-- Contrato de leitura: tipo de dados sem comportamento, modelado pela
-  **necessidade da tela**, não pelo schema.
+- Contrato de leitura, modelado pela **necessidade da tela**, não pelo schema.
 - Produzido pelo `ReadDataSource` (`0009-infra-repositories-data-sources.md`); consumido
   pelo ViewModel, ou por um UseCase de leitura quando este existir.
 - **Nome da classe carrega o sufixo `ReadModel`** (e.g. `ImovelResumoReadModel`, nunca
   `ImovelResumo`).
 - **Mora sempre em `application/models/`** — sem exceção, **inclusive em
   subdomínio de Suporte sem UseCase**: o módulo tem `application/models/` sem
-  `application/usecases/`. Nunca em `infra/` (lá só mora Orm —
+  `application/useCases/`. Nunca em `infra/` (lá só mora Orm —
   `0009-infra-repositories-data-sources.md`) nem em `presentation/`.
 
 ## Sufixo de tipo no nome do model
@@ -145,10 +148,11 @@ nenhuma ambiguidade sobre qual camada um model pertence ao ler o nome.
 
 O sufixo fixa o pacote: `*ReadModel`, `*CommandModel` e `*QueryModel` só em `application/models/`;
 `*Orm` só em `infra/`; `*UiState` só em `presentation/`. Módulo sem subpacotes de camada
-(`settings`, `root`) conta como `presentation/`. `application/models/` guarda só classes com esses
-sufixos, só com `val`, sem função, sem `companion object` e sem subpacotes; argumento de UseCase
-que não é um deles vira `CommandModel`/`QueryModel`. Model de `application/` e de `presentation/`
-guarda URI como `String`, não `android.net.Uri`.
+(`settings`, `root`) conta como `presentation/`. `application/models/` guarda no topo só classes com
+esses sufixos, sem subpacotes. O model é imutável (sem `var`, coleção mutável nem array) e pode ter
+comportamento sobre o próprio dado, que não devolve nem guarda lado de erro (`AppResult`,
+`BaseError`, `ApplicationError`, `Result`, `runCatching`); toda função do model declara o tipo
+de retorno, e toda propriedade, o seu tipo. Model de `application/` e de `presentation/` guarda URI como `String`, não `android.net.Uri`.
 
 ## Mappers de `application/`
 

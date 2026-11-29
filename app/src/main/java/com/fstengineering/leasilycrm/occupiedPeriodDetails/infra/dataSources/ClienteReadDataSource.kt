@@ -4,7 +4,7 @@ import androidx.room.Dao
 import androidx.room.Query
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.infra.utils.onDatabase
-import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.models.dtos.TenantReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.models.TenantReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodDetails.infra.projections.ClienteProjection
 
 /** Leitura do Cliente associado ao Período Ocupado exibido nos detalhes. */

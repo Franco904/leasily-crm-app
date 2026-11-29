@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
-import com.fstengineering.leasilycrm.imovelRegistration.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovel

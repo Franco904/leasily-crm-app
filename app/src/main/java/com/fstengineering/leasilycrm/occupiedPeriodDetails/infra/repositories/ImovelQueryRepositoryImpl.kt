@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.occupiedPeriodDetails.infra.repositories
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.ImovelDatabaseDataSource
-import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.repositories.ImovelQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodDetails.infra.mappers.toReadModel
 

@@ -4,9 +4,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
-import com.fstengineering.leasilycrm.imovelDetails.application.models.dtos.ImovelFileReadModel
-import com.fstengineering.leasilycrm.imovelDetails.application.models.dtos.ImovelPriceReadModel
-import com.fstengineering.leasilycrm.imovelDetails.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelFileReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelPriceReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.faker

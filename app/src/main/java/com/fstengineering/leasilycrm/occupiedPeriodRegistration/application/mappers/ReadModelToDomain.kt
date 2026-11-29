@@ -1,6 +1,6 @@
 package com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.mappers
 
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.OccupiedPeriodReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.OccupiedPeriodReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.domain.valueObjects.OccupiedPeriodInterval
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toPersistentList

@@ -3,10 +3,10 @@ package com.fstengineering.leasilycrm.imovelRegistration.presentation.mappers
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelPriceUiState
 import com.fstengineering.leasilycrm.core.presentation.models.PriceMonthYearUiState
-import com.fstengineering.leasilycrm.imovelRegistration.application.models.dtos.ImovelFileReadModel
-import com.fstengineering.leasilycrm.imovelRegistration.application.models.dtos.ImovelPriceReadModel
-import com.fstengineering.leasilycrm.imovelRegistration.application.models.dtos.ImovelReadModel
-import com.fstengineering.leasilycrm.imovelRegistration.application.models.dtos.ProprietarioReadModel
+import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelFileReadModel
+import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelPriceReadModel
+import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelRegistration.application.models.ProprietarioReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.ImovelDraftFormUiState
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.ImovelPricesUiState
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.ProprietarioUiState

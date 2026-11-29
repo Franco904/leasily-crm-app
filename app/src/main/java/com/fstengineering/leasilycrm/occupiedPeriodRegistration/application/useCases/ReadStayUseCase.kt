@@ -3,8 +3,7 @@ package com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.use
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.mappers.toIntervals
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.StayReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.queries.StayArgs
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.ImovelQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.OccupiedPeriodQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.TenantQueryRepository
@@ -17,10 +16,10 @@ class ReadStayUseCase(
     private val tenantQueryRepository: TenantQueryRepository,
 ) {
     suspend operator fun invoke(
-        args: StayArgs,
+        stayId: Long?,
     ): AppResult<StayReadModel> {
-        val stayRaw = args.id?.let {
-            occupiedPeriodQueryRepository.getStayById(args.id)
+        val stayRaw = stayId?.let {
+            occupiedPeriodQueryRepository.getStayById(stayId)
                 .fold(
                     onError = { e -> return AppResult.Error(error = e) },
                     onSuccess = { storedStay -> storedStay },
@@ -45,7 +44,7 @@ class ReadStayUseCase(
 
         val imovelOccupiedDates = ImovelOccupiedDatesService.getOccupiedDates(
             occupiedPeriods = imovelOccupiedPeriods.toIntervals(),
-            stayToEditId = args.id,
+            stayToEditId = stayId,
         )
 
         val tenant = stayRaw?.tenantId?.let {

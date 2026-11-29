@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.occupiedPeriodRegistration.infra.dataSourc
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.StayStatus
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.TenantReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.TenantReadModel
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.insertFakeEstadia
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeCliente

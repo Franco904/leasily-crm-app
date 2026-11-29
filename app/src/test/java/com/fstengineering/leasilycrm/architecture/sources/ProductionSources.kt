@@ -6,6 +6,9 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 /** Critérios comuns às regras de produção: onde o arquivo mora e em que pacote está. */
 object ProductionSources {
     private const val ROOT = "com.fstengineering.leasilycrm"
+    private const val CORE = "core"
+    private const val DI = "di"
+    private val layers = setOf("domain", "application", "presentation", "infra")
 
     fun isProduction(file: KoFileDeclaration) = "/src/main/" in file.path
 
@@ -40,7 +43,19 @@ object ProductionSources {
     fun isViewModelClass(declaration: KoClassDeclaration) =
         declaration.hasParentWithName("ViewModel", "androidx.lifecycle.ViewModel")
 
-    private fun segmentsBelowRoot(file: KoFileDeclaration): List<String> {
+    /**
+     * Camada do pacote abaixo da raiz. No módulo sem pasta de camada (`settings`, `root`, a raiz
+     * de `home`), o que não é `di` vale como `presentation`.
+     */
+    fun layerOf(segments: List<String>): String? {
+        segments.firstOrNull { it in layers }?.let { return it }
+        val module = segments.firstOrNull().orEmpty()
+        val isModule = module.firstOrNull()?.isLowerCase() == true && module != CORE
+
+        return "presentation".takeIf { isModule && DI !in segments }
+    }
+
+    fun segmentsBelowRoot(file: KoFileDeclaration): List<String> {
         val pkg = file.packagee?.name.orEmpty()
         if (!pkg.startsWith("$ROOT.")) return emptyList()
         return pkg.removePrefix("$ROOT.").split('.')

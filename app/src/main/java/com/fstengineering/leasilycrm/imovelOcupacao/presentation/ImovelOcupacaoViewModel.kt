@@ -7,7 +7,6 @@ import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDatePro
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
-import com.fstengineering.leasilycrm.imovelOcupacao.application.models.queries.ImovelOcupacaoArgs
 import com.fstengineering.leasilycrm.imovelOcupacao.application.useCases.WatchImovelOcupacaoUseCase
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.models.ImovelPeriodosOcupadosUiState
@@ -46,7 +45,7 @@ class ImovelOcupacaoViewModel(
 
     private fun watchImovelOcupacao(imovelId: Long) {
         viewModelScope.launch {
-            watchImovelOcupacao.invoke(ImovelOcupacaoArgs(imovelId))
+            watchImovelOcupacao.invoke(imovelId)
                 .combine(selectedYear) { occupiedPeriodsResult, selectedYear ->
                     occupiedPeriodsResult to selectedYear
                 }

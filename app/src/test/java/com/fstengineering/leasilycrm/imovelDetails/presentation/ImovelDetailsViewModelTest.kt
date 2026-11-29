@@ -6,7 +6,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ImovelSharedWriteDataSource
-import com.fstengineering.leasilycrm.imovelDetails.application.models.dtos.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelDetails.infra.dataSources.ImovelDetailsReadDataSource
 import com.fstengineering.leasilycrm.imovelDetails.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.imovelDetails.presentation.models.ImovelUiState

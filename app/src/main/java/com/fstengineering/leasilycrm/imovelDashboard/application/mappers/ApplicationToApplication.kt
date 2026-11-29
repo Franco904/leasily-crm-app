@@ -1,9 +1,9 @@
 package com.fstengineering.leasilycrm.imovelDashboard.application.mappers
 
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ImovelOccupiedDateReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ImovelReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ImovelSummaryReadModel
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelOccupiedDateReadModel
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelSummaryReadModel
 import kotlinx.collections.immutable.ImmutableList
 
 fun ImovelSummaryReadModel.toReadModel(

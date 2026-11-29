@@ -6,13 +6,10 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object LayerImportRule {
     private const val ROOT = "com.fstengineering.leasilycrm."
-    private const val CORE = "core"
-    private const val DI = "di"
     private const val DOMAIN = "domain"
     private const val APPLICATION = "application"
     private const val PRESENTATION = "presentation"
     private const val INFRA = "infra"
-    private val layers = setOf(DOMAIN, APPLICATION, PRESENTATION, INFRA)
     private val domainPackages =
         setOf("entities", "valueObjects", "services", "providers", "utils", "constants")
     private val domainLibraries =
@@ -35,7 +32,7 @@ object LayerImportRule {
         .filter { ProductionSources.isProduction(it) }
         .flatMap { file ->
             val segments = file.packagee?.name.orEmpty().removePrefix(ROOT).split('.')
-            val layer = layerOf(segments) ?: return@flatMap emptyList()
+            val layer = ProductionSources.layerOf(segments) ?: return@flatMap emptyList()
 
             importViolations(file, layer) + listOfNotNull(packageViolation(file, segments, layer))
         }
@@ -49,7 +46,7 @@ object LayerImportRule {
     private fun isAllowed(layer: String, imported: String): Boolean {
         val isProject = imported.startsWith(ROOT)
         val segments = imported.removePrefix(ROOT).split('.')
-        val target = layerOf(segments.dropLast(1)).takeIf { isProject }
+        val target = ProductionSources.layerOf(segments.dropLast(1)).takeIf { isProject }
         if (layer != INFRA && isProject && storageType.containsMatchIn(imported)) return false
 
         return when (layer) {
@@ -57,18 +54,6 @@ object LayerImportRule {
             PRESENTATION -> target != INFRA || segments.getOrNull(segments.indexOf(INFRA) + 1) != "api"
             else -> target != PRESENTATION
         }
-    }
-
-    /**
-     * Camada do pacote abaixo da raiz. No módulo sem pasta de camada (`settings`, `root`, a raiz
-     * de `home`), o que não é `di` vale como `presentation`.
-     */
-    private fun layerOf(segments: List<String>): String? {
-        segments.firstOrNull { it in layers }?.let { return it }
-        val module = segments.firstOrNull().orEmpty()
-        val isModule = module.firstOrNull()?.isLowerCase() == true && module != CORE
-
-        return PRESENTATION.takeIf { isModule && DI !in segments }
     }
 
     private fun packageViolation(

@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.occupiedPeriodDetails.application.repositories
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.models.dtos.OccupiedPeriodRawReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodDetails.application.models.OccupiedPeriodRawReadModel
 import kotlinx.coroutines.flow.Flow
 
 interface OccupiedPeriodQueryRepository {

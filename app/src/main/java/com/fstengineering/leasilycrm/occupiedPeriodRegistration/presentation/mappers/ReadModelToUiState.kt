@@ -2,11 +2,11 @@ package com.fstengineering.leasilycrm.occupiedPeriodRegistration.presentation.ma
 
 import com.fstengineering.leasilycrm.core.presentation.models.ClienteUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.ImovelReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.StayFileReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.StayReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.TenantReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.UnavailablePeriodReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.ImovelReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayFileReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.StayReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.TenantReadModel
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.UnavailablePeriodReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.presentation.models.OccupiedPeriodFormUiState
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.presentation.models.StayFileUiState
 import kotlinx.collections.immutable.persistentListOf
@@ -49,7 +49,7 @@ fun ImovelReadModel.toUiState(): ImovelCardUiState {
     val streetAddressAndNumber = "${streetAddress}$numberText"
 
     return ImovelCardUiState(
-        id = requireNotNull(id),
+        id = id,
         mainPictureUriString = mainPictureUriString,
         neighborhood = neighborhood,
         streetAddressAndNumber = streetAddressAndNumber,

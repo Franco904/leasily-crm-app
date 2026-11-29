@@ -8,8 +8,8 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
-import com.fstengineering.leasilycrm.imovelRegistration.application.models.dtos.ImovelReadModel
-import com.fstengineering.leasilycrm.imovelRegistration.application.models.dtos.ProprietarioReadModel
+import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelRegistration.application.models.ProprietarioReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelRegistrationReadDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ProprietarioReadDataSource

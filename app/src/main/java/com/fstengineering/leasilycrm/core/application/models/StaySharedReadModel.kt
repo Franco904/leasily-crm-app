@@ -10,5 +10,5 @@ data class StaySharedReadModel(
     val isCheckInDone: Boolean,
     val isCheckOutDone: Boolean,
 ) {
-    val isUnavailablePeriod get() = tenantId == null
+    val isUnavailablePeriod: Boolean get() = tenantId == null
 }

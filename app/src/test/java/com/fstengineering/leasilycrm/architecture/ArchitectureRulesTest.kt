@@ -1,13 +1,17 @@
 package com.fstengineering.leasilycrm.architecture
 
 import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
+import com.fstengineering.leasilycrm.architecture.rules.ApplicationInvariantRule
+import com.fstengineering.leasilycrm.architecture.rules.ApplicationModelsRule
 import com.fstengineering.leasilycrm.architecture.rules.ComposableRule
 import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
+import com.fstengineering.leasilycrm.architecture.rules.CoroutineContextRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.InternalVisibilityRule
 import com.fstengineering.leasilycrm.architecture.rules.LayerImportRule
 import com.fstengineering.leasilycrm.architecture.rules.ManifestRule
+import com.fstengineering.leasilycrm.architecture.rules.ModelPackageRule
 import com.fstengineering.leasilycrm.architecture.rules.ModifierRule
 import com.fstengineering.leasilycrm.architecture.rules.ModulePackagesRule
 import com.fstengineering.leasilycrm.architecture.rules.ParcelableRule
@@ -26,6 +30,7 @@ import com.fstengineering.leasilycrm.architecture.rules.UnitTestGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestImportsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestMissingGroupsRule
 import com.fstengineering.leasilycrm.architecture.rules.UnitTestViewModelRule
+import com.fstengineering.leasilycrm.architecture.rules.UseCaseRule
 import com.fstengineering.leasilycrm.architecture.rules.ViewModelBaseRule
 import com.fstengineering.leasilycrm.architecture.rules.ViewModelContractRule
 import com.fstengineering.leasilycrm.architecture.rules.ViewModelStateRule
@@ -68,6 +73,31 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o composition root nos membros e imports do seu papel quando o código evolui`() {
             val ruleViolations = CompositionRootRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Arquitetura transversal")
+    inner class CrossCuttingTests {
+        @Test
+        fun `Deve manter cada model no pacote do seu sufixo quando o código evolui`() {
+            val ruleViolations = ModelPackageRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a troca de contexto na infra quando o código evolui`() {
+            val ruleViolations = CoroutineContextRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a dependência entre camadas quando o código evolui`() {
+            val ruleViolations = LayerImportRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
@@ -247,13 +277,6 @@ class ArchitectureRulesTest {
         }
 
         @Test
-        fun `Deve manter a dependência entre camadas quando o código evolui`() {
-            val ruleViolations = LayerImportRule.violations(Konsist.scopeFromProject())
-
-            ruleViolations.shouldBeEmpty()
-        }
-
-        @Test
         fun `Deve manter o trabalho das telas fora do escopo de composição quando o código evolui`() {
             val ruleViolations = UiScopeRule.violations(Konsist.scopeFromProject())
 
@@ -270,6 +293,31 @@ class ArchitectureRulesTest {
             val ruleViolations = ManifestRule.violations(manifests)
 
             manifests.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Aplicação (0007)")
+    inner class ApplicationGuidelineTests {
+        @Test
+        fun `Deve manter os casos de uso no formato da camada quando o código evolui`() {
+            val ruleViolations = UseCaseRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a invariante fora da aplicação quando o código evolui`() {
+            val ruleViolations = ApplicationInvariantRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os models de aplicação no formato da camada quando o código evolui`() {
+            val ruleViolations = ApplicationModelsRule.violations(Konsist.scopeFromProject())
+
             ruleViolations.shouldBeEmpty()
         }
     }

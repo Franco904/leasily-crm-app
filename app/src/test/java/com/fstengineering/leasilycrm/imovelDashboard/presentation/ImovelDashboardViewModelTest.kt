@@ -7,9 +7,8 @@ import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ImovelSharedWriteDataSource
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ImovelReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.dtos.ProprietarioReadModel
-import com.fstengineering.leasilycrm.imovelDashboard.application.models.queries.ImovelArgs
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelReadModel
+import com.fstengineering.leasilycrm.imovelDashboard.application.models.ProprietarioReadModel
 import com.fstengineering.leasilycrm.imovelDashboard.application.useCases.WatchImovelUseCase
 import com.fstengineering.leasilycrm.imovelDashboard.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.imovelDashboard.presentation.models.ImovelUiState
@@ -38,7 +37,7 @@ class ImovelDashboardViewModelTest {
         @Test
         fun `Deve exibir o painel do Imóvel quando a tela é aberta`() = runTest {
             val imovel = createImovelReadModel()
-            coEvery { watchImovelMock(ImovelArgs(imovel.id)) } returns
+            coEvery { watchImovelMock(imovel.id) } returns
                 flowOf(AppResult.Success(imovel))
             val sut = createSut(imovelId = imovel.id)
 
@@ -55,21 +54,21 @@ class ImovelDashboardViewModelTest {
         fun `Deve carregar o Imóvel uma única vez quando a tela é aberta mais de uma vez`() =
             runTest {
                 val imovel = createImovelReadModel()
-                coEvery { watchImovelMock(ImovelArgs(imovel.id)) } returns
+                coEvery { watchImovelMock(imovel.id) } returns
                     flowOf(AppResult.Success(imovel))
                 val sut = createSut(imovelId = imovel.id)
 
                 sut.init()
                 sut.init()
 
-                coVerify(exactly = 1) { watchImovelMock(ImovelArgs(imovel.id)) }
+                coVerify(exactly = 1) { watchImovelMock(imovel.id) }
             }
 
         @Test
         fun `Deve informar falha quando a tela é aberta, dado que o armazenamento local falha`() =
             runTest {
                 val imovelId = faker.random.nextLong(bound = 9999)
-                coEvery { watchImovelMock(ImovelArgs(imovelId)) } returns
+                coEvery { watchImovelMock(imovelId) } returns
                     flowOf(AppResult.Error(ApplicationError.NoInternet))
                 val sut = createSut(imovelId = imovelId)
 
@@ -88,7 +87,7 @@ class ImovelDashboardViewModelTest {
         @Test
         fun `Deve confirmar exclusão quando o Imóvel exibido é excluído`() = runTest {
             val imovel = createImovelReadModel()
-            coEvery { watchImovelMock(ImovelArgs(imovel.id)) } returns
+            coEvery { watchImovelMock(imovel.id) } returns
                 flowOf(AppResult.Success(imovel))
             coEvery { imovelSharedWriteDataSourceMock.delete(any()) } returns AppResult.Success(Unit)
             val sut = createSut(imovelId = imovel.id).also { it.init() }
@@ -105,7 +104,7 @@ class ImovelDashboardViewModelTest {
         fun `Deve exibir falha quando o Imóvel exibido é excluído, dado que o armazenamento local falha`() =
             runTest {
                 val imovel = createImovelReadModel()
-                coEvery { watchImovelMock(ImovelArgs(imovel.id)) } returns
+                coEvery { watchImovelMock(imovel.id) } returns
                     flowOf(AppResult.Success(imovel))
                 coEvery { imovelSharedWriteDataSourceMock.delete(any()) } returns
                     AppResult.Error(ApplicationError.NoInternet)

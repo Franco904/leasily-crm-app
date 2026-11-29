@@ -3,8 +3,7 @@ package com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.use
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.mappers.toIntervals
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.dtos.ImovelReadModel
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.queries.SelectableImoveisArgs
+import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.ImovelQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.application.repositories.OccupiedPeriodQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.domain.services.ImovelOccupiedDatesService
@@ -16,9 +15,10 @@ class ReadSelectableImoveisUseCase(
     private val occupiedPeriodQueryRepository: OccupiedPeriodQueryRepository,
 ) {
     suspend operator fun invoke(
-        args: SelectableImoveisArgs,
+        matching: String?,
+        stayId: Long?,
     ): AppResult<ImmutableList<ImovelReadModel>> {
-        val imoveis = imovelQueryRepository.getAll(args.matching)
+        val imoveis = imovelQueryRepository.getAll(matching)
             .fold(
                 onError = { e -> return AppResult.Error(error = e) },
                 onSuccess = { storedImovel -> storedImovel },
@@ -27,11 +27,7 @@ class ReadSelectableImoveisUseCase(
         val imovelWithOccupiedPeriods = imoveis
             .map { imovel ->
                 val occupiedPeriods =
-                    occupiedPeriodQueryRepository.getOccupiedPeriodsByImovelId(
-                        requireNotNull(
-                            imovel.id
-                        )
-                    )
+                    occupiedPeriodQueryRepository.getOccupiedPeriodsByImovelId(imovel.id)
                         .fold(
                             onError = { e -> return AppResult.Error(error = e) },
                             onSuccess = { it },
@@ -39,7 +35,7 @@ class ReadSelectableImoveisUseCase(
 
                 val occupiedDates = ImovelOccupiedDatesService.getOccupiedDates(
                     occupiedPeriods = occupiedPeriods.toIntervals(),
-                    stayToEditId = args.stayId,
+                    stayToEditId = stayId,
                 )
 
                 imovel.copy(occupiedDates = occupiedDates)
