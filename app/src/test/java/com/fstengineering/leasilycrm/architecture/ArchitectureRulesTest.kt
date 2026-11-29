@@ -9,6 +9,7 @@ import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.CoroutineContextRule
 import com.fstengineering.leasilycrm.architecture.rules.CrashRule
+import com.fstengineering.leasilycrm.architecture.rules.DomainErrorRule
 import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.InternalVisibilityRule
 import com.fstengineering.leasilycrm.architecture.rules.LayerImportRule
@@ -93,6 +94,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a leitura do relógio nos provedores quando o código evolui`() {
             val ruleViolations = ClockRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a produção dos erros de domínio no domínio quando o código evolui`() {
+            val ruleViolations = DomainErrorRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }

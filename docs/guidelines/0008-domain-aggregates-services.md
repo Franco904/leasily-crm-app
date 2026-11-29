@@ -70,7 +70,7 @@ Convenções para a camada `domain/`: o núcleo isolado de regra de negócio.
 - **Nunca `throw`.** Retornados como valor: `AppResult<Agregado>` na factory, com erro
   `ValidationErrors(errors: ImmutableList<DomainError>)` (acumula todas as violações do
   formulário), e `AppResult<T>` com erro `DomainError` no comportamento do agregado. Só `domain/`
-  constrói `DomainError.X(...)`. O chamador
+  produz um `DomainError`; fora dele, o caso só é lido (ramo de `when`, `==`, `!=`). O chamador
   que precisa da lista de violações usa `error.toDomainErrors()` ou `is ValidationErrors`.
   `DomainError`, `ValidationErrors` e `ApplicationError` herdam de `BaseError`
   (`sealed interface`, `core/domain/utils/`) — a UI faz `when` exaustivo sobre o erro.
