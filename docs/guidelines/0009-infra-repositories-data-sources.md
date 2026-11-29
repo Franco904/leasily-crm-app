@@ -19,9 +19,10 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
   composição mora um nível acima (ver "Write-side" e "Read-side"): cada tecnologia tem schema,
   modo de falha e ciclo de teste próprios.
 - **Bibliotecas externas só em `infra/` e `di/`** (`android.security`, `javax.crypto`,
-  `java.security`, `io.ktor`, `androidx.datastore`, `androidx.credentials`, `androidx.room`;
-  `androidx.work` também na raiz). `com.google.firebase` só em `core/infra/adapters`. `*Repository`
-  só existe como `<Agregado>SyncRepository` em `infra/`.
+  `java.security`, `io.ktor`, `androidx.datastore`, `androidx.credentials`,
+  `com.google.android.libraries.identity`, `androidx.room`; `androidx.work` e `org.koin` também na
+  raiz). `com.google.firebase` só em `core/infra/adapters`. `*Repository` só existe como
+  `<Agregado>SyncRepository` em `infra/`.
 
 ## DataSource SQL é o próprio `@Dao` do Room
 
@@ -50,10 +51,10 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
   `Room.inMemoryDatabaseBuilder(...).build().estadiaReadDataSource()`. Não há teste unitário de
   DataSource.
 - Em `@Dao`: método com anotação Room (`@Query`, `@Insert`, `@Update`, `@Upsert`, `@Delete`,
-  `@RawQuery`, `@Transaction`) é `protected`; `@Transaction` é `protected open suspend`; método
-  público não leva anotação Room, não cita `*Orm`/`*Projection` na assinatura e é `suspend` ou
-  devolve `Flow`. O pacote `infra/dataSources` não importa outra tecnologia (`datastore`, `ktor`,
-  `java.io`, `android.provider`, `android.security`, `javax.crypto`).
+  `@RawQuery`, `@Transaction`) é `protected`; `@Transaction` sem `@Query` é `protected open
+  suspend`; método público não leva anotação Room, não cita `*Orm`/`*Projection` na assinatura e é
+  `suspend` ou devolve `Flow`. O pacote `infra/dataSources` não importa outra tecnologia
+  (`datastore`, `ktor`, `java.io`, `android.provider`, `android.security`, `javax.crypto`).
 
 ## Injeção de dependência: só o que precisa variar sob controle
 
@@ -71,11 +72,6 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
 - **Não injeta** dependência cujo comportamento é sempre o mesmo em teste e produção: utilitários
   de fronteira (`onDatabase {}`). Pagar o custo cognitivo de injeção sem ganho real de
   testabilidade é complexidade acidental.
-- **Koin por papel, lista fechada**: `by inject()`, `KoinComponent`, `get()` e `GlobalContext` só
-  em `di/`, `@Dao`, classes que o Android instancia (`Application`, `Activity`,
-  `BroadcastReceiver`) e `object` de `core/infra/adapters` (acesso estático sem construtor; hoje o
-  `ExceptionLogger`). `koinViewModel`/`koinInject` só no composition root. Em classe de teste
-  unitário com mock a dependência entra pelo construtor.
 
 ## Main-safety + Captura/Logging/Mapeamento de erro de biblioteca externa
 
@@ -232,8 +228,9 @@ Não faz CommandModel → Agregado (é `application/`,
 
 ### Nomes
 
-- Só extension function top-level em `mappers/` (nada de `class`/`object`); nome
-  `to<TipoDoRetorno>`: `fun ImovelOrm.toImovelResumoReadModel()`, `fun Estadia.toEstadiaOrm()`. Regra de sufixo completa em
+- Em `mappers/`, o que não é `private` é extension function top-level (sem `class`/`object`
+  visível); nome `to<TipoDoRetorno>`: `fun ImovelOrm.toImovelResumoReadModel()`,
+  `fun Estadia.toEstadiaOrm()`. Regra de sufixo completa em
   `0007-application-use-cases.md` ("Sufixo de tipo no nome do model").
 - **Orm** = `@Entity` (Room) que espelha a tabela. É o
   **único** model de dado bruto no código; `application/` e `presentation/` nunca

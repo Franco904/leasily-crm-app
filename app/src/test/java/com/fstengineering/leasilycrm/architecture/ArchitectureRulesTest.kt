@@ -4,11 +4,16 @@ import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.ModulePackagesRule
+import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.BaseErrorRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ClockRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.CoroutineContextRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.CrashRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.DomainErrorRule
+import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ExceptionCatchRule
+import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ExceptionLoggerRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.LayerImportRule
+import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.LibraryImportRule
+import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.MapperRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ModelPackageRule
 import com.fstengineering.leasilycrm.architecture.rules.r0002CommonTestGuideline.TestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.r0002CommonTestGuideline.TestDeclarationsRule
@@ -40,6 +45,8 @@ import com.fstengineering.leasilycrm.architecture.rules.r0007ApplicationGuidelin
 import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.DomainIsolationRule
 import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.DomainModelRule
 import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.DomainServiceRule
+import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.DataSourceRule
+import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.EntityPackageRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
 import org.amshove.kluent.shouldNotBeEmpty
@@ -125,6 +132,41 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a dependência entre camadas quando o código evolui`() {
             val ruleViolations = LayerImportRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o catálogo de erros fechado e sem causa quando o código evolui`() {
+            val ruleViolations = BaseErrorRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a captura de exceção fora do domínio, da aplicação e do banco quando o código evolui`() {
+            val ruleViolations = ExceptionCatchRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o registro de falha na infra quando o código evolui`() {
+            val ruleViolations = ExceptionLoggerRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter as bibliotecas externas na sua fronteira quando o código evolui`() {
+            val ruleViolations = LibraryImportRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os mappers no formato quando o código evolui`() {
+            val ruleViolations = MapperRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
@@ -369,6 +411,24 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter os serviços de domínio sem estado e sem mock quando o código evolui`() {
             val ruleViolations = DomainServiceRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Infra (0009)")
+    inner class InfraGuidelineTests {
+        @Test
+        fun `Deve manter o acesso ao banco no formato da camada quando o código evolui`() {
+            val ruleViolations = DataSourceRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o schema do banco sem módulo dono quando o código evolui`() {
+            val ruleViolations = EntityPackageRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
