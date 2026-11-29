@@ -9,6 +9,7 @@ import com.fstengineering.leasilycrm.architecture.rules.InstrumentedTestApisRule
 import com.fstengineering.leasilycrm.architecture.rules.InternalVisibilityRule
 import com.fstengineering.leasilycrm.architecture.rules.LayerImportRule
 import com.fstengineering.leasilycrm.architecture.rules.ManifestRule
+import com.fstengineering.leasilycrm.architecture.rules.ModelPackageRule
 import com.fstengineering.leasilycrm.architecture.rules.ModifierRule
 import com.fstengineering.leasilycrm.architecture.rules.ModulePackagesRule
 import com.fstengineering.leasilycrm.architecture.rules.ParcelableRule
@@ -77,6 +78,13 @@ class ArchitectureRulesTest {
     @Nested
     @DisplayName("Arquitetura transversal")
     inner class CrossCuttingTests {
+        @Test
+        fun `Deve manter cada model no pacote do seu sufixo quando o código evolui`() {
+            val ruleViolations = ModelPackageRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
         @Test
         fun `Deve manter a troca de contexto na infra quando o código evolui`() {
             val ruleViolations = CoroutineContextRule.violations(Konsist.scopeFromProject())
