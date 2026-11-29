@@ -3,6 +3,7 @@ package com.fstengineering.leasilycrm.architecture
 import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
 import com.fstengineering.leasilycrm.architecture.rules.ApplicationInvariantRule
 import com.fstengineering.leasilycrm.architecture.rules.ApplicationModelsRule
+import com.fstengineering.leasilycrm.architecture.rules.ClockRule
 import com.fstengineering.leasilycrm.architecture.rules.ComposableRule
 import com.fstengineering.leasilycrm.architecture.rules.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.ContextBoundaryRule
@@ -85,6 +86,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter cada model no pacote do seu sufixo quando o código evolui`() {
             val ruleViolations = ModelPackageRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a leitura do relógio nos provedores quando o código evolui`() {
+            val ruleViolations = ClockRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
@@ -329,4 +337,8 @@ class ArchitectureRulesTest {
             ruleViolations.shouldBeEmpty()
         }
     }
+
+    @Nested
+    @DisplayName("Domínio (0008)")
+    inner class DomainGuidelineTests {}
 }
