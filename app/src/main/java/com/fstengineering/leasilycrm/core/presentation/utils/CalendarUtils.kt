@@ -7,7 +7,6 @@ import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
 import com.fstengineering.leasilycrm.core.domain.valueObjects.toDate
 import kotlinx.collections.immutable.ImmutableSet
-import java.util.Calendar
 
 val daysOfWeek = listOf(
     R.string.sunday_label,
@@ -42,27 +41,6 @@ fun Context.getMonthLabelByNumber(monthNumber: Int): String {
 
 fun Context.getMonthLabelAbbreviationByNumber(monthNumber: Int): String {
     return getString(months[monthNumber] ?: R.string.january_label).substring(0..2)
-}
-
-fun getMonthTimestamp(month: Int, year: Int): Long {
-    val calendar = Calendar.getInstance()
-    calendar.set(year, month - 1, 1)
-
-    return calendar.timeInMillis
-}
-
-fun getNumberOfDaysOfMonth(month: Int, year: Int): Int {
-    val calendar = Calendar.getInstance()
-    calendar.set(year, month - 1, 1)
-
-    return calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
-}
-
-fun getFirstDayOfWeekOfMonth(month: Int, year: Int): Int {
-    val calendar = Calendar.getInstance()
-    calendar.set(year, month - 1, 1)
-
-    return calendar.get(Calendar.DAY_OF_WEEK)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

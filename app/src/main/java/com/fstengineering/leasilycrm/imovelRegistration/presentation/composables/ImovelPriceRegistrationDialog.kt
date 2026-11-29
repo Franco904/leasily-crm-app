@@ -25,6 +25,7 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.toDate
 import com.fstengineering.leasilycrm.core.domain.valueObjects.toDecimalOrNull
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.DateRangePickerDialog
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelPriceUiState
+import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.presentation.utils.getMonthTimestamp
 import com.fstengineering.leasilycrm.core.presentation.utils.getSelectableDates
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.composables.fields.PriceAmountFormField
@@ -35,7 +36,6 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.toPersistentSet
-import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,14 +51,11 @@ fun ImovelPriceRegistrationDialog(
 ) {
     val priceAmountFieldFocusRequester = remember { FocusRequester() }
 
+    val dateProvider = LocalAppDateProvider.current
     val initialDateSelection = remember {
-        val calendar = Calendar.getInstance()
+        val today = dateProvider.now()
 
-        Triple(
-            calendar.get(Calendar.DAY_OF_MONTH),
-            (calendar.get(Calendar.MONTH) + 1),
-            calendar.get(Calendar.YEAR)
-        )
+        Triple(today.dayOfMonth, today.month, today.year)
     }
 
     var priceAmountInput by rememberSaveable(priceForm.amount) {

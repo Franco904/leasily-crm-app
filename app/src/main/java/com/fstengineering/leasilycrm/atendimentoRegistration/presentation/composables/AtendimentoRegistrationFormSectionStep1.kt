@@ -51,13 +51,13 @@ import com.fstengineering.leasilycrm.core.presentation.composables.AppCheckbox
 import com.fstengineering.leasilycrm.core.presentation.composables.buttons.NextStepButton
 import com.fstengineering.leasilycrm.core.presentation.composables.centerVisibleLazyItemByKey
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.DateRangePickerDialog
+import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.presentation.utils.getMonthTimestamp
 import com.fstengineering.leasilycrm.core.presentation.utils.getSelectableDates
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.flow.Flow
-import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,14 +80,11 @@ fun AtendimentoRegistrationFormSectionStep1(
         AtendimentoStep1Field.entries.associateWith { BringIntoViewRequester() }
     }
 
+    val dateProvider = LocalAppDateProvider.current
     val initialDateSelection = remember {
-        val calendar = Calendar.getInstance()
+        val today = dateProvider.now()
 
-        Triple(
-            calendar.get(Calendar.DAY_OF_MONTH),
-            (calendar.get(Calendar.MONTH) + 1),
-            calendar.get(Calendar.YEAR)
-        )
+        Triple(today.dayOfMonth, today.month, today.year)
     }
 
     var maxAcceptedNightlyRateInput by rememberSaveable(atendimentoForm.maxAcceptedNightlyRate) {
