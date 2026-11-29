@@ -41,6 +41,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.Dom
 import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.DomainModelRule
 import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.DomainServiceRule
 import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.DataSourceRule
+import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.EntityPackageRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
 import org.amshove.kluent.shouldNotBeEmpty
@@ -381,6 +382,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o acesso ao banco no formato da camada quando o código evolui`() {
             val ruleViolations = DataSourceRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o schema do banco sem módulo dono quando o código evolui`() {
+            val ruleViolations = EntityPackageRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
