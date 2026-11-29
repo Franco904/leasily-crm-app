@@ -50,10 +50,10 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
   `Room.inMemoryDatabaseBuilder(...).build().estadiaReadDataSource()`. Não há teste unitário de
   DataSource.
 - Em `@Dao`: método com anotação Room (`@Query`, `@Insert`, `@Update`, `@Upsert`, `@Delete`,
-  `@RawQuery`, `@Transaction`) é `protected`; `@Transaction` é `protected open suspend`; método
-  público não leva anotação Room, não cita `*Orm`/`*Projection` na assinatura e é `suspend` ou
-  devolve `Flow`. O pacote `infra/dataSources` não importa outra tecnologia (`datastore`, `ktor`,
-  `java.io`, `android.provider`, `android.security`, `javax.crypto`).
+  `@RawQuery`, `@Transaction`) é `protected`; `@Transaction` sem `@Query` é `protected open
+  suspend`; método público não leva anotação Room, não cita `*Orm`/`*Projection` na assinatura e é
+  `suspend` ou devolve `Flow`. O pacote `infra/dataSources` não importa outra tecnologia
+  (`datastore`, `ktor`, `java.io`, `android.provider`, `android.security`, `javax.crypto`).
 
 ## Injeção de dependência: só o que precisa variar sob controle
 

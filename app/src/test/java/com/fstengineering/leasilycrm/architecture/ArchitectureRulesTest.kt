@@ -40,6 +40,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0007ApplicationGuidelin
 import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.DomainIsolationRule
 import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.DomainModelRule
 import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.DomainServiceRule
+import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.DataSourceRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
 import org.amshove.kluent.shouldNotBeEmpty
@@ -369,6 +370,17 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter os serviços de domínio sem estado e sem mock quando o código evolui`() {
             val ruleViolations = DomainServiceRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Infra (0009)")
+    inner class InfraGuidelineTests {
+        @Test
+        fun `Deve manter o acesso ao banco no formato da camada quando o código evolui`() {
+            val ruleViolations = DataSourceRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
