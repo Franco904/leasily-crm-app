@@ -19,9 +19,10 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
   composição mora um nível acima (ver "Write-side" e "Read-side"): cada tecnologia tem schema,
   modo de falha e ciclo de teste próprios.
 - **Bibliotecas externas só em `infra/` e `di/`** (`android.security`, `javax.crypto`,
-  `java.security`, `io.ktor`, `androidx.datastore`, `androidx.credentials`, `androidx.room`;
-  `androidx.work` também na raiz). `com.google.firebase` só em `core/infra/adapters`. `*Repository`
-  só existe como `<Agregado>SyncRepository` em `infra/`.
+  `java.security`, `io.ktor`, `androidx.datastore`, `androidx.credentials`,
+  `com.google.android.libraries.identity`, `androidx.room`; `androidx.work` e `org.koin` também na
+  raiz). `com.google.firebase` só em `core/infra/adapters`. `*Repository` só existe como
+  `<Agregado>SyncRepository` em `infra/`.
 
 ## DataSource SQL é o próprio `@Dao` do Room
 
@@ -71,11 +72,6 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
 - **Não injeta** dependência cujo comportamento é sempre o mesmo em teste e produção: utilitários
   de fronteira (`onDatabase {}`). Pagar o custo cognitivo de injeção sem ganho real de
   testabilidade é complexidade acidental.
-- **Koin por papel, lista fechada**: `by inject()`, `KoinComponent`, `get()` e `GlobalContext` só
-  em `di/`, `@Dao`, classes que o Android instancia (`Application`, `Activity`,
-  `BroadcastReceiver`) e `object` de `core/infra/adapters` (acesso estático sem construtor; hoje o
-  `ExceptionLogger`). `koinViewModel`/`koinInject` só no composition root. Em classe de teste
-  unitário com mock a dependência entra pelo construtor.
 
 ## Main-safety + Captura/Logging/Mapeamento de erro de biblioteca externa
 
