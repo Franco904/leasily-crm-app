@@ -10,6 +10,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.domain.utils.toDomainErrors
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelSeaProximityType
+import com.fstengineering.leasilycrm.core.domain.valueObjects.Neighborhood
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
 import kotlinx.collections.immutable.mutate
 import kotlinx.coroutines.channels.Channel
@@ -100,15 +101,15 @@ class AtendimentoRegistrationStep1ViewModel : ViewModel() {
         viewModelScope.launch {
             val newNeighborhood = neighborhoodForm.value
 
-            if (newNeighborhood.isNullOrBlank()) {
-                val error = DomainError.Neighborhood.Required
-                _neighborhoodFormError.update { error.toInlineMessage() }
-
-                return@launch
-            }
-
-            clearPreferredNeighborhoodErrors()
-            _uiEvents.trySend(UiEvent.FinishSearchedNeighborhoodSave)
+            Neighborhood.parse(newNeighborhood)
+                .onSuccess {
+                    clearPreferredNeighborhoodErrors()
+                    _uiEvents.trySend(UiEvent.FinishSearchedNeighborhoodSave)
+                }
+                .onError { error ->
+                    val neighborhoodError = error.toDomainErrors().firstOrNull()
+                    _neighborhoodFormError.update { neighborhoodError?.toInlineMessage() }
+                }
         }
     }
 

@@ -43,6 +43,12 @@ object ProductionSources {
     fun isViewModelClass(declaration: KoClassDeclaration) =
         declaration.hasParentWithName("ViewModel", "androidx.lifecycle.ViewModel")
 
+    /** Arquivo de produção em um dos [subpackages] de `domain/`, do módulo ou do `core`. */
+    fun isDomainPackage(file: KoFileDeclaration, vararg subpackages: String) = isProduction(file) &&
+        segmentsBelowRoot(file).windowed(2).any { (layer, name) ->
+            layer == "domain" && name in subpackages
+        }
+
     /**
      * Camada do pacote abaixo da raiz. No módulo sem pasta de camada (`settings`, `root`, a raiz
      * de `home`), o que não é `di` vale como `presentation`.

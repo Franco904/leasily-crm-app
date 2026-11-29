@@ -6,6 +6,6 @@ enum class ClienteStatus(val id: Int) {
     HospedeAntigo(id = 2);
 
     companion object {
-        fun parse(id: Int) = entries.find { it.id == id } ?: Lead
+        fun fromId(id: Int) = entries.find { it.id == id } ?: Lead
     }
 }

@@ -57,7 +57,6 @@ import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
-import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -91,13 +90,9 @@ fun StayRegistrationFormSection(
     val commissionFieldFocusRequester = remember { FocusRequester() }
 
     val initialDateSelection = remember {
-        val calendar = Calendar.getInstance()
+        val today = dateProvider.now()
 
-        Triple(
-            calendar.get(Calendar.DAY_OF_MONTH),
-            (calendar.get(Calendar.MONTH) + 1),
-            calendar.get(Calendar.YEAR)
-        )
+        Triple(today.dayOfMonth, today.month, today.year)
     }
 
     var mustShowStayDateRangePickerDialog by rememberSaveable { mutableStateOf(false) }

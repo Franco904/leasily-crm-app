@@ -4,12 +4,14 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.DomainError
 import com.fstengineering.leasilycrm.core.domain.utils.ValidationErrors
 import com.fstengineering.leasilycrm.core.domain.utils.fold
+import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.toDomainErrors
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelSeaProximityType
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
+import com.fstengineering.leasilycrm.core.domain.valueObjects.Neighborhood
 import com.fstengineering.leasilycrm.core.domain.valueObjects.Quantidade
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -84,7 +86,8 @@ class Imovel private constructor(
             if (proprietarioId == null) errors.add(DomainError.ImovelProprietario.Required)
             if (type == null) errors.add(DomainError.ImovelType.Required)
 
-            if (neighborhood.isNullOrBlank()) errors.add(DomainError.Neighborhood.Required)
+            Neighborhood.parse(neighborhood)
+                .onError { errors.addAll(it.toDomainErrors()) }
             if (streetAddress.isNullOrBlank()) errors.add(DomainError.ImovelStreetAddress.Required)
 
             val seaProximityType = seaProximityTypeId?.let { typeId ->

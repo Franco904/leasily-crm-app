@@ -38,11 +38,11 @@ import com.fstengineering.leasilycrm.core.presentation.composables.buttons.BackS
 import com.fstengineering.leasilycrm.core.presentation.composables.buttons.NextStepButton
 import com.fstengineering.leasilycrm.core.presentation.composables.cards.ImovelPriceCard
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelPriceUiState
+import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.presentation.utils.getMonthLabelByNumber
 import com.fstengineering.leasilycrm.core.presentation.utils.itemsIndexed
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.composables.fields.CleaningServiceTaxFormField
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.ImovelDraftFormUiState
-import java.util.Calendar
 
 @Composable
 fun ImovelRegistrationFormSectionStep3(
@@ -58,7 +58,8 @@ fun ImovelRegistrationFormSectionStep3(
     val context = LocalContext.current
     val outlineColor = MaterialTheme.colorScheme.outline
 
-    val calendar = remember { Calendar.getInstance() }
+    val dateProvider = LocalAppDateProvider.current
+    val currentYear = remember { dateProvider.now().year }
 
     var cleaningServiceTaxInput by rememberSaveable(form.cleaningServiceTax) {
         mutableStateOf(form.cleaningServiceTax?.toString() ?: "")
@@ -144,7 +145,7 @@ fun ImovelRegistrationFormSectionStep3(
                     key = { _, entry -> "${entry.key.month}-${entry.key.year}" },
                     contentType = { _, entryType -> entryType },
                 ) { i, (monthYear, prices) ->
-                    val isCurrentYear = monthYear.year == calendar.get(Calendar.YEAR)
+                    val isCurrentYear = monthYear.year == currentYear
 
                     val monthLabel = context.getMonthLabelByNumber(monthNumber = monthYear.month)
                     val monthYearLabel = "$monthLabel ${if (isCurrentYear) "" else monthYear.year}"

@@ -35,11 +35,11 @@ import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.compos
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.InteracaoDraftFormUiState
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.fields.InteracaoField
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.DatePickerDialog
+import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.presentation.utils.getMonthTimestamp
 import com.fstengineering.leasilycrm.core.presentation.utils.getSelectableDates
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentSetOf
-import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,14 +57,11 @@ fun InteracaoRegistrationBottomSheet(
     val interacaoTitleFieldFocusRequester = remember { FocusRequester() }
     val interacaoDescriptionFieldFocusRequester = remember { FocusRequester() }
 
+    val dateProvider = LocalAppDateProvider.current
     val initialDateSelection = remember {
-        val calendar = Calendar.getInstance()
+        val today = dateProvider.now()
 
-        Triple(
-            calendar.get(Calendar.DAY_OF_MONTH),
-            (calendar.get(Calendar.MONTH) + 1),
-            calendar.get(Calendar.YEAR)
-        )
+        Triple(today.dayOfMonth, today.month, today.year)
     }
 
     var mustShowDatePickerDialog by rememberSaveable { mutableStateOf(false) }

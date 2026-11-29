@@ -30,6 +30,7 @@ import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.domain.valueObjects.toDateTime
 import com.fstengineering.leasilycrm.core.presentation.composables.centerVisibleLazyItemByKey
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.DateRangePickerDialog
+import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.presentation.utils.getMonthTimestamp
 import com.fstengineering.leasilycrm.core.presentation.utils.getSelectableDates
 import com.fstengineering.leasilycrm.occupiedPeriodRegistration.presentation.composables.fields.StayCheckInTimeFormField
@@ -43,7 +44,6 @@ import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
-import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,14 +63,11 @@ fun UnavailablePeriodRegistrationFormSection(
         OccupiedPeriodField.entries.associateWith { BringIntoViewRequester() }
     }
 
+    val dateProvider = LocalAppDateProvider.current
     val initialDateSelection = remember {
-        val calendar = Calendar.getInstance()
+        val today = dateProvider.now()
 
-        Triple(
-            calendar.get(Calendar.DAY_OF_MONTH),
-            (calendar.get(Calendar.MONTH) + 1),
-            calendar.get(Calendar.YEAR)
-        )
+        Triple(today.dayOfMonth, today.month, today.year)
     }
 
     var mustShowStayDateRangePickerDialog by rememberSaveable { mutableStateOf(false) }
