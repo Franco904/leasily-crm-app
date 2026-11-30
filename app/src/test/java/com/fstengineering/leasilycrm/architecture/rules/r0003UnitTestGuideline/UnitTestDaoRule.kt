@@ -6,7 +6,9 @@ import com.lemonappdev.konsist.api.container.KoScope
 
 object UnitTestDaoRule {
     /**
-     * O teste de unidade não deve ter como SUT um arquivo que declara classe ou interface `@Dao`.
+     * Avalia o SUT do teste de unidade:
+     *
+     * - não deve ser um arquivo que declara classe ou interface `@Dao`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

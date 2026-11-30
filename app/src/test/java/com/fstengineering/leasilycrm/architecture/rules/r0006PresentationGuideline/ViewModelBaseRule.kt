@@ -7,7 +7,9 @@ object ViewModelBaseRule {
     private val applicationViewModel = Regex("""\bAndroidViewModel\b""")
 
     /**
-     * Nenhum arquivo, de produção ou de teste, deve usar `AndroidViewModel`: a base é `ViewModel`.
+     * Avalia produção e teste, porque a base é `ViewModel`:
+     *
+     * - `AndroidViewModel` não deve ser usado.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

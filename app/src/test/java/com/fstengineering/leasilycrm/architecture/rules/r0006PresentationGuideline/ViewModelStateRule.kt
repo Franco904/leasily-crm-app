@@ -14,9 +14,13 @@ object ViewModelStateRule {
     private val requiredStates = listOf("Loading", "Loaded")
 
     /**
-     * A tela deve manter o `MutableStateFlow` e o `MutableSharedFlow` privados, inclusive sob
-     * outro nome, não deve atribuir `.value` nem emitir com `emit`, e deve declarar `uiState` como `StateFlow<T>`, com `T` `sealed
-     * interface` que tem `Loading` e `Loaded`.
+     * Avalia o estado da tela:
+     *
+     * - o `MutableStateFlow` e o `MutableSharedFlow` devem ser privados, inclusive sob outro nome;
+     * - `.value` não deve ser atribuído;
+     * - `emit` e `tryEmit` não devem ser usados;
+     * - `uiState` deve declarar o tipo `StateFlow<T>`, com `T` `sealed interface` que tem `Loading`
+     *   e `Loaded`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

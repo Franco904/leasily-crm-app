@@ -9,8 +9,10 @@ object UnitTestViewModelRule {
     private const val ANNOTATION = "ViewModelTest"
 
     /**
-     * A classe de teste de unidade cujo SUT estende `ViewModel` deve ter a anotação
-     * `@ViewModelTest`. A herança indireta, por uma base do projeto, escapa.
+     * Avalia o teste de unidade cujo SUT estende `ViewModel` (a herança indireta, por uma base do
+     * projeto, escapa):
+     *
+     * - a classe de teste deve ter a anotação `@ViewModelTest`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

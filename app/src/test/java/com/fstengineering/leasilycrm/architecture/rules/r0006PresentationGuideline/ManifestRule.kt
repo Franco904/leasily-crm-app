@@ -5,8 +5,10 @@ object ManifestRule {
     private val configChanges = Regex("""\bandroid:configChanges\s*=""")
 
     /**
-     * O manifesto não deve declarar `android:configChanges`: a Activity deve recriar quando a
-     * configuração muda. [manifests] é <caminho → conteúdo>.
+     * Avalia os [manifests], um mapa <caminho → conteúdo>, porque a Activity deve recriar quando a
+     * configuração muda:
+     *
+     * - o manifesto não deve declarar `android:configChanges`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

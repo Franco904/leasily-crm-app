@@ -15,13 +15,19 @@ object DomainModelRule {
         Regex("""\b${Regex.escape(ROOT)}(\w+)\.domain\.entities\.(\w+|\*)""")
 
     /**
-     * Em `domain/entities`, toda `class` (exceto `enum` e `sealed`) deve nascer só pela factory:
-     * sem `data`, com construtor primário privado, sem secundário, com um `parse` no
-     * `companion object` que retorna `AppResult` dela e sem outra função do `companion` que a
-     * devolva. Em `domain/valueObjects`, o mesmo vale para quem declara `parse` ou devolve
-     * `AppResult` de si; o subtipo de um `sealed` assim também deve ter construtor privado. Os
-     * dois pacotes são imutáveis: sem propriedade `var` nem de [MutableState] (locais de função
-     * são permitidas). Entidade de outro módulo deve ser referenciada por identidade.
+     * Avalia `domain/entities` e `domain/valueObjects`. A factory vale para toda `class` de
+     * `entities` (exceto `enum` e o `sealed` sem `parse`) e, em `valueObjects`, para quem declara
+     * `parse` ou devolve `AppResult` de si:
+     *
+     * - a classe não deve ser `data`;
+     * - o construtor primário deve ser privado (o `sealed` já nasce fechado), sem secundário;
+     * - o `companion object` deve ter um `parse` que retorna `AppResult` da classe;
+     * - o `companion object` não deve ter outra função que devolva a classe, nem função sem tipo de
+     *   retorno;
+     * - o subtipo de um `sealed` assim segue as regras de classe `data` e de construtores;
+     * - os dois pacotes são imutáveis: sem propriedade `var` nem de [MutableState] (locais de
+     *   função são permitidas);
+     * - entidade de outro módulo deve ser referenciada por identidade.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

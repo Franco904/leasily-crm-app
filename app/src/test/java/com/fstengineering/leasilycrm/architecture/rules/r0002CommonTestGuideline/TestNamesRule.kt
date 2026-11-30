@@ -10,8 +10,11 @@ object TestNamesRule {
     private val codeInDescription = Regex("[._=()]|[a-zà-ú][A-Z]")
 
     /**
-     * O nome do teste deve seguir o template do nível (`Deve … quando …` em `test/`, `deve…Quando…`
-     * em `androidTest/`) e, em `test/`, não deve ter código na descrição.
+     * Avalia o nome de cada teste:
+     *
+     * - em `test/`, deve seguir o template `Deve … quando …`;
+     * - em `test/`, não deve ter código na descrição;
+     * - em `androidTest/`, deve seguir o template `deve…Quando…`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

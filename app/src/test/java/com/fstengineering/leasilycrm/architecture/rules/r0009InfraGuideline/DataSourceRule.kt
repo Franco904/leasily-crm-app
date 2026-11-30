@@ -31,15 +31,21 @@ object DataSourceRule {
     )
 
     /**
-     * DataSource é a `@Dao abstract class`. Nele, o método com anotação Room deve ser
-     * `protected`; o `@Transaction` sem `@Query`, `protected open suspend`. A `@Query` é de
-     * escrita só se o próprio texto literal começa pelo verbo de escrita (ou por `WITH`, com o
-     * verbo adiante); as demais, inclusive a que começa por constante, devem ter nome `select*`,
-     * ou `observe*` se devolvem `Flow`. Tudo que não é `private` nem `protected`, inclusive no
-     * `companion object`, é público: não deve ser propriedade; a função deve ser `suspend` ou
-     * devolver `Flow`, declarar o tipo se tem corpo de expressão, não citar `*Orm` nem
-     * `*Projection` e, no `*ReadDataSource`, começar por `get` ou `watch`. A classe não deve
-     * trocar de contexto. O pacote `infra/dataSources` não deve importar outra tecnologia.
+     * Avalia o DataSource, que é a `@Dao abstract class`, e o pacote `infra/dataSources`. Público é
+     * tudo que não é `private` nem `protected`, inclusive no `companion object`:
+     *
+     * - o método com anotação Room deve ser `protected`;
+     * - o `@Transaction` sem `@Query` deve ser `protected open suspend`;
+     * - a `@Query` de leitura deve ter nome `select*`, ou `observe*` se devolve `Flow`; é de
+     *   escrita só se o próprio texto literal começa pelo verbo de escrita (ou por `WITH`, com o
+     *   verbo adiante), e a que começa por constante conta como leitura;
+     * - não deve haver propriedade pública;
+     * - a função pública deve ser `suspend` ou devolver `Flow`;
+     * - a função pública com corpo de expressão deve declarar o tipo de retorno;
+     * - a assinatura pública não deve citar `*Orm` nem `*Projection`;
+     * - a leitura pública do `*ReadDataSource` deve começar por `get` ou `watch`;
+     * - a classe não deve trocar de contexto;
+     * - o pacote `infra/dataSources` não deve importar outra tecnologia.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

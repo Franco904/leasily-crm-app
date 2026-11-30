@@ -28,10 +28,13 @@ object LibraryImportRule {
     )
 
     /**
-     * `android.security`, `javax.crypto`, `java.security`, `io.ktor`, `androidx.datastore`,
-     * `androidx.credentials`, `com.google.android.libraries.identity` e `androidx.room` devem
-     * ficar em `infra/` e `di/`; `androidx.work` e `org.koin`, também no pacote raiz; `com.google.firebase`,
-     * só em `core/infra/adapters`.
+     * Avalia o uso de biblioteca externa na produção, por import ou nome qualificado:
+     *
+     * - `android.security`, `javax.crypto`, `java.security`, `io.ktor`, `androidx.datastore`,
+     *   `androidx.credentials`, `com.google.android.libraries.identity` e `androidx.room` devem
+     *   ficar em `infra/` e `di/`;
+     * - `androidx.work` e `org.koin` devem ficar em `infra/`, `di/` ou no pacote raiz;
+     * - `com.google.firebase` deve ficar só em `core/infra/adapters`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

@@ -22,10 +22,12 @@ object CrashRule {
     )
 
     /**
-     * Nenhum código, de qualquer source set, deve usar `!!`. `throw`, `require`, `check`,
-     * `requireNotNull`, `checkNotNull`, `error` e `TODO` crasham o app e só devem ficar na camada
-     * `infra/`; fora dela, também não devem ser importados nem referenciados. A expressão
-     * interpolada em um texto também é código.
+     * Avalia o código de todos os source sets, inclusive a expressão interpolada em um texto:
+     *
+     * - `!!` não deve ser usado em lugar nenhum;
+     * - `throw`, `require`, `check`, `requireNotNull`, `checkNotNull`, `error` e `TODO` crasham o
+     *   app e só devem ficar na camada `infra/`;
+     * - fora dela, essas APIs também não devem ser importadas nem referenciadas.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

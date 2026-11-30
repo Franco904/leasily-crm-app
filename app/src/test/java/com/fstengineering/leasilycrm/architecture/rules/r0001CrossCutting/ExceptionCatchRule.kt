@@ -10,8 +10,10 @@ object ExceptionCatchRule {
     private val guarded = setOf("domain", "application")
 
     /**
-     * `domain/`, `application/` e o `@Dao` não devem usar `try`, `runCatching` nem `.catch`: a
-     * exceção de biblioteca é capturada na infra.
+     * Avalia `domain/`, `application/` e o arquivo que declara `@Dao`, porque a exceção de
+     * biblioteca é capturada na infra:
+     *
+     * - não devem usar `try`, `runCatching` nem `.catch`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

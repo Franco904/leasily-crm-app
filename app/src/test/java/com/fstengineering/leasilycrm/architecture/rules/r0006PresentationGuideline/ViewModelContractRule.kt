@@ -17,9 +17,14 @@ object ViewModelContractRule {
     private val routeConversion = Regex("""\btoRoute\b""")
 
     /**
-     * A tela não deve ser `abstract`, `open` ou `sealed`, ter bloco `init` nem declarar função `get…`, e o seu método público deve
-     * ter corpo em bloco, retornar `Unit` e não ser `suspend`. O app não deve declarar
-     * `ViewModelProvider.Factory`, e `toRoute` deve ficar nos pacotes `di` e no composition root.
+     * Avalia o contrato da tela na produção:
+     *
+     * - a tela não deve ser `abstract`, `open` nem `sealed`;
+     * - a tela não deve ter bloco `init`;
+     * - a tela não deve declarar função `get…`;
+     * - o método público da tela deve ter corpo em bloco, retornar `Unit` e não ser `suspend`;
+     * - o app não deve declarar `ViewModelProvider.Factory`;
+     * - `toRoute` deve ficar nos pacotes `di` e no composition root.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

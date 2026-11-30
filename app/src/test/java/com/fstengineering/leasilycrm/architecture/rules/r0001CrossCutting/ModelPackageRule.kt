@@ -8,9 +8,12 @@ object ModelPackageRule {
     private val suffix = Regex("""(?:ReadModel|CommandModel|QueryModel|Orm|UiState)$""")
 
     /**
-     * O sufixo do tipo deve fixar o pacote: `*ReadModel`, `*CommandModel` e `*QueryModel` em
-     * `application/models`, `*Orm` em `infra/` e `*UiState` em `presentation/` (no módulo sem
-     * camadas, em qualquer pacote que não seja `di`).
+     * Avalia o tipo de produção (inclusive `typealias`), cujo sufixo fixa o pacote:
+     *
+     * - `*ReadModel`, `*CommandModel` e `*QueryModel` devem ficar em `application/models`;
+     * - `*Orm` deve ficar em `infra/`;
+     * - `*UiState` deve ficar em `presentation/` (no módulo sem camadas, em qualquer pacote que não
+     *   seja `di`).
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

@@ -8,9 +8,14 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object UnitTestGroupsRule {
     /**
-     * No teste de unidade, todo teste deve ficar num grupo `@Nested`, único por método e sem outra
-     * classe de teste aninhada. O `@DisplayName` deve nomear um membro público do SUT, e a classe
-     * deve ter esse nome com sufixo `Tests`. Testes em /architecture ficam fora da regra.
+     * Avalia os grupos do teste de unidade que tem SUT (testes em /architecture ficam fora):
+     *
+     * - todo teste deve ficar num grupo `@Nested`;
+     * - o grupo não deve aninhar outra classe de teste;
+     * - a classe aninhada com testes deve ser `@Nested`;
+     * - o grupo deve ter `@DisplayName` que nomeia um membro público do SUT;
+     * - a classe do grupo deve ter esse nome com sufixo `Tests`;
+     * - cada método deve ter um único grupo.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

@@ -10,8 +10,10 @@ object ApplicationInvariantRule {
     private val validation = Regex("""\b(?:DomainError|ValidationErrors)\b""")
 
     /**
-     * `application/` não deve citar `DomainError` nem `ValidationErrors`: a invariante é validada
-     * pela factory do domínio. As APIs de crash são da [CrashRule].
+     * Avalia `application/`, porque a invariante é validada pela factory do domínio (as APIs de
+     * crash são da [CrashRule]):
+     *
+     * - não deve citar `DomainError` nem `ValidationErrors`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

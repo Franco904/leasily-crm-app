@@ -22,8 +22,12 @@ object CompositionRootRule {
     private val rootPackageImports = setOf("Destinations", "R", "BuildConfig")
 
     /**
-     * O pacote raiz deve ter só os arquivos do composition root. Dos módulos, `core.di` deve
-     * importar só pacotes `.di`, e a classe `@Database`, que deve ser única, só classes `@Dao`.
+     * Avalia o composition root:
+     *
+     * - o pacote raiz deve ter só os arquivos do composition root;
+     * - `core.di` deve importar, dos módulos, só pacotes `.di`;
+     * - a classe `@Database` deve importar, dos módulos, só classes `@Dao`;
+     * - a classe `@Database` deve ser única.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

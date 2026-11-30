@@ -23,8 +23,11 @@ object TestImportsRule {
     private const val JUNIT_5 = "org.junit.jupiter."
 
     /**
-     * O teste deve asserir só com o kluent; `test/` deve usar só JUnit 5, e `androidTest/`, só
-     * JUnit 4.
+     * Avalia os imports de teste:
+     *
+     * - a asserção deve ser só com o kluent;
+     * - `test/` deve usar só JUnit 5;
+     * - `androidTest/` deve usar só JUnit 4.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

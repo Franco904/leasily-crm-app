@@ -13,9 +13,12 @@ object MapperRule {
         Regex("""to\w*(?:ReadModel|CommandModel|QueryModel|Orm|UiState)s?(?:List|Set|Map)?""")
 
     /**
-     * Em `mappers/`, a declaração top-level não privada deve ser extension function. A extension function top-level
-     * `to*ReadModel`, `to*CommandModel`, `to*QueryModel`, `to*Orm` ou `to*UiState`, também no
-     * plural ou seguida de `List`, `Set` ou `Map`, deve ficar em `mappers/`.
+     * Avalia as declarações de topo da produção:
+     *
+     * - em `mappers/`, a declaração não privada deve ser extension function;
+     * - a extension function `to*ReadModel`, `to*CommandModel`, `to*QueryModel`, `to*Orm` ou
+     *   `to*UiState`, também no plural ou seguida de `List`, `Set` ou `Map`, deve ficar em
+     *   `mappers/`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

@@ -17,9 +17,15 @@ object BaseErrorRule {
     private val exception = Regex("""\b(?:Throwable|\w*Exception)\b""")
 
     /**
-     * `BaseError` só deve ter os subtipos diretos `ApplicationError`, `DomainError` e
-     * `ValidationErrors`, declarados em `core/domain/utils`, sem alias de import. Ele e os três
-     * não carregam mensagem, causa nem exceção: toda propriedade deles é de tipo `DomainError`.
+     * Avalia o código de produção:
+     *
+     * - `BaseError` só deve ter os subtipos diretos `ApplicationError`, `DomainError` e
+     *   `ValidationErrors`;
+     * - os três devem ser declarados no topo de arquivo em `core/domain/utils`;
+     * - `BaseError` não deve ser implementado por `object` anônimo nem renomeado por alias de
+     *   import;
+     * - `BaseError` e os três não carregam mensagem, causa nem exceção: toda propriedade deles é de
+     *   tipo `DomainError`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

@@ -22,10 +22,13 @@ object DomainIsolationRule {
     private val port = Regex("""\w*(?:Repository|DataSource)$""")
 
     /**
-     * O `domain/` não deve ter `suspend`, anotação de persistência, serialização ou tela nem
-     * nome qualificado de biblioteca de fora, e não deve declarar `*Repository` nem
-     * `*DataSource`. Os imports ficam com a
-     * [LayerImportRule], e o `throw`, com a [CrashRule].
+     * Avalia o `domain/` (os imports ficam com a [LayerImportRule], e o `throw`, com a
+     * [CrashRule]):
+     *
+     * - não deve ter `suspend`;
+     * - não deve ter anotação de persistência, serialização ou tela;
+     * - não deve ter nome qualificado de biblioteca de fora;
+     * - não deve declarar `*Repository` nem `*DataSource`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

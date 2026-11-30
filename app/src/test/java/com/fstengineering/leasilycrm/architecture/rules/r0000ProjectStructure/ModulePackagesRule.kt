@@ -6,8 +6,11 @@ object ModulePackagesRule {
     private const val ROOT_PACKAGE = "com.fstengineering.leasilycrm"
 
     /**
-     * Os pacotes de primeiro nível abaixo da raiz devem ser exatamente os [documentedModules] da
-     * tabela do README.
+     * Avalia os pacotes de primeiro nível abaixo da raiz contra os [documentedModules] da tabela do
+     * README:
+     *
+     * - todo pacote deve constar na tabela;
+     * - todo módulo da tabela deve ter um pacote.
      *
      * Mensagem estável por violação: pacotes sem módulo no README e depois módulos sem pacote, cada
      * grupo em ordem alfabética; lista vazia = regra respeitada.

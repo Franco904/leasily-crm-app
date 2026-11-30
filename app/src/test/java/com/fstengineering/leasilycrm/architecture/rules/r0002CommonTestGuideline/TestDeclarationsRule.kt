@@ -22,9 +22,14 @@ object TestDeclarationsRule {
     private val sutHelperName = Regex("""create\w*Sut\w*""")
 
     /**
-     * As declarações do teste devem seguir a ordem da diretriz 0002. O mock deve ser `val` com
-     * sufixo `Mock`, a instância criada por `createSut` deve se chamar `sut` e o helper
-     * `create…Sut…` deve ter parâmetro. O critério do helper é o nome: `buildSut()` escapa.
+     * Avalia as declarações do arquivo com testes:
+     *
+     * - a classe deve declarar, na ordem da diretriz 0002: mocks, `sut`, constantes,
+     *   setUp/tearDown, testes e auxiliares;
+     * - o mock deve terminar em `Mock`;
+     * - o mock deve ser `val` inicializado na declaração;
+     * - a instância criada por `createSut` deve se chamar `sut`;
+     * - o helper `create…Sut…` deve ter parâmetro (o critério é o nome: `buildSut()` escapa).
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

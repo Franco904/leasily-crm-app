@@ -9,9 +9,12 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object DomainServiceRule {
     /**
-     * `domain/services` deve declarar no topo só `object`, sem propriedade `var` nem de
-     * [MutableState] (estado compartilhado entre chamadas; locais de função são livres). O teste
-     * deve executar o serviço de verdade, sem `mockk`, `mockkObject` ou `spyk` dele.
+     * Avalia `domain/services` e os testes dos serviços:
+     *
+     * - o pacote deve declarar no topo só `object`;
+     * - o serviço não deve ter propriedade `var` nem de [MutableState], estado compartilhado entre
+     *   chamadas (locais de função são livres);
+     * - o teste deve executar o serviço de verdade, sem `mockk`, `mockkObject` ou `spyk` dele.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

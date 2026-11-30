@@ -16,12 +16,17 @@ object ApplicationModelsRule {
     private const val MIN_INPUT_PROPERTIES = 4
 
     /**
-     * `application/models` não deve ter subpacotes e deve declarar no topo só classes
-     * `*ReadModel`, `*CommandModel` e `*QueryModel`, imutáveis: sem `var`, coleção mutável nem
-     * array. O comportamento dentro delas é livre, desde que não devolva nem guarde lado de erro
-     * (`AppResult`, `BaseError`, `ApplicationError`, `Result`, `runCatching`). Toda função deve
-     * declarar o tipo de retorno, e toda propriedade, o seu tipo. O `*CommandModel` e o `*QueryModel` devem ter 4 ou mais propriedades,
-     * salvo quando são o tipo de uma propriedade de outro model.
+     * Avalia `application/models`:
+     *
+     * - não deve ter subpacotes;
+     * - deve declarar no topo só classes `*ReadModel`, `*CommandModel` e `*QueryModel`;
+     * - o model deve ser imutável: sem `var`, coleção mutável nem array;
+     * - o comportamento do model é livre, desde que não devolva nem guarde lado de erro
+     *   (`AppResult`, `BaseError`, `ApplicationError`, `Result`, `runCatching`);
+     * - toda função deve declarar o tipo de retorno;
+     * - toda propriedade do corpo deve declarar o tipo;
+     * - o `*CommandModel` e o `*QueryModel` devem ter 4 ou mais propriedades no construtor, salvo
+     *   quando são o tipo de uma propriedade de outro model.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

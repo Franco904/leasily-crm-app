@@ -33,11 +33,15 @@ object ClockRule {
     private val spaces = Regex("""\s*(\.|::|\()\s*""")
 
     /**
-     * Só `core/domain/providers/` deve ler o relógio na produção: o restante recebe o instante
-     * dos provedores, que o teste substitui. Conta o `now` de `java.time` e de `Clock`,
-     * `Calendar.getInstance`, `GregorianCalendar()`, `Date()` e `System.currentTimeMillis`;
-     * relógios monotônicos (`nanoTime`, `SystemClock`) não dizem a hora e ficam livres. O
-     * provedor só deve ser criado em `di` ou como padrão de um `staticCompositionLocalOf`.
+     * Avalia o código de produção fora de `core/domain/providers/`, que o teste substitui:
+     *
+     * - o relógio não deve ser lido: `now` de `java.time` e de `Clock`, `Calendar.getInstance`,
+     *   `GregorianCalendar()`, `Date()` e `System.currentTimeMillis` (relógios monotônicos, como
+     *   `nanoTime` e `SystemClock`, não dizem a hora e ficam livres);
+     * - os tipos de data e relógio não devem ser importados com alias nem `*`, e `now` e
+     *   `getInstance` não devem ser importados;
+     * - `App(Date|DateTime|Time)ProviderImpl` só deve ser criado em `di` ou como padrão de um
+     *   `staticCompositionLocalOf`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

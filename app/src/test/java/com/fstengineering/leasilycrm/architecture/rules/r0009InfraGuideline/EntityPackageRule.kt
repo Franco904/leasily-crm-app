@@ -7,8 +7,9 @@ object EntityPackageRule {
     private val schema = listOf("core", "infra", "dataSources", "database", "entities")
 
     /**
-     * A `@Entity` do Room deve ficar em `core/infra/dataSources/database/entities`: o schema não
-     * tem módulo dono.
+     * Avalia a produção, porque o schema não tem módulo dono:
+     *
+     * - a `@Entity` do Room deve ficar em `core/infra/dataSources/database/entities`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

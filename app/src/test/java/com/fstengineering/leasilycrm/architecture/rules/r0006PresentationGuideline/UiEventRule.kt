@@ -43,14 +43,26 @@ object UiEventRule {
         Regex("""(?<!\bval )\buiEvents\b(?!\s*\.\s*collectWithLifecycle\b)""")
 
     /**
-     * Todo canal deve ser `Channel(Channel.BUFFERED)`, sem outro argumento. A tela deve emitir
-     * com `trySend`, publicar o fluxo do canal só como `uiEvents`, não usar `MutableSharedFlow`
-     * nem `launchIn` e coletar com `collectLatest`, salvo fluxo de nome terminado em `Events`,
-     * que não deve usar `collectLatest` (nem `scrollToFieldFlow`). `uiEvents` deve ser lido só
-     * por `collectWithLifecycle`, que deve receber só o ciclo de vida, dentro de um
-     * `LaunchedEffect` com a tela e o ciclo de vida como chaves e sem `init()`. O evento deve ser
-     * `sealed interface UiEvent` aninhado na tela (ou o do `core`), com membros declarados no seu corpo e
-     * iniciados por um verbo do conjunto, e fechar a classe antes só do `companion object`.
+     * Avalia o evento de tela na produção. Em toda a produção:
+     *
+     * - todo canal deve ser `Channel(Channel.BUFFERED)`, sem outro argumento;
+     * - `uiEvents` deve ser lido só por `collectWithLifecycle`;
+     * - `collectWithLifecycle` deve receber só o ciclo de vida;
+     * - a coleta de `uiEvents` deve ficar num `LaunchedEffect` com a tela e o ciclo de vida como
+     *   chaves, sem `init()`;
+     * - o fluxo de nome terminado em `Events`, o `scrollToFieldFlow` e o `receiveAsFlow()` não
+     *   devem usar `collectLatest`;
+     * - o evento deve ser `sealed interface UiEvent` aninhado na tela (ou o do `core`);
+     * - o subtipo de `UiEvent` deve ser declarado no corpo da interface;
+     * - o membro do `UiEvent` deve começar por um verbo do conjunto.
+     *
+     * Só nos arquivos de ViewModel:
+     *
+     * - a tela deve emitir com `trySend`, sem `send`;
+     * - a tela não deve usar `MutableSharedFlow` nem `launchIn`;
+     * - a tela deve publicar o fluxo do canal só como `uiEvents`;
+     * - a tela deve coletar com `collectLatest`, salvo fluxo de nome terminado em `Events`;
+     * - a classe deve terminar em `UiEvent` e, depois dele, só no `companion object`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.
