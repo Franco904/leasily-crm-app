@@ -24,9 +24,13 @@ object DomainErrorRule {
     private val entryImport = Regex("""\bimport\s+[\w.]*\b(DomainError(?:\.[\w.*]+|\s+as\b))""")
 
     /**
-     * Só `domain/` deve produzir um `DomainError`. Fora dele, o caso só deve ser lido: condição
-     * de ramo de `when` ou operando de `==` e `!=`. Importar o caso, renomear o `DomainError`
-     * (alias ou `typealias`), listar os casos ou referenciá-los por `::` esconderia a produção.
+     * Avalia o código de produção fora de `domain/`, o único que deve produzir um `DomainError`:
+     *
+     * - o caso só deve ser lido: condição de ramo de `when` ou operando de `==` e `!=`;
+     * - o caso não deve ser importado;
+     * - `DomainError` não deve ser renomeado por alias de import nem por `typealias`;
+     * - os casos não devem ser listados (`enumValues`, `enumValueOf`, `enumEntries`) nem
+     *   referenciados por `::`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

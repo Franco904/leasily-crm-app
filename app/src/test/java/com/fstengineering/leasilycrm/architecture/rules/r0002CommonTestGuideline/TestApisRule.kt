@@ -43,10 +43,19 @@ object TestApisRule {
     )
 
     /**
-     * O teste não deve usar mock estático, de objeto ou de construtor, verificar chamadas por
-     * limite ou ordem, usar reflection, ciclo de vida por classe, coletor lançado nem o `assert`
-     * da linguagem, e deve ler `uiEvents` só por `uiEvents.test`. Só o pacote `testUtils` deve
-     * usar fonte de aleatoriedade e trocar o dispatcher.
+     * Avalia o código de teste:
+     *
+     * - não deve usar mock estático, de objeto ou de construtor;
+     * - não deve verificar chamadas por limite (`atLeast`, `atMost`) nem ordem (`verifyOrder`,
+     *   `verifySequence`);
+     * - não deve usar reflection;
+     * - não deve usar ciclo de vida por classe (`@BeforeAll`, `@AfterAll`, `@BeforeClass`,
+     *   `@AfterClass`, `@ClassRule`, `@TestInstance`);
+     * - não deve usar coletor lançado, `LiveData` nem `CompletableFuture`;
+     * - deve ler `uiEvents` só por `uiEvents.test`;
+     * - não deve usar o `assert` da linguagem;
+     * - só o pacote `testUtils` deve usar fonte de aleatoriedade;
+     * - só o pacote `testUtils` deve trocar o dispatcher.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

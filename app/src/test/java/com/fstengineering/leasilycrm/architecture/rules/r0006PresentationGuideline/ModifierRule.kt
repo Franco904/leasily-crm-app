@@ -12,9 +12,11 @@ object ModifierRule {
     private val argument = Regex("""(?<!\bval )(?<!\bvar )\bmodifier\s*=(?!=)""")
 
     /**
-     * O encadeamento de `Modifier` com mais de uma chamada deve pôr cada uma na sua linha, e o
-     * multilinha não deve terminar com vírgula. Na chamada, `modifier` deve ser o último
-     * argumento.
+     * Avalia o uso de `Modifier` na produção:
+     *
+     * - o encadeamento com mais de uma chamada deve pôr cada uma na sua linha;
+     * - o encadeamento multilinha não deve terminar com vírgula;
+     * - na chamada, `modifier` deve ser o último argumento.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

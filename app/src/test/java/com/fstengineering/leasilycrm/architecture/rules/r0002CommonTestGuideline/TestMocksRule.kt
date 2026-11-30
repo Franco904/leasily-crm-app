@@ -20,9 +20,13 @@ object TestMocksRule {
     private val assignment = Regex("""\b(\w+)\s*=\s*$""")
 
     /**
-     * Todo `mockk` do teste deve declarar o tipo, e o tipo do projeto mockado deve ser parâmetro
-     * do construtor de uma classe do arquivo testado (`FooTest` testa `Foo.kt`, no mesmo pacote)
-     * ou de uma função de topo dele. `mockkClass` não declara o tipo que a regra lê.
+     * Avalia os mocks de teste, criados por chamada ou anotação (testes em /architecture ficam
+     * fora):
+     *
+     * - todo `mockk` deve declarar o tipo (`mockkClass` não declara o tipo que a regra lê);
+     * - o tipo do projeto mockado deve ser parâmetro do construtor primário de uma classe do
+     *   arquivo testado (`FooTest` testa `Foo.kt`, no mesmo pacote) ou de uma função de topo dele;
+     * - o mock de tipo função fica livre.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

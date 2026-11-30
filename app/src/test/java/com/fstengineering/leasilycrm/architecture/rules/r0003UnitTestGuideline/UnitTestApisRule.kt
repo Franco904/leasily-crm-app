@@ -11,8 +11,11 @@ object UnitTestApisRule {
     private const val RELAX_UNIT_FUN = "relaxUnitFun = true"
 
     /**
-     * O teste de unidade não deve usar `runBlocking` nem `relaxed = true`, e todo `mockk` deve
-     * levar `relaxUnitFun = true`.
+     * Avalia o teste de unidade:
+     *
+     * - não deve usar `runBlocking`;
+     * - não deve usar `relaxed = true`;
+     * - todo `mockk` deve levar `relaxUnitFun = true`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

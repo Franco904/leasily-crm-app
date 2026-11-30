@@ -13,9 +13,13 @@ object UnitTestImportsRule {
     private val domainBannedLayers = setOf("infra", "application", "presentation")
 
     /**
-     * O teste de domínio não deve importar android, androidx, mockk, infra, application nem
-     * presentation. Nenhum teste de unidade deve importar Room, `AppDatabase` nem as bibliotecas
-     * de interface do Android (activity, compose, fragment e navigation).
+     * Avalia os imports do teste de unidade:
+     *
+     * - o teste de domínio não deve importar android, androidx, mockk, infra, application nem
+     *   presentation;
+     * - nenhum teste deve importar Room nem `AppDatabase`;
+     * - nenhum teste deve importar as bibliotecas de interface do Android (activity, compose,
+     *   fragment e navigation).
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

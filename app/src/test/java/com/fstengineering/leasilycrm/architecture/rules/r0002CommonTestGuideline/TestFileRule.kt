@@ -6,9 +6,13 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 
 object TestFileRule {
     /**
-     * O arquivo com testes deve terminar em `Test`, declarar a classe de mesmo nome como única
-     * classe de teste e espelhar, no mesmo pacote, um arquivo de `main` (testes em /architecture
-     * não precisam espelhar).
+     * Avalia o arquivo com testes:
+     *
+     * - o nome deve terminar em `Test`;
+     * - deve declarar a classe de mesmo nome;
+     * - essa deve ser a única classe de teste;
+     * - deve espelhar, no mesmo pacote, um arquivo de `main` (testes em /architecture não precisam
+     *   espelhar).
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

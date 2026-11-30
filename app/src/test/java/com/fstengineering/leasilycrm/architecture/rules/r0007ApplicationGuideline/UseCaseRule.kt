@@ -14,11 +14,16 @@ object UseCaseRule {
     private const val MAX_PARAMETERS = 3
 
     /**
-     * O `*UseCase` deve ser classe concreta, sem supertipo e sem `data`, em
-     * `application/useCases`, pacote que, com os subpacotes, só declara casos de uso. Ele deve ter
-     * como única função pública um `operator fun invoke`, nenhuma propriedade nem tipo aninhado
-     * público e começar por um verbo do conjunto fechado. O `invoke` deve receber até 3
-     * parâmetros ou um único `CommandModel`/`QueryModel`.
+     * Avalia o caso de uso na produção:
+     *
+     * - o `*UseCase` deve ficar direto em `application/useCases`;
+     * - `application/useCases` deve declarar no topo só classes `*UseCase`, e os seus subpacotes,
+     *   nada;
+     * - o `*UseCase` deve ser classe concreta, sem supertipo, `data` nem `open`;
+     * - deve ter como única função pública um `operator fun invoke`;
+     * - não deve ter propriedade nem tipo aninhado público;
+     * - deve começar por um verbo do conjunto fechado;
+     * - o `invoke` deve receber até 3 parâmetros ou um único `CommandModel`/`QueryModel`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

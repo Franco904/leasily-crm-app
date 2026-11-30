@@ -12,8 +12,9 @@ object InternalVisibilityRule {
     )
 
     /**
-     * Nenhum arquivo, de produção ou de teste, deve usar o modificador `internal`: o app é um
-     * módulo Gradle só.
+     * Avalia produção e teste, porque o app é um módulo Gradle só:
+     *
+     * - o modificador `internal` não deve ser usado.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

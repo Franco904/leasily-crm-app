@@ -12,9 +12,10 @@ object CoroutineContextRule {
     private val allowed = setOf("infra", "di")
 
     /**
-     * `withContext`, `flowOn`, `runBlocking`, `Dispatchers`, `CoroutineDispatcher` e
-     * `asCoroutineDispatcher` devem ficar em `infra/` e `di/`: a main-safety é da ponta de
-     * infra.
+     * Avalia o código de produção, porque a main-safety é da ponta de infra:
+     *
+     * - `withContext`, `flowOn`, `runBlocking`, `Dispatchers`, `CoroutineDispatcher` e
+     *   `asCoroutineDispatcher` devem ficar em `infra/` e `di/`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

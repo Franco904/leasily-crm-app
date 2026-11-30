@@ -29,12 +29,19 @@ object PresentationModelsRule {
     )
 
     /**
-     * O pacote `presentation/models` (no módulo sem camadas, o seu `models`) deve declarar no topo
-     * só estado de tela (`data class`, `sealed interface` ou `data object` terminados em
-     * `UiState`) e `enum class`; o `UiEvent` de topo deve existir só no `core`. O model deve ser
-     * imutável e não deve conhecer modelo de leitura nem infra. O mapper de tela público deve ser
-     * função, declarar o tipo de retorno e devolver coleção imutável. Model de tela e de aplicação
-     * não devem usar `android.net`.
+     * Avalia o pacote `presentation/models` (no módulo sem camadas, o seu `models`), os mappers de
+     * tela e o model de aplicação:
+     *
+     * - o `models` de tela deve declarar no topo só estado de tela (`data class`,
+     *   `sealed interface` ou `data object` terminados em `UiState`) e `enum class`;
+     * - o `UiEvent` de topo deve existir só no `core`;
+     * - o model de tela deve ser imutável: sem `var`, coleção mutável ou não imutável, array nem
+     *   `Sequence`;
+     * - o model de tela não deve conhecer modelo de leitura, `application/models` nem infra;
+     * - o mapper de tela público deve ser função, não propriedade;
+     * - a função pública do mapper deve declarar o tipo de retorno;
+     * - a função pública do mapper deve devolver coleção imutável;
+     * - model de tela e de aplicação não devem usar `android.net`.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

@@ -12,8 +12,11 @@ object ParcelableRule {
     )
 
     /**
-     * O código de produção não deve usar `java.io.Serializable` nem implementar `Parcelable` à
-     * mão: o model que precisa ser guardado deve usar `@Parcelize`.
+     * Avalia o código de produção; o model que precisa ser guardado deve usar `@Parcelize`:
+     *
+     * - `java.io.Serializable` não deve ser usado;
+     * - `Parcelable` não deve ser implementado à mão (`writeToParcel`, `describeContents`,
+     *   `Creator`).
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

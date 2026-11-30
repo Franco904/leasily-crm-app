@@ -19,10 +19,13 @@ object UiScopeRule {
         Regex("""\b(?:\w*[vV]iewModel|\w*$COLLABORATOR|[dD]ataSource|[aA]dapter|[uU]seCase)\b""")
 
     /**
-     * A produção não deve usar `lifecycleScope` nem `MainScope`, e o `launch` de um escopo de composição
-     * (`rememberCoroutineScope` ou `CoroutineScope` recebido) não deve citar `ViewModel` nem
-     * colaborador (`*DataSource`, `*Adapter`, `*UseCase`, `*Storage`): o escopo é cancelado na
-     * recriação da tela.
+     * Avalia o escopo de coroutine na produção, porque o de composição é cancelado na recriação da
+     * tela:
+     *
+     * - `lifecycleScope` e `MainScope` não devem ser usados;
+     * - o `launch` ou `async` de um escopo de composição (`rememberCoroutineScope` ou
+     *   `CoroutineScope` recebido) não deve citar `ViewModel` nem colaborador (`*DataSource`,
+     *   `*Adapter`, `*UseCase`, `*Storage`).
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.

@@ -19,11 +19,15 @@ object ComposableRule {
     private val unplaceable = Regex(""".*(?:Screen|Theme)$""")
 
     /**
-     * A produção não deve importar `androidx.compose.material`, salvo `icons`, nem usar
-     * `collectAsState`. `@Composable` não deve receber `State` como parâmetro; o não privado que
-     * não declara retorno diferente de `Unit`, salvo `*Screen` e `*Theme`, deve declarar
-     * `modifier: Modifier = Modifier` como primeiro parâmetro com valor padrão; e a função de topo
-     * que não é `@Composable` deve vir depois das que são.
+     * Avalia o código de produção:
+     *
+     * - `androidx.compose.material` não deve ser importado, salvo `icons`;
+     * - `collectAsState` não deve ser usado;
+     * - `@Composable` não deve receber `State` como parâmetro;
+     * - o `@Composable` não privado que não declara retorno diferente de `Unit`, salvo `*Screen` e
+     *   `*Theme`, deve declarar `modifier: Modifier = Modifier` como primeiro parâmetro com valor
+     *   padrão;
+     * - a função de topo que não é `@Composable` deve vir depois das que são.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
      * respeitada.
