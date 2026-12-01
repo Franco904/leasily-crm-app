@@ -8,8 +8,9 @@ import io.ktor.client.request.get
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
+import org.amshove.kluent.coInvoking
 import org.amshove.kluent.shouldBeFalse
-import org.amshove.kluent.shouldBeInstanceOf
+import org.amshove.kluent.shouldThrow
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -30,9 +31,7 @@ class NetworkFailureClassificationTest {
             runTest {
                 every { connectivityAdapterMock.isDeviceConnectedToInternet() } returns false
 
-                val result = runCatching { sut.get(randomUrl()) }
-
-                result.exceptionOrNull().shouldBeInstanceOf<NoInternetException>()
+                coInvoking { sut.get(randomUrl()) } shouldThrow NoInternetException::class
             }
 
         @Test
@@ -40,11 +39,9 @@ class NetworkFailureClassificationTest {
             runTest {
                 every { connectivityAdapterMock.isDeviceConnectedToInternet() } returns true
 
-                val result = runCatching { sut.get(randomUrl()) }
+                val thrown = coInvoking { sut.get(randomUrl()) } shouldThrow IOException::class
 
-                val failure = result.exceptionOrNull()
-                failure.shouldBeInstanceOf<IOException>()
-                (failure is NoInternetException).shouldBeFalse()
+                (thrown.exception is NoInternetException).shouldBeFalse()
             }
     }
 
