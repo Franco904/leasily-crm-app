@@ -50,6 +50,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.Data
 import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.EntityPackageRule
 import com.fstengineering.leasilycrm.architecture.rules.r0010InterfaceDesignGuideline.GlobalStateRule
 import com.fstengineering.leasilycrm.architecture.rules.r0010InterfaceDesignGuideline.PartialMockRule
+import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.ErrorWhenRule
 import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.GenericCatchRule
 import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.UnrecoverableCatchRule
 import com.lemonappdev.konsist.api.Konsist
@@ -477,6 +478,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o irrecuperável sem captura quando o código evolui`() {
             val ruleViolations = UnrecoverableCatchRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os casos de erro listados quando o código evolui`() {
+            val ruleViolations = ErrorWhenRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
