@@ -40,53 +40,6 @@ class DomainServiceRuleTest {
         }
 
         @Test
-        fun `Deve reportar o serviço quando guarda estado mutável`(
-            @TempDir dir: File,
-        ) {
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/FooService",
-                """
-                object FooService { private var a = 0 }
-                """.trimIndent(),
-            )
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/BarService",
-                """
-                object BarService { val a = mutableMapOf<Int, Int>() }
-                """.trimIndent(),
-            )
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/BazService",
-                """
-                object BazService { object Cache { lateinit var a: String } }
-                """.trimIndent(),
-            )
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/QuxService",
-                """
-                object QuxService { val a: MutableStateFlow<Int> = flow }
-                """.trimIndent(),
-            )
-
-            val result = DomainServiceRule.violations(scopeOf(dir))
-
-            result shouldBeEqualTo listOf(
-                "BarService.kt: o serviço de domínio não deve guardar estado mutável",
-                "BazService.kt: o serviço de domínio não deve guardar estado mutável",
-                "FooService.kt: o serviço de domínio não deve guardar estado mutável",
-                "QuxService.kt: o serviço de domínio não deve guardar estado mutável",
-            )
-        }
-
-        @Test
         fun `Deve reportar o teste quando substitui o serviço de domínio`(
             @TempDir dir: File,
         ) {
@@ -152,7 +105,7 @@ class DomainServiceRuleTest {
         }
 
         @Test
-        fun `Deve aceitar o serviço quando é objeto sem estado e o teste o executa`(
+        fun `Deve aceitar o serviço quando é objeto e o teste o executa`(
             @TempDir dir: File,
         ) {
             plant(
@@ -195,80 +148,6 @@ class DomainServiceRuleTest {
         }
 
         @Test
-        fun `Deve reportar o serviço quando guarda coleção que muda`(
-            @TempDir dir: File,
-        ) {
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/AaService",
-                """
-                object AaService { val a = HashMap<Long, Long>() }
-                """.trimIndent(),
-            )
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/BbService",
-                """
-                object BbService { val a = hashMapOf<Long, Long>() }
-                """.trimIndent(),
-            )
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/CcService",
-                """
-                object CcService { val a = source.toMutableList() }
-                """.trimIndent(),
-            )
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/DdService",
-                """
-                object DdService { val a = AtomicInteger() }
-                """.trimIndent(),
-            )
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/EeService",
-                """
-                object EeService { val a = StringBuilder() }
-                """.trimIndent(),
-            )
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/FfService",
-                """
-                object FfService { val a = arrayOf(1) }
-                """.trimIndent(),
-            )
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/GgService",
-                """
-                object GgService { val a: LinkedHashSet<Long> = source }
-                """.trimIndent(),
-            )
-
-            val result = DomainServiceRule.violations(scopeOf(dir))
-
-            result shouldBeEqualTo listOf(
-                "AaService.kt: o serviço de domínio não deve guardar estado mutável",
-                "BbService.kt: o serviço de domínio não deve guardar estado mutável",
-                "CcService.kt: o serviço de domínio não deve guardar estado mutável",
-                "DdService.kt: o serviço de domínio não deve guardar estado mutável",
-                "EeService.kt: o serviço de domínio não deve guardar estado mutável",
-                "FfService.kt: o serviço de domínio não deve guardar estado mutável",
-                "GgService.kt: o serviço de domínio não deve guardar estado mutável",
-            )
-        }
-
-        @Test
         fun `Deve aceitar o teste quando o mock anotado é de outro tipo`(
             @TempDir dir: File,
         ) {
@@ -288,32 +167,6 @@ class DomainServiceRuleTest {
                 @MockK
                 lateinit var a: Other
                 fun b(service: FooService) = Unit
-                """.trimIndent(),
-            )
-
-            val result = DomainServiceRule.violations(scopeOf(dir))
-
-            result.shouldBeEmpty()
-        }
-
-        @Test
-        fun `Deve aceitar a propriedade calculada quando usa estado mutável local`(
-            @TempDir dir: File,
-        ) {
-            plant(
-                dir,
-                "main",
-                "foo/domain/services/FooService",
-                """
-                object FooService {
-                    val a: Int
-                        get() {
-                            var count = 0
-                            val seen = mutableListOf<Int>()
-                            return count
-                        }
-                    val b: Int get() = mutableListOf<Int>().size
-                }
                 """.trimIndent(),
             )
 

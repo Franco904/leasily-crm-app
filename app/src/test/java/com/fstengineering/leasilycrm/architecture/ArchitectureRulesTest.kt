@@ -48,6 +48,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.Dom
 import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.DomainServiceRule
 import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.DataSourceRule
 import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.EntityPackageRule
+import com.fstengineering.leasilycrm.architecture.rules.r0010InterfaceDesignGuideline.GlobalStateRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
 import org.amshove.kluent.shouldNotBeEmpty
@@ -417,7 +418,7 @@ class ArchitectureRulesTest {
         }
 
         @Test
-        fun `Deve manter os serviços de domínio sem estado e sem mock quando o código evolui`() {
+        fun `Deve manter os serviços de domínio como objetos sem mock quando o código evolui`() {
             val ruleViolations = DomainServiceRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
@@ -437,6 +438,17 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o schema do banco sem módulo dono quando o código evolui`() {
             val ruleViolations = EntityPackageRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Design de interfaces (0010)")
+    inner class InterfaceDesignGuidelineTests {
+        @Test
+        fun `Deve manter o código sem estado mutável global quando evolui`() {
+            val ruleViolations = GlobalStateRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }

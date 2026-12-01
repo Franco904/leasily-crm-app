@@ -1,7 +1,6 @@
 package com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline
 
 import com.fstengineering.leasilycrm.architecture.sources.ExecutableCode
-import com.fstengineering.leasilycrm.architecture.sources.MutableState
 import com.fstengineering.leasilycrm.architecture.sources.ProductionSources
 import com.fstengineering.leasilycrm.architecture.sources.TestSources
 import com.lemonappdev.konsist.api.container.KoScope
@@ -12,8 +11,6 @@ object DomainServiceRule {
      * Avalia `domain/services` e os testes dos serviços:
      *
      * - o pacote deve declarar no topo só `object`;
-     * - o serviço não deve ter propriedade `var` nem de [MutableState], estado compartilhado entre
-     *   chamadas (locais de função são livres);
      * - o teste deve executar o serviço de verdade, sem `mockk`, `mockkObject` ou `spyk` dele.
      *
      * Violações em ordem alfabética, uma mensagem estável por violação; lista vazia = regra
@@ -29,7 +26,7 @@ object DomainServiceRule {
             .filter { TestSources.isTest(it) && !TestSources.isArchitecture(it) }
 
         return (
-            services.flatMap { declarationViolations(it) + listOfNotNull(stateViolation(it)) } +
+            services.flatMap { declarationViolations(it) } +
                 tests.flatMap { mockViolations(it, names) }
             )
             .sorted()
@@ -47,14 +44,6 @@ object DomainServiceRule {
                 "não `$it`"
         }
     }
-
-    private fun stateViolation(file: KoFileDeclaration) =
-        "${file.nameWithExtension}: o serviço de domínio não deve guardar estado mutável"
-            .takeIf {
-                file.objects(includeNested = true)
-                    .flatMap { it.properties(includeNested = false) }
-                    .any { it.isVar || MutableState.isHeldBy(it) }
-            }
 
     private fun mockViolations(file: KoFileDeclaration, services: Set<String>): List<String> {
         val code = ExecutableCode.of(file.text)
