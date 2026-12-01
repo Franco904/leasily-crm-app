@@ -108,13 +108,17 @@ suspend fun getEstadia(estadiaId: String): AppResult<EstadiaOrm?> =
 ```
 
 O protocolo da borda (relançar `CancellationException` e as fatais do passo 4, registrar no
-`ExceptionLogger`, converter) existe **uma vez só**, em `BoundaryUtils.kt`. `catch (e: Exception)`
-genérico mora só lá; fora dele, capture o subtipo específico da biblioteca ou use um wrapper. O
-wrapper escolhe o degrau: agregar devolve `AppResult.Error(ApplicationError.Unknown)` (este passo);
-mascarar registra e devolve o valor de fallback, com a degradação declarada no KDoc de interface
-(passo 2). Os wrappers de `BoundaryUtils.kt` são `onBoundary`/`onDatabase` (agregar), `maskFailure`
-(mascarar) e `onSerializationRead` (converte em `CorruptionException`, contrato do `Serializer` do
-DataStore).
+`ExceptionLogger`, converter) existe **uma vez só**, em `BoundaryUtils.kt`. Ele é o único arquivo
+que deve capturar `Exception` ou `RuntimeException` e usar o operador `catch` de `Flow`; fora dele,
+capture o subtipo específico da biblioteca ou use um wrapper. O wrapper escolhe o degrau: agregar
+devolve `AppResult.Error(ApplicationError.Unknown)` (este passo); mascarar registra e devolve o
+valor de fallback, com a degradação declarada no KDoc de interface (passo 2). Os wrappers de
+`BoundaryUtils.kt` são `onBoundary`/`onDatabase` (agregar), `maskFailure` (mascarar) e
+`onSerializationRead` (converte em `CorruptionException`, contrato do `Serializer` do DataStore).
+
+O log só deve rodar em debug: a chamada de `Log` deve ser o corpo de `if (BuildConfig.DEBUG)`, e o
+código de produção não deve usar `printStackTrace`, `println`, `print`, `System.out` nem
+`System.err`.
 
 #### Princípio: Não distinga o que nenhum chamador distingue
 
@@ -186,8 +190,8 @@ onDatabase {
 > **Nota: nunca capture o que sinaliza estado irrecuperável do processo ou do ambiente:**
 >
 > - **Erros da VM** (`OutOfMemoryError`, `StackOverflowError`): são `Throwable`, não `Exception` —
->   nunca capture `Throwable`/`Error`. Cuidado com `runCatching`, que captura `Throwable` (inclusive
->   `CancellationException`).
+>   nunca capture `Throwable`/`Error`. O código não deve usar `runCatching`, `mapCatching` nem
+>   `recoverCatching`, que capturam `Throwable` (inclusive `CancellationException`).
 > - **Permissão negada pelo SO** (`SecurityException`): a permissão é verificada antes da chamada
 >   (passo 1). Se ainda assim lança, é bug no fluxo de verificação.
 > - **Falhas de criptografia** (`GeneralSecurityException`, ex: tag de autenticação AES-GCM inválida
@@ -210,8 +214,9 @@ onDatabase {
 
 `AppResult<D>` tem **um só parâmetro**: `Success(data)` ou `Error(error: BaseError)`. O tipo do
 erro não aparece na assinatura; quem precisa distinguir ramifica sobre o valor com `when`/`is`
-(`BaseError` é `sealed`, então o `when` é exaustivo; liste os subtipos em vez de usar `else`,
-para o compilador avisar quando surgir um novo). A UI deve tratar todo erro de infra igual (e.g. `BaseError.toBottomSheetData`).
+(`BaseError` é `sealed`, então o `when` é exaustivo; o `when` sobre o erro não deve ter `else`,
+para o compilador avisar quando surgir um caso novo). A UI deve tratar todo erro de infra igual
+(e.g. `BaseError.toBottomSheetData`).
 
 Os erros vivem num catálogo central em `core/domain/utils/` (kernel,
 [ADR-0001](../adr/0001-core-shared-kernel.md)): caso novo entra como `enum` aninhado em
