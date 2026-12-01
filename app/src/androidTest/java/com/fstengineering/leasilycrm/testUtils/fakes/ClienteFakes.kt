@@ -15,7 +15,6 @@ import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelFile
 import kotlinx.collections.immutable.toPersistentList
 import org.amshove.kluent.shouldBeInstanceOf
-import java.util.concurrent.atomic.AtomicLong
 
 fun createFakeCliente(
     id: Long? = null,
@@ -90,12 +89,10 @@ suspend fun AppDatabase.insertFakeEstadia(
     )
 )
 
-private val nextFakeAtendimentoId = AtomicLong(0)
-
 /** Cria um Atendimento válido do Cliente, com as Interações e Preferências informadas. */
 fun createFakeAtendimento(
     clienteId: Long,
-    id: Long = nextFakeAtendimentoId.incrementAndGet(),
+    id: Long = faker.random.nextLong(bound = Long.MAX_VALUE) + 1,
     isFinished: Boolean = false,
     adults: Int = 2,
     kids: Int = 1,
@@ -150,7 +147,7 @@ fun createFakeAtendimento(
  */
 suspend fun AppDatabase.saveFakeAtendimento(
     clienteId: Long,
-    id: Long = nextFakeAtendimentoId.incrementAndGet(),
+    id: Long = faker.random.nextLong(bound = Long.MAX_VALUE) + 1,
     isFinished: Boolean = false,
     adults: Int = 2,
     kids: Int = 1,

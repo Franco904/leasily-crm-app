@@ -11,6 +11,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.CrashR
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.DomainErrorRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ExceptionCatchRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ExceptionLoggerRule
+import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.InstantiationRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.LayerImportRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.LibraryImportRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.MapperRule
@@ -47,6 +48,8 @@ import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.Dom
 import com.fstengineering.leasilycrm.architecture.rules.r0008DomainGuideline.DomainServiceRule
 import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.DataSourceRule
 import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.EntityPackageRule
+import com.fstengineering.leasilycrm.architecture.rules.r0010InterfaceDesignGuideline.GlobalStateRule
+import com.fstengineering.leasilycrm.architecture.rules.r0010InterfaceDesignGuideline.PartialMockRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
 import org.amshove.kluent.shouldNotBeEmpty
@@ -111,6 +114,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a produção dos erros de domínio no domínio quando o código evolui`() {
             val ruleViolations = DomainErrorRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a criação dos colaboradores na injeção quando o código evolui`() {
+            val ruleViolations = InstantiationRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
@@ -409,7 +419,7 @@ class ArchitectureRulesTest {
         }
 
         @Test
-        fun `Deve manter os serviços de domínio sem estado e sem mock quando o código evolui`() {
+        fun `Deve manter os serviços de domínio como objetos sem mock quando o código evolui`() {
             val ruleViolations = DomainServiceRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
@@ -429,6 +439,24 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o schema do banco sem módulo dono quando o código evolui`() {
             val ruleViolations = EntityPackageRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Design de interfaces (0010)")
+    inner class InterfaceDesignGuidelineTests {
+        @Test
+        fun `Deve manter o código sem estado mutável global quando evolui`() {
+            val ruleViolations = GlobalStateRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os testes sem mock parcial quando o código evolui`() {
+            val ruleViolations = PartialMockRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }

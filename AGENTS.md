@@ -48,6 +48,14 @@ Ao desenhar uma regra, pergunte:
 
 ---
 
+## Escrita de documentos
+
+Em prosa `.md`, regra ou requisito deve ser escrito como **"sujeito deve [ação]"** ou "sujeito não
+deve [ação]": "o teste de domínio não deve importar o MockK", em vez de "não importa" ou "é proibido
+importar". A descrição de fato continua no presente.
+
+---
+
 ## Commits e PRs
 
 - **Idioma:** sempre em português.

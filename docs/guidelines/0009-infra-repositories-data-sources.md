@@ -243,9 +243,9 @@ Não faz CommandModel → Agregado (é `application/`,
   `<modulo>/infra/localStorage/ClientesLocalStorage`.
 - `core/infra/sharedStorage/SharedStorage`, `core/infra/api/` (`UserApi`, `extensions/`,
   `requestDtos/`, `responseDtos/`) e `core/infra/inMemory/InMemoryStorage`: classes concretas.
-- Tipo de infra (`UseCase`, `Service`, `DataSource`, `Adapter`, `Repository`, `Provider`,
-  `LocalStorage`, `SharedStorage`, `Worker`) só é instanciado em `core/di/**` e no composition
-  root.
+- Colaborador (`UseCase`, `Service`, `DataSource`, `Adapter`, `Repository`, `Store`, `Gateway`,
+  `Provider`, `Storage`, `Api`, `Worker`) deve ser instanciado só nos pacotes `di` e no
+  composition root.
 
 ## Módulos diferentes sobre o mesmo agregado
 

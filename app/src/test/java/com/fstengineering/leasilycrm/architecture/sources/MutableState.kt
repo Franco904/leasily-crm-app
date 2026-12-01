@@ -9,15 +9,23 @@ object MutableState {
         """\w*Mutable\w*|\bmutable\w*Of\b|""" +
             """\w*(?:ArrayList|HashMap|HashSet|ArrayDeque|LinkedList)\b|""" +
             """\b(?:arrayList|hash(?:Map|Set)|linked(?:Map|Set|String)|sorted(?:Map|Set))Of\b|""" +
-            """\b\w*Array(?:Of(?:Nulls)?)?\b|\barrayOf\w*|\bAtomic\w+|\bStringBu(?:ilder|ffer)\b""",
+            """\b\w*Array(?:Of(?:Nulls)?)?\b|\barrayOf\w*|\bAtomic\w+|""" +
+            """\bStringBu(?:ilder|ffer)\b|\b(?:Tree(?:Map|Set)|PriorityQueue)\b|""" +
+            """\b(?:CopyOnWriteArraySet|SnapshotState(?:List|Map))\b|""" +
+            """\b(?:ConcurrentLinked|LinkedBlocking)(?:Queue|Deque)\b""",
     )
 
     /**
      * A propriedade guarda ou expõe o estado pelo tipo declarado, pelo valor inicial ou pelo
-     * delegate. O corpo do getter fica fora: o que ele cria é local.
+     * delegate. O nome dela e o corpo do getter ficam fora: o nome não guarda estado, e o que o
+     * getter cria é local.
      */
     fun isHeldBy(property: KoPropertyDeclaration): Boolean {
-        val declaration = ExecutableCode.of(property.text).split(getter).first()
+        val name = Regex("""\b${Regex.escape(property.name)}\b""")
+        val declaration = ExecutableCode.of(property.text)
+            .split(getter)
+            .first()
+            .replaceFirst(name, " ")
 
         return holder.containsMatchIn(declaration)
     }
