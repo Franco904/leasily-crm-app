@@ -51,6 +51,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.Enti
 import com.fstengineering.leasilycrm.architecture.rules.r0010InterfaceDesignGuideline.GlobalStateRule
 import com.fstengineering.leasilycrm.architecture.rules.r0010InterfaceDesignGuideline.PartialMockRule
 import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.GenericCatchRule
+import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.UnrecoverableCatchRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
 import org.amshove.kluent.shouldNotBeEmpty
@@ -469,6 +470,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a captura genérica na borda quando o código evolui`() {
             val ruleViolations = GenericCatchRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o irrecuperável sem captura quando o código evolui`() {
+            val ruleViolations = UnrecoverableCatchRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
