@@ -11,6 +11,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.CrashR
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.DomainErrorRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ExceptionCatchRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ExceptionLoggerRule
+import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.InstantiationRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.LayerImportRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.LibraryImportRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.MapperRule
@@ -111,6 +112,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a produção dos erros de domínio no domínio quando o código evolui`() {
             val ruleViolations = DomainErrorRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a criação dos colaboradores na injeção quando o código evolui`() {
+            val ruleViolations = InstantiationRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }
