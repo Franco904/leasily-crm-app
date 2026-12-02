@@ -50,6 +50,10 @@ import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.Data
 import com.fstengineering.leasilycrm.architecture.rules.r0009InfraGuideline.EntityPackageRule
 import com.fstengineering.leasilycrm.architecture.rules.r0010InterfaceDesignGuideline.GlobalStateRule
 import com.fstengineering.leasilycrm.architecture.rules.r0010InterfaceDesignGuideline.PartialMockRule
+import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.DebugLogRule
+import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.ErrorWhenRule
+import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.GenericCatchRule
+import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.UnrecoverableCatchRule
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
 import org.amshove.kluent.shouldNotBeEmpty
@@ -457,6 +461,38 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter os testes sem mock parcial quando o código evolui`() {
             val ruleViolations = PartialMockRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Tratamento de erros (0011)")
+    inner class ErrorHandlingGuidelineTests {
+        @Test
+        fun `Deve manter a captura genérica na borda quando o código evolui`() {
+            val ruleViolations = GenericCatchRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o irrecuperável sem captura quando o código evolui`() {
+            val ruleViolations = UnrecoverableCatchRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os casos de erro listados quando o código evolui`() {
+            val ruleViolations = ErrorWhenRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o log restrito ao debug quando o código evolui`() {
+            val ruleViolations = DebugLogRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }

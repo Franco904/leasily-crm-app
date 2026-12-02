@@ -34,7 +34,7 @@ object ExecutableCode {
 
         private fun readCode(frame: Frame.Code) {
             when {
-                startsWith("//") -> skipPast("\n", from = index)
+                startsWith("//") -> skipLineComment()
                 startsWith("/*") -> skipBlockComment()
                 startsWith(RAW_QUOTES) -> open(Frame.Text(isRaw = true), RAW_QUOTES.length)
                 startsWith("\"") -> open(Frame.Text(isRaw = false), 1)
@@ -82,6 +82,14 @@ object ExecutableCode {
         private fun skipPast(token: String, from: Int) {
             val found = text.indexOf(token, from)
             val end = if (found < 0) text.length else found + token.length
+
+            skip(length = end - index)
+        }
+
+        /** A quebra de linha fica: ela separa o comando seguinte. */
+        private fun skipLineComment() {
+            val newline = text.indexOf('\n', index)
+            val end = if (newline < 0) text.length else newline
 
             skip(length = end - index)
         }
