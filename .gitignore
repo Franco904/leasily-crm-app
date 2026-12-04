@@ -21,6 +21,8 @@ gradle.properties
 /handoffs/
 /teachings/
 /.claude/worktrees/
+/.claude/guardrails-unlocked
+__pycache__/
 
 # Saída dos targets de QA do Makefile
 /qa/

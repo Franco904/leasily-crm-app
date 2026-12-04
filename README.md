@@ -92,9 +92,9 @@ a fronteira de contexto.
 ### CI
 
 **Workflow** `.github/workflows/pr.yml`, em todo PR: `make format FORMAT_IDE=off` + `git diff 
---exit-code` e `testDevDebugUnitTest assembleDevDebug` (compila o APK, sem publicá-lo), com o
-`ci/gradle.properties` fictício. A quebra de linha e as 100 colunas só são formatadas localmente
-(IDE) e não são verificadas no CI.
+--exit-code`, `make test-hooks` e `testDevDebugUnitTest assembleDevDebug` (compila o APK, sem
+publicá-lo), com o `ci/gradle.properties` fictício. A quebra de linha e as 100 colunas só são
+formatadas localmente (IDE) e não são verificadas no CI.
 
 ### Testes
 
@@ -104,6 +104,28 @@ Testes automatizados vivem em `app/src/test/` (unitários: JUnit 5 + MockK + klu
 Testes de arquitetura (Konsist) ficam em `app/src/test/.../architecture/` e rodam com os unitários.
 Eles leem a tabela de módulos de "Estrutura do Projeto" deste README (seção e primeira coluna entre
 crases são o contrato): ao renomear a seção ou mudar o formato da tabela, ajuste o teste junto.
+Eles também validam o formato do [`GLOSSARY.md`](GLOSSARY.md) (`parsers/Glossary.kt`).
+
+### Hooks do Claude Code
+
+Os hooks vivem em `scripts/hooks/` (Python 3, só biblioteca padrão, sem venv), uma pasta por evento
+(`preToolUse/` e `postToolUse/`), registrados em `.claude/settings.json`. Na IDE, aponte um
+interpretador de sistema e marque `scripts/hooks` como Sources Root. Os testes rodam em
+`make test-hooks`, que roda também em `make test` e no CI.
+
+- **`PreToolUse`:** o agente não deve rodar comando que descarta trabalho (`rm` recursivo fora de
+  `build/` e do scratchpad, `find -delete`, `git reset --hard`, `git clean -f`, `git push`
+  forçado sem `--force-with-lease` ou com `--mirror`, `git branch -D` com commit só local), nem
+  comando que o hook não consegue ler (`eval`, expansão dinâmica no que é destrutivo). Também não
+  deve escrever em `scripts/hooks/` e nas settings do Claude Code, nem citá-los em comando que não
+  seja `make` ou `git add`/`diff`/`status`/`log`/`show`/`ls-files`/`grep`/`check-ignore`, com
+  `2>&1`, `/dev/null` ou pipe para `head`/`tail`/`wc`; texto que cita esses caminhos deve ir por
+  arquivo (`git commit -F`, `gh pr create --body-file`). Dentro de `scripts/` e `.claude/` do
+  projeto, de `scripts/hooks/` ou de `~/.claude/`, só passa o que lê. Quando precisar, o usuário deve rodar o comando com `! <comando>`.
+  A leitura é estática, contra acidente: não é um sandbox, e o que um script ou outro interpretador
+  executa fica fora do alcance.
+- **`PostToolUse`:** o texto novo de `.md` e `.kt` que usa o que o `GLOSSARY.md` manda evitar gera
+  um aviso ao agente, sem bloquear.
 
 ---
 
@@ -218,7 +240,8 @@ make hooks                                                # ativa o hook de pre-
 make format                                               # formata o diff da branch: quebra de linha (IDE) + ktlint (higiene, indentação, espaçamento)
 make format FORMAT_IDE=off                                # idem, sem a IDE (é o que o CI roda)
 make ci                                                   # make format + spotlessCheck (ktlint) + make test: o que o CI de PR verifica
-make test                                                 # testes unitários (JUnit 5, sem device)
+make test                                                 # testes dos hooks e unitários (JUnit 5, sem device)
+make test-hooks                                           # só os testes dos hooks do Claude Code
 ./gradlew :app:testDevDebugUnitTest --tests "*.NomeTest"  # teste unitário específico
 make test-instrumented                                    # testes instrumentados (requer device)
 make apk-release                                          # build + bundle release assinados

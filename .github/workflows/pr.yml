@@ -57,6 +57,9 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Testes dos hooks do Claude Code
+        run: make test-hooks
+
       - name: Preparar gradle.properties
         run: cp ci/gradle.properties gradle.properties
 
