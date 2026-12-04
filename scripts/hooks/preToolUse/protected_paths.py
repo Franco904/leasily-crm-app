@@ -23,6 +23,8 @@ _GLOB_IN_GUARD_FOLDER = re.compile(r"(?<![\w-])(\.claude|scripts)/([^/]*[*?\[{][
 # Programas e subcomandos do git que trocam o conteúdo de uma pasta recebida inteira.
 _FOLDER_WRITERS = {"mv", "cp", "rsync", "ln"}
 _FOLDER_WRITING_GIT_SUBCOMMANDS = {"mv", "checkout", "restore"}
+# O que o `Write` apara das pontas do caminho ao gravar: o `trim` do JavaScript conta o U+FEFF.
+_TRIMMED_ENDS = re.compile(r"^[\s﻿]+|[\s﻿]+$")
 _REDUNDANT_SEPARATORS = re.compile(r"/(\.?/)+")
 # Subcomandos do git que não reescrevem arquivo de trabalho.
 _KEEPING_GIT_SUBCOMMANDS = {"add", "diff", "status", "log", "show", "ls-files", "grep", "check-ignore"}
@@ -40,7 +42,8 @@ _HOW_TO_PROCEED = (
 
 def write_reason(path: str) -> Optional[str]:
     """Motivo para negar a escrita em [path]; `None` quando o arquivo não é protegido."""
-    candidates = (os.path.normpath(path), os.path.realpath(path))
+    written = _TRIMMED_ENDS.sub("", path)
+    candidates = (os.path.normpath(written), os.path.realpath(written))
 
     # O sistema de arquivos do macOS ignora a caixa.
     if any(_PROTECTED_PATH.search(candidate.casefold()) for candidate in candidates):

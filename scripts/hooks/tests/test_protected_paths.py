@@ -26,6 +26,13 @@ class ProtectedWritesTest(HookCase):
             with self.subTest(path=path):
                 self.assertIsNotNone(self.respond("Write", {"file_path": f"{self.project_dir}/{path}"}))
 
+    def test_deve_negar_escrita_quando_o_caminho_protegido_vem_com_espaco_nas_pontas(self):
+        for path in (".claude/settings.json ", ".claude/settings.local.json\t", ".claude/guardrails-unlocked\n",
+                     ".claude/settings.json﻿", ".claude/guardrails-unlocked ﻿ ", "scripts/hooks﻿"):
+            for tool_name, key in (("Write", "file_path"), ("Edit", "file_path"), ("NotebookEdit", "notebook_path")):
+                with self.subTest(path=path, tool_name=tool_name):
+                    self.assertIsNotNone(self.respond(tool_name, {key: f" {self.project_dir}/{path}"}))
+
     def test_deve_permitir_escrita_quando_o_arquivo_nao_e_protegido(self):
         for path in (".claude/notas.md", "README.md", "app/src/settings.json", "docs/hooks/x.md", "scripts/format/format.sh"):
             with self.subTest(path=path):
