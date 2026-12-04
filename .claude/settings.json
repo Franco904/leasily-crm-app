@@ -10,5 +10,32 @@
       },
       "autoUpdate": true
     }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Monitor|Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PYTHONPATH=\"$CLAUDE_PROJECT_DIR\"/scripts/hooks python3 -B \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/preToolUse/pre_tool_use.py",
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PYTHONPATH=\"$CLAUDE_PROJECT_DIR\"/scripts/hooks python3 -B \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/postToolUse/post_tool_use.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
   }
 }
