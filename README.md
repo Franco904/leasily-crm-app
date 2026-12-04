@@ -106,26 +106,14 @@ Eles leem a tabela de módulos de "Estrutura do Projeto" deste README (seção e
 crases são o contrato): ao renomear a seção ou mudar o formato da tabela, ajuste o teste junto.
 Eles também validam o formato do [`GLOSSARY.md`](GLOSSARY.md) (`parsers/Glossary.kt`).
 
-### Hooks do Claude Code
+### Hooks do Claude Code (Governança)
 
-Os hooks vivem em `scripts/hooks/` (Python 3, só biblioteca padrão, sem venv), uma pasta por evento
-(`preToolUse/` e `postToolUse/`), registrados em `.claude/settings.json`. Na IDE, aponte um
-interpretador de sistema e marque `scripts/hooks` como Sources Root. Os testes rodam em
-`make test-hooks`, que roda também em `make test` e no CI.
+Os hooks de `scripts/hooks/` barram comando destrutivo do agente e adulteração dos guardrails (hook
+`PreToolUse`), e avisam, sem bloquear, sobre termo que o `GLOSSARY.md` manda evitar (hook
+`PostToolUse`). Bloqueios dizem o motivo e como proceder; o detalhe de cada regra, se interessar,
+está nos testes em `scripts/hooks/tests/`.
 
-- **`PreToolUse`:** o agente não deve rodar comando que descarta trabalho (`rm` recursivo fora de
-  `build/` e do scratchpad, `find -delete`, `git reset --hard`, `git clean -f`, `git push`
-  forçado sem `--force-with-lease` ou com `--mirror`, `git branch -D` com commit só local), nem
-  comando que o hook não consegue ler (`eval`, expansão dinâmica no que é destrutivo). Também não
-  deve escrever em `scripts/hooks/` e nas settings do Claude Code, nem citá-los em comando que não
-  seja `make` ou `git add`/`diff`/`status`/`log`/`show`/`ls-files`/`grep`/`check-ignore`, com
-  `2>&1`, `/dev/null` ou pipe para `head`/`tail`/`wc`; texto que cita esses caminhos deve ir por
-  arquivo (`git commit -F`, `gh pr create --body-file`). Dentro de `scripts/` e `.claude/` do
-  projeto, de `scripts/hooks/` ou de `~/.claude/`, só passa o que lê. Quando precisar, o usuário deve rodar o comando com `! <comando>`.
-  A leitura é estática, contra acidente: não é um sandbox, e o que um script ou outro interpretador
-  executa fica fora do alcance.
-- **`PostToolUse`:** o texto novo de `.md` e `.kt` que usa o que o `GLOSSARY.md` manda evitar gera
-  um aviso ao agente, sem bloquear.
+Para testar: `make test-hooks` (Python 3, sem venv).
 
 ---
 
