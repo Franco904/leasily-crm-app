@@ -79,7 +79,6 @@ _Alias de código_: `Tenant`
 
 **Proprietário**: Pessoa que contratou o Corretor para administrar seus Imóveis. Possui dados de contato e chave de pagamento, e pode ter múltiplos Imóveis associados. Não é um Cliente: uma mesma pessoa que seja Proprietário e também alugue um Imóvel é cadastrada uma vez em cada contexto, sem vínculo entre os cadastros.
 _Alias de código_: `PropertyOwner`
-_Evitar_: Cliente (para Proprietário)
 
 ---
 

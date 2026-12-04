@@ -91,10 +91,15 @@ a fronteira de contexto.
 
 ### CI
 
-**Workflow** `.github/workflows/pr.yml`, em todo PR: `make format FORMAT_IDE=off` + `git diff 
---exit-code` e `testDevDebugUnitTest assembleDevDebug` (compila o APK, sem publicá-lo), com o
-`ci/gradle.properties` fictício. A quebra de linha e as 100 colunas só são formatadas localmente
-(IDE) e não são verificadas no CI.
+**Workflow** `.github/workflows/pr.yml`, em todo PR:
+
+1. `make format FORMAT_IDE=off` + `git diff --exit-code`: falha se o formatador altera algo. A
+   quebra de linha e o limite de 100 colunas (line-length) só são formatadas localmente (IDE) e não
+   são verificadas no CI.
+2. `make test-hooks`: testes dos hooks do Claude Code.
+3. `testDevDebugUnitTest assembleDevDebug`: testes unitários e compilação do APK, sem publicá-lo.
+
+Os passos que usam o Gradle rodam com o `ci/gradle.properties` fictício.
 
 ### Testes
 
@@ -104,6 +109,16 @@ Testes automatizados vivem em `app/src/test/` (unitários: JUnit 5 + MockK + klu
 Testes de arquitetura (Konsist) ficam em `app/src/test/.../architecture/` e rodam com os unitários.
 Eles leem a tabela de módulos de "Estrutura do Projeto" deste README (seção e primeira coluna entre
 crases são o contrato): ao renomear a seção ou mudar o formato da tabela, ajuste o teste junto.
+Eles também validam o formato do [`GLOSSARY.md`](GLOSSARY.md) (`parsers/Glossary.kt`).
+
+### Hooks do Claude Code (Governança)
+
+Os hooks de `scripts/hooks/` barram comando destrutivo do agente e adulteração dos guardrails (hook
+`PreToolUse`), e avisam, sem bloquear, sobre termo que o `GLOSSARY.md` manda evitar (hook
+`PostToolUse`). Bloqueios dizem o motivo e como proceder; o detalhe de cada regra, se interessar,
+está nos testes em `scripts/hooks/tests/`.
+
+Para testar: `make test-hooks` (Python 3, sem venv).
 
 ---
 
@@ -218,7 +233,8 @@ make hooks                                                # ativa o hook de pre-
 make format                                               # formata o diff da branch: quebra de linha (IDE) + ktlint (higiene, indentação, espaçamento)
 make format FORMAT_IDE=off                                # idem, sem a IDE (é o que o CI roda)
 make ci                                                   # make format + spotlessCheck (ktlint) + make test: o que o CI de PR verifica
-make test                                                 # testes unitários (JUnit 5, sem device)
+make test                                                 # testes dos hooks e unitários (JUnit 5, sem device)
+make test-hooks                                           # só os testes dos hooks do Claude Code
 ./gradlew :app:testDevDebugUnitTest --tests "*.NomeTest"  # teste unitário específico
 make test-instrumented                                    # testes instrumentados (requer device)
 make apk-release                                          # build + bundle release assinados

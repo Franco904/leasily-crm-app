@@ -67,8 +67,12 @@ ci:
 hooks:
 	git config core.hooksPath .githooks
 
-test:
+test: test-hooks
 	./gradlew :app:testDevDebugUnitTest
+
+# Testes dos hooks do Claude Code (scripts/hooks), só com a biblioteca padrão
+test-hooks:
+	python3 -B -m unittest discover -s scripts/hooks
 
 test-instrumented:
 	./gradlew :app:connectedDevDebugAndroidTest

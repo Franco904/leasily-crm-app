@@ -1,5 +1,6 @@
 package com.fstengineering.leasilycrm.architecture
 
+import com.fstengineering.leasilycrm.architecture.parsers.Glossary
 import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.ContextBoundaryRule
@@ -93,6 +94,19 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o composition root nos membros e imports do seu papel quando o código evolui`() {
             val ruleViolations = CompositionRootRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Glossário")
+    inner class GlossaryTests {
+        @Test
+        fun `Deve manter o glossário no formato que as regras leem quando ele evolui`() {
+            val glossary = File(Konsist.projectRootPath, "GLOSSARY.md").readText()
+
+            val ruleViolations = Glossary.violations(glossary)
 
             ruleViolations.shouldBeEmpty()
         }
