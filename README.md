@@ -91,10 +91,15 @@ a fronteira de contexto.
 
 ### CI
 
-**Workflow** `.github/workflows/pr.yml`, em todo PR: `make format FORMAT_IDE=off` + `git diff 
---exit-code`, `make test-hooks` e `testDevDebugUnitTest assembleDevDebug` (compila o APK, sem
-publicá-lo), com o `ci/gradle.properties` fictício. A quebra de linha e as 100 colunas só são
-formatadas localmente (IDE) e não são verificadas no CI.
+**Workflow** `.github/workflows/pr.yml`, em todo PR:
+
+1. `make format FORMAT_IDE=off` + `git diff --exit-code`: falha se o formatador altera algo. A
+   quebra de linha e o limite de 100 colunas (line-length) só são formatadas localmente (IDE) e não
+   são verificadas no CI.
+2. `make test-hooks`: testes dos hooks do Claude Code.
+3. `testDevDebugUnitTest assembleDevDebug`: testes unitários e compilação do APK, sem publicá-lo.
+
+Os passos que usam o Gradle rodam com o `ci/gradle.properties` fictício.
 
 ### Testes
 
