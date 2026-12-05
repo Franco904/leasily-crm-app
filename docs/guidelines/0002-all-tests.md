@@ -2,7 +2,9 @@
 
 ## Escopo
 
-Aplica-se a todos os níveis de teste neste projeto: unitário (`app/src/test/` e `architecture/src/test/`), instrumentado (`app/src/androidTest/`) e ViewModel.
+Aplica-se a todos os níveis de teste neste projeto: unitário (`app/src/test/`,
+`architecture/src/test/` e `codeLayout/src/test/`), instrumentado (`app/src/androidTest/`) e
+ViewModel.
 
 ---
 
@@ -19,7 +21,8 @@ Aplica-se a todos os níveis de teste neste projeto: unitário (`app/src/test/` 
   com espaço, rejeitado pelo D8 no `minSdk` 29 do projeto (DEX < versão 040). Não usar backtick
   com espaço em `app/src/androidTest/` mesmo que o teste envolva Compose.
 - Basear-se em CAs da especificação quando fornecidos.
-- **Proibido mencionar nomes de tipos ou valores de implementação nas descrições** — não citar enums internos, estados internos ou nomes de classes de implementação. Use o termo de negócio.
+- **Proibido mencionar nomes de tipos ou valores de implementação nas descrições** — não citar enums
+  internos, estados internos ou nomes de classes de implementação. Use o termo de negócio.
 
 | Errado                                           | Correto                                                                      |
 |--------------------------------------------------|------------------------------------------------------------------------------|
@@ -44,7 +47,8 @@ Seguir esta ordem obrigatória nas declarações:
 5. Métodos de teste agrupados por método público testado
 6. Métodos auxiliares privados (reuso de lógica de montagem)
 
-O mecanismo de agrupamento varia: `@Nested` (JUnit 5 — unit/ViewModel) ou comentário de bloco (JUnit 4 — androidTest).
+O mecanismo de agrupamento varia: `@Nested` (JUnit 5 — unit/ViewModel) ou comentário de bloco
+(JUnit 4 — androidTest).
 Helpers ficam por último: quem abre o arquivo lê primeiro o contrato testado.
 
 - **Cada teste roda numa instância nova da classe** (JUnit 5 por método, JUnit 4 sempre): mocks e
@@ -91,7 +95,8 @@ teste. A fonte de aleatoriedade (`kotlin.random`, `java.util.Random`, `ThreadLoc
 
 ## 3. Bons e Maus Testes
 
-**Princípio:** testes verificam comportamento através de interfaces públicas, não detalhes de implementação. O código pode mudar completamente; os testes não deveriam.
+**Princípio:** testes verificam comportamento através de interfaces públicas, não detalhes de
+implementação. O código pode mudar completamente; os testes não deveriam.
 
 ### Bons testes
 
@@ -121,7 +126,8 @@ Sinais de alerta:
 - Verificando contagem/ordem de chamadas sem valor de negócio: `atLeast`, `atMost`, `verifyOrder`
   e `verifySequence` (e os `coVerify*`) não existem aqui; use `exactly = N` ou verifique o estado
   observável
-- Não use Reflection (`java.lang.reflect`, `kotlin.reflect.full`/`jvm`, `getDeclared*`, `setAccessible`):
+- Não use Reflection (`java.lang.reflect`, `kotlin.reflect.full`/`jvm`, `getDeclared*`,
+  `setAccessible`):
   teste pela interface pública
 - Teste quebra ao refatorar sem o comportamento ter mudado
 - Nome do teste descreve *como* em vez de *o quê*
@@ -159,7 +165,8 @@ fun `Deve tornar Estadia recuperável após inserção`() = runTest {
 Use mock apenas em **fronteiras do sistema**, como:
 
 - Back-end Ktor (sincronização) e Firebase — comunicação com serviços externos
-- Banco SQLite (DAOs Room) — quando o comportamento não depende de persistência real (testes unitários JVM)
+- Banco SQLite (DAOs Room) — quando o comportamento não depende de persistência real (testes
+  unitários JVM)
 - Android `Context`, DataStore, Keystore, sistema de arquivos
 
 **Fronteiras de camada:** UseCases e Repositories/DataSources são fronteiras do sistema do ponto
@@ -171,6 +178,7 @@ todo `mockk` escreve o tipo (`mockk<T>()` ou na propriedade). Tipo externo ao pr
 função ficam livres.
 
 Não use mock em:
+
 - Classes e colaboradores internos da mesma camada
 - Qualquer coisa que você controla integralmente dentro do mesmo módulo
 
@@ -200,7 +208,8 @@ class PeriodoOcupadoRegistrationViewModel : ViewModel() {
 }
 ```
 
-**Prefira interfaces específicas por operação** em vez de uma interface genérica — cada método é mockável independentemente:
+**Prefira interfaces específicas por operação** em vez de uma interface genérica — cada método é
+mockável independentemente:
 
 ```kotlin
 // BOM: Cada operação é mockável independentemente

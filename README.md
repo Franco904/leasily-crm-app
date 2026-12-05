@@ -100,8 +100,8 @@ em `scripts/`, na raiz. Os hooks de git ficam em `scripts/githooks/`.
    quebra de linha e o limite de 100 colunas (line-length) só são formatadas localmente (IDE) e não
    são verificadas no CI.
 2. `make test-hooks`: testes dos hooks do Claude Code.
-3. `testDevDebugUnitTest :architecture:test assembleDevDebug`: testes unitários e de arquitetura e
-   compilação do APK, sem publicá-lo.
+3. `testDevDebugUnitTest :architecture:test :codeLayout:test assembleDevDebug`: testes unitários,
+   de arquitetura e de layout de código e compilação do APK, sem publicá-lo.
 
 Os passos que usam o Gradle rodam com o `ci/gradle.properties` fictício.
 
@@ -115,6 +115,10 @@ Testes de arquitetura (Konsist) ficam no módulo Gradle `:architecture`, só JVM
 Eles leem a tabela de módulos de "Estrutura do Projeto" deste README (seção e primeira coluna entre
 crases são o contrato): ao renomear a seção ou mudar o formato da tabela, ajuste o teste junto.
 Eles também validam o formato do [`GLOSSARY.md`](GLOSSARY.md) (`parsers/Glossary.kt`).
+
+O módulo Gradle `:codeLayout`, só JVM, verifica e corrige o layout de código Kotlin
+([`0014`](docs/guidelines/0014-code-layout.md)). Os testes dele ficam em `codeLayout/src/test/` e
+rodam no `make test` (sozinhos: `./gradlew :codeLayout:test`).
 
 ### Hooks do Claude Code (Governança)
 
@@ -234,10 +238,10 @@ projeto: README do repo.
 ```bash
 make run                                                  # build + instala o APK debug (flavor dev) e abre o app
 make hooks                                                # ativa o hook de pre-commit versionado (scripts/githooks/)
-make format                                               # formata o diff da branch: quebra de linha (IDE) + ktlint (higiene, indentação, espaçamento)
+make format                                               # formata o diff da branch: quebra de linha (IDE) + ktlint (higiene, indentação, espaçamento) + saltos
 make format FORMAT_IDE=off                                # idem, sem a IDE (é o que o CI roda)
 make ci                                                   # make format + spotlessCheck (ktlint) + make test: o que o CI de PR verifica
-make test                                                 # testes dos hooks, unitários e de arquitetura (sem device)
+make test                                                 # testes dos hooks, unitários, de arquitetura e de layout de código (sem device)
 make test-hooks                                           # só os testes dos hooks do Claude Code
 ./gradlew :app:testDevDebugUnitTest --tests "*.NomeTest"  # teste unitário específico
 make test-instrumented                                    # testes instrumentados (requer device)

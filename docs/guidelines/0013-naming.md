@@ -59,9 +59,11 @@ ficam fora da lista (`CredentialManager`, `WorkManager`).
 
 ## Idioma
 
-Nomes de variável, método, parâmetro e classe/interface usam **inglês**, exceto quando o nome é
-(ou incorpora) um termo definido em `GLOSSARY.md`: esse termo permanece em português, palavra
-por palavra, sem acento e sem preposição.
+Vale em todos os source sets: nomes de variável, método, parâmetro e classe/interface usam
+**inglês**, exceto quando o nome é (ou incorpora) um termo definido em `GLOSSARY.md`: esse termo
+permanece em português, palavra por palavra, sem acento e sem preposição. Descrições de testes são
+exceção; usam português com preposição, conforme
+a [0002](0002-all-tests.md#1-nomenclatura-e-idioma).
 
 ```kotlin
 // RUIM
@@ -79,10 +81,6 @@ Termo com preposição vira camelCase sem ela: `OrigemContato`, `ValorPendenteCh
 `StatusEstadia`. As preposições são `de`, `da`, `do`, `das`, `dos`, `em`, `no`, `na`, `nos`,
 `nas`, `para` e `com`. Os `_Alias de código_` do `GLOSSARY.md` são legado: código novo usa o termo
 em português.
-
-Vale em todos os source sets: `app/src/main/`, `app/src/test/`, `app/src/androidTest/` e
-`architecture/src/test/`, exceto a descrição do teste, que é em português com preposição, conforme a
-[0002](0002-all-tests.md#1-nomenclatura-e-idioma).
 
 ## Nome simples
 
@@ -103,12 +101,12 @@ val settings = AndroidSettings.Global.getString(resolver, name)
 
 ## Red flags
 
-| Red flag                                            | Severidade                                |
-|-----------------------------------------------------|-------------------------------------------|
-| Nome ambíguo ([Consistência](#consistência))        | `[must fix]`                              |
-| Nome sinônimo ([Consistência](#consistência))       | `[should fix]`                            |
-| Nome vago ([Precisão](#precisão))                   | `[should fix]`                            |
-| Idioma errado ([Idioma](#idioma))                   | `[should fix]`                            |
-| Nome qualificado no corpo ([Nome simples](#nome-simples)) | `[should fix]`                |
-| Palavra extra ([Palavras extras](#palavras-extras)) | `[nitpick]`                               |
-| Nome difícil de escolher ([Precisão](#precisão))    | code-smell de design, arrumar ao escrever |
+| Red flag                                                  | Severidade                                |
+|-----------------------------------------------------------|-------------------------------------------|
+| Nome ambíguo ([Consistência](#consistência))              | `[must fix]`                              |
+| Nome sinônimo ([Consistência](#consistência))             | `[should fix]`                            |
+| Nome vago ([Precisão](#precisão))                         | `[should fix]`                            |
+| Idioma errado ([Idioma](#idioma))                         | `[should fix]`                            |
+| Nome qualificado no corpo ([Nome simples](#nome-simples)) | `[should fix]`                            |
+| Palavra extra ([Palavras extras](#palavras-extras))       | `[nitpick]`                               |
+| Nome difícil de escolher ([Precisão](#precisão))          | code-smell de design, arrumar ao escrever |
