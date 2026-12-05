@@ -18,6 +18,15 @@ kotlin {
 tasks.test {
     useJUnitPlatform()
 
+    // Há regra que avalia o caminho de todo arquivo, de qualquer tipo
+    inputs.property(
+        "versionedPaths",
+        providers.exec {
+            workingDir = rootProject.projectDir
+            commandLine("git", "ls-files", "--cached", "--others", "--exclude-standard")
+        }.standardOutput.asText,
+    )
+
     // Os testes de arquitetura leem o repositório fora do classpath: sem a entrada declarada, mudar
     // só um desses arquivos deixaria a task UP-TO-DATE
     inputs.files(
@@ -46,4 +55,7 @@ dependencies {
     testRuntimeOnly(libs.junit5.launcher)
     testImplementation(libs.kluent)
     testImplementation(libs.konsist)
+    testImplementation(project(":codeLayout"))
+    // O Konsist traz um compilador mais novo, com o qual o `KotlinParser` não sobe
+    testImplementation(libs.kotlin.compiler) { version { strictly(libs.versions.kotlin.get()) } }
 }

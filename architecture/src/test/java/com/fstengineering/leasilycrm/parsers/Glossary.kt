@@ -14,7 +14,7 @@ object Glossary {
     private val avoidEntry = Regex("""[\p{L}\p{N}-]+(?: [\p{L}\p{N}-]+)*""")
     private val conjunction = Regex("""(?:^| )(?:e|ou)(?: |$)""")
     private val aliasEntry = Regex("""`[A-Za-z][A-Za-z0-9]*`""")
-    private val prepositions =
+    val prepositions =
         setOf("de", "da", "do", "das", "dos", "em", "no", "na", "nos", "nas", "para", "com")
 
     private class Term(val name: String, val context: String, val isDefined: Boolean) {
@@ -58,6 +58,9 @@ object Glossary {
 
         return violations
     }
+
+    /** Termos canônicos da seção de linguagem, na ordem do [markdown] e sem o qualificador. */
+    fun terms(markdown: String): List<String> = parse(markdown, mutableListOf()).map { it.name }
 
     private fun parse(markdown: String, violations: MutableList<String>): List<Term> {
         val lines = markdown.lines().map { it.trim() }

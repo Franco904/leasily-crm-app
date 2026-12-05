@@ -62,6 +62,11 @@ import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.HiddenKDocRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.IssueNumberRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.MaskingKDocRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.TodoRule
+import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.AccentRule
+import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.ExtraWordRule
+import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.PrepositionRule
+import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.QualifiedNameRule
+import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.SingleLetterNameRule
 import com.fstengineering.leasilycrm.sources.VersionedFiles
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
@@ -589,11 +594,66 @@ class ArchitectureRulesTest {
             files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
         }
+    }
 
-        private fun versionedFiles(): Map<String, String> {
-            val root = File(Konsist.projectRootPath)
+    @Nested
+    @DisplayName("Nomes (0013)")
+    inner class NamingGuidelineTests {
+        @Test
+        fun `Deve manter as camadas de negócio sem palavra extra no nome quando elas evoluem`() {
+            val files = versionedFiles()
 
-            return VersionedFiles.paths(root).associateWith { File(root, it).readText() }
+            val ruleViolations = ExtraWordRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
         }
+
+        @Test
+        fun `Deve manter o nome de uma letra no conjunto fechado quando o código evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = SingleLetterNameRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os nomes e caminhos sem acento quando o repositório evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = AccentRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os termos do glossário sem preposição quando o código evolui`() {
+            val files = versionedFiles()
+            val glossary = File(Konsist.projectRootPath, "GLOSSARY.md").readText()
+
+            val ruleViolations = PrepositionRule.violations(files, glossary)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os tipos citados pelo nome simples quando o código evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = QualifiedNameRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    private fun versionedFiles(): Map<String, String> {
+        val root = File(Konsist.projectRootPath)
+
+        return VersionedFiles.paths(root).associateWith { File(root, it).readText() }
     }
 }
