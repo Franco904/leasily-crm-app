@@ -24,6 +24,9 @@ gradle.properties
 /.claude/guardrails-unlocked
 __pycache__/
 
+# Protótipos descartáveis
+/prototypes/
+
 # Saída dos targets de QA do Makefile
 /qa/
 .kotlin

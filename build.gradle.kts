@@ -26,7 +26,7 @@ spotless {
     }
 
     kotlin {
-        target("app/src/**/*.kt", "architecture/src/**/*.kt")
+        target("app/src/**/*.kt", "architecture/src/**/*.kt", "codeLayout/src/**/*.kt")
         ktlint(libs.versions.ktlint.get())
     }
 }

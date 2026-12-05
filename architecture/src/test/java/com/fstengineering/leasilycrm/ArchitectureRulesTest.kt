@@ -75,7 +75,7 @@ class ArchitectureRulesTest {
             val readme = File(Konsist.projectRootPath, "README.md").readText()
 
             val ruleViolations = ModulePackagesRule.violations(
-                scope = Konsist.scopeFromProduction(),
+                scope = Konsist.scopeFromProduction(moduleName = "app"),
                 documentedModules = ReadmeModules.parse(readme).keys,
             )
 
@@ -87,7 +87,7 @@ class ArchitectureRulesTest {
             val readme = File(Konsist.projectRootPath, "README.md").readText()
 
             val ruleViolations = ContextBoundaryRule.violations(
-                scope = Konsist.scopeFromProject(),
+                scope = Konsist.scopeFromModule("app"),
                 contexts = ReadmeModules.parse(readme),
             )
 
@@ -96,7 +96,7 @@ class ArchitectureRulesTest {
 
         @Test
         fun `Deve manter o composition root nos membros e imports do seu papel quando o código evolui`() {
-            val ruleViolations = CompositionRootRule.violations(Konsist.scopeFromProject())
+            val ruleViolations = CompositionRootRule.violations(Konsist.scopeFromModule("app"))
 
             ruleViolations.shouldBeEmpty()
         }

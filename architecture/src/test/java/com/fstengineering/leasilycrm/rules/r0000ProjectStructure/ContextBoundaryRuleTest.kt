@@ -50,20 +50,6 @@ class ContextBoundaryRuleTest {
         }
 
         @Test
-        fun `Deve ignorar o módulo de testes de arquitetura quando um pacote dele importa outro`(
-            @TempDir dir: File,
-        ) {
-            plant(
-                File(dir, "architecture"), "test", "$ROOT.rules", "FooRuleTest",
-                imports = listOf("$ROOT.sources.TestSources"),
-            )
-
-            val result = ContextBoundaryRule.violations(scopeOf(dir), CONTEXTS)
-
-            result.shouldBeEmpty()
-        }
-
-        @Test
         fun `Deve reportar o core quando importa um módulo`(@TempDir dir: File) {
             plant(
                 dir, "main", "$ROOT.core.presentation", "Foo",

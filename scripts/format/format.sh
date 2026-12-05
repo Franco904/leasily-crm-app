@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Formata a quebra de linha (100 colunas, via .editorconfig) com o formatador do
-# Android Studio. Sem argumentos, formata só os .kt do diff da branch (scripts/format/ratchet-base.sh),
-# incluindo alterações não commitadas e arquivos novos; com argumentos, formata os arquivos dados.
+# Android Studio. Sem argumentos, formata só os .kt do diff da branch
+# (scripts/format/changed-kotlin.sh); com argumentos, formata os arquivos dados.
 #
 # Roda numa instância isolada da IDE (config, system, plugins e log em diretórios descartáveis),
 # então funciona com o Android Studio aberto e não toca nas configurações do usuário.
@@ -46,14 +46,10 @@ if [ "$#" -gt 0 ]; then
         files+=("$file")
     done
 else
-    base="$("$root/scripts/format/ratchet-base.sh")"
-    sources=(':(glob)app/src/**/*.kt' ':(glob)architecture/src/**/*.kt')
+    changed="$(scripts/format/changed-kotlin.sh)"
     while IFS= read -r file; do
-        files+=("$file")
-    done < <({
-        git diff --name-only --diff-filter=d "$base" -- "${sources[@]}"
-        git ls-files --others --exclude-standard -- "${sources[@]}"
-    } | sort -u)
+        if [ -n "$file" ]; then files+=("$file"); fi
+    done <<< "$changed"
 fi
 
 if [ "${#files[@]}" -eq 0 ]; then

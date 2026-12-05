@@ -80,6 +80,7 @@ junit5-launcher = { module = "org.junit.platform:junit-platform-launcher", versi
 kluent = { module = "org.amshove.kluent:kluent", version.ref = "kluent" }
 kluent-android = { module = "org.amshove.kluent:kluent-android", version.ref = "kluent" }
 konsist = { module = "com.lemonappdev:konsist", version.ref = "konsist" }
+kotlin-compiler = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutinesTest" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
