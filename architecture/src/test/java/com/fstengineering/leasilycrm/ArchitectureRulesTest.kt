@@ -62,6 +62,7 @@ import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.HiddenKDocRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.IssueNumberRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.MaskingKDocRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.TodoRule
+import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.AccentRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.ExtraWordRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.SingleLetterNameRule
 import com.fstengineering.leasilycrm.sources.VersionedFiles
@@ -611,6 +612,16 @@ class ArchitectureRulesTest {
             val files = versionedFiles()
 
             val ruleViolations = SingleLetterNameRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os nomes e caminhos sem acento quando o repositório evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = AccentRule.violations(files)
 
             files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
