@@ -162,6 +162,7 @@ class CompositionRootRuleTest {
             plantRootPackage(dir)
             plant(dir, "main", "$ROOT.core.di", "DependencyInjection")
             plant(dir, "main", "$ROOT.core.di.modules", "DaoModule")
+
             plant(dir, "main", "$ROOT.core.infra.database", "AppDatabase", body = DATABASE_CLASS)
 
             val result = scopeOf(dir).files.filter { CompositionRootRule.isMember(it) }
@@ -184,6 +185,7 @@ class CompositionRootRuleTest {
             plant(dir, "main", ROOT, "Utils")
             plant(dir, "test", ROOT, "MainActivity")
             plant(dir, "main", "$ROOT.core.infra.database", "Converters")
+
             plant(dir, "main", "$ROOT.core.dir", "Foo")
             plant(dir, "main", "$ROOT.imoveis.di", "ImoveisModule")
             plant(dir, "test", "$ROOT.core.di", "DependencyInjectionTest")

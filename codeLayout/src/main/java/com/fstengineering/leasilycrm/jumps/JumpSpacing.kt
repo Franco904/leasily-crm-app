@@ -28,7 +28,7 @@ import org.jetbrains.kotlin.psi.psiUtil.startOffset
 object JumpSpacing {
     private val openings = setOf(KtTokens.LBRACE, KtTokens.ARROW)
 
-    /** Linhas (base 1) dos saltos que descumprem a regra. */
+    /** Número, como o editor mostra, da linha de cada salto que descumpre a regra. */
     fun violations(source: String): List<Int> = jumpsStartingLine(source)
         .filter { it.breaksMissingBlankLine.isNotEmpty() || it.hasCommentBeforeClosing }
         .map { source.take(it.statement.startOffset).count { char -> char == '\n' } + 1 }

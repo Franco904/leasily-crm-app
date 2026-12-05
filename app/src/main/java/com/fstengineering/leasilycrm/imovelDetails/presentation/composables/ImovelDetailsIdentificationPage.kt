@@ -36,10 +36,13 @@ fun ImovelDetailsIdentificationPage(
     ) {
         Spacer(modifier = Modifier.height(24.dp))
         ImovelTypeDetailsItem(imovelType = imovel.type)
+
         Spacer(modifier = Modifier.height(24.dp))
         ImovelLocationDetailsItem(imovelAddress = imovel.address)
+
         Spacer(modifier = Modifier.height(24.dp))
         ImovelQuantityCharacteristicsDetailsItems(qtCharacteristics = imovel.quantityCharacteristics)
+
         Spacer(modifier = Modifier.height(24.dp))
         HorizontalDivider()
         Spacer(modifier = Modifier.height(24.dp))
@@ -54,8 +57,10 @@ fun ImovelDetailsIdentificationPage(
         )
         Spacer(modifier = Modifier.height(24.dp))
         HorizontalDivider()
+
         Spacer(modifier = Modifier.height(24.dp))
         ImovelOtherCharacteristicsDetailsItems(checkedCharacteristics = imovel.characteristics)
+
         Spacer(modifier = Modifier.height(24.dp))
         HorizontalDivider()
         Spacer(modifier = Modifier.height(24.dp))

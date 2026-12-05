@@ -17,12 +17,15 @@ class UnrecoverableCatchRuleTest {
         fun `Deve reportar a captura quando alcança o que é irrecuperável`(@TempDir dir: File) {
             plant(dir, "main", "core/infra/utils/BoundaryUtils", "fun a() = runCatching { b() }")
             plant(dir, "test", "foo/Foo", "import kotlin.runCatching as attempt")
+
             plant(dir, "main", "foo/infra/Bar", catching("Throwable"))
             plant(dir, "main", "foo/infra/Baz", catching("java.lang.Error"))
             plant(dir, "androidTest", "foo/Qux", catching("OutOfMemoryError"))
+
             plant(dir, "main", "foo/infra/Quux", catching("SecurityException"))
             val securityType = "java.security.GeneralSecurityException"
             plant(dir, "main", "foo/infra/Corge", catching(securityType))
+
             plant(dir, "main", "foo/infra/Grault", "import java.lang.Throwable as Failure")
             plant(dir, "main", "foo/infra/Garply", "typealias Failure = SecurityException")
 

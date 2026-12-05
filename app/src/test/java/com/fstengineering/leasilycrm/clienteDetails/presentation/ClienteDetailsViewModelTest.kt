@@ -60,6 +60,7 @@ class ClienteDetailsViewModelTest {
             sut.init()
 
             val loaded = sut.uiState.value.shouldBeInstanceOf<ClienteDetailsUiState.Loaded>()
+
             loaded.id shouldBeEqualTo cliente.id
             loaded.name shouldBeEqualTo cliente.name
             loaded.isLead shouldBeEqualTo true

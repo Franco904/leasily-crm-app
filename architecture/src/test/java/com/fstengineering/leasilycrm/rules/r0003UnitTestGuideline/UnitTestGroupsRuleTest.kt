@@ -298,6 +298,7 @@ class UnitTestGroupsRuleTest {
         fun `Deve reportar em ordem alfabética quando há mais de uma violação`(@TempDir dir: File) {
             plant(dir, "main", "a.b", "Foo", "class Foo")
             plant(dir, "main", "a.b", "Alfa", "class Alfa")
+
             plant(dir, "test", "a.b", "FooTest", "class FooTest { $TEST }")
             plant(dir, "test", "a.b", "AlfaTest", "class AlfaTest { $TEST }")
 

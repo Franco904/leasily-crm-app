@@ -53,6 +53,7 @@ object ErrorWhenRule {
         depth = 0
         while (++index < code.length && depth >= 0) {
             val char = code[index]
+
             if (char in ")}]") depth--
             if (depth == 0) branches.append(char)
             if (char in "({[") depth++

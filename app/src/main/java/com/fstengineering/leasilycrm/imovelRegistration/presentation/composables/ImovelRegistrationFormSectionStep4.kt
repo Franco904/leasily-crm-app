@@ -149,6 +149,7 @@ fun ImovelRegistrationFormSectionStep4(
                     .padding(16.dp)
             ) {
                 Spacer(modifier = Modifier.weight(1f))
+
                 BackStepButton(onBack = onBack)
                 Spacer(modifier = Modifier.width(8.dp))
                 SavePrimaryButton(onSave = onSave)

@@ -38,6 +38,7 @@ class StayDatabaseDataSourceImplTest : IntegrationTest() {
     fun deveContarEstadiasAguardandoCheckInQuandoCheckInEHojeOuJaPassou(): Unit =
         runBlocking(Dispatchers.Default) {
             val imovelId = insertImovel()
+
             insertEstadia(imovelId, StayStatus.Upcoming, checkIn = today.minusDays(1))
             insertEstadia(imovelId, StayStatus.Upcoming, checkIn = today.withHourMinute(22, 0))
             insertEstadia(imovelId, StayStatus.Upcoming, checkIn = today.plusDays(1))

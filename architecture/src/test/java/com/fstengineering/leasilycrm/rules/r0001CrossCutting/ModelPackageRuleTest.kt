@@ -38,6 +38,7 @@ class ModelPackageRuleTest {
         fun `Deve aceitar o model quando o sufixo bate com o pacote`(@TempDir dir: File) {
             plant(dir, "foo/application/models/Foo", "class FooReadModel")
             plant(dir, "core/infra/entities/Bar", "class BarOrm")
+
             plant(dir, "foo/presentation/models/Baz", "class BazUiState")
             plant(dir, "settings/models/Qux", "sealed interface QuxUiState")
 

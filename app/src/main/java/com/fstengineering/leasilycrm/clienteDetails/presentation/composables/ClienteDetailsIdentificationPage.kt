@@ -41,20 +41,28 @@ fun ClienteDetailsIdentificationPage(
     ) {
         Spacer(modifier = Modifier.height(24.dp))
         ClienteTagDetailsItem(tagName = tag)
+
         Spacer(modifier = Modifier.height(24.dp))
         ClienteNameDetailsItem(name = name)
+
         Spacer(modifier = Modifier.height(24.dp))
         ClienteCityDetailsItem(city = city)
+
         Spacer(modifier = Modifier.height(24.dp))
         ClienteIdentityDocumentDetailsItem(identityDocument = identityDocument)
+
         Spacer(modifier = Modifier.height(24.dp))
         ClientePhoneDetailsItem(phone = phone)
+
         Spacer(modifier = Modifier.height(24.dp))
         ClienteEmailDetailsItem(email = email)
+
         Spacer(modifier = Modifier.height(24.dp))
         ClienteContactOriginTypeDetailsItem(contactOriginTypeName = contactOrigin)
+
         Spacer(modifier = Modifier.height(24.dp))
         HorizontalDivider()
+
         Spacer(modifier = Modifier.height(24.dp))
         ClienteObservationsDetailsItem(
             observations = observations,

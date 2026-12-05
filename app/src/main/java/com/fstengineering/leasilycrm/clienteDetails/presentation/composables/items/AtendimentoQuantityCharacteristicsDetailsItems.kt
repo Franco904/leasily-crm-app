@@ -75,6 +75,7 @@ fun AtendimentoQuantityCharacteristicsDetailsItems(
         )
         Spacer(modifier = Modifier.height(16.dp))
         BathroomsDetailsItem(qtBathrooms = atendimento.qtBathrooms)
+
         Spacer(modifier = Modifier.height(16.dp))
         ParkingSpotsDetailsItem(qtParkingSpots = atendimento.qtParkingSpots)
     }

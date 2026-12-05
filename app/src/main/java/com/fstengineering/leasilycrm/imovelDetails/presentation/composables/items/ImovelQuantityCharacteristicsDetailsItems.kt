@@ -46,10 +46,13 @@ fun ImovelQuantityCharacteristicsDetailsItems(
         )
         Spacer(modifier = Modifier.height(16.dp))
         BathroomsDetailsItem(qtBathrooms = qtCharacteristics.bathroomsCount)
+
         Spacer(modifier = Modifier.height(16.dp))
         ParkingSpotsDetailsItem(qtParkingSpots = qtCharacteristics.parkingSpotsCount)
+
         Spacer(modifier = Modifier.height(16.dp))
         AirConditionersDetailsItem(qtAirConditioners = qtCharacteristics.airConditionersCount)
+
         Spacer(modifier = Modifier.height(16.dp))
         MaxHospedesDetailsItem(qtMaxHospedes = qtCharacteristics.maxHospedesCount)
     }

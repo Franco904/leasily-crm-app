@@ -166,12 +166,14 @@ class ProprietarioRegistrationViewModelTest {
         fun `Deve limpar só o erro de nome quando ele é alterado, dado que há erros`() = runTest {
             val form = createInvalidForm()
             val sut = createSutWithNewForm(form)
+
             sut.saveProprietario()
             advanceTimeBy(200)
 
             sut.onProprietarioFormChange(form.copy(name = faker.random.nextUUID()))
 
             sut.formErrors.value.errors[ProprietarioField.Name].shouldBeNull()
+
             sut.formErrors.value.errors[ProprietarioField.Phone].shouldNotBeNull()
             sut.formErrors.value.errors[ProprietarioField.Email].shouldNotBeNull()
             sut.formErrors.value.errors[ProprietarioField.PaymentKey].shouldNotBeNull()
@@ -182,12 +184,14 @@ class ProprietarioRegistrationViewModelTest {
             runTest {
                 val form = createInvalidForm()
                 val sut = createSutWithNewForm(form)
+
                 sut.saveProprietario()
                 advanceTimeBy(200)
 
                 sut.onProprietarioFormChange(form.copy(phone = faker.random.nextUUID()))
 
                 sut.formErrors.value.errors[ProprietarioField.Phone].shouldBeNull()
+
                 sut.formErrors.value.errors[ProprietarioField.Name].shouldNotBeNull()
                 sut.formErrors.value.errors[ProprietarioField.Email].shouldNotBeNull()
                 sut.formErrors.value.errors[ProprietarioField.PaymentKey].shouldNotBeNull()
@@ -197,12 +201,14 @@ class ProprietarioRegistrationViewModelTest {
         fun `Deve limpar só o erro de e-mail quando ele é alterado, dado que há erros`() = runTest {
             val form = createInvalidForm()
             val sut = createSutWithNewForm(form)
+
             sut.saveProprietario()
             advanceTimeBy(200)
 
             sut.onProprietarioFormChange(form.copy(email = faker.random.nextUUID()))
 
             sut.formErrors.value.errors[ProprietarioField.Email].shouldBeNull()
+
             sut.formErrors.value.errors[ProprietarioField.Name].shouldNotBeNull()
             sut.formErrors.value.errors[ProprietarioField.Phone].shouldNotBeNull()
             sut.formErrors.value.errors[ProprietarioField.PaymentKey].shouldNotBeNull()
@@ -213,12 +219,14 @@ class ProprietarioRegistrationViewModelTest {
             runTest {
                 val form = createInvalidForm()
                 val sut = createSutWithNewForm(form)
+
                 sut.saveProprietario()
                 advanceTimeBy(200)
 
                 sut.onProprietarioFormChange(form.copy(paymentKey = faker.random.nextUUID()))
 
                 sut.formErrors.value.errors[ProprietarioField.PaymentKey].shouldBeNull()
+
                 sut.formErrors.value.errors[ProprietarioField.Name].shouldNotBeNull()
                 sut.formErrors.value.errors[ProprietarioField.Phone].shouldNotBeNull()
                 sut.formErrors.value.errors[ProprietarioField.Email].shouldNotBeNull()
@@ -242,6 +250,7 @@ class ProprietarioRegistrationViewModelTest {
         fun `Deve anexar o arquivo com o nome dele quando ele é escolhido`() = runTest {
             val form = createValidForm()
             val sut = createSutWithNewForm(form)
+
             val contentUriString = faker.random.nextUUID()
             val fileName = faker.random.nextUUID()
             coEvery { sharedStorageMock.getFileName(contentUriString) } returns fileName
@@ -260,6 +269,7 @@ class ProprietarioRegistrationViewModelTest {
             runTest {
                 val form = createValidForm()
                 val sut = createSutWithNewForm(form)
+
                 val contentUriString = faker.random.nextUUID()
                 val defaultFileName = faker.random.nextUUID()
                 coEvery { sharedStorageMock.getFileName(contentUriString) } returns null
@@ -347,6 +357,7 @@ class ProprietarioRegistrationViewModelTest {
                     proprietarioRegistrationReadDataSourceMock.getProprietario(proprietarioId)
                 } returns AppResult.Success(createProprietarioReadModel(proprietarioId))
                 val sut = createSut(route = Destinations.ProprietarioRegistration(proprietarioId))
+
                 sut.init()
                 val storedForm = sut.draftFormUiState.value as ProprietarioDraftFormUiState.Loaded
                 sut.onProprietarioFormChange(storedForm.copy(name = faker.random.nextUUID()))

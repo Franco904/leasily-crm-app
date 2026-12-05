@@ -115,6 +115,7 @@ class ImovelRegistrationViewModelTest {
                 AppResult.Success(storedImovel)
             coEvery { imovelWriteDataSourceMock.save(any()) } returns AppResult.Success(Unit)
             val sut = createSut(imovelId = imovelId)
+
             sut.init()
             val editedNeighborhood = faker.random.nextUUID()
             sut.onImovelFormChange(
@@ -308,6 +309,7 @@ class ImovelRegistrationViewModelTest {
                 coEvery { imovelRegistrationReadDataSourceMock.getImovel(storedImovel.id) } returns
                     AppResult.Success(storedImovel)
                 val sut = createSut(imovelId = storedImovel.id)
+
                 sut.init()
                 val storedForm = sut.draftFormUiState.value as ImovelDraftFormUiState.Loaded
                 sut.onImovelFormChange(storedForm.copy(neighborhood = faker.random.nextUUID()))

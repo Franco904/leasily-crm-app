@@ -51,6 +51,7 @@ class AtendimentoWriteDataSourceTest : IntegrationTest() {
             val stored = getAtendimento(atendimentoId)
             stored.clienteId shouldBeEqualTo clienteId
             stored.adultsCount shouldBeEqualTo 3
+
             stored.interacoes.map { it.title } shouldBeEqualTo listOf("Ligação")
             stored.imoveisEnviados.map { it.id } shouldBeEqualTo listOf(imovelId)
             stored.preferredNeighborhoods shouldBeEqualTo listOf("Campeche")

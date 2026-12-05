@@ -79,6 +79,7 @@ fun OccupiedPeriodsPage(
     val lifecycleOwner = LocalLifecycleOwner.current
 
     val coroutineScope = rememberCoroutineScope()
+
     val horizontalScrollState = rememberScrollState()
     val centerHorizontalScrollState = rememberHorizontalCenterScroller(horizontalScrollState)
     val lazyListState = rememberLazyListState()

@@ -67,6 +67,7 @@ class DebugLogRuleTest {
 
             plant(dir, "main", "Xyzzy", "fun a() = b.forEach(::println)")
             plant(dir, "main", "Thud", "import kotlin.io.println as show")
+
             plant(dir, "main", "Nope", "fun a() = kotlin.io.print(b)")
             plant(dir, "main", "Wibble", "import android.util.Log.*")
             plant(dir, "main", "Wobble", "typealias Logger = android.util.Log")

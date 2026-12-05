@@ -61,8 +61,10 @@ fun ClienteRegistrationFormSection(
     val nameFieldFocusRequester = remember { FocusRequester() }
     val cityFieldFocusRequester = remember { FocusRequester() }
     val identityDocumentFieldFocusRequester = remember { FocusRequester() }
+
     val phoneFieldFocusRequester = remember { FocusRequester() }
     val emailFieldFocusRequester = remember { FocusRequester() }
+
     val contactOriginFieldFocusRequester = remember { FocusRequester() }
     val observationsFieldFocusRequester = remember { FocusRequester() }
 

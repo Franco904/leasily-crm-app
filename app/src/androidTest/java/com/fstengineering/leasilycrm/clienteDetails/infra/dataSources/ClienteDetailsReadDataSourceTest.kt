@@ -42,6 +42,7 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
             cliente.name shouldBeEqualTo "Maria"
             cliente.city shouldBeEqualTo "Palhoça"
             cliente.tag shouldBeEqualTo "VIP"
+
             cliente.isLead shouldBeEqualTo true
             cliente.isOld shouldBeEqualTo false
         }
@@ -72,6 +73,7 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
 
             cliente.atendimentos.single().id shouldBeEqualTo atendimentoId
             cliente.atendimentos.single().isFinished shouldBeEqualTo false
+
             cliente.stays.single().id shouldBeEqualTo estadiaId
             cliente.stays.single().isCheckOutDone shouldBeEqualTo true
             cliente.isLead shouldBeEqualTo true
@@ -160,6 +162,7 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
         runBlocking(Dispatchers.Default) {
             val clienteId = db.saveFakeCliente()
             val atendimentoId = db.saveFakeAtendimento(clienteId, isFinished = false)
+
             val keptImovelId = db.saveFakeImovelId()
             val deletedImovelId = db.saveFakeImovelId()
             db.saveFakeAtendimento(

@@ -43,6 +43,7 @@ class LayerImportRuleTest {
         ) {
             plant(dir, "foo.application", "A", "$ROOT.core.presentation.utils.a")
             plant(dir, "foo.infra.mappers", "B", "$ROOT.core.presentation.utils.b")
+
             plant(dir, "foo.presentation", "C", "$ROOT.core.infra.api.UserApi")
             plant(dir, "foo.presentation", "D", "$ROOT.core.infra.dataSources.FooOrm")
             plant(dir, "foo.application", "E", "$ROOT.core.infra.projections.FooProjection")
@@ -93,6 +94,7 @@ class LayerImportRuleTest {
         ) {
             plant(dir, "settings", "A", "$ROOT.core.infra.api.UserApi")
             plant(dir, "home", "B", "$ROOT.core.infra.dataSources.FooOrm")
+
             plant(dir, "foo.infra", "C", "$ROOT.settings.SettingsViewModel")
             plant(dir, "settings.di", "D", "$ROOT.core.infra.api.UserApi")
 

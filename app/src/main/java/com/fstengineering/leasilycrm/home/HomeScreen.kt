@@ -184,6 +184,7 @@ fun HomeScreen(
                 } else Destinations.Home.Dashboard,
             ) {
                 composable<Destinations.Home.Dashboard> { dashboardPage() }
+
                 composable<Destinations.Home.Leads> { leadsPage(isSearching, searchInput) }
                 composable<Destinations.Home.Tenants> { hospedesPage(isSearching, searchInput) }
                 composable<Destinations.Home.OccupiedPeriods> { occupiedPeriodsPage() }

@@ -83,6 +83,7 @@ class ImovelOcupacaoViewModelTest {
         @Test
         fun `Deve exibir só os dias ocupados do ano escolhido quando o ano é trocado`() = runTest {
             val imovelId = faker.random.nextLong(bound = 9999)
+
             val currentYearMonth = AppYearMonth(YearMonth.of(2026, 3))
             val chosenYearMonth = AppYearMonth(YearMonth.of(2027, 1))
             val chosenDate = createOccupiedDate(LocalDate.of(2027, 1, 5))

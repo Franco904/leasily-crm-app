@@ -343,6 +343,7 @@ class OccupiedPeriodRegistrationViewModel(
         val stayImovelError = errors.firstOrNull { it is DomainError.StayImovel }
         val stayTenantError = errors.firstOrNull { it is DomainError.StayTenant }
         val periodError = errors.firstOrNull { it is DomainError.StayPeriod }
+
         val checkInTimeError = errors.firstOrNull { it is DomainError.StayCheckInTime }
         val checkOutTimeError = errors.firstOrNull { it is DomainError.StayCheckOutTime }
         val commissionError = errors.firstOrNull { it is DomainError.StayCommission }
@@ -352,6 +353,7 @@ class OccupiedPeriodRegistrationViewModel(
                 map[OccupiedPeriodField.Imovel] = stayImovelError?.toInlineMessage()
                 map[OccupiedPeriodField.Tenant] = stayTenantError?.toInlineMessage()
                 map[OccupiedPeriodField.Period] = periodError?.toInlineMessage()
+
                 map[OccupiedPeriodField.CheckInTime] = checkInTimeError?.toInlineMessage()
                 map[OccupiedPeriodField.CheckOutTime] = checkOutTimeError?.toInlineMessage()
                 map[OccupiedPeriodField.Commission] = commissionError?.toInlineMessage()

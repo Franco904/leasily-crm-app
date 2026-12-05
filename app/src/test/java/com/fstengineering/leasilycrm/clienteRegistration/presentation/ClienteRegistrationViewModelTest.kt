@@ -204,6 +204,7 @@ class ClienteRegistrationViewModelTest {
                     AppResult.Success(cliente)
                 coEvery { clienteWriteDataSourceMock.save(any()) } returns AppResult.Success(Unit)
                 val sut = createSut(route = Destinations.ClienteRegistration(clienteId))
+
                 sut.init()
                 val loaded = sut.draftFormUiState.value as ClienteDraftFormUiState.Loaded
                 sut.onClienteFormChange(loaded.copy(city = faker.random.nextUUID()))
@@ -227,6 +228,7 @@ class ClienteRegistrationViewModelTest {
                     AppResult.Success(cliente)
                 coEvery { clienteWriteDataSourceMock.save(any()) } returns AppResult.Success(Unit)
                 val sut = createSut(route = Destinations.ClienteRegistration(clienteId))
+
                 sut.init()
                 val loaded = sut.draftFormUiState.value as ClienteDraftFormUiState.Loaded
                 sut.onClienteFormChange(loaded.copy(city = faker.random.nextUUID()))
@@ -287,6 +289,7 @@ class ClienteRegistrationViewModelTest {
         fun `Deve limpar só o erro de nome quando ele é alterado, dado que há erros`() = runTest {
             val form = createInvalidForm()
             val sut = createSutWithNewForm(form)
+
             sut.saveCliente()
             advanceTimeBy(200)
 
@@ -302,6 +305,7 @@ class ClienteRegistrationViewModelTest {
             runTest {
                 val form = createInvalidForm()
                 val sut = createSutWithNewForm(form)
+
                 sut.saveCliente()
                 advanceTimeBy(200)
 
@@ -316,6 +320,7 @@ class ClienteRegistrationViewModelTest {
         fun `Deve limpar só o erro de e-mail quando ele é alterado, dado que há erros`() = runTest {
             val form = createInvalidForm()
             val sut = createSutWithNewForm(form)
+
             sut.saveCliente()
             advanceTimeBy(200)
 

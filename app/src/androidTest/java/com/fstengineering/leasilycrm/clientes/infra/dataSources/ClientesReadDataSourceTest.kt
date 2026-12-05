@@ -33,8 +33,10 @@ class ClientesReadDataSourceTest : IntegrationTest() {
     @Test
     fun deveListarSoLeadsQuandoFiltradoPorLead(): Unit = runBlocking(Dispatchers.Default) {
         val lead = db.saveFakeCliente()
+
         val hospede = db.saveFakeCliente()
         db.insertFakeEstadia(hospede, db.saveFakeImovelId(), StayStatus.Upcoming)
+
         val hospedeAntigo = db.saveFakeCliente()
         db.insertFakeEstadia(hospedeAntigo, db.saveFakeImovelId(), StayStatus.CheckOutDone)
 
@@ -160,6 +162,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
         runBlocking(Dispatchers.Default) {
             val lead = db.saveFakeCliente(name = "Maria Silva")
             db.saveFakeCliente(name = "Pedro")
+
             val hospede = db.saveFakeCliente(name = "Silvio")
             db.insertFakeEstadia(hospede, db.saveFakeImovelId(), StayStatus.Upcoming)
 

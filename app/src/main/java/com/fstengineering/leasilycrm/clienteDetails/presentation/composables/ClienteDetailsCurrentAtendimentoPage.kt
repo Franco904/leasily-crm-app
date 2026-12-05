@@ -107,6 +107,7 @@ fun ClienteDetailsCurrentAtendimentoPage(
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 AtendimentoQuantityCharacteristicsDetailsItems(atendimento = currentAtendimento)
+
                 Spacer(modifier = Modifier.height(24.dp))
                 HorizontalDivider()
                 Spacer(modifier = Modifier.height(24.dp))
@@ -126,8 +127,10 @@ fun ClienteDetailsCurrentAtendimentoPage(
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 HorizontalDivider()
+
                 Spacer(modifier = Modifier.height(24.dp))
                 AtendimentoObservationsDetailsItem(observations = currentAtendimento.observations)
+
                 Spacer(modifier = Modifier.height(24.dp))
                 HorizontalDivider()
                 Spacer(modifier = Modifier.height(24.dp))

@@ -48,8 +48,10 @@ class ClienteRegistrationReadDataSourceTest : IntegrationTest() {
             readModel.id shouldBeEqualTo clienteId
             readModel.name shouldBeEqualTo cliente.name.value
             readModel.city shouldBeEqualTo cliente.city
+
             readModel.tag shouldBeEqualTo cliente.tag
             readModel.contactOrigin shouldBeEqualTo cliente.contactOrigin
+
             readModel.phone shouldBeEqualTo cliente.phone?.value
             readModel.email shouldBeEqualTo cliente.email?.value
             readModel.isLead shouldBeEqualTo true
@@ -88,6 +90,7 @@ class ClienteRegistrationReadDataSourceTest : IntegrationTest() {
             db.saveFakeCliente(tag = "VIP")
             db.saveFakeCliente(tag = "Amigo")
             db.saveFakeCliente(tag = "VIP")
+
             db.saveFakeCliente(tag = null)
             val excluido = db.saveFakeCliente(tag = "Antigo")
             db.clienteWriteDataSource().delete(excluido)

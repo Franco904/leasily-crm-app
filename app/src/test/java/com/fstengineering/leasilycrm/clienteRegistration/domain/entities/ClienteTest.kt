@@ -47,6 +47,7 @@ class ClienteTest {
         fun `Deve criar Cliente quando cadastrado, dado que todos os dados são válidos`() {
             val id = faker.random.nextInt(bound = 9999).toLong()
             val name = faker.random.nextUUID()
+
             val phone = faker.random.nextInt(bound = 999999999).toString()
             val email = "${faker.random.nextUUID()}@leasily.com"
 
@@ -56,6 +57,7 @@ class ClienteTest {
                 .data.shouldBeInstanceOf<Cliente>()
             cliente.id shouldBeEqualTo id
             cliente.name.value shouldBeEqualTo name
+
             cliente.phone?.value shouldBeEqualTo phone
             cliente.email?.value shouldBeEqualTo email
         }
