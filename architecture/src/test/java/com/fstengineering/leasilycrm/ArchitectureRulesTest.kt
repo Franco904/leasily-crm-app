@@ -56,6 +56,7 @@ import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.DebugLogR
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.ErrorWhenRule
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.GenericCatchRule
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.UnrecoverableCatchRule
+import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.DeclarationCommentRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.HiddenKDocRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.IssueNumberRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.TodoRule
@@ -555,6 +556,16 @@ class ArchitectureRulesTest {
             val files = versionedFiles()
 
             val ruleViolations = HiddenKDocRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a declaração sem comentário de linha acima quando o código evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = DeclarationCommentRule.violations(files)
 
             files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()

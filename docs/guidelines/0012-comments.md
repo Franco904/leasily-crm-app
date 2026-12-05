@@ -128,9 +128,9 @@ curto, o problema está na interface: volte à [0010](0010-interface-design.md).
   usar `TODO`, em camada nenhuma.
 - **Código comentado é removido; o histórico vive no git.** Um `//` ou `/* */` cujo conteúdo é
   código (`val`, `fun`, `if`, `return`, `import`, `@…`) é código morto.
-- **`//` só dentro de corpo.** Acima de uma declaração de classe, arquivo ou função, o comentário é
-  KDoc (se há gatilho) ou vira nome. KDoc só em declaração pública: `private` e `protected` não
-  levam KDoc.
+- **`//` não substitui KDoc.** `//` ou `/* */` não deve vir logo acima de classe, interface,
+  objeto, função, `package` ou `import`: ali o comentário é KDoc (se há gatilho) ou vira nome. A
+  declaração `private` ou `protected` não deve ter KDoc.
 - **Antes do commit**, o diff passa no Teste da exclusão: toda declaração pública com gatilho tem
   comentário de interface, todo trecho cujo o quê ou por quê não é óbvio tem comentário de
   implementação, e não há TODO.
