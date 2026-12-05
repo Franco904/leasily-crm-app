@@ -149,6 +149,28 @@ class JumpSpacingTest {
         }
 
         @Test
+        fun `Deve apontar o salto quando há comentário em linha própria entre ele e o fechamento do bloco`() {
+            val source = """
+                fun total(diarias: Int): Int {
+                    println(diarias)
+
+                    return diarias
+                    // nunca chega aqui
+                }
+
+                fun skip(diarias: Int) {
+                    if (diarias > 0) return
+
+                    /* nunca chega aqui */
+                }
+            """.trimIndent()
+
+            val result = JumpSpacing.violations(source)
+
+            result shouldBeEqualTo listOf(4, 9)
+        }
+
+        @Test
         fun `Deve ignorar o salto quando ele está em texto ou comentário`() {
             val source = "fun describe() {\n" +
                 "    val text = \"\"\"\n" +
@@ -169,15 +191,13 @@ class JumpSpacingTest {
         }
 
         @Test
-        fun `Deve aceitar o salto quando há linha em branco acima do comentário colado e abaixo da instrução`() {
+        fun `Deve aceitar o salto quando há linha em branco acima do comentário colado e outro comentário no fim da linha do salto`() {
             val source = """
                 fun total(diarias: Int): Int {
                     println(diarias)
 
                     // sem taxa de limpeza
                     return diarias // em reais
-
-                    // nunca chega aqui
                 }
             """.trimIndent()
 
@@ -224,6 +244,29 @@ class JumpSpacingTest {
                     return diarias
                 }
             """.trimIndent()
+        }
+
+        @Test
+        fun `Deve manter o comentário no lugar quando ele está entre o salto e o fechamento do bloco`() {
+            val source = """
+                fun total(diarias: Int): Int {
+                    println(diarias)
+                    return diarias
+                    // nunca chega aqui
+                }
+            """.trimIndent()
+
+            val result = JumpSpacing.fix(source)
+
+            result shouldBeEqualTo """
+                fun total(diarias: Int): Int {
+                    println(diarias)
+
+                    return diarias
+                    // nunca chega aqui
+                }
+            """.trimIndent()
+            JumpSpacing.violations(result) shouldBeEqualTo listOf(4)
         }
 
         @Test

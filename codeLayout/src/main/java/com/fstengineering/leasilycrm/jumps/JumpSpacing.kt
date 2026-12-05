@@ -19,21 +19,24 @@ import org.jetbrains.kotlin.psi.psiUtil.collectDescendantsOfType
 import org.jetbrains.kotlin.psi.psiUtil.startOffset
 
 /**
- * Impõe linha em branco em volta de salto (`return`, `throw`, `continue`, `break`) que começa a linha,
- * sozinho ou em `if (…) salto` sem chaves.
+ * Impõe linha em branco em volta de salto (`return`, `throw`, `continue`, `break`) que começa a
+ * linha, sozinho ou em `if (…) salto` sem chaves.
  *
  * Cada lado vale sozinho: acima dispensa após `{` ou `->`; abaixo, antes de `}`. Comentário colado
- * acima pertence ao salto.
+ * acima pertence ao salto. Entre o salto e o `}` não deve haver comentário em linha própria.
  */
 object JumpSpacing {
     private val openings = setOf(KtTokens.LBRACE, KtTokens.ARROW)
 
-    /** Linhas (base 1) dos saltos sem a linha em branco exigida. */
+    /** Linhas (base 1) dos saltos que descumprem a regra. */
     fun violations(source: String): List<Int> = jumpsStartingLine(source)
-        .filter { it.breaksMissingBlankLine.isNotEmpty() }
+        .filter { it.breaksMissingBlankLine.isNotEmpty() || it.hasCommentBeforeClosing }
         .map { source.take(it.statement.startOffset).count { char -> char == '\n' } + 1 }
 
-    /** Retorna [source], com quebras de linha `\n`, mais as linhas em branco exigidas; idempotente. */
+    /**
+     * Retorna [source], com quebras de linha `\n`, mais as linhas em branco exigidas; idempotente.
+     * O comentário entre o salto e o `}` fica como está: onde pô-lo é escolha de quem escreve.
+     */
     fun fix(source: String): String {
         // Dois saltos seguidos pedem a mesma linha em branco: o `Set` a insere uma vez só
         val offsets = jumpsStartingLine(source)
@@ -72,22 +75,36 @@ object JumpSpacing {
         val missingAbove = above.lineBreaksNearestFirst.last()
             .takeIf { above.neighborCode?.node?.elementType !in openings }
             ?.takeIf { above.lineBreaksNearestFirst.none { isBlankLine(it) } }
+        val isLastInBlock = below.neighborCode?.node?.elementType == KtTokens.RBRACE
         val missingBelow = below.lineBreaksNearestFirst.firstOrNull()
-            ?.takeIf { below.neighborCode?.node?.elementType != KtTokens.RBRACE }
-            ?.takeUnless { isBlankLine(it) }
+            ?.takeUnless { isLastInBlock || isBlankLine(it) }
 
-        return Jump(statement, listOfNotNull(missingAbove, missingBelow))
+        return Jump(
+            statement,
+            breaksMissingBlankLine = listOfNotNull(missingAbove, missingBelow),
+            hasCommentBeforeClosing = isLastInBlock && below.hasCommentPastLineBreak,
+        )
     }
 
     private fun gap(statement: PsiElement, step: (PsiElement) -> PsiElement?): Gap {
         val lineBreaks = mutableListOf<PsiElement>()
+        var hasCommentPastLineBreak = false
         var leaf = step(statement)
         while (leaf != null && (leaf is PsiWhiteSpace || isComment(leaf))) {
-            if (!isComment(leaf) && '\n' in leaf.text) lineBreaks += leaf
+            if (isComment(leaf)) {
+                hasCommentPastLineBreak = hasCommentPastLineBreak || lineBreaks.isNotEmpty()
+            } else if ('\n' in leaf.text) {
+                lineBreaks += leaf
+            }
+
             leaf = step(leaf)
         }
 
-        return Gap(lineBreaks, leaf)
+        return Gap(
+            lineBreaksNearestFirst = lineBreaks,
+            hasCommentPastLineBreak,
+            neighborCode = leaf,
+        )
     }
 
     private fun isComment(leaf: PsiElement) =
@@ -95,7 +112,15 @@ object JumpSpacing {
 
     private fun isBlankLine(whitespace: PsiElement) = whitespace.text.count { it == '\n' } > 1
 
-    private class Jump(val statement: KtExpression, val breaksMissingBlankLine: List<PsiElement>)
+    private class Jump(
+        val statement: KtExpression,
+        val breaksMissingBlankLine: List<PsiElement>,
+        val hasCommentBeforeClosing: Boolean,
+    )
 
-    private class Gap(val lineBreaksNearestFirst: List<PsiElement>, val neighborCode: PsiElement?)
+    private class Gap(
+        val lineBreaksNearestFirst: List<PsiElement>,
+        val hasCommentPastLineBreak: Boolean,
+        val neighborCode: PsiElement?,
+    )
 }

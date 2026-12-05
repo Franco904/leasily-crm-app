@@ -28,7 +28,8 @@ deve ser migrado.
 Todo salto (`return`, `throw`, `continue`, `break`) que começa a linha, sozinho ou em `if (…) salto`
 sem chaves, deve ter uma linha em branco acima e outra abaixo. Acima, `{` ou `->` no fim da linha
 anterior a dispensa; abaixo, o `}` que é o próximo código. O comentário colado acima pertence ao
-salto: a linha em branco vai acima dele.
+salto: a linha em branco vai acima dele. O comentário em linha própria não deve ficar entre o salto e
+o `}`: ele deve ir acima do salto ou na linha dele.
 
 ```kotlin
 // BOM: cada guarda se lê sozinha
