@@ -41,6 +41,23 @@ class HiddenKDocRuleTest {
         }
 
         @Test
+        fun `Deve reportar a linha quando a anotação tem lista ou genérico antes da declaração`() {
+            val source = """
+                /** Lista. */
+                @field:[Json Rule]
+                private val a = 1
+
+                /** Genérico. */
+                @Serializer<Foo>
+                private val b = 2
+            """.trimIndent()
+
+            val result = HiddenKDocRule.violations(files = mapOf("Foo.kt" to source))
+
+            result shouldBeEqualTo listOf(1, 5).map { violation(line = it) }
+        }
+
+        @Test
         fun `Deve aceitar o KDoc quando a declaração documentada é visível`() {
             val source = """
                 /** Classe. */

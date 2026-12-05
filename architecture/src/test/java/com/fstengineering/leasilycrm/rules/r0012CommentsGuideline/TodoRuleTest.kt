@@ -50,9 +50,11 @@ class TodoRuleTest {
         @Test
         fun `Deve reportar o comentário quando ele está em recurso ou arquivo de configuração`() {
             val files = mapOf(
-                "a/AndroidManifest.xml" to "<a>\n<!-- TODO: x -->\n<b c=\"TODO\"/></a>",
+                "a/AndroidManifest.xml" to
+                    "<a>\n<!-- TODO: x -->\n<b c=\"TODO\"/><![CDATA[<!-- TODO -->]]></a>",
                 "b/gradle.properties" to "# TODO\n! FIXME\nkey=#XXX",
-                "c/libs.versions.toml" to "a = \"# TODO\" # HACK",
+                "c/libs.versions.toml" to
+                    "a = \"# TODO\" # HACK\nb = \"\"\"\n\"# TODO\n\"\"\"",
                 "d/proguard-rules.pro" to "-keep class a # TODO",
                 "e/.gitignore" to "# TODO\n!TODO",
                 "f/.editorconfig" to "; TODO\nkey = TODO",

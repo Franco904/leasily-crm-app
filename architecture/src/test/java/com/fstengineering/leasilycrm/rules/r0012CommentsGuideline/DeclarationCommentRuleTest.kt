@@ -31,18 +31,22 @@ class DeclarationCommentRuleTest {
                 private object G {
                     // função
                     override suspend fun h() = Unit
+
+                    // companheiro
+                    companion object {}
                 }
             """.trimIndent()
 
             val result = DeclarationCommentRule.violations(files = mapOf("Foo.kt" to source))
 
-            result shouldBeEqualTo listOf(1, 4, 7, 11, 14, 15, 17).map { violation(line = it) }
+            result shouldBeEqualTo listOf(1, 4, 7, 11, 14, 15, 17, 20).map { violation(line = it) }
         }
 
         @Test
         fun `Deve aceitar o comentário quando ele não está logo acima de uma declaração`() {
             val source = """
                 // region cadastro
+                // em duas linhas
 
                 /** Contrato. */
                 fun a() {
