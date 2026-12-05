@@ -11,9 +11,9 @@ nome → comentário está na [0012](0012-comments.md#nome-antes-de-comentário)
 
 O nome diz o que a entidade é, sem deixar lacuna para a suposição do leitor. Um nome **vago**
 (`data`, `result`, `status`, `flag`) não descreve a entidade. Nome de uma letra existe só no
-conjunto fechado `i`, `j`, `k` (índice de loop), `e` (exceção ou erro capturado) e `v` (valor).
-Se nenhum nome preciso cabe, a entidade não tem um propósito único. Nesse caso, volte à
-[0010](0010-interface-design.md).
+conjunto fechado `i`, `j`, `k` (índice de loop), `e` (exceção ou erro capturado) e `v` (valor); o
+parâmetro de tipo (`T`, `K`) fica fora do conjunto. Se nenhum nome preciso cabe, a entidade não tem
+um propósito único. Nesse caso, volte à [0010](0010-interface-design.md).
 
 ```kotlin
 // RUIM
@@ -52,18 +52,20 @@ class ImovelServiceImpl : ImovelService // única implementação
 val imovel: Imovel
 ```
 
-Em `application/` e `domain/`, o nome declarado não leva `Manager`, `Helper`, `DataService`,
-`Json`, `Validator`, nem o sufixo `Data` ou `Info`: o termo do glossário já diz o que a entidade
-é. `Impl` não existe em nenhuma camada. `presentation/` e `infra/` nomeiam tipos da plataforma e
+Em `application/` e `domain/`, o nome declarado não deve levar `Manager`, `Helper`, `DataService`,
+`Json` nem `Validator`, no singular ou no plural, e o nome composto não deve terminar em `Data` nem
+`Info` (`imovelData`): o termo do glossário já diz o que a entidade é. Sozinhos, `data` e `info`
+são nomes vagos ([Precisão](#precisão)). A descrição de teste fica fora. `Impl` não existe em
+nenhuma camada. `presentation/` e `infra/` nomeiam tipos da plataforma e
 ficam fora da lista (`CredentialManager`, `WorkManager`).
 
 ## Idioma
 
 Vale em todos os source sets: nomes de variável, método, parâmetro e classe/interface usam
 **inglês**, exceto quando o nome é (ou incorpora) um termo definido em `GLOSSARY.md`: esse termo
-permanece em português, palavra por palavra, sem acento e sem preposição. Descrições de testes são
-exceção; usam português com preposição, conforme
-a [0002](0002-all-tests.md#1-nomenclatura-e-idioma).
+permanece em português, palavra por palavra, sem acento e sem preposição. O nome declarado e o
+caminho de arquivo devem usar só ASCII, sem acento nem cedilha. Descrições de testes são exceção;
+usam português com preposição, conforme a [0002](0002-all-tests.md#1-nomenclatura-e-idioma).
 
 ```kotlin
 // RUIM
