@@ -1,12 +1,11 @@
 package com.fstengineering.leasilycrm.jumps
 
+import com.fstengineering.leasilycrm.testUtils.repositoryViolations
 import org.amshove.kluent.shouldBeEmpty
 import org.amshove.kluent.shouldBeEqualTo
-import org.amshove.kluent.shouldNotBeEmpty
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
-import java.io.File
 
 class JumpSpacingTest {
     @Nested
@@ -208,16 +207,9 @@ class JumpSpacingTest {
 
         @Test
         fun `Deve aceitar todo o Kotlin do repositório quando lê os arquivos versionados e novos`() {
-            // O Gradle roda o teste na pasta do módulo
-            val root = File("").absoluteFile.parentFile
-            val files = kotlinFiles(root)
+            val result = repositoryViolations(JumpSpacing::violations)
 
-            val result = files.flatMap { file ->
-                JumpSpacing.violations(file.readText()).map { "${file.toRelativeString(root)}:$it" }
-            }
-
-            files.shouldNotBeEmpty()
-            result.shouldBeEmpty()
+            result shouldBeEqualTo emptyList()
         }
     }
 
@@ -331,26 +323,5 @@ class JumpSpacingTest {
             JumpSpacing.violations(result).shouldBeEmpty()
             JumpSpacing.fix(result) shouldBeEqualTo result
         }
-    }
-
-    private fun kotlinFiles(root: File): List<File> {
-        // Com `-z` o git não escapa o caminho com acento
-        val command = listOf(
-            "git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.kt",
-        )
-        val process = ProcessBuilder(command)
-            .directory(root)
-            .apply { environment().keys.removeIf { it.startsWith(prefix = "GIT_") } }
-            .redirectError(ProcessBuilder.Redirect.INHERIT)
-            .start()
-        val output = process.inputStream.bufferedReader().readText()
-
-        process.waitFor() shouldBeEqualTo 0
-
-        // O apagado sem stage segue no índice
-        return output.split('\u0000')
-            .filter { it.isNotEmpty() }
-            .map { File(root, it) }
-            .filter { it.isFile }
     }
 }
