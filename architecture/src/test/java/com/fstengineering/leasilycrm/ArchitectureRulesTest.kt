@@ -63,6 +63,7 @@ import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.IssueNumberRul
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.MaskingKDocRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.TodoRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.ExtraWordRule
+import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.SingleLetterNameRule
 import com.fstengineering.leasilycrm.sources.VersionedFiles
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
@@ -600,6 +601,16 @@ class ArchitectureRulesTest {
             val files = versionedFiles()
 
             val ruleViolations = ExtraWordRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o nome de uma letra no conjunto fechado quando o código evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = SingleLetterNameRule.violations(files)
 
             files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
