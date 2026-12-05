@@ -94,8 +94,8 @@ object DomainModelRule {
         )
     }
 
-    /** Portas de construção que contornam a factory. `enum` e `sealed` já nascem fechados. */
     private fun doorViolations(declaration: KoClassDeclaration): List<String> {
+        // Portas de construção que contornam a factory. `enum` e `sealed` já nascem fechados
         val isClosed = declaration.hasEnumModifier || declaration.hasSealedModifier
         val hasPrivateConstructor = declaration.primaryConstructor?.hasPrivateModifier == true
 

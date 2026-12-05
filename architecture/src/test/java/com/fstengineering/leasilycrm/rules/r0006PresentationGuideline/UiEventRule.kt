@@ -19,7 +19,7 @@ object UiEventRule {
         "Scroll", "Register", "Validate", "Exit", "Edit",
     )
 
-    /** O verbo é a primeira palavra inteira do nome: `Showcase` não começa por `Show`. */
+    // O verbo é a primeira palavra inteira do nome: `Showcase` não começa por `Show`
     private val verbName = Regex("""(?:${verbs.joinToString("|")})(?![a-z])\w*""")
     private val eventName = Regex("""\w*UiEvents?""")
     private val channelType = Regex("""\bChannel\b\s*(?=[<(])""")
@@ -91,8 +91,9 @@ object UiEventRule {
         call.startsWith("(") && !bufferedArguments.containsMatchIn(call)
     }
 
-    /** O que vem depois do `<…>` inicial, em qualquer profundidade; o `>` de `->` não fecha. */
     private fun skipTypeArguments(text: String): String {
+        // Devolve o que vem depois do `<…>` inicial, em qualquer profundidade; o `>` de `->`
+        // não fecha
         if (!text.startsWith("<")) return text
 
         var depth = 0
@@ -182,8 +183,8 @@ object UiEventRule {
         return null
     }
 
-    /** Argumentos da chamada aberta em [open] e a posição do parêntese que a fecha. */
     private fun arguments(code: String, open: Int): Pair<List<String>, Int> {
+        // Devolve os argumentos da chamada aberta em `open` e a posição do parêntese que a fecha
         val found = mutableListOf<String>()
         var depth = 0
         var start = open + 1
@@ -204,8 +205,8 @@ object UiEventRule {
         return found to code.lastIndex
     }
 
-    /** Vírgula no nível da chamada seguida de algo além do fecha-parêntese. */
     private fun hasSecondArgument(arguments: String): Boolean {
+        // Procura vírgula no nível da chamada seguida de algo além do fecha-parêntese
         var depth = 0
         for ((index, char) in arguments.withIndex()) {
             when {
@@ -282,8 +283,8 @@ object UiEventRule {
     private fun isSealedEvent(declaration: Any) = declaration is KoInterfaceDeclaration &&
         declaration.name == EVENT && declaration.hasSealedModifier
 
-    /** Todo subtipo de um `UiEvent` deve estar no corpo da interface. */
     private fun memberViolations(file: KoFileDeclaration): List<String> {
+        // Todo subtipo de um `UiEvent` deve estar no corpo da interface
         val subtypes = file.classes(includeNested = true)
             .filter { subtype -> subtype.parents().any { isEventName(it.name) } }
             .map { it.name to it.containingDeclaration } +

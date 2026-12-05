@@ -78,8 +78,8 @@ object TestMocksRule {
             .toSet()
     }
 
-    /** Um item por mock; `null` quando o código não escreve o tipo. */
     private fun mockedTypes(file: KoFileDeclaration): List<String?> {
+        // Um item por mock; `null` quando o código não escreve o tipo
         val code = TestSources.code(file)
         val calls = mockCall.findAll(code).mapNotNull { call ->
             if (call.groupValues[1].isNotEmpty()) return@mapNotNull Found(null)
@@ -99,8 +99,8 @@ object TestMocksRule {
             annotatedMock.findAll(code).map { it.groupValues[1] }
     }
 
-    /** Tipo escrito na propriedade que recebe o mock depois de declarada. */
     private fun assignedType(code: String, before: String): String? {
+        // Tipo escrito na propriedade que recebe o mock depois de declarada
         val name = assignment.find(before)?.groupValues?.get(1) ?: return null
         val property = Regex("""\b(?:val|var)\s+$name\s*:\s*([\w.]+)""")
 

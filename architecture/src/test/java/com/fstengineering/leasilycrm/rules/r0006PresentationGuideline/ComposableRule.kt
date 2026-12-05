@@ -15,7 +15,7 @@ object ComposableRule {
                 """(?:(?:Mutable)?State<.*>|(?:Mutable)?(?:Int|Long|Float|Double)State)\??$""",
         )
 
-    /** Nome que dispensa `modifier`: a tela ocupa a janela e o tema não desenha. */
+    // Nome que dispensa `modifier`: a tela ocupa a janela e o tema não desenha
     private val unplaceable = Regex(""".*(?:Screen|Theme)$""")
 
     /**

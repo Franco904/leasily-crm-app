@@ -96,7 +96,6 @@ object CompositionRootRule {
     private fun declaresDatabase(file: KoFileDeclaration) = ProductionSources.isProduction(file) &&
         file.classes(includeNested = true).any { it.hasAnnotationWithName("Database") }
 
-    /** Imports de módulos: abaixo da raiz, fora do `core` e das classes do pacote raiz. */
     private fun moduleImports(file: KoFileDeclaration) = file.imports
         .map { it.name }
         .filter { it.startsWith("$ROOT.") }

@@ -35,7 +35,7 @@ object ApplicationModelsRule {
         val files = scope.files.filter {
             ProductionSources.isProduction(it) && ProductionSources.isApplicationModels(it)
         }
-        val propertyTypes = files.flatMap { file ->
+        val ownerPropertyTypes = files.flatMap { file ->
             file.classes(includeNested = true).flatMap { owner ->
                 parameters(owner).map { owner.name to it.type.name }
             }
@@ -43,7 +43,7 @@ object ApplicationModelsRule {
 
         return files
             .flatMap {
-                declarationViolations(it) + sizeViolations(it, propertyTypes) +
+                declarationViolations(it) + sizeViolations(it, ownerPropertyTypes) +
                     errorViolations(it) + returnTypeViolations(it) + propertyTypeViolations(it) +
                     listOfNotNull(mutability(it), subpackage(it))
             }
@@ -69,15 +69,14 @@ object ApplicationModelsRule {
         }
     }
 
-    /** [propertyTypes]: pares de model dono e tipo de propriedade, de todos os models. */
     private fun sizeViolations(
         file: KoFileDeclaration,
-        propertyTypes: List<Pair<String, String>>,
+        ownerPropertyTypes: List<Pair<String, String>>,
     ) = file.classes(includeNested = false)
         .filter { inputName.matches(it.name) && parameters(it).size < MIN_INPUT_PROPERTIES }
         .filterNot { model ->
             val reference = Regex("""\b${model.name}\b""")
-            propertyTypes.any { (owner, type) ->
+            ownerPropertyTypes.any { (owner, type) ->
                 owner != model.name && reference.containsMatchIn(type)
             }
         }
@@ -96,9 +95,9 @@ object ApplicationModelsRule {
             }
             .toList()
 
-    /** Sem o tipo declarado, o lado de erro devolvido por inferência escaparia da regra. */
     private fun returnTypeViolations(file: KoFileDeclaration) =
         file.functions(includeNested = true, includeLocal = false)
+            // Sem o tipo declarado, o lado de erro devolvido por inferência escaparia da regra
             .filter { it.returnType == null }
             .map {
                 "${file.nameWithExtension}: a função `${it.name}` do model deve declarar o tipo " +

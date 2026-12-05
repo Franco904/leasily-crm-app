@@ -12,11 +12,11 @@ object ClockRule {
     private const val RENAMABLE = "java\\.time\\.(?:$TIME_TYPES|Clock)|" +
         "java\\.util\\.(?:Calendar|Date|GregorianCalendar)"
 
-    /** Tipos de `java.util` que nascem com a data atual; o nome solto exige o import. */
+    // Tipos de `java.util` que nascem com a data atual; o nome solto exige o import
     private const val CURRENT_TYPES = "Date|GregorianCalendar"
     private val currentTypeImport = Regex("""\bimport\s+java\.util\.($CURRENT_TYPES|\*)(?![\w.])""")
 
-    /** O provedor criado fora da injeção, onde o teste não o substitui. */
+    // O provedor criado fora da injeção, onde o teste não o substitui
     private val compositionDefault =
         Regex("""staticCompositionLocalOf\s*<[^<>]*>\s*\{\s*\w+ProviderImpl\(\)\s*\}""")
     private val clockRead = Regex(

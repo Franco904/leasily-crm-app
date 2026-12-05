@@ -66,9 +66,10 @@ object InstantiationRule {
             .sorted()
     }
 
-    /** A chamada depois de `:` é a da superclasse, salvo no `object :`, que cria a instância. */
-    private fun isSupertype(before: String) =
-        supertypeColon.containsMatchIn(before.takeLast(CONTEXT))
+    private fun isSupertype(before: String): Boolean {
+        // A chamada depois de `:` é a da superclasse, salvo no `object :`, que cria a instância
+        return supertypeColon.containsMatchIn(before.takeLast(CONTEXT))
+    }
 
     private fun isInjection(file: KoFileDeclaration) =
         "di" in ProductionSources.segmentsBelowRoot(file) || CompositionRootRule.isMember(file)

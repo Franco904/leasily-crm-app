@@ -58,11 +58,9 @@ object UseCaseRule {
         }
     }
 
-    /**
-     * Declarações de topo que não deveriam estar no pacote. Em subpacote ([isRoot] falso), o
-     * `*UseCase` já é reportado por [misplaced].
-     */
     private fun strangers(file: KoFileDeclaration, isRoot: Boolean): List<String> {
+        // Declarações de topo que não deveriam estar no pacote. Em subpacote, o `*UseCase` já é
+        // reportado por `misplaced`
         val classes = file.classes(includeNested = false).map { it.name }
         val others = file.interfaces(includeNested = false).map { it.name } +
             file.objects(includeNested = false).map { it.name } +
@@ -85,7 +83,7 @@ object UseCaseRule {
     ): List<String> {
         val prefix = "${file.nameWithExtension}:"
         val name = useCase.name
-        val functions = publicFunctions(useCase)
+        val functions = entryPoints(useCase)
         val isConcrete = useCase.parents().isEmpty() &&
             !useCase.hasAbstractModifier &&
             !useCase.hasSealedModifier &&
@@ -126,8 +124,7 @@ object UseCaseRule {
         )
     }
 
-    /** Funções da classe e dos seus objetos visíveis: cada uma é um ponto de entrada. */
-    private fun publicFunctions(useCase: KoClassDeclaration) =
+    private fun entryPoints(useCase: KoClassDeclaration) =
         (
             useCase.functions(includeNested = false, includeLocal = false) +
                 visibleObjects(useCase)
@@ -137,7 +134,6 @@ object UseCaseRule {
     private fun visibleObjects(useCase: KoClassDeclaration) =
         useCase.objects(includeNested = false).filter { it.hasPublicOrDefaultModifier }
 
-    /** Tipos aninhados visíveis; o `companion object` conta pelos membros que expõe. */
     private fun nestedTypes(useCase: KoClassDeclaration) =
         useCase.classes(includeNested = false)
             .filter { it.hasPublicOrDefaultModifier }
@@ -145,5 +141,6 @@ object UseCaseRule {
             useCase.interfaces(includeNested = false)
                 .filter { it.hasPublicOrDefaultModifier }
                 .map { it.name } +
+            // O `companion object` fica de fora: ele conta pelos membros que expõe
             visibleObjects(useCase).filterNot { it.hasCompanionModifier }.map { it.name }
 }

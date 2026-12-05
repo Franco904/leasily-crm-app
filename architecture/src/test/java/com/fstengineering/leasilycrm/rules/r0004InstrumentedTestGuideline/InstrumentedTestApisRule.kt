@@ -90,9 +90,9 @@ object InstrumentedTestApisRule {
         rawReadCall.containsMatchIn(code) ||
             TestSources.literals(file).any { rawReadSql.containsMatchIn(it) }
 
-    /** O `first()` de um Flow aberto por `watch…(…)` lê o primeiro valor, não uma posição. */
     private fun accessesByPosition(code: String) = indexedAccess.containsMatchIn(code) ||
         endAccess.findAll(code).any {
+            // O `first()` de um Flow aberto por `watch…(…)` lê o primeiro valor, não uma posição
             it.groupValues[1] != "first" || !followsWatchCall(code.substring(0, it.range.first))
         }
 

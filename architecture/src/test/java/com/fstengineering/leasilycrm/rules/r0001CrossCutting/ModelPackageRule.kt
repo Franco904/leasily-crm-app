@@ -35,8 +35,8 @@ object ModelPackageRule {
             file.objects(includeNested = true).map { it.name } +
             file.typeAliases.map { it.name }
 
-    /** O pacote em que o sufixo [kind] deveria estar, ou `null` quando o arquivo já está nele. */
     private fun misplacedFrom(file: KoFileDeclaration, kind: String): String? {
+        // Devolve o pacote em que o sufixo deveria estar, ou `null` quando o arquivo já está nele
         val layer = ProductionSources.layerOf(ProductionSources.segmentsBelowRoot(file))
 
         return when (kind) {

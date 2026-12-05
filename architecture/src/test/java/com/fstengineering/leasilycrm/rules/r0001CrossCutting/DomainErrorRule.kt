@@ -10,12 +10,12 @@ object DomainErrorRule {
     private const val OTHER_CONDITION = """!?\b(?:is|in)\s+[\w.]+"""
     private val comparison = Regex("""(?:==|!=)\s*$ENTRY|\b$ENTRY\s*(?:==|!=)""")
 
-    /** Condições de um ramo de `when`, até a seta: fora dele, o caso não antecede `->`. */
+    // Condições de um ramo de `when`, até a seta: fora dele, o caso não antecede `->`
     private val whenCondition = Regex(
         """\b$ENTRY(?:\s*,\s*(?:$ENTRY|$OTHER_CONDITION))*\s*,?(?:\s*\bif\b[^\n]*?)?\s*->""",
     )
 
-    /** Casos e atalhos que produzem um caso sem escrevê-lo. */
+    // Casos e atalhos que produzem um caso sem escrevê-lo
     private val production = Regex(
         """\b$ENTRY|\bDomainError\.\w+\s*::|\benum(?:Values|ValueOf|Entries)\s*<\s*DomainError|""" +
             """\btypealias\s+\w+(?=\s*=\s*(?:\w+\.)*DomainError\b)""",
