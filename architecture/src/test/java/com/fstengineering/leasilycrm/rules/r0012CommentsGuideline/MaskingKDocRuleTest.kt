@@ -34,6 +34,24 @@ class MaskingKDocRuleTest {
         }
 
         @Test
+        fun `Deve reportar a propriedade quando o objeto anônimo dela mascara a falha`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/infra/Foo",
+                "val a = object : Runnable { override fun run() { logMasked(\"x\") } }\n" +
+                    "class B { private val c = object { fun d() = maskFailure(0) { 1 } } }\n" +
+                    "val e = maskFailure(fallback = 0) { 1 }",
+            )
+
+            val result = MaskingKDocRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("a", "c").map { propertyViolation(property = it) }
+        }
+
+        @Test
         fun `Deve aceitar a função quando ela declara a degradação ou não é visível`(
             @TempDir dir: File,
         ) {
@@ -46,7 +64,8 @@ class MaskingKDocRuleTest {
                     "private fun b() = logMasked(\"x\")\n" +
                     "open class C { protected fun d() = logMasked(\"x\") }\n" +
                     "fun e() = \"logMasked(\" // maskFailure(\n" +
-                    "fun f() = unmaskFailure(0)",
+                    "fun f() = unmaskFailure(0)\n" +
+                    "object G { fun logMasked(message: String) = Unit }",
             )
 
             val result = MaskingKDocRule.violations(scopeOf(dir))
@@ -77,4 +96,7 @@ class MaskingKDocRuleTest {
 
     private fun violation(function: String) =
         "Foo.kt: a função `$function` mascara a falha e deve declarar a degradação no KDoc"
+
+    private fun propertyViolation(property: String) =
+        "Foo.kt: a propriedade `$property` não deve mascarar a falha em objeto anônimo"
 }

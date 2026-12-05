@@ -48,12 +48,44 @@ class TodoRuleTest {
         }
 
         @Test
+        fun `Deve reportar o comentário quando ele está em recurso ou arquivo de configuração`() {
+            val files = mapOf(
+                "a/AndroidManifest.xml" to "<a>\n<!-- TODO: x -->\n<b c=\"TODO\"/></a>",
+                "b/gradle.properties" to "# TODO\n! FIXME\nkey=#XXX",
+                "c/libs.versions.toml" to "a = \"# TODO\" # HACK",
+                "d/proguard-rules.pro" to "-keep class a # TODO",
+                "e/.gitignore" to "# TODO\n!TODO",
+                "f/.editorconfig" to "; TODO\nkey = TODO",
+                "g/.git-blame-ignore-revs" to "# TODO",
+                "gradlew" to "echo \"# TODO\" # TODO",
+                "gradlew.bat" to "@rem TODO\n:: FIXME\necho TODO",
+            )
+
+            val result = TodoRule.violations(files)
+
+            result shouldBeEqualTo listOf(
+                commentViolation(path = "a/AndroidManifest.xml", line = 2),
+                commentViolation(path = "b/gradle.properties", line = 1),
+                commentViolation(path = "b/gradle.properties", line = 2),
+                commentViolation(path = "c/libs.versions.toml", line = 1),
+                commentViolation(path = "d/proguard-rules.pro", line = 1),
+                commentViolation(path = "e/.gitignore", line = 1),
+                commentViolation(path = "f/.editorconfig", line = 1),
+                commentViolation(path = "g/.git-blame-ignore-revs", line = 1),
+                commentViolation(path = "gradlew", line = 1),
+                commentViolation(path = "gradlew.bat", line = 1),
+                commentViolation(path = "gradlew.bat", line = 2),
+            )
+        }
+
+        @Test
         fun `Deve reportar o arquivo quando o código Kotlin usa a API de TODO`() {
             val result = TodoRule.violations(
                 files = mapOf(
                     "a/infra/Foo.kt" to "fun a(): Nothing = TODO()",
                     "b/infra/Bar.kt" to "import kotlin.TODO as Later",
                     "c/Baz.kt" to "val text = \"${'$'}{TODO(\"x\")}\"",
+                    "d/Qux.kt" to "fun a(): Nothing = `TODO`()",
                 ),
             )
 
@@ -61,6 +93,7 @@ class TodoRuleTest {
                 codeViolation(path = "a/infra/Foo.kt"),
                 codeViolation(path = "b/infra/Bar.kt"),
                 codeViolation(path = "c/Baz.kt"),
+                codeViolation(path = "d/Qux.kt"),
             )
         }
     }

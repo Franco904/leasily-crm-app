@@ -170,7 +170,7 @@ class IssueNumberRuleTest {
         @Test
         fun `Deve ignorar o arquivo quando o tipo não é coberto`() {
             val result =
-                IssueNumberRule.violations(files = mapOf("README.md" to "# #1", "gradlew" to "# #2"))
+                IssueNumberRule.violations(files = mapOf("README.md" to "# #1", "a.json" to "# #2"))
 
             result.shouldBeEmpty()
         }

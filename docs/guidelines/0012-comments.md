@@ -77,10 +77,10 @@ alternativa descartada, armadilha da biblioteca/plataforma). O contrato (signifi
 degradação, efeito colateral) vai para o comentário de interface, porque o chamador não lê o corpo.
 
 ```kotlin
-// Grava o Imóvel e a linha de outbox das fotos na mesma transação: se o processo morrer entre as
-// duas escritas, o upload pendente nunca fica órfão (ADR 0003).
 @Transaction
 protected open suspend fun saveInTransaction(imovel: ImovelOrm, outbox: List<OutboxOrm>) {
+    // Grava o Imóvel e a linha de outbox das fotos na mesma transação: se o processo morrer entre
+    // as duas escritas, o upload pendente nunca fica órfão (ADR 0003).
     …
 }
 ```
@@ -120,9 +120,9 @@ curto, o problema está na interface: volte à [0010](0010-interface-design.md).
   uma decisão que cruza módulos, ela vai para um ADR em `docs/adr/`.
 - **O comentário acompanha o código.** Um diff que muda um fato documentado atualiza o comentário de
   interface no mesmo commit, evitando mentir aos chamadores.
-- **Sem número de issue.** Comentário versionado (em Kotlin, `.kts`, Python, shell, SQL, YAML e
-  `Makefile`) não deve citar `#<número>` (até cinco dígitos) nem `issues/<número>`, inclusive de
-  projeto de terceiro. O rastro vive no git.
+- **Sem número de issue.** Comentário versionado (em Kotlin, Python, shell, batch, SQL, XML, YAML,
+  `Makefile` e arquivo de configuração; o Markdown é prosa e fica fora) não deve citar `#<número>`
+  (até cinco dígitos) nem `issues/<número>`, inclusive de projeto de terceiro. O rastro vive no git.
 - **TODO não é comentário.** Trabalho pendente vai para a lista de comportamentos da `tdd` ou para
   uma issue de débito técnico, nunca para o código. O comentário versionado não deve ter `TODO`,
   `FIXME`, `HACK` nem `XXX` fora de crases (entre crases é o nome de uma API), e o Kotlin não deve

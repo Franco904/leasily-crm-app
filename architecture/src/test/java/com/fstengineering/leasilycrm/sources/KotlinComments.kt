@@ -16,7 +16,10 @@ data class KotlinComment(
     val isKDoc get() = text.startsWith(prefix = "/**")
 }
 
-/** Declaração pelos [modifiers] e pela [keyword], a primeira palavra que não é modificador. */
+/**
+ * Declaração pelos [modifiers] e pela [keyword], a primeira palavra que não é modificador. O
+ * objeto e a função anônimos são expressões e não contam como declaração.
+ */
 data class Declaration(val modifiers: Set<String>, val keyword: String)
 
 object KotlinComments {
@@ -62,10 +65,24 @@ object KotlinComments {
         while (true) {
             val next = word.matchAt(rest, index = 0)?.value ?: return null
 
-            if (next !in modifierWords) return Declaration(modifiers, keyword = next)
+            val after = skipAnnotations(rest.substring(next.length))
+
+            if (next !in modifierWords) {
+                return Declaration(modifiers, next).takeUnless { isAnonymous(it, after) }
+            }
 
             modifiers += next
-            rest = skipAnnotations(rest.substring(next.length))
+            rest = after
+        }
+    }
+
+    private fun isAnonymous(declaration: Declaration, after: String): Boolean {
+        val opening = after.firstOrNull()
+
+        return when (declaration.keyword) {
+            "object" -> declaration.modifiers.isEmpty() && (opening == ':' || opening == '{')
+            "fun" -> opening == '('
+            else -> false
         }
     }
 

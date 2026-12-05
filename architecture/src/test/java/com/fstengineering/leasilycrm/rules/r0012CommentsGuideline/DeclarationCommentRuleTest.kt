@@ -66,6 +66,26 @@ class DeclarationCommentRuleTest {
         }
 
         @Test
+        fun `Deve aceitar o comentário quando o que vem abaixo é expressão anônima`() {
+            val source = """
+                fun a() {
+                    // porquê
+                    object : Runnable { override fun run() = Unit }.run()
+
+                    // porquê
+                    object {}.hashCode()
+
+                    // porquê
+                    fun(x: Int) = x
+                }
+            """.trimIndent()
+
+            val result = DeclarationCommentRule.violations(files = mapOf("Foo.kt" to source))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
         fun `Deve avaliar só os arquivos Kotlin quando recebe outros tipos`() {
             val result = DeclarationCommentRule.violations(
                 files = mapOf("a.gradle.kts" to "// x\nfun a() = 1", "b.py" to "# x\nclass B: pass"),

@@ -40,6 +40,28 @@ class CommentedCodeRuleTest {
         }
 
         @Test
+        fun `Deve reportar a linha quando o código tem modificador, genérico ou expressão`() {
+            val source = listOf(
+                "// open fun save(item: Item) {",
+                "// private inline fun save() {",
+                "// override open val a: Int",
+                "// fun <T : Comparable<T>> sort(a: T)",
+                "// fun Map<String, Int>.total() = 0",
+                "// val List<String>.second: String",
+                "// return !isValid",
+                "// return a?.b",
+                "// return \"abc\"",
+                "// return listOf<Int>()",
+                "// @Test fun a() {",
+                "// @androidx.room.Transaction",
+            ).joinToString(separator = "\n")
+
+            val result = CommentedCodeRule.violations(files = mapOf("Foo.kt" to source))
+
+            result shouldBeEqualTo (1..12).map { violation(line = it) }
+        }
+
+        @Test
         fun `Deve reportar a linha do bloco quando ele guarda código`() {
             val source = "fun a() {\n    /*\n     * explica\n     * val b = 1\n     */\n}"
 

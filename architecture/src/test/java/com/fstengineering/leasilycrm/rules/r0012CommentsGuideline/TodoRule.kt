@@ -34,7 +34,10 @@ object TodoRule {
     private fun codeViolations(path: String, text: String): List<String> {
         val isKotlin = path.endsWith(".kt") || path.endsWith(".kts")
 
-        if (!isKotlin || !api.containsMatchIn(input = ExecutableCode.of(text))) return emptyList()
+        // Entre crases o nome é o mesmo identificador, e o `ExecutableCode` o descartaria
+        val code = ExecutableCode.of(text.replace(oldValue = "`TODO`", newValue = "TODO"))
+
+        if (!isKotlin || !api.containsMatchIn(input = code)) return emptyList()
 
         return listOf("$path: o código não deve usar `TODO`")
     }

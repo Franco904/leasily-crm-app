@@ -211,8 +211,10 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   próprio `uiState` público**. Escrever com `savedStateHandle[KEY] = novoValor`.
 
   ```kotlin
-  // UiState precisa ser Parcelable pro SavedStateHandle aceitar guardá-lo — use @Parcelize
-  // (ADR-0002) — não Parcelable manual nem java.io.Serializable
+  /**
+   * `Parcelable` porque o `SavedStateHandle` só guarda assim: use `@Parcelize` (ADR-0002), não
+   * `Parcelable` manual nem `java.io.Serializable`.
+   */
   sealed interface EstadiaFormUiState : Parcelable {
       @Parcelize data object Empty : EstadiaFormUiState
       @Parcelize data class Filled(val checkIn: LocalDate?, val checkOut: LocalDate?) : EstadiaFormUiState

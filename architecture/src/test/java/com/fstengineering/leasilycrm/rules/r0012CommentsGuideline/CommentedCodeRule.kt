@@ -4,16 +4,20 @@ import com.fstengineering.leasilycrm.sources.KotlinComments
 
 object CommentedCodeRule {
     private const val MODIFIERS =
-        """(?:(?:private|internal|public|protected|override|suspend|lateinit|const)\s+)*"""
+        "(?:(?:private|internal|public|protected|override|suspend|lateinit|const|open|final|" +
+            """abstract|inline|operator|infix|tailrec|external|actual|expect)\s+)*"""
+
+    // Nome declarado, com o receptor e os genéricos que o antecedem
+    private const val NAME = """(?:<.*>\s*)?(?:[\w.]+(?:<.*>)?\??\.)?\w+"""
 
     // Cada forma cobre a linha inteira ou exige a pontuação que a prosa não usa
     private val shapes = listOf(
-        """$MODIFIERS(?:val|var)\s+(?:\([\w\s,]+\)|[\w.]+\??)\s*(?:[:=]|by\b).*""",
-        """${MODIFIERS}fun\s+(?:<[^>]*>\s*)?[\w.<>?]+\s*\(.*""",
+        """$MODIFIERS(?:val|var)\s+(?:\([\w\s,]+\)|$NAME\??)\s*(?:[:=]|by\b).*""",
+        """${MODIFIERS}fun\s+$NAME\s*\(.*""",
         """(?:\}\s*else\s+)?(?:(?:if|for|while)\s*\(|when\s*[({]).*""",
-        """return(?:@\w+)?(?:\s+[\w.]+(?:\(.*)?)?""",
+        """return(?:@\w+)?(?:\s+(?:[!"].*|\w+(?:\?\.|<|\.|\().*|\w+))?""",
         """import\s+\w+(?:\.\w+)+(?:\.\*)?(?:\s+as\s+\w+)?""",
-        """@(?:\w+:)?[A-Z]\w*(?:\(.*)?""",
+        """@(?:\w+:)?(?:\w+\.)*[A-Z]\w*(?:\(.*|\s+$MODIFIERS(?:fun|val|var|class|object)\b.*)?""",
         """[})\]]+[,;]?""",
     ).map { Regex(pattern = it) }
 

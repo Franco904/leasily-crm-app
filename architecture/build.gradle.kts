@@ -23,12 +23,21 @@ tasks.test {
     inputs.files(
         rootProject.fileTree(rootProject.projectDir) {
             include("**/*.kt", "**/*.kts", "**/*.py", "**/*.sh", "**/*.sql", "**/*.yml", "**/*.yaml")
-            include("**/Makefile", "**/AndroidManifest.xml", "scripts/githooks/*")
+            include("**/Makefile", "**/*.xml", "scripts/githooks/*")
+            include("**/*.properties", "**/*.toml", "**/*.pro", "**/*.bat", "**/gradlew")
+            include(".editorconfig", ".git-blame-ignore-revs")
             include("README.md", "GLOSSARY.md")
 
-            exclude("**/build/**", ".claude/worktrees/**", ".gradle/**", ".kotlin/**")
+            exclude("**/build/**", ".claude/worktrees/**", ".gradle/**", ".kotlin/**", ".idea/**")
             exclude("handoffs/**", "prototypes/**", "qa/**")
         },
+        // O `fileTree` do Gradle descarta o `.gitignore` por padrão
+        rootProject.files(
+            ".gitignore",
+            "app/.gitignore",
+            "architecture/.gitignore",
+            "codeLayout/.gitignore",
+        ),
     ).withPropertyName("architectureSources").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 

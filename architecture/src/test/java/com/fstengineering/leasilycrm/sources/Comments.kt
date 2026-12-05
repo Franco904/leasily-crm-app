@@ -27,6 +27,17 @@ object Comments {
     private val sql = Regex(
         pattern = """'[^']*+'|"[^"]*+"|`[^`]*+`|(?<comment>--[^\n]*|/\*[\s\S]*?\*/)""",
     )
+    private val xml = Regex(pattern = """<!\[CDATA\[[\s\S]*?]]>|(?<comment><!--[\s\S]*?-->)""")
+    private val hash = Regex(
+        pattern = "\"{3}[\\s\\S]*?\"{3}|'{3}[\\s\\S]*?'{3}|" +
+            """"(?:[^"\\\n]|\\.)*+"|'[^'\n]*+'|(?<comment>#[^\n]*)""",
+    )
+    private val properties = Regex("""(?m)^[ \t]*+(?<comment>[#!][^\n]*)""")
+    private val editorConfig = Regex("""(?m)^[ \t]*+(?<comment>[#;][^\n]*)""")
+
+    // No `.gitignore` o `!` nega o padrão e o `#` só comenta no começo da linha
+    private val gitList = Regex("""(?m)^(?<comment>#[^\n]*)""")
+    private val batch = Regex("""(?im)^[ \t]*+@?(?<comment>(?:rem\b|::)[^\n]*)""")
     private val heredoc = Regex(
         pattern = """(?<!<)<<-?[ \t]*+(['"]?)(\w++)\1[^\n]*+\n(?<body>[\s\S]*?)(?=^\t*+\2$)""",
         option = RegexOption.MULTILINE,
@@ -35,13 +46,15 @@ object Comments {
 
     /**
      * Comentários de [text], com a sintaxe escolhida pelo [path]: Kotlin (`.kt`, `.kts`), Python
-     * (com a docstring), shell (`.sh` e os hooks de git), YAML, `Makefile` e SQL. Lista vazia
-     * para os demais arquivos.
+     * (com a docstring), shell (`.sh`, `gradlew` e os hooks de git), batch, YAML, `Makefile`,
+     * SQL, XML, TOML, ProGuard, `.properties`, `.editorconfig`, `.gitignore` e
+     * `.git-blame-ignore-revs`. Lista vazia para os demais arquivos, o Markdown entre eles.
      */
     fun of(path: String, text: String): List<Comment> {
         val fileName = path.substringAfterLast(delimiter = '/')
         val extension = fileName.substringAfterLast(delimiter = '.', missingDelimiterValue = "")
-        val isShell = path.startsWith(prefix = "scripts/githooks/") || fileName == "Makefile"
+        val isShell = path.startsWith(prefix = "scripts/githooks/") ||
+            fileName == "Makefile" || fileName == "gradlew"
         val ranges = when {
             isShell -> shellComments(text)
             else -> when (extension) {
@@ -50,6 +63,12 @@ object Comments {
                 "sh" -> shellComments(text)
                 "yml", "yaml" -> commentRanges(syntax = yaml, text = text)
                 "sql" -> commentRanges(syntax = sql, text = text)
+                "xml" -> commentRanges(syntax = xml, text = text)
+                "toml", "pro" -> commentRanges(syntax = hash, text = text)
+                "properties" -> commentRanges(syntax = properties, text = text)
+                "editorconfig" -> commentRanges(syntax = editorConfig, text = text)
+                "gitignore", "git-blame-ignore-revs" -> commentRanges(syntax = gitList, text = text)
+                "bat" -> commentRanges(syntax = batch, text = text)
                 else -> emptyList()
             }
         }
