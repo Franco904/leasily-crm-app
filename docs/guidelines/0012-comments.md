@@ -41,7 +41,8 @@ Usa KDoc e fica logo acima da declaração pública. Descreve a parte da interfa
   fuso horário);
 - o porquê de uma escolha que surpreenderia o chamador.
 
-Quando nenhum gatilho se aplica, a declaração fica sem comentário.
+Quando nenhum gatilho se aplica, a declaração fica sem comentário. A função de produção que chama
+`logMasked` ou `maskFailure` e não é `private` nem `protected` deve ter KDoc.
 
 ```kotlin
 // BOM: o chamador conhece cada degradação sem abrir o corpo

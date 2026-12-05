@@ -59,6 +59,7 @@ import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.Unrecover
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.DeclarationCommentRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.HiddenKDocRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.IssueNumberRule
+import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.MaskingKDocRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.TodoRule
 import com.fstengineering.leasilycrm.sources.VersionedFiles
 import com.lemonappdev.konsist.api.Konsist
@@ -568,6 +569,13 @@ class ArchitectureRulesTest {
             val ruleViolations = DeclarationCommentRule.violations(files)
 
             files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o mascaramento declarado no KDoc quando o código evolui`() {
+            val ruleViolations = MaskingKDocRule.violations(Konsist.scopeFromProject())
+
             ruleViolations.shouldBeEmpty()
         }
 
