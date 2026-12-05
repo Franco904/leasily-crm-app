@@ -41,7 +41,8 @@ Usa KDoc e fica logo acima da declaração pública. Descreve a parte da interfa
   fuso horário);
 - o porquê de uma escolha que surpreenderia o chamador.
 
-Quando nenhum gatilho se aplica, a declaração fica sem comentário.
+Quando nenhum gatilho se aplica, a declaração fica sem comentário. A função de produção que chama
+`logMasked` ou `maskFailure` e não é `private` nem `protected` deve ter KDoc.
 
 ```kotlin
 // BOM: o chamador conhece cada degradação sem abrir o corpo
@@ -76,10 +77,10 @@ alternativa descartada, armadilha da biblioteca/plataforma). O contrato (signifi
 degradação, efeito colateral) vai para o comentário de interface, porque o chamador não lê o corpo.
 
 ```kotlin
-// Grava o Imóvel e a linha de outbox das fotos na mesma transação: se o processo morrer entre as
-// duas escritas, o upload pendente nunca fica órfão (ADR 0003).
 @Transaction
 protected open suspend fun saveInTransaction(imovel: ImovelOrm, outbox: List<OutboxOrm>) {
+    // Grava o Imóvel e a linha de outbox das fotos na mesma transação: se o processo morrer entre
+    // as duas escritas, o upload pendente nunca fica órfão (ADR 0003).
     …
 }
 ```
@@ -119,16 +120,19 @@ curto, o problema está na interface: volte à [0010](0010-interface-design.md).
   uma decisão que cruza módulos, ela vai para um ADR em `docs/adr/`.
 - **O comentário acompanha o código.** Um diff que muda um fato documentado atualiza o comentário de
   interface no mesmo commit, evitando mentir aos chamadores.
-- **Sem número de issue.** Comentário versionado (em Kotlin, `.kts`, Python, shell, SQL, YAML e
-  `Makefile`) não deve citar `#<número>` (até cinco dígitos) nem `issues/<número>`, inclusive de
-  projeto de terceiro. O rastro vive no git.
+- **Sem número de issue.** Comentário versionado (em Kotlin, Python, shell, batch, SQL, XML, YAML,
+  `Makefile` e arquivo de configuração; o Markdown é prosa e fica fora) não deve citar `#<número>`
+  (até cinco dígitos) nem `issues/<número>`, inclusive de projeto de terceiro. O rastro vive no git.
 - **TODO não é comentário.** Trabalho pendente vai para a lista de comportamentos da `tdd` ou para
-  uma issue de débito técnico, nunca para o código (`TODO`, `FIXME`, `HACK`, `XXX` e `TODO()`).
-- **Código comentado é removido; o histórico vive no git.** Um `//` ou `/* */` cujo conteúdo é
-  código (`val`, `fun`, `if`, `return`, `import`, `@…`) é código morto.
-- **`//` só dentro de corpo.** Acima de uma declaração de classe, arquivo ou função, o comentário é
-  KDoc (se há gatilho) ou vira nome. KDoc só em declaração pública: `private` e `protected` não
-  levam KDoc.
+  uma issue de débito técnico, nunca para o código. O comentário versionado não deve ter `TODO`,
+  `FIXME`, `HACK` nem `XXX` fora de crases (entre crases é o nome de uma API), e o Kotlin não deve
+  usar `TODO`, em camada nenhuma.
+- **Código comentado é removido; o histórico vive no git.** A linha de `//` ou `/* */` não deve ter
+  forma de código: `val x =`, `fun f(`, `if (`, `for (`, `while (`, `when {`, `return x`,
+  `import a.b`, `@Anotacao` ou só fechamentos como `}` e `)`.
+- **`//` não substitui KDoc.** `//` ou `/* */` não deve vir logo acima de classe, interface,
+  objeto, função, `package` ou `import`: ali o comentário é KDoc (se há gatilho) ou vira nome. A
+  declaração `private` ou `protected` não deve ter KDoc.
 - **Antes do commit**, o diff passa no Teste da exclusão: toda declaração pública com gatilho tem
   comentário de interface, todo trecho cujo o quê ou por quê não é óbvio tem comentário de
   implementação, e não há TODO.

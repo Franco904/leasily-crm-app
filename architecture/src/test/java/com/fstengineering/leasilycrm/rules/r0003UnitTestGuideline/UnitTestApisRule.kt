@@ -50,8 +50,8 @@ object UnitTestApisRule {
         return blocking + relaxedMocks + strictMocks
     }
 
-    /** Argumentos (entre parênteses) de cada `mockk`; chamada sem parênteses vira texto vazio. */
     private fun mockkCalls(code: String): List<String> = mockkCall.findAll(code).map { match ->
+        // Devolve os argumentos entre parênteses; a chamada sem parênteses vira texto vazio
         var i = skipSpaces(code, match.range.last + 1)
         if (i < code.length && code[i] == '<') i = skipSpaces(code, closing(code, i, '<', '>') + 1)
         if (i < code.length && code[i] == '(') {

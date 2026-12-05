@@ -56,7 +56,12 @@ import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.DebugLogR
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.ErrorWhenRule
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.GenericCatchRule
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.UnrecoverableCatchRule
+import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.CommentedCodeRule
+import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.DeclarationCommentRule
+import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.HiddenKDocRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.IssueNumberRule
+import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.MaskingKDocRule
+import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.TodoRule
 import com.fstengineering.leasilycrm.sources.VersionedFiles
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
@@ -530,13 +535,65 @@ class ArchitectureRulesTest {
     inner class CommentsGuidelineTests {
         @Test
         fun `Deve manter os comentários sem número de issue quando o repositório evolui`() {
-            val root = File(Konsist.projectRootPath)
-            val files = VersionedFiles.paths(root).associateWith { File(root, it).readText() }
+            val files = versionedFiles()
 
             val ruleViolations = IssueNumberRule.violations(files)
 
             files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o repositório sem TODO no código quando ele evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = TodoRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a declaração escondida sem KDoc quando o código evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = HiddenKDocRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a declaração sem comentário de linha acima quando o código evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = DeclarationCommentRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o mascaramento declarado no KDoc quando o código evolui`() {
+            val ruleViolations = MaskingKDocRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o repositório sem código comentado quando ele evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = CommentedCodeRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        private fun versionedFiles(): Map<String, String> {
+            val root = File(Konsist.projectRootPath)
+
+            return VersionedFiles.paths(root).associateWith { File(root, it).readText() }
         }
     }
 }

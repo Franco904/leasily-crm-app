@@ -44,8 +44,8 @@ object GlobalStateRule {
                 .filter { it.hasEnumModifier }
                 .flatMap { it.properties(includeNested = false) }
 
-    /** `var` no corpo do objeto anônimo; o das funções dele é local. */
     private fun holdsVariable(property: KoPropertyDeclaration): Boolean {
+        // Procura `var` no corpo do objeto anônimo; o das funções dele é local
         val code = ExecutableCode.of(property.text)
         val start = anonymousObject.find(code) ?: return false
 

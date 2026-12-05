@@ -59,8 +59,8 @@ object ModifierRule {
         }.toList()
     }
 
-    /** Fim da chamada: pula os argumentos e a lambda que a seguem. */
     private fun skipBlocks(code: String, from: Int): Int {
+        // Devolve o fim da chamada, depois dos argumentos e da lambda que a seguem
         var end = from
         while (true) {
             val open = end + (blank.matchAt(code, end)?.value?.length ?: 0)
@@ -122,7 +122,6 @@ object ModifierRule {
         return false
     }
 
-    /** Código sem comentários nem literais, com as quebras de linha que eles ocupavam. */
     private fun withLines(file: KoFileDeclaration) = TestSources.codeKeepingLines(file.text)
 
     private fun at(file: KoFileDeclaration, code: String, position: Int) =

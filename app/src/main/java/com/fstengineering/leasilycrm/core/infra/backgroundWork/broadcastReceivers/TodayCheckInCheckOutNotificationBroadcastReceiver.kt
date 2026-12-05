@@ -27,8 +27,6 @@ class TodayCheckInCheckOutNotificationBroadcastReceiver : BroadcastReceiver(),
 
     private val applicationScope: CoroutineScope by inject()
 
-    // Permissão de notificação verificada antes do notify via hasNotificationPermission(); o lint
-    // não reconhece a checagem feita fora deste método.
     @SuppressLint("MissingPermission")
     override fun onReceive(context: Context, intent: Intent?) {
         if (intent?.action != ACTION_SHOW_TODAY_CHECK_IN_CHECK_OUT_NOTIFICATION) return
@@ -59,6 +57,8 @@ class TodayCheckInCheckOutNotificationBroadcastReceiver : BroadcastReceiver(),
                     status = it,
                 )
 
+                // Permissão de notificação verificada acima via hasNotificationPermission(); o lint
+                // não reconhece a checagem feita fora deste método
                 NotificationManagerCompat.from(context)
                     .notify(TODAY_CHECK_IN_CHECK_OUT_NOTIFICATION_ID, notification)
             }

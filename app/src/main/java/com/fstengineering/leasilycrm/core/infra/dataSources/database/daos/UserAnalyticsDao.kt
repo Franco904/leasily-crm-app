@@ -16,9 +16,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface UserAnalyticsDao {
-    /*
-     * Leads
-     */
     @Query(
         """
         SELECT
@@ -61,9 +58,6 @@ interface UserAnalyticsDao {
     )
     fun watchCountLeadsByContactChannelType(): Flow<List<LeadContactChannelCountCompound>>
 
-    /*
-     * Bookings
-     */
     @Query(
         """
         SELECT
@@ -117,9 +111,6 @@ interface UserAnalyticsDao {
     fun watchNewStayBookingsPerTop3NeighborhoodsPerMonth():
         Flow<List<NewStayBookingsPerTop3NeighborhoodsPerMonthCompound>>
 
-    /*
-     * Commission invoice
-     */
     @Query(
         """
         SELECT

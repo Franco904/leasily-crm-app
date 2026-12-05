@@ -68,8 +68,8 @@ object UiScopeRule {
             .toList()
     }
 
-    /** Argumentos e lambda da chamada que começa em [from]. */
     private fun callText(code: String, from: Int): String {
+        // Devolve os argumentos e a lambda da chamada que começa em `from`
         var end = from
         while (true) {
             var open = end

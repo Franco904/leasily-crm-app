@@ -62,7 +62,6 @@ object ContextBoundaryRule {
     private fun isTestInfra(file: KoFileDeclaration) =
         TestSources.isTest(file) && moduleOf(file) == TEST_INFRA
 
-    /** Primeiro pacote abaixo da raiz; `null` fora dela ou no próprio pacote raiz. */
     private fun moduleOf(file: KoFileDeclaration): String? {
         val pkg = file.packagee?.name ?: return null
 

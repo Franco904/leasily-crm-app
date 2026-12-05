@@ -133,8 +133,8 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
 
     // endregion
 
-    /** Faz o banco recusar qualquer inserção de Preço, como faria uma violação de constraint. */
     private fun makePriceInsertionFail() {
+        // O trigger faz o banco recusar a inserção, como faria uma violação de constraint
         db.openHelper.writableDatabase.execSQL(
             """
             CREATE TRIGGER fail_price_insertion BEFORE INSERT ON property_prices
