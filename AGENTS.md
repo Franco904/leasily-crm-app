@@ -83,9 +83,9 @@ Antes de agir, **sempre** consulte as referências ubíquas do projeto e balize 
 elas. Diretrizes
 de camada e de teste ficam em `docs/guidelines/` — consulte a da camada/nível que a tarefa toca.
 
-| Arquivo                             | Conteúdo                                                                                                                                                   |
-|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| @GLOSSARY.md                        | Glossário da linguagem ubíqua e mapa dos contextos delimitados — base para nomes de classes, métodos, variáveis e testes                                   |
-| @docs/guidelines/0001-subdomains.md | Classificação estratégica dos subdomínios e orientação para padrões táticos de DDD                                                                         |
-| `docs/adr/`                         | ADRs com decisões de arquitetura do sistema; não questione, apenas siga                                                                                    |
-| `docs/guidelines/`                  | Testes (0002–0005), camadas presentation/application/domain/infra (0006–0009), design de interface (0010), erros (0011), comentários (0012) e nomes (0013) |
+| Arquivo                             | Conteúdo                                                                                                                 |
+|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
+| @GLOSSARY.md                        | Glossário da linguagem ubíqua e mapa dos contextos delimitados — base para nomes de classes, métodos, variáveis e testes |
+| @docs/guidelines/0001-subdomains.md | Classificação estratégica dos subdomínios e orientação para padrões táticos de DDD                                       |
+| `docs/adr/`                         | ADRs com decisões de arquitetura do sistema; não questione, apenas siga                                                  |
+| `docs/guidelines/`                  | Diretrizes e padrões táticos para guiar implementações e code reviews                                                    |

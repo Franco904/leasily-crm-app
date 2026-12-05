@@ -89,6 +89,9 @@ a fronteira de contexto.
 | `occupiedPeriodDetails`      | Períodos Ocupados     | Detalhes de Período Ocupado; check-in e check-out                                                                                                       |
 | `dashboard`                  | Relatórios Analíticos | KPIs e relatórios de desempenho do Usuário                                                                                                              |
 
+**Scripts** (verificado pelos testes de arquitetura): o `.py`, `.sh` ou `.sql` versionado deve ficar
+em `scripts/`, na raiz. Os hooks de git ficam em `scripts/githooks/`.
+
 ### CI
 
 **Workflow** `.github/workflows/pr.yml`, em todo PR:
@@ -169,9 +172,8 @@ atualizado evita desvios durante a codificação.
   Analíticos, Sincronização).
 - **[`docs/adr/`](docs/adr/)**: decisões arquiteturais já tomadas e o porquê de cada uma — evita
   reabrir discussões já fechadas.
-- **[`docs/guidelines/`](docs/guidelines/)**: diretrizes e padrões táticos — classificação de
-  subdomínios, convenções de teste (comuns, unitário, integração, apresentação), convenções de cada
-  camada, design de interface, tratamento de erros, comentários e nomes.
+- **[`docs/guidelines/`](docs/guidelines/)**: diretrizes e padrões táticos para guiar implementações
+  e code reviews.
 
 ---
 
@@ -229,7 +231,7 @@ projeto: README do repo.
 
 ```bash
 make run                                                  # build + instala o APK debug (flavor dev) e abre o app
-make hooks                                                # ativa o hook de pre-commit versionado (.githooks/)
+make hooks                                                # ativa o hook de pre-commit versionado (scripts/githooks/)
 make format                                               # formata o diff da branch: quebra de linha (IDE) + ktlint (higiene, indentação, espaçamento)
 make format FORMAT_IDE=off                                # idem, sem a IDE (é o que o CI roda)
 make ci                                                   # make format + spotlessCheck (ktlint) + make test: o que o CI de PR verifica

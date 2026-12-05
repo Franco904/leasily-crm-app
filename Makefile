@@ -65,7 +65,7 @@ ci:
 
 # Ativa os hooks versionados (pre-commit que formata os arquivos staged)
 hooks:
-	git config core.hooksPath .githooks
+	git config core.hooksPath scripts/githooks
 
 test: test-hooks
 	./gradlew :app:testDevDebugUnitTest
