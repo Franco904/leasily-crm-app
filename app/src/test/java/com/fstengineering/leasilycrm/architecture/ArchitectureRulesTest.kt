@@ -56,6 +56,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuidel
 import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.ErrorWhenRule
 import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.GenericCatchRule
 import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.UnrecoverableCatchRule
+import com.fstengineering.leasilycrm.architecture.rules.r0012CommentsGuideline.IssueNumberRule
 import com.fstengineering.leasilycrm.architecture.sources.VersionedFiles
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
@@ -520,6 +521,21 @@ class ArchitectureRulesTest {
         fun `Deve manter o log restrito ao debug quando o código evolui`() {
             val ruleViolations = DebugLogRule.violations(Konsist.scopeFromProject())
 
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Comentários (0012)")
+    inner class CommentsGuidelineTests {
+        @Test
+        fun `Deve manter os comentários sem número de issue quando o repositório evolui`() {
+            val root = File(Konsist.projectRootPath)
+            val files = VersionedFiles.paths(root).associateWith { File(root, it).readText() }
+
+            val ruleViolations = IssueNumberRule.violations(files)
+
+            files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
         }
     }

@@ -116,6 +116,9 @@ curto, o problema está na interface: volte à [0010](0010-interface-design.md).
   uma decisão que cruza módulos, ela vai para um ADR em `docs/adr/`.
 - **O comentário acompanha o código.** Um diff que muda um fato documentado atualiza o comentário de
   interface no mesmo commit, evitando mentir aos chamadores.
+- **Sem número de issue.** Comentário versionado (em Kotlin, `.kts`, Python, shell, SQL, YAML e
+  `Makefile`) não deve citar `#<número>` (até cinco dígitos) nem `issues/<número>`, inclusive de
+  projeto de terceiro. O rastro vive no git.
 - **TODO não é comentário.** Trabalho pendente vai para a lista de comportamentos da `tdd` ou para
   uma issue de débito técnico, nunca para o código (`TODO`, `FIXME`, `HACK`, `XXX` e `TODO()`).
 - **Código comentado é removido; o histórico vive no git.** Um `//` ou `/* */` cujo conteúdo é
