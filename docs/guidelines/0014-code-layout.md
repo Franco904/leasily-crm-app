@@ -23,6 +23,39 @@ tipo função, operador e notação infix) nem `vararg` e lambda fora dos parên
 Só o revisor verifica: argumento sem nome no diff é `[should fix]`. O código que o diff não toca não
 deve ser migrado.
 
+## Blocos
+
+Mais de 3 instruções irmãs de uma linha não devem vir sem linha em branco entre elas: o autor deve
+separá-las por intenção. Vale para todo bloco de código (função, lambda, `if`, laço, `init` etc.),
+em produção e em teste. A instrução de várias linhas interrompe a contagem; o comentário não conta
+nem interrompe.
+
+```kotlin
+// BOM: cada bloco tem uma intenção
+fun registerEstadia(estadia: Estadia) {
+    val period = estadia.period
+    val imovelId = estadia.imovelId
+
+    validate(imovelId, period)
+    save(estadia)
+    scheduleNotification(estadia)
+}
+
+// RUIM: cinco instruções coladas
+fun registerEstadia(estadia: Estadia) {
+    val period = estadia.period
+    val imovelId = estadia.imovelId
+    validate(imovelId, period)
+    save(estadia)
+    scheduleNotification(estadia)
+}
+```
+
+A regra não engloba o corpo direto de um `apply`, que configura um único objeto. Quatro ou mais
+instruções de várias linhas coladas ficam com o revisor.
+
+Não há correção automática: onde quebrar é escolha de quem escreve.
+
 ## Saltos (jump statements)
 
 Todo salto (`return`, `throw`, `continue`, `break`) que começa a linha, sozinho ou em `if (…) salto`
@@ -53,6 +86,4 @@ fun validate(start: LocalDate, end: LocalDate) {
 A regra não engloba o salto no meio da linha (`?: return`, `else return`) nem o que é ramo de
 `when` — esses são usos legítimos.
 
-O `make format` insere as linhas, e o teste do módulo `:codeLayout` reprova o que faltar. A
-verificação é determinística só em Kotlin (`.kt`): em Python, a regra fica com o revisor, e os
-`.kts` ficam fora.
+O `make format` insere as linhas.
