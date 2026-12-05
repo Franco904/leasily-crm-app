@@ -2,8 +2,8 @@
 
 ## Escopo
 
-Testes em `app/src/test/` — executam na JVM, sem device. Cobrem a lógica de negócio das menores
-unidades: UseCases, ViewModels, utilitários, agregados e Value Objects.
+Testes em `app/src/test/` e `architecture/src/test/` — executam na JVM, sem device. Cobrem a lógica
+de negócio das menores unidades: UseCases, ViewModels, utilitários, agregados e Value Objects.
 
 Padrões comuns a todos os níveis de teste (nomenclatura, idioma, organização interna, valores de
 entrada, bons/maus testes, mocking): ver [0002-all-tests.md](0002-all-tests.md).
@@ -24,7 +24,7 @@ entrada, bons/maus testes, mocking): ver [0002-all-tests.md](0002-all-tests.md).
 - O grupo deve ter ao menos um `@Test`.
 - Override também conta, inclusive o de método `protected`. Propriedade não exige grupo.
 - Todo `@Test` deve ficar num desses grupos, e um grupo não deve aninhar outro grupo de teste. Os
-  testes de arquitetura (`…leasilycrm.architecture`) não têm SUT em `main` e ficam fora desta seção.
+  testes de arquitetura (módulo `:architecture`) não têm SUT em `main` e ficam fora desta seção.
 - Cada teste representa um caminho possível no fluxo do método, seguindo a estratégia **"Todos os
   caminhos"**.
 - Evitar casos de borda muito improváveis ou sem valor de negócio.
@@ -117,6 +117,7 @@ import org.junit.jupiter.api.extension.ExtendWith
 ```bash
 ./gradlew :app:testDevDebugUnitTest                        # todos os testes unitários
 ./gradlew :app:testDevDebugUnitTest --tests "*.NomeTest"   # teste específico
+./gradlew :architecture:test                               # testes de arquitetura
 ```
 
 Cobertura: configurar via plugin Jacoco no `build.gradle.kts` do módulo `app`.

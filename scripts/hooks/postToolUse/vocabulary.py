@@ -62,7 +62,7 @@ def avoided_usages(text: str, glossary: str) -> list:
 
 
 def _parse(glossary: str) -> list:
-    # O formato é validado pelo teste do glossário em `app/src/test`, não aqui.
+    # O formato é validado pelo teste do glossário no módulo :architecture, não aqui
     terms = []
     in_section = False
 

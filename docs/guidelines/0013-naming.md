@@ -80,8 +80,8 @@ Termo com preposição vira camelCase sem ela: `OrigemContato`, `ValorPendenteCh
 `nas`, `para` e `com`. Os `_Alias de código_` do `GLOSSARY.md` são legado: código novo usa o termo
 em português.
 
-Vale em todos os source sets: `app/src/main/`, `app/src/test/` e `app/src/androidTest/`, exceto
-a descrição do teste, que é em português com preposição, conforme a
+Vale em todos os source sets: `app/src/main/`, `app/src/test/`, `app/src/androidTest/` e
+`architecture/src/test/`, exceto a descrição do teste, que é em português com preposição, conforme a
 [0002](0002-all-tests.md#1-nomenclatura-e-idioma).
 
 ## Nome simples

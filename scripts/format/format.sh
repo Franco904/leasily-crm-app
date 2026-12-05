@@ -47,11 +47,12 @@ if [ "$#" -gt 0 ]; then
     done
 else
     base="$("$root/scripts/format/ratchet-base.sh")"
+    sources=(':(glob)app/src/**/*.kt' ':(glob)architecture/src/**/*.kt')
     while IFS= read -r file; do
         files+=("$file")
     done < <({
-        git diff --name-only --diff-filter=d "$base" -- ':(glob)app/src/**/*.kt'
-        git ls-files --others --exclude-standard -- ':(glob)app/src/**/*.kt'
+        git diff --name-only --diff-filter=d "$base" -- "${sources[@]}"
+        git ls-files --others --exclude-standard -- "${sources[@]}"
     } | sort -u)
 fi
 
