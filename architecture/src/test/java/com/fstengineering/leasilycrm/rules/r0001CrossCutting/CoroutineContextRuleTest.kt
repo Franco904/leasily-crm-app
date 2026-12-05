@@ -47,6 +47,7 @@ class CoroutineContextRuleTest {
             plant(dir, "main", "foo/infra/dataSources/Foo", "fun a() = withContext(io) { }")
             plant(dir, "main", "core/di/modules/Bar", "val b = Dispatchers.IO")
             plant(dir, "test", "foo/presentation/Baz", "val c = Dispatchers.IO")
+
             plant(dir, "main", "foo/presentation/Qux", "// Dispatchers.IO\nval d = \"withContext\"")
 
             val result = CoroutineContextRule.violations(scopeOf(dir))

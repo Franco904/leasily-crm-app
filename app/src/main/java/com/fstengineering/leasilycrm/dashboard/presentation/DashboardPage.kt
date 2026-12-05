@@ -59,6 +59,7 @@ fun DashboardPage(
     val commissionInvoicePerMonth by viewModel.commissionInvoicePerMonth.collectAsStateWithLifecycle()
     val commissionInvoicePerTenantTagPerMonth by viewModel.commissionInvoicePerTenantTagPerMonth.collectAsStateWithLifecycle()
     val commissionInvoicePerTop3NeighborhoodsPerMonth by viewModel.commissionInvoicePerTop3NeighborhoodsPerMonth.collectAsStateWithLifecycle()
+
     val averageTicketPerMonth by viewModel.averageTicketPerMonth.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {

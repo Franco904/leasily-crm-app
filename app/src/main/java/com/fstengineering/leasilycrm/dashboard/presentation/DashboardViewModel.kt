@@ -85,6 +85,7 @@ class DashboardViewModel(
         watchCommissionInvoicePerMonth()
         watchCommissionInvoicePerTenantTagPerMonth()
         watchCommissionInvoicePerTop3NeighborhoodsPerMonth()
+
         watchAverageTicketPerMonth()
 
         isInitialized = true

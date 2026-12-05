@@ -100,6 +100,7 @@ class UnitTestDaoRuleTest {
         fun `Deve reportar em ordem alfabética quando há mais de uma violação`(@TempDir dir: File) {
             plant(dir, "main", "Zeta", "@androidx.room.Dao abstract class Zeta")
             plant(dir, "main", "Alfa", "@androidx.room.Dao abstract class Alfa")
+
             plant(dir, "test", "ZetaTest", "class ZetaTest { $TEST }")
             plant(dir, "test", "AlfaTest", "class AlfaTest { $TEST }")
 

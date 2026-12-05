@@ -86,6 +86,7 @@ class LibraryImportRuleTest {
             )
             plant(dir, "main", "core/infra/adapters/Baz", "import com.google.firebase.Firebase")
             plant(dir, "main", "foo/presentation/Qux", "import androidx.compose.runtime.Composable")
+
             plant(dir, "test", "foo/presentation/Quux", "import androidx.room.Room")
             plant(dir, "main", "foo/infra/Corge", "import org.koin.core.component.inject")
 

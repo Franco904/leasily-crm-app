@@ -138,6 +138,7 @@ class InstantiationRuleTest {
             @TempDir dir: File,
         ) {
             plant(dir, "main", "foo/infra/FooAdapter", "class FooAdapter")
+
             plant(dir, "main", "foo/di/FooModule", "val a = FooAdapter()")
             plant(dir, "main", "core/di/modules/AdapterModule", "val b = FooAdapter()")
             plant(dir, "main", "LeasilyCrmApplication", "val c = FooAdapter()")

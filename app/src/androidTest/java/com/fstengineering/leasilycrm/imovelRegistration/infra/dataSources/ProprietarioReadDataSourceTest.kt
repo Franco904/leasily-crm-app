@@ -31,6 +31,7 @@ class ProprietarioReadDataSourceTest : IntegrationTest() {
             val carla = ProprietarioReadModel(id = 1L, name = "Carla")
             val ana = ProprietarioReadModel(id = 2L, name = "Ana")
             val bruno = ProprietarioReadModel(id = 3L, name = "Bruno")
+
             listOf(carla, ana, bruno).forEach { saveProprietario(it) }
             db.proprietarioWriteDataSource().delete(bruno.id)
                 .shouldBeInstanceOf<AppResult.Success<*>>()

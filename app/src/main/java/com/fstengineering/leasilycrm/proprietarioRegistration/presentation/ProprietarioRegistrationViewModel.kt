@@ -84,6 +84,7 @@ class ProprietarioRegistrationViewModel(
             val newErrors = it.errors.mutate { map ->
                 if (form.name != newForm.name) map[ProprietarioField.Name] = null
                 if (form.phone != newForm.phone) map[ProprietarioField.Phone] = null
+
                 if (form.email != newForm.email) map[ProprietarioField.Email] = null
                 if (form.paymentKey != newForm.paymentKey) map[ProprietarioField.PaymentKey] = null
             }
@@ -148,6 +149,7 @@ class ProprietarioRegistrationViewModel(
 
         val nameError = errors.firstOrNull { it is DomainError.Name }
         val phoneError = errors.firstOrNull { it is DomainError.Phone }
+
         val emailError = errors.firstOrNull { it is DomainError.Email }
         val paymentKeyError = errors.firstOrNull { it is DomainError.PaymentKey }
 
@@ -155,6 +157,7 @@ class ProprietarioRegistrationViewModel(
             val newErrors = it.errors.mutate { map ->
                 map[ProprietarioField.Name] = nameError?.toInlineMessage()
                 map[ProprietarioField.Phone] = phoneError?.toInlineMessage()
+
                 map[ProprietarioField.Email] = emailError?.toInlineMessage()
                 map[ProprietarioField.PaymentKey] = paymentKeyError?.toInlineMessage()
             }

@@ -29,8 +29,10 @@ class ClienteReadDataSourceTest : IntegrationTest() {
     fun deveListarSoClientesSemEstadiaAtivaEmOrdemAlfabeticaQuandoHospedeEhSelecionado(): Unit =
         runBlocking(Dispatchers.Default) {
             val lead = db.saveFakeCliente(name = "Bruno")
+
             val antigo = db.saveFakeCliente(name = "Alice")
             db.insertFakeEstadia(antigo, db.saveFakeImovelId(), StayStatus.CheckOutDone)
+
             val comEstadiaAtiva = db.saveFakeCliente(name = "Carlos")
             db.insertFakeEstadia(comEstadiaAtiva, db.saveFakeImovelId(), StayStatus.Upcoming)
 

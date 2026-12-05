@@ -16,12 +16,15 @@ class VersionedFilesTest {
             @TempDir dir: File,
         ) {
             git(dir, "init", "--quiet")
+
             plant(dir, path = ".gitignore", content = "ignorado.sql\n")
             plant(dir, path = "pasta/versionado.sh")
             plant(dir, path = "apagado.py")
+
             git(dir, "add", ".")
             plant(dir, path = "novo com espaço é.sql")
             plant(dir, path = "ignorado.sql")
+
             File(dir, "apagado.py").delete()
 
             val result = VersionedFiles.paths(root = dir)

@@ -54,6 +54,7 @@ class AtendimentoSharedWriteDataSourceTest : IntegrationTest() {
         runBlocking(Dispatchers.Default) {
             val clienteId = db.saveFakeCliente()
             val otherClienteId = db.saveFakeCliente()
+
             db.saveFakeAtendimento(clienteId)
             db.saveFakeAtendimento(otherClienteId)
 
@@ -70,6 +71,7 @@ class AtendimentoSharedWriteDataSourceTest : IntegrationTest() {
             val clienteId = db.saveFakeCliente()
             db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StayStatus.CheckOutDone)
             val atendimentoId = db.saveFakeAtendimento(clienteId)
+
             isLead(clienteId) shouldBeEqualTo true
 
             sut.delete(atendimentoId).shouldBeInstanceOf<AppResult.Success<*>>()

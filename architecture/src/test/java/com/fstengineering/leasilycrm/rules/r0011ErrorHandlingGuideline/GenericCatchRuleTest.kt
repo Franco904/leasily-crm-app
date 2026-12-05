@@ -39,6 +39,7 @@ class GenericCatchRuleTest {
             )
             plant(dir, "main", "foo/presentation/Baz", "fun a() = flow.catch { }")
             plant(dir, "main", "foo/presentation/Qux", "fun Flow<Int>.a() = catch { }")
+
             plant(dir, "main", "foo/presentation/Quux", "import java.lang.Exception as Failure")
             plant(dir, "main", "foo/infra/Corge", "typealias Failure = RuntimeException")
             plant(dir, "main", "foo/infra/utils/BoundaryUtils", "fun a() = flow.catch(action)")

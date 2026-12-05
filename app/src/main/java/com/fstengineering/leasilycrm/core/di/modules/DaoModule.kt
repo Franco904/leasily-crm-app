@@ -13,6 +13,7 @@ val daoModule = module {
 
     single<UserAnalyticsDao> { get<AppDatabase>().userAnalyticsDao() }
     single<ImovelDao> { get<AppDatabase>().imovelDao() }
+
     single<StayDao> { get<AppDatabase>().stayDao() }
     single<StayFileDao> { get<AppDatabase>().stayFileDao() }
     single<StayTransferDao> { get<AppDatabase>().stayTransferDao() }

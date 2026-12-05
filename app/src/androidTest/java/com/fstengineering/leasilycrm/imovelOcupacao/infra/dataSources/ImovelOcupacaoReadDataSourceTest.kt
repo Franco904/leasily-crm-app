@@ -41,8 +41,10 @@ class ImovelOcupacaoReadDataSourceTest : IntegrationTest() {
             val proprietarioId = db.saveFakeProprietario()
             imovelWriteDataSource.save(createFakeImovel(proprietarioId = proprietarioId, id = 1L))
             imovelWriteDataSource.save(createFakeImovel(proprietarioId = proprietarioId, id = 2L))
+
             val later = insertPeriodoOcupado(imovelId = 1L, checkIn = now.plusDays(10))
             val earlier = insertPeriodoOcupado(imovelId = 1L, checkIn = now.plusDays(2))
+
             insertPeriodoOcupado(imovelId = 1L, checkIn = now.plusDays(5), isDeleted = true)
             insertPeriodoOcupado(imovelId = 2L, checkIn = now.plusDays(3))
 

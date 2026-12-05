@@ -63,6 +63,7 @@ class ImovelRegistrationReadDataSourceTest : IntegrationTest() {
             readModel.id shouldBeEqualTo 5L
             readModel.proprietario?.id shouldBeEqualTo proprietarioId
             readModel.neighborhood shouldBeEqualTo imovel.neighborhood
+
             readModel.characteristics.shouldNotBeNull() shouldContainSame characteristics
             readModel.prices.shouldNotBeNull().single().amount shouldBeEqualTo price.amount.value
             readModel.files.shouldNotBeNull().single().uriString shouldBeEqualTo file.uriString

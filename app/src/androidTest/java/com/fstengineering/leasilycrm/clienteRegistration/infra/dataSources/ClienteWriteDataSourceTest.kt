@@ -41,9 +41,11 @@ class ClienteWriteDataSourceTest : IntegrationTest() {
             val result = sut.save(cliente)
 
             result.shouldBeInstanceOf<AppResult.Success<*>>()
+
             val clienteReadModel = watchCliente(clienteId)
             clienteReadModel.name shouldBeEqualTo cliente.name.value
             clienteReadModel.city shouldBeEqualTo cliente.city
+
             clienteReadModel.phone shouldBeEqualTo cliente.phone?.value
             clienteReadModel.email shouldBeEqualTo cliente.email?.value
             clienteReadModel.isLead shouldBeEqualTo true

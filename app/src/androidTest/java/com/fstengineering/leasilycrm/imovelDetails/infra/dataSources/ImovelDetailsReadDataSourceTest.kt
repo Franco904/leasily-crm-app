@@ -66,6 +66,7 @@ class ImovelDetailsReadDataSourceTest : IntegrationTest() {
                 .shouldBeInstanceOf<AppResult.Success<ImovelReadModel>>().data
             readModel.id shouldBeEqualTo 7L
             readModel.type shouldBeEqualTo ImovelType.Apartment
+
             readModel.neighborhood shouldBeEqualTo imovel.neighborhood
             readModel.streetAddress shouldBeEqualTo imovel.streetAddress
             readModel.characteristics shouldContainSame characteristics

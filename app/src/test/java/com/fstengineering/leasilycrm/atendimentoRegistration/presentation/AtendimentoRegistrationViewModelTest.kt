@@ -192,6 +192,7 @@ class AtendimentoRegistrationViewModelTest {
                 AppResult.Success(createAtendimentoReadModel(atendimentoId))
             coEvery { atendimentoWriteDataSourceMock.save(any()) } returns AppResult.Success(Unit)
             val sut = createSut(atendimentoId = atendimentoId)
+
             sut.init()
             sut.onAtendimentoFormChange(sut.loadedForm().copy(kidsCount = 2))
 

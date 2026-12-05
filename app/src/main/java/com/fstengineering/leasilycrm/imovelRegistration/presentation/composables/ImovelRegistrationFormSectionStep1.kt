@@ -81,8 +81,10 @@ fun ImovelRegistrationFormSectionStep1(
     val neighborhoodFieldFocusRequester = remember { FocusRequester() }
     val streetAddressFieldFocusRequester = remember { FocusRequester() }
     val cepPostalCodeFieldFocusRequester = remember { FocusRequester() }
+
     val numberFieldFocusRequester = remember { FocusRequester() }
     val addressLine2FieldFocusRequester = remember { FocusRequester() }
+
     val parkingSpotNumberFieldFocusRequester = remember { FocusRequester() }
     val parkingBasementLevelNumberFieldFocusRequester = remember { FocusRequester() }
     val hobbyBoxNumberFieldFocusRequester = remember { FocusRequester() }

@@ -48,11 +48,13 @@ object GlobalStateRule {
     private fun holdsVariable(property: KoPropertyDeclaration): Boolean {
         val code = ExecutableCode.of(property.text)
         val start = anonymousObject.find(code) ?: return false
+
         val body = StringBuilder()
         var depth = 1
         var index = start.range.last + 1
         while (index < code.length && depth > 0) {
             val char = code[index++]
+
             if (char == '{') depth++
             if (char == '}') depth--
             if (depth == 1) body.append(char)

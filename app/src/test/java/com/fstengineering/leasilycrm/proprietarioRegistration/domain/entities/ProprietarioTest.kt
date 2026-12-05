@@ -61,6 +61,7 @@ class ProprietarioTest {
         fun `Deve criar Proprietário quando cadastrado, dado que todos os dados são válidos`() {
             val id = faker.random.nextInt(bound = 9999).toLong()
             val name = faker.random.nextUUID()
+
             val phone = faker.random.nextInt(bound = 999999999).toString()
             val email = "${faker.random.nextUUID()}@leasily.com"
             val paymentKey = faker.random.nextUUID()
@@ -79,6 +80,7 @@ class ProprietarioTest {
                 .data.shouldBeInstanceOf<Proprietario>()
             proprietario.id shouldBeEqualTo id
             proprietario.name.value shouldBeEqualTo name
+
             proprietario.phone?.value.shouldBeEqualTo(phone)
             proprietario.email?.value.shouldBeEqualTo(email)
             proprietario.paymentKey?.value.shouldBeEqualTo(paymentKey)

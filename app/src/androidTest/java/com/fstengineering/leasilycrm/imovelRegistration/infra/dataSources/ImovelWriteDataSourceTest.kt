@@ -106,6 +106,7 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
             ).shouldBeInstanceOf<AppResult.Success<*>>()
             val saved = imovelDao.getAll().single()
             val savedPrice = saved.prices.single()
+
             val editedNeighborhood = faker.random.nextUUID()
             val editedAmount = (faker.random.nextInt(bound = 9999) + 1).toDecimal()
             val edited = createFakeImovel(
@@ -120,9 +121,11 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
             result.shouldBeInstanceOf<AppResult.Success<*>>()
             val imoveis = imovelDao.getAll()
             imoveis.shouldHaveSize(1)
+
             imoveis.single().imovel.neighborhood shouldBeEqualTo editedNeighborhood
             imoveis.single().imovel.id shouldBeEqualTo saved.imovel.id
             val price = imoveis.single().prices.single()
+
             price.id shouldBeEqualTo savedPrice.id
             price.imovelId shouldBeEqualTo saved.imovel.id
             price.amount shouldBeEqualTo editedAmount
