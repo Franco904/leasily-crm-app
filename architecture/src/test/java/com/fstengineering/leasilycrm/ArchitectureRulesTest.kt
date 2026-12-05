@@ -65,6 +65,7 @@ import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.TodoRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.AccentRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.ExtraWordRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.PrepositionRule
+import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.QualifiedNameRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.SingleLetterNameRule
 import com.fstengineering.leasilycrm.sources.VersionedFiles
 import com.lemonappdev.konsist.api.Konsist
@@ -634,6 +635,16 @@ class ArchitectureRulesTest {
             val glossary = File(Konsist.projectRootPath, "GLOSSARY.md").readText()
 
             val ruleViolations = PrepositionRule.violations(files, glossary)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os tipos citados pelo nome simples quando o código evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = QualifiedNameRule.violations(files)
 
             files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
