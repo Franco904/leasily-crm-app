@@ -63,8 +63,8 @@ jobs:
       - name: Preparar gradle.properties
         run: cp ci/gradle.properties gradle.properties
 
-      - name: Testes unitários e build debug
-        run: ./gradlew testDevDebugUnitTest assembleDevDebug --stacktrace
+      - name: Testes unitários, de arquitetura e build debug
+        run: ./gradlew testDevDebugUnitTest :architecture:test assembleDevDebug --stacktrace
 
       - name: Relatórios em caso de falha
         if: failure()
@@ -74,4 +74,6 @@ jobs:
           path: |
             app/build/reports/**
             app/build/test-results/**
+            architecture/build/reports/**
+            architecture/build/test-results/**
           if-no-files-found: ignore

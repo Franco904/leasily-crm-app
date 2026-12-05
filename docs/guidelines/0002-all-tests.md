@@ -2,7 +2,7 @@
 
 ## Escopo
 
-Aplica-se a todos os níveis de teste neste projeto: unitário (`app/src/test/`), instrumentado (`app/src/androidTest/`) e ViewModel.
+Aplica-se a todos os níveis de teste neste projeto: unitário (`app/src/test/` e `architecture/src/test/`), instrumentado (`app/src/androidTest/`) e ViewModel.
 
 ---
 
@@ -63,7 +63,7 @@ Helpers ficam por último: quem abre o arquivo lê primeiro o contrato testado.
 - Uma classe de teste por arquivo, nomeada como o arquivo de produção sufixado com `Test`
   (ex: `PeriodoOcupadoRegistrationViewModelTest.kt`), no **mesmo pacote** dele: o teste de
   `.../presentation/viewModels/FooViewModel.kt` mora em `.../presentation/viewModels/`.
-  Os testes de arquitetura (pacote `architecture`) não têm SUT em `main` e ficam fora desse
+  Os testes de arquitetura (módulo `:architecture`) não têm SUT em `main` e ficam fora desse
   espelhamento.
 
 ## 2.1 Valores de entrada

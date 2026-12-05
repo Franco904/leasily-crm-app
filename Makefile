@@ -55,7 +55,8 @@ FORMAT_IDE ?= on
 format:
 	FORMAT_IDE=$(FORMAT_IDE) scripts/format/format-pipeline.sh || [ $$? -eq 3 ]
 
-# Espelha o CI de PR: formata, verifica o ktlint (spotlessCheck) e roda os testes unitários
+# Espelha o CI de PR: formata, verifica o ktlint (spotlessCheck) e roda os testes unitários e de
+# arquitetura
 # .PHONY porque existe o diretório ci/ (template do gradle.properties do CI) e o make o tomaria por alvo pronto
 .PHONY: ci
 ci:
@@ -68,7 +69,7 @@ hooks:
 	git config core.hooksPath scripts/githooks
 
 test: test-hooks
-	./gradlew :app:testDevDebugUnitTest
+	./gradlew :app:testDevDebugUnitTest :architecture:test
 
 # Testes dos hooks do Claude Code (scripts/hooks), só com a biblioteca padrão
 test-hooks:

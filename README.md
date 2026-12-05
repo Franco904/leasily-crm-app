@@ -48,10 +48,10 @@ inglês são legado: a migração para os termos do [`GLOSSARY.md`](GLOSSARY.md)
 planejada (ex.: `occupiedPeriodRegistration` → `periodoOcupadoRegistration`). Os módulos da tabela
 são exatamente os pacotes de primeiro nível.
 
-**Fronteira de contexto** (produção, `test/` e `androidTest/`): o módulo deve importar só o próprio
-módulo, os módulos do mesmo contexto (coluna "Contexto delimitado" da tabela), o `core` e, do
-pacote raiz, `Destinations` (e os gerados `R` e `BuildConfig`). Módulo sem contexto próprio na
-tabela (`home`, `settings`, `root`) conta como contexto à parte. O pacote `testUtils` é infra de
+**Fronteira de contexto** (produção, `test/` e `androidTest/` do `:app`): o módulo deve importar só
+o próprio módulo, os módulos do mesmo contexto (coluna "Contexto delimitado" da tabela), o `core`
+e, do pacote raiz, `Destinations` (e os gerados `R` e `BuildConfig`). Módulo sem contexto próprio
+na tabela (`home`, `settings`, `root`) conta como contexto à parte. O pacote `testUtils` é infra de
 teste: ele pode importar qualquer módulo, e qualquer teste pode importá-lo.
 
 **Composition root**, por papel, pode importar módulos de qualquer contexto, nestes limites:
@@ -100,7 +100,8 @@ em `scripts/`, na raiz. Os hooks de git ficam em `scripts/githooks/`.
    quebra de linha e o limite de 100 colunas (line-length) só são formatadas localmente (IDE) e não
    são verificadas no CI.
 2. `make test-hooks`: testes dos hooks do Claude Code.
-3. `testDevDebugUnitTest assembleDevDebug`: testes unitários e compilação do APK, sem publicá-lo.
+3. `testDevDebugUnitTest :architecture:test assembleDevDebug`: testes unitários e de arquitetura e
+   compilação do APK, sem publicá-lo.
 
 Os passos que usam o Gradle rodam com o `ci/gradle.properties` fictício.
 
@@ -109,7 +110,8 @@ Os passos que usam o Gradle rodam com o `ci/gradle.properties` fictício.
 Testes automatizados vivem em `app/src/test/` (unitários: JUnit 5 + MockK + kluent) e
 `app/src/androidTest/` (instrumentados: JUnit 4 + kluent, requerem device).
 
-Testes de arquitetura (Konsist) ficam em `app/src/test/.../architecture/` e rodam com os unitários.
+Testes de arquitetura (Konsist) ficam no módulo Gradle `:architecture`, só JVM, em
+`architecture/src/test/`, e rodam no `make test` (sozinhos: `./gradlew :architecture:test`).
 Eles leem a tabela de módulos de "Estrutura do Projeto" deste README (seção e primeira coluna entre
 crases são o contrato): ao renomear a seção ou mudar o formato da tabela, ajuste o teste junto.
 Eles também validam o formato do [`GLOSSARY.md`](GLOSSARY.md) (`parsers/Glossary.kt`).
@@ -235,7 +237,7 @@ make hooks                                                # ativa o hook de pre-
 make format                                               # formata o diff da branch: quebra de linha (IDE) + ktlint (higiene, indentação, espaçamento)
 make format FORMAT_IDE=off                                # idem, sem a IDE (é o que o CI roda)
 make ci                                                   # make format + spotlessCheck (ktlint) + make test: o que o CI de PR verifica
-make test                                                 # testes dos hooks e unitários (JUnit 5, sem device)
+make test                                                 # testes dos hooks, unitários e de arquitetura (sem device)
 make test-hooks                                           # só os testes dos hooks do Claude Code
 ./gradlew :app:testDevDebugUnitTest --tests "*.NomeTest"  # teste unitário específico
 make test-instrumented                                    # testes instrumentados (requer device)

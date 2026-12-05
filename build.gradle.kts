@@ -2,6 +2,7 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.kotlin.parcelize) apply false
     alias(libs.plugins.ksp) apply false
@@ -25,7 +26,7 @@ spotless {
     }
 
     kotlin {
-        target("app/src/**/*.kt")
+        target("app/src/**/*.kt", "architecture/src/**/*.kt")
         ktlint(libs.versions.ktlint.get())
     }
 }

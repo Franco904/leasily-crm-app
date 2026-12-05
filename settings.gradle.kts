@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "leasily-crm-app"
 include(":app")
+include(":architecture")
  

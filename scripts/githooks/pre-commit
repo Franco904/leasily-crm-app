@@ -14,7 +14,8 @@ log="$(git rev-parse --git-dir)/pre-commit-format.log"
 files=()
 while IFS= read -r file; do
     files+=("$file")
-done < <(git diff --cached --name-only --diff-filter=ACMR -- ':(glob)app/src/**/*.kt')
+done < <(git diff --cached --name-only --diff-filter=ACMR -- \
+    ':(glob)app/src/**/*.kt' ':(glob)architecture/src/**/*.kt')
 
 if [ "${#files[@]}" -eq 0 ]; then
     exit 0
