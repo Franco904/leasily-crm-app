@@ -10,22 +10,6 @@ class OccupiedPeriodPeriod private constructor(
     val checkInDateTime: AppDateTime,
     val checkOutDateTime: AppDateTime,
 ) {
-    /*
-        val newPeriod = StayPeriod.parse(...)
-
-        val existingPeriods = stayRepository
-            .findByImovelId(imovelId)
-            .map { it.period }
-
-        val hasOverbooking =
-            existingPeriods
-                .filter { it != periodBeforeEdit }
-                .any { it.overlaps(newPeriod) }
-
-        if (hasOverbooking) {
-            return AppResult.Error(DomainError.Stay.Overbooking)
-        }
-     */
     fun overlaps(other: OccupiedPeriodPeriod): Boolean {
         return checkInDateTime < other.checkOutDateTime && checkOutDateTime > other.checkInDateTime
     }
