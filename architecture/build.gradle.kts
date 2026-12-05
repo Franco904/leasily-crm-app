@@ -46,4 +46,7 @@ dependencies {
     testRuntimeOnly(libs.junit5.launcher)
     testImplementation(libs.kluent)
     testImplementation(libs.konsist)
+    testImplementation(project(":codeLayout"))
+    // O Konsist traz um compilador mais novo, com o qual o `KotlinParser` não sobe
+    testImplementation(libs.kotlin.compiler) { version { strictly(libs.versions.kotlin.get()) } }
 }

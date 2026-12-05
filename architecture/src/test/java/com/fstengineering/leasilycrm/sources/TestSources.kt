@@ -12,7 +12,7 @@ object TestSources {
         """\"\"\"[\s\S]*?\"\"\"|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\])'|/\*[\s\S]*?\*/|//[^\n]*|`[^`\n]*`""",
     )
 
-    private val testAnnotations =
+    val testAnnotations =
         listOf("Test", "ParameterizedTest", "RepeatedTest", "TestFactory", "TestTemplate")
 
     fun isUnit(file: KoFileDeclaration) = "/src/test/" in file.path

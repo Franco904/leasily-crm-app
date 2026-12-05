@@ -25,5 +25,7 @@ object KotlinParser {
         KtPsiFactory(environment.project, markGenerated = false)
     }
 
-    fun parse(source: String): KtFile = factory.createFile(source)
+    /** O [fileName] decide a gramática: o terminado em `.kts` é lido como script. */
+    fun parse(source: String, fileName: String = "Source.kt"): KtFile =
+        factory.createFile(fileName, source)
 }
