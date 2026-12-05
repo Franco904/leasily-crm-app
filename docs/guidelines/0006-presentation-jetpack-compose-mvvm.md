@@ -5,7 +5,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 ## Posição da camada
 
 - `presentation/` **depende de** `application/` (UseCases / Application Services) e de
-  `infra/dataSources` direto quando a operação dispensa UseCase (ver `0007-application-use-cases.md`):
+  `infra/dataSources` direto quando a operação dispensa UseCase (ver
+  `0007-application-use-cases.md`):
   no read-side sem regra de negócio (`ReadDataSource`) e no write-side sem leitura prévia,
   sem coordenação entre agregados e sem transação orquestrada (`WriteDataSource`).
 - Pode tocar em `domain/` para validação parcial de campo (perda
@@ -45,7 +46,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   val uiState: StateFlow<PeriodoOcupadoRegistrationUiState> = _uiState.asStateFlow()
   ```
 
-- **`UiState` é uma `sealed interface`**, com `Loading` como estado padrão e inicial e `Loaded` como estado final.
+- **`UiState` é uma `sealed interface`**, com `Loading` como estado padrão e inicial e `Loaded` como
+  estado final.
 
   ```kotlin
   sealed interface PeriodoOcupadoRegistrationUiState {
@@ -101,7 +103,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   ```
 
   Não se aplica ao `uiState` apoiado em `savedStateHandle.getStateFlow(...)` (ver seção
-  `SavedStateHandle` abaixo) — esse não expõe `.update { }`, escreve-se com `savedStateHandle[KEY] =`.
+  `SavedStateHandle` abaixo) — esse não expõe `.update { }`, escreve-se com
+  `savedStateHandle[KEY] =`.
   Nesse padrão, mantenha a escrita single-writer (só o próprio `ViewModel`) para não recair na
   race condition que o `.update { }` evita.
 
@@ -116,7 +119,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   tipo de trabalho. `lifecycleScope`/`rememberCoroutineScope` são cancelados e recriados a cada
   recriação de Activity/recomposição, cancelando no meio uma chamada
   de banco/rede em andamento. `viewModelScope` sobrevive porque o `ViewModel` sobrevive. Decorrência
-  direta: `lifecycleScope` e `MainScope` não são usados, e o `launch` de um `rememberCoroutineScope` só move estado
+  direta: `lifecycleScope` e `MainScope` não são usados, e o `launch` de um `rememberCoroutineScope`
+  só move estado
   de UI (`snackbarHostState`, `sheetState`, rolagem), sem citar `ViewModel` nem colaborador
   (`*DataSource`, `*Adapter`, `*UseCase`, `*Storage`). **O ViewModel nunca expõe `suspend fun`** —
   quem dispara a corrotina é sempre o próprio ViewModel
@@ -236,7 +240,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   restaurando-os manualmente no valor inicial do `MutableStateFlow`.
 
   Nem todo estado precisa disso — só o que foi alterado por interação do usuário dentro da tela e
-  não tem outra fonte de verdade (argumentos da rota já vivem no `SavedStateHandle`). Estado só de apresentação (ex.: um scroll position, um accordion aberto) cabe melhor em
+  não tem outra fonte de verdade (argumentos da rota já vivem no `SavedStateHandle`). Estado só de
+  apresentação (ex.: um scroll position, um accordion aberto) cabe melhor em
   `rememberSaveable` no Composable, não em `SavedStateHandle` do ViewModel.
 
 - **Eventos one-shot** (exibir snackbar, navegar — qualquer efeito que não é estado persistente da
@@ -274,11 +279,13 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
       Composable, e sem outro argumento (`onBufferOverflow` descarta evento).
     - **Emita com `trySend`, não `send`.** Com buffer, `trySend` não suspende, dispensa contexto de
       coroutine (pode sair direto de um método `fun` comum) e o `ChannelResult` é descartável — o
-      buffer só transbordaria com 64 eventos de UI não consumidos, cenário inexistente. Reserve `send`
+      buffer só transbordaria com 64 eventos de UI não consumidos, cenário inexistente. Reserve
+      `send`
       para o caso raro em que a suspensão sob backpressure é intencional.
 
   Não é todo callback do Composable que precisa virar evento — ação puramente de UI, sem decisão de
-  negócio (ex.: botão de voltar da toolbar chamando `onBack: () -> Unit` passado pela Activity), fica
+  negócio (ex.: botão de voltar da toolbar chamando `onBack: () -> Unit` passado pela Activity),
+  fica
   como callback direto.
 
 - **`companion object`, se existir, é sempre o último componente da classe** — depois da `sealed
@@ -310,7 +317,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   }
   ```
 
-- **Verbos das funções que leem de camadas inferiores** — um verbo por papel, para que o nome o indique com clareza:
+- **Verbos das funções que leem de camadas inferiores** — um verbo por papel, para que o nome o
+  indique com clareza:
 
   | Verbo      | Papel                                                                       | Exemplo                                    |
   |------------|-----------------------------------------------------------------------------|--------------------------------------------|
@@ -356,11 +364,14 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   ```
 
 - **State hoisting mínimo**: passe pra baixo só as propriedades que o Composable filho realmente
-  usa, nunca o `UiState` inteiro. Mantém o filho reusável e testável sem depender do shape do estado da tela pai.
-  Pela mesma razão, **nunca passe um objeto `State<T>` (o `by`/`remember`/`collectAsStateWithLifecycle()`
-  em si) pra baixo — sempre o valor já lido**. Um filho que recebe `State<T>` passa a decidir sozinho
+  usa, nunca o `UiState` inteiro. Mantém o filho reusável e testável sem depender do shape do estado
+  da tela pai.
+  Pela mesma razão, **nunca passe um objeto `State<T>`
+  (o `by`/`remember`/`collectAsStateWithLifecycle()` em si) pra baixo — sempre o valor já lido**.
+  Um filho que recebe `State<T>` passa a decidir sozinho
   quando ler `.value` e a se tornar statefull/observador, em vez de só recompor quando o parâmetro
-  muda — o objetivo do hoisting é manter os filhos **stateless**, sem saber que existe um `State` por
+  muda — o objetivo do hoisting é manter os filhos **stateless**, sem saber que existe um `State`
+  por
   trás do valor.
 
   ```kotlin
@@ -386,7 +397,8 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
 - **`modifier: Modifier = Modifier` é obrigatório em todo `@Composable` não-`private` que emite
   UI, exceto `*Screen` e `*Theme`** (não são posicionados pelo chamador) — mesmo quando a função
   não tem uso óbvio pra ele hoje. Sem isso o Composable não é reutilizável nem posicionável pelo
-  chamador. **Opcional em `@Composable` privado**: call site único e conhecido no mesmo arquivo, ajustável sem quebrar contrato externo — acrescenta quando surge
+  chamador. **Opcional em `@Composable` privado**: call site único e conhecido no mesmo arquivo,
+  ajustável sem quebrar contrato externo — acrescenta quando surge
   necessidade real (reuso em 2+ lugares, ou posicionamento que o único chamador não resolve).
 - **No call site, `modifier` é sempre o último argumento.**
 
