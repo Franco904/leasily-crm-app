@@ -123,7 +123,9 @@ curto, o problema está na interface: volte à [0010](0010-interface-design.md).
   `Makefile`) não deve citar `#<número>` (até cinco dígitos) nem `issues/<número>`, inclusive de
   projeto de terceiro. O rastro vive no git.
 - **TODO não é comentário.** Trabalho pendente vai para a lista de comportamentos da `tdd` ou para
-  uma issue de débito técnico, nunca para o código (`TODO`, `FIXME`, `HACK`, `XXX` e `TODO()`).
+  uma issue de débito técnico, nunca para o código. O comentário versionado não deve ter `TODO`,
+  `FIXME`, `HACK` nem `XXX` fora de crases (entre crases é o nome de uma API), e o Kotlin não deve
+  usar `TODO`, em camada nenhuma.
 - **Código comentado é removido; o histórico vive no git.** Um `//` ou `/* */` cujo conteúdo é
   código (`val`, `fun`, `if`, `return`, `import`, `@…`) é código morto.
 - **`//` só dentro de corpo.** Acima de uma declaração de classe, arquivo ou função, o comentário é

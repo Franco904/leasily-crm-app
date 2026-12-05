@@ -57,6 +57,7 @@ import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.ErrorWhen
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.GenericCatchRule
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.UnrecoverableCatchRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.IssueNumberRule
+import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.TodoRule
 import com.fstengineering.leasilycrm.sources.VersionedFiles
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
@@ -530,13 +531,28 @@ class ArchitectureRulesTest {
     inner class CommentsGuidelineTests {
         @Test
         fun `Deve manter os comentários sem número de issue quando o repositório evolui`() {
-            val root = File(Konsist.projectRootPath)
-            val files = VersionedFiles.paths(root).associateWith { File(root, it).readText() }
+            val files = versionedFiles()
 
             val ruleViolations = IssueNumberRule.violations(files)
 
             files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o repositório sem TODO no código quando ele evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = TodoRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        private fun versionedFiles(): Map<String, String> {
+            val root = File(Konsist.projectRootPath)
+
+            return VersionedFiles.paths(root).associateWith { File(root, it).readText() }
         }
     }
 }
