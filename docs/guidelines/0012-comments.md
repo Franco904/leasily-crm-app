@@ -127,8 +127,9 @@ curto, o problema está na interface: volte à [0010](0010-interface-design.md).
   uma issue de débito técnico, nunca para o código. O comentário versionado não deve ter `TODO`,
   `FIXME`, `HACK` nem `XXX` fora de crases (entre crases é o nome de uma API), e o Kotlin não deve
   usar `TODO`, em camada nenhuma.
-- **Código comentado é removido; o histórico vive no git.** Um `//` ou `/* */` cujo conteúdo é
-  código (`val`, `fun`, `if`, `return`, `import`, `@…`) é código morto.
+- **Código comentado é removido; o histórico vive no git.** A linha de `//` ou `/* */` não deve ter
+  forma de código: `val x =`, `fun f(`, `if (`, `for (`, `while (`, `when {`, `return x`,
+  `import a.b`, `@Anotacao` ou só fechamentos como `}` e `)`.
 - **`//` não substitui KDoc.** `//` ou `/* */` não deve vir logo acima de classe, interface,
   objeto, função, `package` ou `import`: ali o comentário é KDoc (se há gatilho) ou vira nome. A
   declaração `private` ou `protected` não deve ter KDoc.

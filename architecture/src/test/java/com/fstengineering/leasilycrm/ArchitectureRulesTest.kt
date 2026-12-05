@@ -56,6 +56,7 @@ import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.DebugLogR
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.ErrorWhenRule
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.GenericCatchRule
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.UnrecoverableCatchRule
+import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.CommentedCodeRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.DeclarationCommentRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.HiddenKDocRule
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.IssueNumberRule
@@ -576,6 +577,16 @@ class ArchitectureRulesTest {
         fun `Deve manter o mascaramento declarado no KDoc quando o código evolui`() {
             val ruleViolations = MaskingKDocRule.violations(Konsist.scopeFromProject())
 
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o repositório sem código comentado quando ele evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = CommentedCodeRule.violations(files)
+
+            files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
         }
 
