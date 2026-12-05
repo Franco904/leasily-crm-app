@@ -2,8 +2,9 @@
 
 ## Escopo
 
-Testes em `app/src/test/` e `architecture/src/test/` — executam na JVM, sem device. Cobrem a lógica
-de negócio das menores unidades: UseCases, ViewModels, utilitários, agregados e Value Objects.
+Testes em `app/src/test/`, `architecture/src/test/` e `codeLayout/src/test/` — executam na JVM, sem
+device. Cobrem a lógica de negócio das menores unidades: UseCases, ViewModels, utilitários,
+agregados e Value Objects.
 
 Padrões comuns a todos os níveis de teste (nomenclatura, idioma, organização interna, valores de
 entrada, bons/maus testes, mocking): ver [0002-all-tests.md](0002-all-tests.md).
@@ -56,8 +57,8 @@ inner class InvokeTests {
 ## 3. Erros como contrato
 
 Erros **não são exceções** — são retornados como `AppResult.Error` com um `ApplicationError`,
-um `DomainError` ou `ValidationErrors` (lista de `DomainError` da factory do agregado). Em caminhos de falha, verifique o tipo e o valor do
-erro retornado, não apenas que houve erro:
+um `DomainError` ou `ValidationErrors` (lista de `DomainError` da factory do agregado). Em caminhos
+de falha, verifique o tipo e o valor do erro retornado, não apenas que houve erro:
 
 ```kotlin
 val result = sut(command)
@@ -109,15 +110,3 @@ import org.junit.jupiter.api.extension.ExtendWith
 - Interface Android (`androidx.activity`, `compose`, `fragment`, `navigation`) não se importa em
   `test/`: pertence ao `androidTest/`.
 - ViewModel: ver [0005-presentation-tests.md](0005-presentation-tests.md).
-
----
-
-## 7. Execução e Cobertura
-
-```bash
-./gradlew :app:testDevDebugUnitTest                        # todos os testes unitários
-./gradlew :app:testDevDebugUnitTest --tests "*.NomeTest"   # teste específico
-./gradlew :architecture:test                               # testes de arquitetura
-```
-
-Cobertura: configurar via plugin Jacoco no `build.gradle.kts` do módulo `app`.

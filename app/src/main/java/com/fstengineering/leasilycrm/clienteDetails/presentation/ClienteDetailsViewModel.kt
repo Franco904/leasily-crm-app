@@ -39,6 +39,7 @@ class ClienteDetailsViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         watchCliente()
@@ -53,6 +54,7 @@ class ClienteDetailsViewModel(
                         if (readModel == null) {
                             _uiEvents.trySend(UiEvent.NavigateUp)
                             watchJob?.cancel()
+
                             return@onSuccess
                         }
 

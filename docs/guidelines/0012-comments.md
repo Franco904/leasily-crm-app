@@ -11,7 +11,8 @@ implementação).
 
 A escada é: primeiro o nome, depois o comentário. Se o comentário só existe para explicar o que um
 identificador (variável, parâmetro, função, classe) significa, renomeie o identificador e remova o
-comentário. Quando o conceito é de domínio, o nome vem do `GLOSSARY.md` (ver [0013](0013-naming.md)).
+comentário. Quando o conceito é de domínio, o nome vem do `GLOSSARY.md`
+(ver [0013](0013-naming.md)).
 Isso evita ambiguidade, sinônimos e suposições do chamador. O comentário fica só com o que nenhum
 nome curto consegue carregar de maneira concisa e óbvia.
 
@@ -78,7 +79,9 @@ degradação, efeito colateral) vai para o comentário de interface, porque o ch
 // Grava o Imóvel e a linha de outbox das fotos na mesma transação: se o processo morrer entre as
 // duas escritas, o upload pendente nunca fica órfão (ADR 0003).
 @Transaction
-protected open suspend fun saveInTransaction(imovel: ImovelOrm, outbox: List<OutboxOrm>) { … }
+protected open suspend fun saveInTransaction(imovel: ImovelOrm, outbox: List<OutboxOrm>) {
+    …
+}
 ```
 
 ## Teste da exclusão
@@ -141,7 +144,7 @@ curto, o problema está na interface: volte à [0010](0010-interface-design.md).
 | Detalhe de implementação em comentário de interface ([Teste da exclusão](#teste-da-exclusão))               | `[should fix]`                            |
 | Nome explicado por comentário ([Nome antes de comentário](#nome-antes-de-comentário))                       | `[should fix]`                            |
 | TODO no diff ([Manutenção](#manutenção))                                                                    | `[should fix]`                            |
-| Código comentado ([Manutenção](#manutenção))                                                                    | `[should fix]`                            |
+| Código comentado ([Manutenção](#manutenção))                                                                | `[should fix]`                            |
 | Explicação só no commit ou na PR ([Manutenção](#manutenção))                                                | `[should fix]`                            |
 | Comentário que repete a assinatura ou o código ([Teste da exclusão](#teste-da-exclusão))                    | `[nitpick]`                               |
 | Comentário difícil de escrever ([Comentário primeiro](#comentário-primeiro))                                | code-smell de design, arrumar ao escrever |

@@ -56,6 +56,7 @@ class LeadsViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         watchLeads()
@@ -71,6 +72,7 @@ class LeadsViewModel(
                 .fold(
                     onError = { e ->
                         _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e))
+
                         return@launch
                     },
                     onSuccess = { orderTypeId -> orderTypeId },
@@ -142,6 +144,7 @@ class LeadsViewModel(
             clienteWriteDataSource.delete(leadToDelete)
                 .onError { e ->
                     _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e))
+
                     return@launch
                 }
 

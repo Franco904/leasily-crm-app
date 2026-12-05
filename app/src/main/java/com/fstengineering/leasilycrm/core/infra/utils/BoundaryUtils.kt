@@ -32,7 +32,9 @@ inline fun <T> onBoundary(
         throw cancellation
     } catch (e: Exception) {
         if (e.isFatal()) throw e
+
         ExceptionLogger.log(e)
+
         return AppResult.Error(toError(e))
     }
 }
@@ -53,7 +55,9 @@ inline fun <T> maskFailure(fallback: T, block: () -> T): T {
         throw cancellation
     } catch (e: Exception) {
         if (e.isFatal()) throw e
+
         ExceptionLogger.log(e)
+
         return fallback
     }
 }
@@ -71,7 +75,9 @@ inline fun <T> onSerializationRead(block: () -> T): T {
         throw cancellation
     } catch (e: Exception) {
         if (e.isFatal()) throw e
+
         ExceptionLogger.log(e)
+
         throw CorruptionException("Arquivo de preferências ilegível", e)
     }
 }
@@ -94,6 +100,7 @@ fun <T> Flow<T>.catchException(
     action: suspend FlowCollector<T>.(exception: Exception) -> Unit,
 ): Flow<T> = catch { cause ->
     if (cause !is Exception || cause is CancellationException || cause.isFatal()) throw cause
+
     ExceptionLogger.log(cause)
 
     action(cause)

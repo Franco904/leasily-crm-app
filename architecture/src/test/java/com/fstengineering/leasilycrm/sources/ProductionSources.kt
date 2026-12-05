@@ -15,6 +15,7 @@ object ProductionSources {
     /** `presentation/models` do módulo; no módulo sem camadas, o seu pacote `models`. */
     fun isPresentationModels(file: KoFileDeclaration): Boolean {
         val segments = segmentsBelowRoot(file)
+
         return segments.windowed(2).any { it == listOf("presentation", "models") } ||
             segments.getOrNull(1) == "models"
     }
@@ -26,6 +27,7 @@ object ProductionSources {
     /** `presentation/mappers` do módulo; no módulo sem camadas, o seu pacote `mappers`. */
     fun isPresentationMappers(file: KoFileDeclaration): Boolean {
         val segments = segmentsBelowRoot(file)
+
         return segments.windowed(2).any { it == listOf("presentation", "mappers") } ||
             segments.getOrNull(1) == "mappers"
     }
@@ -63,7 +65,9 @@ object ProductionSources {
 
     fun segmentsBelowRoot(file: KoFileDeclaration): List<String> {
         val pkg = file.packagee?.name.orEmpty()
+
         if (!pkg.startsWith("$ROOT.")) return emptyList()
+
         return pkg.removePrefix("$ROOT.").split('.')
     }
 }

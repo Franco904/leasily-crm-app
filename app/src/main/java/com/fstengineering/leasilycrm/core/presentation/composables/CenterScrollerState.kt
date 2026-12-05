@@ -66,6 +66,7 @@ suspend fun centerVisibleLazyItemByKey(
 
     if (info != null) {
         centerWhenVisible(lazyListState, info)
+
         return
     }
 

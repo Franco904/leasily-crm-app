@@ -91,6 +91,7 @@ class ModulePackagesRuleTest {
                 listOf(ROOT_PACKAGE, subpackage).filter { it != ROOT }.joinToString(".")
             File(dir, "Planted$index.kt").writeText("package $packageName\n\nclass Planted$index\n")
         }
+
         return Konsist.scopeFromExternalDirectory(dir.absolutePath)
     }
 

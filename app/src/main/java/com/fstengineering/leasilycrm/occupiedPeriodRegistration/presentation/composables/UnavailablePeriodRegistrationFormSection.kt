@@ -131,6 +131,7 @@ fun UnavailablePeriodRegistrationFormSection(
                     onTap = {
                         if (isEnabled) {
                             mustShowStayDateRangePickerDialog = true
+
                             return@StayPeriodFormField
                         }
 

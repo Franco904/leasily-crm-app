@@ -47,6 +47,7 @@ object CrashRule {
 
     private fun crashViolations(file: KoFileDeclaration, code: String): List<String> {
         val layer = ProductionSources.layerOf(ProductionSources.segmentsBelowRoot(file))
+
         if (layer == "infra") return emptyList()
 
         return crash.findAll(code)

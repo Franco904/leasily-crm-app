@@ -50,6 +50,7 @@ fun SettingsSection(
     ) { isPermissionGranted ->
         if (!isPermissionGranted) {
             onNotificationPermissionDenied()
+
             return@rememberLauncherForActivityResult
         }
 
@@ -73,6 +74,7 @@ fun SettingsSection(
         if (isPreviousDeniedByUser) {
             openAppNotificationSettings()
             hasOpenSettingsToAllowPermission = true
+
             return
         }
 
@@ -82,6 +84,7 @@ fun SettingsSection(
     fun onSettingChange() {
         if (context.hasNotificationPermission()) {
             onIsTodayCheckInCheckOutNotificationEnabledChange(!settings.isTodayCheckInCheckOutNotificationEnabled)
+
             return
         }
 

@@ -39,6 +39,7 @@ object Glossary {
     fun violations(markdown: String): List<String> {
         val violations = mutableListOf<String>()
         val terms = parse(markdown, violations)
+
         if (terms.isEmpty()) return listOf("Glossário deve ter a seção `$SECTION_HEADING` com termos")
 
         violations += terms.filterNot { it.isDefined }
@@ -54,6 +55,7 @@ object Glossary {
                 .filter { comparable(it) in canonical }
                 .map { "`$it`, de `${term.name}`, não deve ser um termo canônico" }
         }
+
         return violations
     }
 
@@ -87,12 +89,14 @@ object Glossary {
                     "Linha deve usar `$AVOID_LABEL` ou `$ALIAS_LABEL` abaixo de um termo: `$line`"
             }
         }
+
         return terms
     }
 
     private fun isDefined(rest: String, following: List<String>): Boolean {
         val definition = definitionStart.find(rest)?.groupValues?.get(1) ?: return false
         val next = following.firstOrNull { it.isNotEmpty() }.orEmpty()
+
         return definition.isNotBlank() || next.startsWith("- ")
     }
 
@@ -107,6 +111,7 @@ object Glossary {
         violations += invalid.map {
             "`_Evitar_` de `${term.name}` deve separar as entradas por vírgula: `$it`"
         }
+
         return valid
     }
 
@@ -116,6 +121,7 @@ object Glossary {
         violations += invalid.map {
             "Alias de `${term.name}` deve ser um identificador entre crases: `$it`"
         }
+
         return valid.map { it.trim('`') }
     }
 

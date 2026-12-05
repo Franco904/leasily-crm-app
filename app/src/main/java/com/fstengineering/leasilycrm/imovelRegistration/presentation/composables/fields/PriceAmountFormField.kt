@@ -23,6 +23,7 @@ fun PriceAmountFormField(
         value = priceAmount,
         onValueChange = { priceAmountInput ->
             if (!priceAmountInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
+
             if (priceAmountInput.count { it == ',' || it == '.' } > 1) return@FormTextField
 
             onPriceAmountChange(priceAmountInput)

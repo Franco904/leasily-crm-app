@@ -55,6 +55,7 @@ object LibraryImportRule {
 
     private fun isAllowed(file: KoFileDeclaration, library: String): Boolean {
         val segments = ProductionSources.segmentsBelowRoot(file)
+
         if (library == FIREBASE) return segments.take(3) == listOf("core", "infra", "adapters")
 
         val isRoot = library in rootLibraries && segments.isEmpty()

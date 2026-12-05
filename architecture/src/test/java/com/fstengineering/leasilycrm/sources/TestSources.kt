@@ -34,6 +34,7 @@ object TestSources {
 
     fun isTestUtils(file: KoFileDeclaration): Boolean {
         val pkg = file.packagee?.name.orEmpty()
+
         return pkg == TEST_UTILS_PACKAGE || pkg.startsWith("$TEST_UTILS_PACKAGE.")
     }
 

@@ -46,6 +46,7 @@ object UnitTestApisRule {
         } else {
             emptyList()
         }
+
         return blocking + relaxedMocks + strictMocks
     }
 
@@ -63,6 +64,7 @@ object UnitTestApisRule {
     private fun skipSpaces(text: String, from: Int): Int {
         var i = from
         while (i < text.length && text[i].isWhitespace()) i++
+
         return i
     }
 
@@ -74,6 +76,7 @@ object UnitTestApisRule {
                 closer -> if (--depth == 0) return i
             }
         }
+
         return text.lastIndex
     }
 }

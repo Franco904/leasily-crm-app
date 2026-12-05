@@ -95,6 +95,7 @@ fun FormTextField(
             onValueChange = { newValue ->
                 if (maxLength == null) {
                     onValueChange(newValue)
+
                     return@BasicTextField
                 }
                 if (newValue.length <= maxLength) {

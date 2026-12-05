@@ -16,6 +16,7 @@ object ExpressionBody {
                 closed && char == '=' -> return true
             }
         }
+
         return false
     }
 }

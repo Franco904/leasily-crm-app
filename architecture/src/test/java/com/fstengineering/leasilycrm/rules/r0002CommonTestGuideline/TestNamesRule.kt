@@ -28,6 +28,7 @@ object TestNamesRule {
         val source = function.containingFile
         val file = source.nameWithExtension
         val name = function.name
+
         return when {
             TestSources.isUnit(source) -> unitViolations(file, name)
             TestSources.isInstrumented(source) -> instrumentedViolations(file, name)

@@ -20,6 +20,7 @@ fun CleaningServiceTaxFormField(
         value = cleaningServiceTax,
         onValueChange = { cleaningServiceTaxInput ->
             if (!cleaningServiceTaxInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
+
             if (cleaningServiceTaxInput.count { it == ',' || it == '.' } > 1) return@FormTextField
 
             onCleaningServiceTaxChange(cleaningServiceTaxInput)

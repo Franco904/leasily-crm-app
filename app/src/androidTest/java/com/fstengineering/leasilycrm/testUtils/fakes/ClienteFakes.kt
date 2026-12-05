@@ -48,6 +48,7 @@ suspend fun AppDatabase.saveFakeCliente(
     clienteWriteDataSource()
         .save(createFakeCliente(id, name, city, tag, contactOrigin, identityDocument))
         .shouldBeInstanceOf<AppResult.Success<*>>()
+
     return id
 }
 
@@ -56,6 +57,7 @@ suspend fun AppDatabase.saveFakeImovelId(): Long {
     val imovelId = faker.random.nextInt(bound = 9999).toLong() + 1
     val imovel = createFakeImovel(proprietarioId = saveFakeProprietario(), id = imovelId)
     imovelWriteDataSource().save(imovel).shouldBeInstanceOf<AppResult.Success<*>>()
+
     return imovelId
 }
 
@@ -163,6 +165,7 @@ suspend fun AppDatabase.saveFakeAtendimento(
     )
 
     atendimentoWriteDataSource().save(atendimento).shouldBeInstanceOf<AppResult.Success<*>>()
+
     return id
 }
 
@@ -182,5 +185,6 @@ suspend fun AppDatabase.saveFakeImovelWithMainPicture(): Pair<Long, String> {
         ),
     )
     imovelWriteDataSource().save(imovel).shouldBeInstanceOf<AppResult.Success<*>>()
+
     return imovelId to mainPictureUri
 }

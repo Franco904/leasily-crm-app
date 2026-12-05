@@ -21,6 +21,7 @@ fun StayTotalPriceFormField(
         value = totalPrice,
         onValueChange = { totalPriceInput ->
             if (!totalPriceInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
+
             if (totalPriceInput.count { it == ',' || it == '.' } > 1) return@FormTextField
 
             onTotalPriceChange(totalPriceInput)

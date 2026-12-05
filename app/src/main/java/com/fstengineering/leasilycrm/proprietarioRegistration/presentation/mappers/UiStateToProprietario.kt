@@ -36,5 +36,6 @@ fun ProprietarioDraftFormUiState.Loaded.toProprietario(): AppResult<Proprietario
 
     val errors =
         fileErrors + ((proprietario as? AppResult.Error)?.error?.toDomainErrors() ?: emptyList())
+
     return AppResult.Error(ValidationErrors(errors.toPersistentList()))
 }

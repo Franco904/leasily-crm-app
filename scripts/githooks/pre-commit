@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Formata os .kt staged (quebra de linha pela IDE; higiene, indentação e espaçamento pelo ktlint) e
-# re-stageia.
+# Formata os .kt staged (quebra de linha pela IDE; higiene, indentação e espaçamento pelo ktlint;
+# saltos pelo :codeLayout) e re-stageia.
 # - arquivo staged sem alteração unstaged: formata e re-stageia;
 # - arquivo com staging parcial: aborta o commit listando os arquivos;
-# - sem Android Studio: aplica só o ktlint e avisa.
+# - sem Android Studio: formata sem a quebra de linha e avisa.
 # Mudo no caminho feliz; o log do format.sh fica em .git/pre-commit-format.log.
 set -uo pipefail
 
@@ -14,8 +14,7 @@ log="$(git rev-parse --git-dir)/pre-commit-format.log"
 files=()
 while IFS= read -r file; do
     files+=("$file")
-done < <(git diff --cached --name-only --diff-filter=ACMR -- \
-    ':(glob)app/src/**/*.kt' ':(glob)architecture/src/**/*.kt')
+done < <(git diff --cached --name-only --diff-filter=ACMR -- '*.kt')
 
 if [ "${#files[@]}" -eq 0 ]; then
     exit 0
@@ -43,5 +42,5 @@ fi
 git add -- "${files[@]}"
 
 if [ "$status" -eq 3 ]; then
-    echo "pre-commit: Android Studio não encontrado (STUDIO_BIN); só o ktlint foi aplicado, a quebra de linha não" >&2
+    echo "pre-commit: Android Studio não encontrado (STUDIO_BIN); a quebra de linha não foi aplicada" >&2
 fi

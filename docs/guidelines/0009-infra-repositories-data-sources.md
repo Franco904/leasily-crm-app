@@ -110,8 +110,9 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
   `object` sem estado mutável que resolve um `ExceptionLoggerBackend` no Koin
   (`LogcatExceptionLoggerBackend` no app; Crashlytics entra como mais um backend) e cai em
   `NoOpExceptionLoggerBackend` quando o Koin não sobe, como nos testes JVM: o teste não verifica o
-  log, porque o `BoundaryUtils` é o único `catch` genérico e sempre o aciona. Caso de falha esperada retornada como erro não precisa ser logado; falha
-  mascarada precisa (`0011-error-handling.md`, passo 2).
+  log, porque o `BoundaryUtils` é o único `catch` genérico e sempre o aciona. Caso de falha esperada
+  retornada como erro não precisa ser logado; falha mascarada precisa (`0011-error-handling.md`,
+  passo 2).
 - **Use os wrappers de `core/infra/utils/BoundaryUtils.kt`** (`onDatabase {}`,
   `asDatabaseFlowResult()`, …) em vez de reimplementar o boilerplate acima na mão. Cada um
   já encapsula tais funções. O nome do wrapper é por tecnologia ou por degrau da escada da 0011
@@ -234,7 +235,8 @@ Não faz CommandModel → Agregado (é `application/`,
   `0007-application-use-cases.md` ("Sufixo de tipo no nome do model").
 - **Orm** = `@Entity` (Room) que espelha a tabela. É o
   **único** model de dado bruto no código; `application/` e `presentation/` nunca
-  importam Orm. Todo `@Entity` termina em `Orm` e vive em `core/infra/dataSources/database/entities/`.
+  importam Orm. Todo `@Entity` termina em `Orm` e vive em
+  `core/infra/dataSources/database/entities/`.
 
 ## Pacotes por tecnologia
 

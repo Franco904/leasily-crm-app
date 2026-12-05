@@ -37,6 +37,7 @@ class ProprietariosViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         viewModelScope.launch {

@@ -83,6 +83,7 @@ object TestMocksRule {
         val code = TestSources.code(file)
         val calls = mockCall.findAll(code).mapNotNull { call ->
             if (call.groupValues[1].isNotEmpty()) return@mapNotNull Found(null)
+
             val before = code.substring(0, call.range.first)
             val generic = genericType.find(code.substring(call.range.last + 1))
             when {
@@ -102,6 +103,7 @@ object TestMocksRule {
     private fun assignedType(code: String, before: String): String? {
         val name = assignment.find(before)?.groupValues?.get(1) ?: return null
         val property = Regex("""\b(?:val|var)\s+$name\s*:\s*([\w.]+)""")
+
         return property.find(code)?.groupValues?.get(1)
     }
 
@@ -113,10 +115,14 @@ object TestMocksRule {
         projectTypes: Set<String>,
     ): Boolean {
         if (type.startsWith(ROOT)) return true
+
         val head = type.substringBefore('.')
         val alias = Regex("""(?m)^import\s+([\w.]+)\s+as\s+$head\b""").find(file.text)
+
         if (alias != null) return alias.groupValues[1].startsWith(ROOT)
+
         val imported = file.imports.map { it.name }.firstOrNull { it.endsWith(".$head") }
+
         if (imported != null) return imported.startsWith(ROOT)
 
         return key(file, type.substringAfterLast('.')) in projectTypes

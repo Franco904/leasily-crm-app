@@ -19,6 +19,7 @@ fun HttpClientConfig<*>.classifyNetworkFailures(connectivityAdapter: Connectivit
                 proceed(request)
             } catch (exception: IOException) {
                 if (!connectivityAdapter.isDeviceConnectedToInternet()) throw NoInternetException(exception)
+
                 throw exception
             }
         }

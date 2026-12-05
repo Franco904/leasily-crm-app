@@ -36,6 +36,7 @@ object TestFileRule {
         val name = file.nameWithExtension
         val pkg = file.packagee?.name.orEmpty()
         val subject = file.name.removeSuffix("Test")
+
         return when {
             !file.name.endsWith("Test") ->
                 listOf("$name: o nome do arquivo de teste deve terminar em `Test`")

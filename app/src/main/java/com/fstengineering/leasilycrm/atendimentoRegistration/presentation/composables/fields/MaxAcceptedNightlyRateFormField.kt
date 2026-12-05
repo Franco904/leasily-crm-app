@@ -20,6 +20,7 @@ fun MaxAcceptedNightlyRateFormField(
         value = maxAcceptedNightlyRate,
         onValueChange = { maxRateInput ->
             if (!maxRateInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
+
             if (maxRateInput.count { it == ',' || it == '.' } > 1) return@FormTextField
 
             onMaxAcceptedNightlyRateChange(maxRateInput)

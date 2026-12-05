@@ -57,6 +57,7 @@ class OccupiedPeriodDetailsViewModel(
                     .onSuccess { storedPeriod ->
                         if (storedPeriod == null) {
                             _uiEvents.trySend(UiEvent.NavigateUp)
+
                             return@onSuccess
                         }
 

@@ -281,6 +281,7 @@ class OccupiedPeriodRegistrationViewModel(
     fun saveStay() {
         if (formToEdit != null && draftFormUiState.value == formToEdit) {
             _uiEvents.trySend(UiEvent.FinishStayEdit(messageId = R.string.no_data_changed_success_message))
+
             return
         }
 

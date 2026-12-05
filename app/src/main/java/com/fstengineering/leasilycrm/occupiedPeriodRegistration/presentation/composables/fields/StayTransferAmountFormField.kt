@@ -24,6 +24,7 @@ fun StayTransferAmountFormField(
         value = transferAmount,
         onValueChange = { transferAmountInput ->
             if (!transferAmountInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
+
             if (transferAmountInput.count { it == ',' || it == '.' } > 1) return@FormTextField
 
             onTransferAmountChange(transferAmountInput)

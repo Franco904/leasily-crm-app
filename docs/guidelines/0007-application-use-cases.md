@@ -64,12 +64,12 @@ Convenções para a camada `application/`: orquestração da intenção de negó
 
 A assimetria existe para **reduzir** o custo do lado de leitura, não para enriquecê-lo.
 
-|                       | Write-side                                                          | Read-side                             |
-|-----------------------|---------------------------------------------------------------------|---------------------------------------|
-| UseCase               | só com leitura prévia, coordenação entre agregados ou transação orquestrada | só com regra de negócio real  |
-| Entrada               | CommandModel ou args diretos                                        | QueryModel, filtro/id ou args diretos |
-| Fala com              | `WriteDataSource` (+ `Repository` quando há coordenação a esconder) | `ReadDataSource`                      |
-| Invariante de negócio | factory do agregado valida                                          | não há — é projeção                   |
+|                       | Write-side                                                                  | Read-side                             |
+|-----------------------|-----------------------------------------------------------------------------|---------------------------------------|
+| UseCase               | só com leitura prévia, coordenação entre agregados ou transação orquestrada | só com regra de negócio real          |
+| Entrada               | CommandModel ou args diretos                                                | QueryModel, filtro/id ou args diretos |
+| Fala com              | `WriteDataSource` (+ `Repository` quando há coordenação a esconder)         | `ReadDataSource`                      |
+| Invariante de negócio | factory do agregado valida                                                  | não há — é projeção                   |
 
 (nomes de `infra/` em `0009-infra-repositories-data-sources.md`.)
 
@@ -89,7 +89,8 @@ A assimetria existe para **reduzir** o custo do lado de leitura, não para enriq
   ReadModel — autorização, transformação condicional (uma transformação complexa
   que seja lógica de domínio genuína deve ser delegada a um Domain Service,
   `0008-domain-aggregates-services.md`). Teste da exclusão (de `0010-interface-design.md`):
-  *existe regra que filtra/autoriza/transforma o ReadModel antes da tela, que não seja responsabilidade
+  *existe regra que filtra/autoriza/transforma o ReadModel antes da tela, que não seja
+  responsabilidade
   do SQL nem do ViewModel?* Se não: o ViewModel chama o `ReadDataSource` direto
   (`0006-presentation-jetpack-compose-mvvm.md`). UseCase de leitura pass-through é proibido.
 
@@ -151,7 +152,8 @@ O sufixo fixa o pacote: `*ReadModel`, `*CommandModel` e `*QueryModel` só em `ap
 esses sufixos, sem subpacotes. O model é imutável (sem `var`, coleção mutável nem array) e pode ter
 comportamento sobre o próprio dado, que não devolve nem guarda lado de erro (`AppResult`,
 `BaseError`, `ApplicationError`, `Result`, `runCatching`); toda função do model declara o tipo
-de retorno, e toda propriedade, o seu tipo. Model de `application/` e de `presentation/` guarda URI como `String`, não `android.net.Uri`.
+de retorno, e toda propriedade, o seu tipo. Model de `application/` e de `presentation/` guarda URI
+como `String`, não `android.net.Uri`.
 
 ## Mappers de `application/`
 

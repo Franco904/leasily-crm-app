@@ -22,6 +22,7 @@ fun NumberFormField(
         value = value ?: "",
         onValueChange = { numberInput ->
             if (!numberInput.isDigitsOnly()) return@FormTextField
+
             onValueChange(numberInput)
         },
         keyboardType = KeyboardType.Number,

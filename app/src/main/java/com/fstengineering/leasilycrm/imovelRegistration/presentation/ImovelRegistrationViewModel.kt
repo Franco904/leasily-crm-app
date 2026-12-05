@@ -58,6 +58,7 @@ class ImovelRegistrationViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         val imovelId = route.imovelId
@@ -123,6 +124,7 @@ class ImovelRegistrationViewModel(
         viewModelScope.launch {
             if (formToEdit != null && form == formToEdit) {
                 _uiEvents.trySend(UiEvent.CloseScreenWithSnackbar(messageId = R.string.no_data_changed_success_message))
+
                 return@launch
             }
 

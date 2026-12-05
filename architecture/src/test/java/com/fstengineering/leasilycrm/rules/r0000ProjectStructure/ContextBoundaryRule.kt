@@ -7,8 +7,7 @@ import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 /**
  * README, fronteira de contexto: o módulo deve importar só o próprio contexto, o `core` e, do pacote
  * raiz, `Destinations` (`R` e `BuildConfig` são gerados). O composition root fica de fora: o que
- * ele pode importar é da [CompositionRootRule]. O módulo `:architecture` também: os pacotes dele
- * não são módulos do app.
+ * ele pode importar é da [CompositionRootRule].
  */
 object ContextBoundaryRule {
     private const val ROOT = "com.fstengineering.leasilycrm"
@@ -17,8 +16,8 @@ object ContextBoundaryRule {
     private val rootPackageImports = setOf("Destinations", "R", "BuildConfig")
 
     /**
-     * Avalia os imports dos módulos, em produção e em teste (o composition root, o `testUtils` e o
-     * módulo `:architecture` ficam fora):
+     * Avalia os imports dos módulos do app, em produção e em teste (o composition root e o
+     * `testUtils` ficam fora); o [scope] deve ser o do `:app`:
      *
      * - o módulo não deve importar módulo de outro contexto;
      * - do pacote raiz, o módulo deve importar só `Destinations`, `R` e `BuildConfig`;
@@ -29,9 +28,7 @@ object ContextBoundaryRule {
      * contexto (`null`) é contexto próprio.
      */
     fun violations(scope: KoScope, contexts: Map<String, String?>): List<String> = scope.files
-        .filterNot {
-            CompositionRootRule.isMember(it) || isTestInfra(it) || TestSources.isArchitecture(it)
-        }
+        .filterNot { CompositionRootRule.isMember(it) || isTestInfra(it) }
         .flatMap { file ->
             val module = moduleOf(file) ?: return@flatMap emptyList()
             file.imports.map { it.name }
@@ -68,7 +65,9 @@ object ContextBoundaryRule {
     /** Primeiro pacote abaixo da raiz; `null` fora dela ou no próprio pacote raiz. */
     private fun moduleOf(file: KoFileDeclaration): String? {
         val pkg = file.packagee?.name ?: return null
+
         if (!pkg.startsWith("$ROOT.")) return null
+
         return pkg.removePrefix("$ROOT.").substringBefore('.')
     }
 }

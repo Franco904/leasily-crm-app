@@ -34,6 +34,7 @@ object InstantiationRule {
             .map { it.name }
             .filter { collaborator.matches(it) }
             .toSet()
+
         if (types.isEmpty()) return emptyList()
 
         val names = types.joinToString("|")

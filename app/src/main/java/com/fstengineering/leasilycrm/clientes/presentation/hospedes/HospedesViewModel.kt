@@ -63,6 +63,7 @@ class HospedesViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         loadPreferredOrderType()
@@ -143,6 +144,7 @@ class HospedesViewModel(
             clienteWriteDataSource.delete(hospedeToDelete)
                 .onError { e ->
                     _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e))
+
                     return@launch
                 }
 

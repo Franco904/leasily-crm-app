@@ -64,6 +64,7 @@ object DebugLogRule {
 
         for (index in open until code.length) {
             if (code[index] == '{') depth++
+
             if (code[index] == '}' && --depth == 0) return index
         }
 

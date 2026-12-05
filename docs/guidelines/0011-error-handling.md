@@ -55,7 +55,8 @@ os três itens valem:
 suspend fun getImovelFotos(imovelId: String): List<ImovelFotoReadModel>
 ```
 
-Faltando qualquer item, não é mascaramento — é **engolir o erro**: o chamador acredita que a operação
+Faltando qualquer item, não é mascaramento — é **engolir o erro**: o chamador acredita que a
+operação
 foi cumprida quando não foi. Sinais típicos: `(result as? AppResult.Success)?.data ?: <valor>`,
 `onError = { <valor> }` ou `catch { log(e) }` sem degradação declarada na interface.
 
@@ -169,7 +170,8 @@ Cliente(name = requireNotNull(parsedName))
   validação, cálculo, decisão — dentro dele teria seus bugs convertidos em `Unknown` e escondidos do
   monitoramento de estabilidade.
 - `check`/`require` sobre o dado que acabou de voltar do mundo externo pode ficar dentro do `block`
-  quando o crash não resolveria o problema (reiniciar o processo não corrige o dado ou o ambiente que
+  quando o crash não resolveria o problema (reiniciar o processo não corrige o dado ou o ambiente
+  que
   causou a violação): o agregador o converte em erro (passo 3). Quando o crash resolve (ex.:
   `OutOfMemoryError`), nada o captura e o processo cai (passo 4).
 
@@ -190,15 +192,16 @@ onDatabase {
 > **Nota: nunca capture o que sinaliza estado irrecuperável do processo ou do ambiente:**
 >
 > - **Erros da VM** (`OutOfMemoryError`, `StackOverflowError`): são `Throwable`, não `Exception` —
->   nunca capture `Throwable`/`Error`. O código não deve usar `runCatching`, `mapCatching` nem
->   `recoverCatching`, que capturam `Throwable` (inclusive `CancellationException`).
+    > nunca capture `Throwable`/`Error`. O código não deve usar `runCatching`, `mapCatching` nem
+    > `recoverCatching`, que capturam `Throwable` (inclusive `CancellationException`).
 > - **Permissão negada pelo SO** (`SecurityException`): a permissão é verificada antes da chamada
->   (passo 1). Se ainda assim lança, é bug no fluxo de verificação.
+    > (passo 1). Se ainda assim lança, é bug no fluxo de verificação.
 > - **Falhas de criptografia** (`GeneralSecurityException`, ex: tag de autenticação AES-GCM inválida
->   ao decifrar o Token de sessão): dado adulterado ou chave errada — continuar é operar sobre dado
->   não confiável. Exceção: `KeyPermanentlyInvalidatedException` (invalidação de chave do Keystore
->   prevista pela plataforma, ex: após troca do bloqueio de tela) é evento esperado — trate pela
->   escada (recriar a chave e exigir novo login).
+    > ao decifrar o Token de sessão): dado adulterado ou chave errada — continuar é operar sobre
+    dado
+    > não confiável. Exceção: `KeyPermanentlyInvalidatedException` (invalidação de chave do Keystore
+    > prevista pela plataforma, ex: após troca do bloqueio de tela) é evento esperado — trate pela
+    > escada (recriar a chave e exigir novo login).
 >
 > Permissão e criptografia são subtipos de `Exception`, então o `catch (e: Exception)` do agregador
 > de borda as capturaria. O agregador as relança explicitamente — e quem embrulha a exceção de

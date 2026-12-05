@@ -43,6 +43,7 @@ object TestImportsRule {
 
     private fun reasonOf(file: KoFileDeclaration, import: String): String? {
         val name = file.nameWithExtension
+
         return when {
             import in wildcardsWithAssertions ||
                 otherAssertions.any { import.startsWith(it) } ->

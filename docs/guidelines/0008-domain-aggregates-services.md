@@ -10,8 +10,8 @@ Convenções para a camada `domain/`: o núcleo isolado de regra de negócio.
 - **O relógio do sistema fica fora dos tipos.** `AppDate`, `AppDateTime`, `AppTime` e `java.time`
   não chamam `.now()`; só `core/domain/providers/` lê o relógio.
 - Dependências só **entram**: de `application/` e de `presentation/` (caso de validações parciais
-  quando há perda de foco ou edição de form field). O domínio nunca alcança nada para fora — se um agregado precisa
-  de um dado externo, o UseCase busca e passa como parâmetro.
+  quando há perda de foco ou edição de form field). O domínio nunca alcança nada para fora — se um
+  agregado precisa de um dado externo, o UseCase busca e passa como parâmetro.
 - Sem `suspend`, `throw`, framework de UI, anotação de persistência (`@Entity`, `@Parcelize`,
   `@Serializable`) nem `String` de UI.
 - Só subdomínio **Principal** justifica modelo de domínio rico. Subdomínios de Suporte podem adotar
@@ -61,8 +61,9 @@ Convenções para a camada `domain/`: o núcleo isolado de regra de negócio.
   complexa do `ReadModel` é lógica de domínio genuína (não formatação de tela,
   não responsabilidade do SQL), um Domain Service a executa — acionado por um
   UseCase de leitura (`0007-application-use-cases.md`).
-- Se envolve I/O, autorização de acesso, permissão de conectividade ou orquestração de persistência → não é
-  serviço de domínio, é UseCase ou Application Service (`0007-application-use-cases.md`).
+- Se envolve I/O, autorização de acesso, permissão de conectividade ou orquestração de
+  persistência → não é serviço de domínio, é UseCase ou
+  Application Service (`0007-application-use-cases.md`).
 - Também é puro e isolado — mesmas restrições do agregado. É um `object` sem estado mutável
   (nenhuma propriedade `var` nem `Mutable*`; locais de função podem), então o teste o executa de
   verdade: não se mocka um Domain Service.
@@ -80,8 +81,8 @@ Convenções para a camada `domain/`: o núcleo isolado de regra de negócio.
   sem crashar o app (`0011-error-handling.md`, passo 4).
 - Antes de criar um caso de erro, tente defini-lo fora da existência (`0011-error-handling.md`,
   passo 1) — um tipo que não admite
-  o valor inválido elimina o erro e o teste dele. Ex.: `Quantidade.of(n)` trunca em 0; `Amount` descarta o sinal com
-  `abs()` — nenhum dos dois devolve erro.
+  o valor inválido elimina o erro e o teste dele. Ex.: `Quantidade.of(n)` trunca em 0; `Amount`
+  descarta o sinal com `abs()` — nenhum dos dois devolve erro.
 - Carregam dado estruturado suficiente para a apresentação traduzir em mensagem.
   A tradução para texto de UI é de `presentation/`, não do domínio.
 

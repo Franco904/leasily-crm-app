@@ -24,6 +24,7 @@ fun StayCommissionFormField(
         value = commission,
         onValueChange = { commissionInput ->
             if (!commissionInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
+
             if (commissionInput.count { it == ',' || it == '.' } > 1) return@FormTextField
 
             onCommissionChange(commissionInput)
