@@ -2,6 +2,8 @@
 
 O leitor deve entender o trecho sem abrir a declaração do que ele chama.
 
+As regras deste documento valem para o `.kt`.
+
 ## Argumentos nomeados
 
 O chamador deve nomear o argumento. Só a variável com o mesmo nome do parâmetro dispensa o nome:
