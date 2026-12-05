@@ -5,6 +5,7 @@ import com.fstengineering.leasilycrm.architecture.parsers.ReadmeModules
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.CompositionRootRule
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.ContextBoundaryRule
 import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.ModulePackagesRule
+import com.fstengineering.leasilycrm.architecture.rules.r0000ProjectStructure.ScriptLocationRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.BaseErrorRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.ClockRule
 import com.fstengineering.leasilycrm.architecture.rules.r0001CrossCutting.CoroutineContextRule
@@ -55,6 +56,7 @@ import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuidel
 import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.ErrorWhenRule
 import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.GenericCatchRule
 import com.fstengineering.leasilycrm.architecture.rules.r0011ErrorHandlingGuideline.UnrecoverableCatchRule
+import com.fstengineering.leasilycrm.architecture.sources.VersionedFiles
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
 import org.amshove.kluent.shouldNotBeEmpty
@@ -95,6 +97,16 @@ class ArchitectureRulesTest {
         fun `Deve manter o composition root nos membros e imports do seu papel quando o código evolui`() {
             val ruleViolations = CompositionRootRule.violations(Konsist.scopeFromProject())
 
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os scripts na pasta de scripts quando o repositório evolui`() {
+            val paths = VersionedFiles.paths(root = File(Konsist.projectRootPath))
+
+            val ruleViolations = ScriptLocationRule.violations(paths)
+
+            paths.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
         }
     }

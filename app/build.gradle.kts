@@ -111,6 +111,19 @@ kotlin {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+
+    // Os testes de arquitetura leem o repositório fora do classpath: sem a entrada declarada, mudar
+    // só um desses arquivos deixaria a task UP-TO-DATE
+    inputs.files(
+        rootProject.fileTree(rootProject.projectDir) {
+            include("**/*.kt", "**/*.kts", "**/*.py", "**/*.sh", "**/*.sql", "**/*.yml", "**/*.yaml")
+            include("**/Makefile", "**/AndroidManifest.xml", "scripts/githooks/*")
+            include("README.md", "GLOSSARY.md")
+
+            exclude("**/build/**", ".claude/worktrees/**", ".gradle/**", ".kotlin/**")
+            exclude("handoffs/**", "prototypes/**", "qa/**")
+        },
+    ).withPropertyName("architectureSources").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 dependencies {
