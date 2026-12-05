@@ -94,6 +94,7 @@ object UiEventRule {
     /** O que vem depois do `<…>` inicial, em qualquer profundidade; o `>` de `->` não fecha. */
     private fun skipTypeArguments(text: String): String {
         if (!text.startsWith("<")) return text
+
         var depth = 0
         for ((index, char) in text.withIndex()) {
             if (char == '<') depth++
@@ -101,6 +102,7 @@ object UiEventRule {
                 return text.substring(index + 1).trimStart()
             }
         }
+
         return ""
     }
 
@@ -128,6 +130,7 @@ object UiEventRule {
         val code = TestSources.code(file)
         val passesMore = lifecycleCall.findAll(code)
             .any { hasSecondArgument(code.substring(it.range.last + 1)) }
+
         if (!passesMore) return emptyList()
 
         return listOf(
@@ -153,6 +156,7 @@ object UiEventRule {
                 }
 
                 if (isOwnEffect) return@mapNotNull null
+
                 "${file.nameWithExtension}: a coleta de `$screen.uiEvents` deve ficar num " +
                     "`LaunchedEffect($screen, $lifecycle)` sem `init()`"
             }
@@ -165,13 +169,16 @@ object UiEventRule {
     private fun effectAt(code: String, open: Int): Effect? {
         val (keys, close) = arguments(code, open)
         val start = code.indexOf('{', close)
+
         if (start < 0 || code.substring(close + 1, start).isNotBlank()) return null
 
         var depth = 0
         for (index in start..code.lastIndex) {
             if (code[index] == '{') depth++
+
             if (code[index] == '}' && --depth == 0) return Effect(keys, start..index)
         }
+
         return null
     }
 
@@ -187,10 +194,13 @@ object UiEventRule {
                 found += code.substring(start, index).trim()
                 start = index + 1
             }
+
             if (isClose) return found.filter { it.isNotEmpty() } to index
+
             if (char in "([{") depth++
             if (char in ")]}") depth--
         }
+
         return found to code.lastIndex
     }
 
@@ -206,6 +216,7 @@ object UiEventRule {
                     return !arguments.substring(index + 1).trimStart().startsWith(")")
             }
         }
+
         return false
     }
 
@@ -213,6 +224,7 @@ object UiEventRule {
         val code = TestSources.code(file)
         val collectsState = anyCollector.findAll(code)
             .any { !code.substring(0, it.range.first).trimEnd().endsWith("Events") }
+
         if (!collectsState) return emptyList()
 
         return listOf(
@@ -241,6 +253,7 @@ object UiEventRule {
         val isMisplaced = declarations
             .filter { eventName.matches((it as KoNameProvider).name) }
             .any { !isScreenEvent(it) && !isKernelEvent(file, it) }
+
         if (!isMisplaced) return emptyList()
 
         return listOf(
@@ -251,14 +264,18 @@ object UiEventRule {
 
     private fun isScreenEvent(declaration: Any): Boolean {
         if (!isSealedEvent(declaration)) return false
+
         val container = (declaration as KoContainingDeclarationProvider).containingDeclaration
         val screen = container as? KoClassDeclaration ?: return false
+
         return ProductionSources.isViewModelClass(screen)
     }
 
     private fun isKernelEvent(file: KoFileDeclaration, declaration: Any): Boolean {
         if (!isSealedEvent(declaration) || file.packagee?.name != KERNEL_PACKAGE) return false
+
         val container = (declaration as KoContainingDeclarationProvider).containingDeclaration
+
         return container is KoFileDeclaration
     }
 
@@ -311,6 +328,7 @@ object UiEventRule {
             val isEventLast = EVENT !in beforeCompanion || beforeCompanion.last() == EVENT
             !isCompanionLast || !isEventLast
         }
+
         if (!isOutOfOrder) return emptyList()
 
         return listOf(

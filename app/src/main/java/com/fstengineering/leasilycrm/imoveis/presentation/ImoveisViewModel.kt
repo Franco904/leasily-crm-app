@@ -43,6 +43,7 @@ class ImoveisViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         watchImoveis()

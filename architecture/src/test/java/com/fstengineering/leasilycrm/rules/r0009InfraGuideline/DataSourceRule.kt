@@ -64,6 +64,7 @@ object DataSourceRule {
         val isDataSources = ProductionSources.segmentsBelowRoot(file)
             .windowed(2)
             .any { it == listOf("infra", "dataSources") }
+
         if (!isDataSources) return emptyList()
 
         return file.imports
@@ -133,6 +134,7 @@ object DataSourceRule {
         isRead: Boolean,
     ): List<String> {
         val isHidden = function.hasPrivateModifier || function.hasProtectedModifier
+
         if (isHidden || isRoom(function)) return emptyList()
 
         val signature = function.parameters.map { it.type.text } +

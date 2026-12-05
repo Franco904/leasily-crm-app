@@ -112,7 +112,9 @@ object PresentationModelsRule {
                 val type = function.returnType?.name
                     ?: return@mapNotNull "${file.nameWithExtension}: o mapper " +
                         "`${function.name}` deve declarar o tipo de retorno"
+
                 if (!unstableReturn.containsMatchIn(type)) return@mapNotNull null
+
                 "${file.nameWithExtension}: o mapper `${function.name}` deve devolver coleção de " +
                     "`kotlinx.collections.immutable`, não `$type`"
             }
@@ -121,6 +123,7 @@ object PresentationModelsRule {
     private fun uriViolations(file: KoFileDeclaration): List<String> {
         val isModel = ProductionSources.isPresentationModels(file) ||
             ProductionSources.isApplicationModels(file)
+
         if (!isModel || !androidUri.containsMatchIn(TestSources.code(file))) return emptyList()
 
         return listOf(

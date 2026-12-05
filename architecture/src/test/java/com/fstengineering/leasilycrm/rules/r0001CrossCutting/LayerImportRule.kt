@@ -50,6 +50,7 @@ object LayerImportRule {
         val isProject = imported.startsWith(ROOT)
         val segments = imported.removePrefix(ROOT).split('.')
         val target = ProductionSources.layerOf(segments.dropLast(1)).takeIf { isProject }
+
         if (layer != INFRA && isProject && storageType.containsMatchIn(imported)) return false
 
         return when (layer) {
@@ -65,7 +66,9 @@ object LayerImportRule {
         layer: String,
     ): String? {
         if (layer != DOMAIN) return null
+
         val subpackage = segments.getOrNull(segments.indexOf(DOMAIN) + 1)
+
         if (subpackage in domainPackages) return null
 
         return "${file.nameWithExtension}: o arquivo de `domain/` deve ficar em " +

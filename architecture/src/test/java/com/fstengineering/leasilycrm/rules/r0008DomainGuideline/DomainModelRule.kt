@@ -70,6 +70,7 @@ object DomainModelRule {
         declaration: KoClassDeclaration,
     ): List<String> {
         val parses = parses(declaration)
+
         // o `sealed` sem `parse` só agrupa os subtipos
         if (declaration.hasSealedModifier && parses.isEmpty()) return emptyList()
 

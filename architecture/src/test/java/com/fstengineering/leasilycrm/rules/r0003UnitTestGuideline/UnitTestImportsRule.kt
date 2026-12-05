@@ -31,6 +31,7 @@ object UnitTestImportsRule {
 
     private fun reasonOf(file: KoFileDeclaration, import: String): String? {
         val name = file.nameWithExtension
+
         return when {
             isDomainTest(file) && isDomainBanned(import) ->
                 "$name: teste de domínio não deve importar `$import` " +
@@ -53,7 +54,9 @@ object UnitTestImportsRule {
 
     private fun isDomainBanned(import: String): Boolean {
         if (domainBannedPrefixes.any { import.startsWith(it) }) return true
+
         if (!import.startsWith("$ROOT.")) return false
+
         return import.removePrefix("$ROOT.").split('.').any { it in domainBannedLayers }
     }
 }

@@ -79,6 +79,7 @@ object InstrumentedTestApisRule {
 
     private fun databaseViolations(file: KoFileDeclaration, code: String): List<String> {
         if (file.path.endsWith(BASE_FILE)) return emptyList()
+
         return databaseLifecycle
             .filterValues { it.containsMatchIn(code) }
             .keys
@@ -97,8 +98,11 @@ object InstrumentedTestApisRule {
 
     private fun followsWatchCall(before: String): Boolean {
         val dotted = before.trimEnd()
+
         if (!dotted.endsWith('.')) return false
+
         val receiver = dotted.dropLast(1).removeSuffix("?").trimEnd()
+
         if (!receiver.endsWith(')')) return false
 
         var depth = 0
@@ -112,6 +116,7 @@ object InstrumentedTestApisRule {
                 }
             }
         }
+
         return false
     }
 }

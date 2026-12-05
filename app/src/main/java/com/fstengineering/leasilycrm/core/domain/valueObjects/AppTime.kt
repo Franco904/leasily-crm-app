@@ -8,6 +8,7 @@ data class AppTime(val time: () -> LocalTime) {
 
     fun withHourMinute(hour: Int, minute: Int): AppTime {
         val updatedTime = time().withHour(hour).withMinute(minute)
+
         return copy(time = { updatedTime })
     }
 }

@@ -7,6 +7,7 @@ import java.time.LocalTime
 class AppTimeProviderImpl : AppTimeProvider {
     override fun now(): AppTime {
         val now = LocalTime.now()
+
         return AppTime { now }
     }
 }

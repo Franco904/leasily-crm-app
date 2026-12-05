@@ -84,6 +84,7 @@ object TestApisRule {
 
     private fun testUtilsOnlyViolations(file: KoFileDeclaration): List<String> {
         if (TestSources.isTestUtils(file)) return emptyList()
+
         val name = file.nameWithExtension
         val random = usedApis(file, randomSources).map {
             "$name: teste não deve usar `$it`; gere o valor pelo `faker` de testUtils"
@@ -91,11 +92,13 @@ object TestApisRule {
         val dispatchers = usedApis(file, dispatcherSwaps).map {
             "$name: teste não deve usar `$it`; anote a classe com `@ViewModelTest`"
         }
+
         return random + dispatchers
     }
 
     private fun usedApis(file: KoFileDeclaration, apis: List<Regex>): List<String> {
         val code = TestSources.code(file)
+
         return apis.flatMap { api -> api.findAll(code).map { it.value } }.distinct()
     }
 }

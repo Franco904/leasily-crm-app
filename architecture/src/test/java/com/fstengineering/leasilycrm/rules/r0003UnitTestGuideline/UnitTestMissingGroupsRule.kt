@@ -32,6 +32,7 @@ object UnitTestMissingGroupsRule {
     ): List<String> {
         val testClass = file.classes(includeNested = false).firstOrNull { it.name == file.name }
         val subject = TestSubjects.subjectOf(file, productionFiles)
+
         if (testClass == null || subject == null) return emptyList()
 
         val grouped = testClass.classes(includeNested = false)

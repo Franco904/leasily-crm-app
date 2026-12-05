@@ -173,6 +173,7 @@ class ImovelDashboardReadDataSourceTest : IntegrationTest() {
                 contractVersion = 1,
             )
         )
+
         return ImovelPeriodoOcupado(
             id = id,
             tenantId = null,

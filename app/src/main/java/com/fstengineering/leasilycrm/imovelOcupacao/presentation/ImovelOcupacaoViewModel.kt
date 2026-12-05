@@ -38,6 +38,7 @@ class ImovelOcupacaoViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         watchImovelOcupacao(imovelId = route.imovelId)

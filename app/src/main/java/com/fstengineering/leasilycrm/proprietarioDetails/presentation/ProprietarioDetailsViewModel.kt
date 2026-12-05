@@ -39,6 +39,7 @@ class ProprietarioDetailsViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         watchProprietarioJob = viewModelScope.launch {

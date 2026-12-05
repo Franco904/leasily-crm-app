@@ -10,6 +10,7 @@ data class AppDecimal(val decimal: BigDecimal) {
 
 fun String.toDecimalOrNull(): AppDecimal? {
     val decimal = toBigDecimalOrNull() ?: return null
+
     return AppDecimal(decimal)
 }
 

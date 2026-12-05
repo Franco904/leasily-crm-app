@@ -55,11 +55,13 @@ class ProprietarioRegistrationViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         val proprietarioId = route.proprietarioId
         if (proprietarioId == null) {
             _draftFormUiState.update { ProprietarioDraftFormUiState.Loaded.Empty }
+
             return
         }
 
@@ -115,6 +117,7 @@ class ProprietarioRegistrationViewModel(
 
         if (formToEdit != null && form == formToEdit) {
             _uiEvents.trySend(UiEvent.CloseScreenWithSnackbar(messageId = R.string.no_data_changed_success_message))
+
             return
         }
 

@@ -68,12 +68,15 @@ object ComposableRule {
         function: KoFunctionDeclaration,
     ): String? {
         val returnsValue = function.returnType?.name?.let { it != "Unit" } == true
+
         if (function.hasPrivateModifier || returnsValue) return null
+
         if (unplaceable.matches(function.name)) return null
 
         val firstDefault = function.parameters.firstOrNull { it.defaultValue != null }
         val isDeclared = firstDefault?.name == "modifier" &&
             firstDefault.type.name == "Modifier" && firstDefault.defaultValue == "Modifier"
+
         if (isDeclared) return null
 
         return "${file.nameWithExtension}: `${function.name}` deve declarar " +

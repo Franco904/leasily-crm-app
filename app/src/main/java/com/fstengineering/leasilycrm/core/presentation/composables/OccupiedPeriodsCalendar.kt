@@ -462,11 +462,13 @@ fun OccupiedDateCircle(
 ) {
     val firstHalfPeriodColor = firstHalfPeriodIndex?.let {
         if (it == UNAVAILABLE_PERIOD_INDEX) return@let MaterialTheme.colorScheme.outlineVariant
+
         singlePeriodColor ?: customColors[it % customColors.size]
     }
 
     val secondHalfPeriodColor = secondHalfPeriodIndex?.let {
         if (it == UNAVAILABLE_PERIOD_INDEX) return@let MaterialTheme.colorScheme.outlineVariant
+
         singlePeriodColor ?: customColors[it % customColors.size]
     }
 

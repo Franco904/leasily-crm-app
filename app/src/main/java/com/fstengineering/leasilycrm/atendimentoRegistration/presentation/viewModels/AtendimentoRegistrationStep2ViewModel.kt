@@ -40,6 +40,7 @@ class AtendimentoRegistrationStep2ViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         viewModelScope.launch { loadImoveis(matching = null) }

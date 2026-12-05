@@ -78,6 +78,7 @@ fun AtendimentoRegistrationStep3Screen(
             when (uiEvent) {
                 is AtendimentoRegistrationStep3ViewModel.UiEvent.FinishInteracaoCreate -> {
                     if (loadedInteracaoForm == null) return@collectWithLifecycle
+
                     if (loadedDraftForm?.interacoes == null) return@collectWithLifecycle
 
                     val newInteracoes = loadedDraftForm.interacoes
@@ -92,6 +93,7 @@ fun AtendimentoRegistrationStep3Screen(
 
                 is AtendimentoRegistrationStep3ViewModel.UiEvent.FinishInteracaoEdit -> {
                     if (loadedInteracaoForm == null) return@collectWithLifecycle
+
                     if (loadedDraftForm?.interacoes == null) return@collectWithLifecycle
 
                     val newInteracoes = loadedDraftForm.interacoes

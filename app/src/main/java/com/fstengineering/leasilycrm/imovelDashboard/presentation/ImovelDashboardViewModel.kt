@@ -33,6 +33,7 @@ class ImovelDashboardViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         watchImovel(imovelId = route.imovelId)

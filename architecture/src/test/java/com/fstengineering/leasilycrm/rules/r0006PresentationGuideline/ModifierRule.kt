@@ -37,6 +37,7 @@ object ModifierRule {
                 dots += code.indexOf('.', end)
                 end = skipBlocks(code, next.range.last + 1)
             }
+
             if (dots.isEmpty()) return@flatMap emptyList()
 
             val isMultiline = '\n' in code.substring(start.range.first, dots.last())
@@ -63,7 +64,9 @@ object ModifierRule {
         var end = from
         while (true) {
             val open = end + (blank.matchAt(code, end)?.value?.length ?: 0)
+
             if (code.getOrNull(open) != '(' && code.getOrNull(open) != '{') return end
+
             end = closing(code, open) + 1
         }
     }
@@ -72,8 +75,10 @@ object ModifierRule {
         var depth = 0
         for (index in open..code.lastIndex) {
             if (code[index] in "([{") depth++
+
             if (code[index] in ")]}" && --depth == 0) return index
         }
+
         return code.lastIndex
     }
 
@@ -91,8 +96,10 @@ object ModifierRule {
         var depth = 0
         for (index in position - 1 downTo 0) {
             if (code[index] in ")]}") depth++
+
             if (code[index] in "([{" && depth-- == 0) return code[index] == '('
         }
+
         return false
     }
 
@@ -106,10 +113,12 @@ object ModifierRule {
                 char in ")]}" -> depth--
                 char == ',' && depth == 0 -> {
                     val rest = code.substring(index + 1).trimStart()
+
                     return !rest.startsWith(")")
                 }
             }
         }
+
         return false
     }
 

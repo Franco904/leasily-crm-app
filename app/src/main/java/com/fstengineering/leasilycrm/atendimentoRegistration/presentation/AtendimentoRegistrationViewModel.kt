@@ -51,6 +51,7 @@ class AtendimentoRegistrationViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         val atendimentoId = route.atendimentoId
@@ -103,6 +104,7 @@ class AtendimentoRegistrationViewModel(
         viewModelScope.launch {
             if (formToEdit != null && form == formToEdit) {
                 _uiEvents.trySend(UiEvent.CloseScreenWithSnackbar(R.string.no_data_changed_success_message))
+
                 return@launch
             }
 

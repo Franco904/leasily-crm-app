@@ -32,6 +32,7 @@ suspend fun AppDatabase.saveFakeProprietario(
     ).shouldBeInstanceOf<AppResult.Success<*>>().data.shouldBeInstanceOf<Proprietario>()
     proprietarioWriteDataSource().save(proprietario)
         .shouldBeInstanceOf<AppResult.Success<*>>()
+
     return proprietarioId
 }
 

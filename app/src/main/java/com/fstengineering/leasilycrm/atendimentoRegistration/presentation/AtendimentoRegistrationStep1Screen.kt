@@ -86,6 +86,7 @@ fun AtendimentoRegistrationStep1Screen(
 
                 is AtendimentoRegistrationStep1ViewModel.UiEvent.FinishSearchedNeighborhoodSave -> {
                     val neighborhood = neighborhoodForm
+
                     if (neighborhood == null || loadedDraftForm == null) return@collectWithLifecycle
 
                     val atendimentoSearchedNeighborhoods =
@@ -148,6 +149,7 @@ fun AtendimentoRegistrationStep1Screen(
     Scaffold(
         topBar = {
             if (loadedDraftForm == null) return@Scaffold
+
             Column {
                 AtendimentoRegistrationTopAppBar(
                     clienteName = loadedDraftForm.clienteName,

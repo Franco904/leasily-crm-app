@@ -80,6 +80,7 @@ class AtendimentoRegistrationStep3ViewModel : ViewModel() {
             if (interacaoFromForm == storedInteracao) {
                 val msg = R.string.no_data_changed_success_message
                 _uiEvents.trySend(UiEvent.FinishInteracaoEdit(messageId = msg))
+
                 return
             }
         }

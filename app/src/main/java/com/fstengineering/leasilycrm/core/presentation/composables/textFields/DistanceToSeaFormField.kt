@@ -22,6 +22,7 @@ fun DistanceToSeaFormField(
         value = value ?: "",
         onValueChange = { distanceToSeaInput ->
             if (!distanceToSeaInput.isDigitsOnly() || distanceToSeaInput.length > 5) return@FormTextField
+
             onValueChange(distanceToSeaInput)
         },
         isInvalid = error != null,

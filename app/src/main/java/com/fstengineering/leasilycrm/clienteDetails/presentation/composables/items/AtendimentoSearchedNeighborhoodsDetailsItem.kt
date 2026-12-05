@@ -21,6 +21,7 @@ fun AtendimentoSearchedNeighborhoodsDetailsItem(
     val neighborhoodsText = remember(searchedNeighborhoods) {
         searchedNeighborhoods.run {
             if (isEmpty()) return@run ""
+
             if (size == 1) return@run first()
 
             val subList = subList(0, size - 1)

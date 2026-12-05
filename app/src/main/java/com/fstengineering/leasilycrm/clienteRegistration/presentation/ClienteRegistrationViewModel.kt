@@ -65,6 +65,7 @@ class ClienteRegistrationViewModel(
 
     fun init() {
         if (isLoaded) return
+
         isLoaded = true
 
         loadPastTags()
@@ -74,6 +75,7 @@ class ClienteRegistrationViewModel(
         val clienteId = route.clienteId
         if (clienteId == null) {
             _draftFormUiState.update { ClienteDraftFormUiState.Loaded.Empty }
+
             return
         }
 
@@ -140,6 +142,7 @@ class ClienteRegistrationViewModel(
 
         if (formToEdit != null && form == formToEdit) {
             _uiEvents.trySend(UiEvent.CloseScreenWithSnackbar(messageId = R.string.no_data_changed_success_message))
+
             return
         }
 

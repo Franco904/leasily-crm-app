@@ -74,9 +74,12 @@ object UiScopeRule {
         while (true) {
             var open = end
             while (open < code.length && code[open].isWhitespace()) open++
+
             if (code.getOrNull(open) != '(' && code.getOrNull(open) != '{') break
+
             end = closing(code, open) + 1
         }
+
         return code.substring(from, end)
     }
 
@@ -84,8 +87,10 @@ object UiScopeRule {
         var depth = 0
         for (index in open..code.lastIndex) {
             if (code[index] in "([{") depth++
+
             if (code[index] in ")]}" && --depth == 0) return index
         }
+
         return code.lastIndex
     }
 }

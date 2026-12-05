@@ -67,6 +67,7 @@ class ProfileViewModel(
             _uiEvents.trySend(
                 UiEvent.EditUserSuccess(messageId = R.string.no_data_changed_success_message)
             )
+
             return
         }
 

@@ -89,6 +89,7 @@ object CompositionRootRule {
 
     private fun isCoreDi(file: KoFileDeclaration): Boolean {
         val pkg = file.packagee?.name.orEmpty()
+
         return ProductionSources.isProduction(file) && (pkg == CORE_DI || pkg.startsWith("$CORE_DI."))
     }
 

@@ -48,6 +48,7 @@ object CryptoUtils {
 
         // IV here is always 12 bytes for GCM
         val cipherTextAndIvBytes = cipher.iv + cipherTextBytes
+
         return Base64.getEncoder().encode(cipherTextAndIvBytes)
     }
 
@@ -78,6 +79,7 @@ object CryptoUtils {
             return block(getSecretKey())
         } catch (e: KeyPermanentlyInvalidatedException) {
             keyStore.deleteEntry(KEY_ALIAS)
+
             throw e
         }
     }

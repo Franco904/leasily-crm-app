@@ -42,9 +42,11 @@ object TestSubjects {
 
     private fun isReachable(container: KoBaseDeclaration): Boolean {
         if (container is KoFileDeclaration) return true
+
         if (container is KoVisibilityModifierProvider && !container.hasPublicOrDefaultModifier) {
             return false
         }
+
         return (container as? KoContainingDeclarationProvider)
             ?.let { isReachable(it.containingDeclaration) } ?: true
     }

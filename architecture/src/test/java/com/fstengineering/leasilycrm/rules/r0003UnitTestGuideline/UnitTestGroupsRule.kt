@@ -36,6 +36,7 @@ object UnitTestGroupsRule {
     ): List<String> {
         val testClass = file.classes(includeNested = false).firstOrNull { it.name == file.name }
         val subject = TestSubjects.subjectOf(file, productionFiles)
+
         if (testClass == null || subject == null) return emptyList()
 
         val members = TestSubjects.publicMembers(subject)
@@ -66,6 +67,7 @@ object UnitTestGroupsRule {
         members: Set<String>,
     ): List<String> {
         val method = displayName(group)
+
         return when {
             group.classes(includeNested = true).any { TestSources.hasTests(it) } ->
                 listOf("$file: `${group.name}` não deve aninhar outra classe de teste")

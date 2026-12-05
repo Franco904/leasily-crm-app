@@ -91,7 +91,9 @@ object ViewModelContractRule {
 
     private fun routeViolations(file: KoFileDeclaration): List<String> {
         val isInjection = "di" in file.packagee?.name.orEmpty().split('.')
+
         if (isInjection || CompositionRootRule.isMember(file)) return emptyList()
+
         if (!routeConversion.containsMatchIn(TestSources.code(file))) return emptyList()
 
         return listOf(

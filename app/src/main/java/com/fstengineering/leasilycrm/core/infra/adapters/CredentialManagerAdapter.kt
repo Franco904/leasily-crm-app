@@ -94,6 +94,7 @@ class CredentialManagerAdapter(
         // O Credential Manager não sinaliza falta de internet com exceção própria: sem conexão,
         // qualquer falha que não seja cancelamento pelo Corretor é atribuída a ela.
         val error = exception.toApplicationError()
+
         if (error == ApplicationError.UserCancellation) return error
 
         return if (connectivityAdapter.isDeviceConnectedToInternet()) error else ApplicationError.NoInternet

@@ -64,6 +64,7 @@ class StayDatabaseDataSourceImpl(
 
     override fun watchAllPastCheckInCheckOutNotDoneCounts(): Flow<AppResult<StayCheckInCheckOutCountsProjection>> {
         val nowAdjusted = dateTimeProvider.now().withHourMinute(23, 59)
+
         return dao.watchAllPastCheckInCheckOutNotDoneCounts(nowAdjusted).asDatabaseFlowResult()
     }
 }
