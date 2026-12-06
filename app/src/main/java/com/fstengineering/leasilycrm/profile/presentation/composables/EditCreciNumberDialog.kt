@@ -45,14 +45,14 @@ fun EditCreciNumberDialog(
     AlertDialog(
         title = {
             Text(
-                text = stringResource(R.string.profile_edit_user_creci_dialog_headline),
+                text = stringResource(R.string.profile_edit_corretor_creci_dialog_headline),
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.headlineSmall,
             )
         },
         text = {
             FormTextField(
-                label = stringResource(R.string.profile_edit_user_dialog_creci_field_placeholder),
+                label = stringResource(R.string.profile_edit_corretor_dialog_creci_field_placeholder),
                 value = creciNumberInput,
                 onValueChange = { creciNumberInput = it; onCreciNumberChange() },
                 isInvalid = creciNumberError != null,

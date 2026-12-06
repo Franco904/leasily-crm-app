@@ -28,9 +28,9 @@ class SettingsViewModel(
     fun init() {
         if (isInitialized) return
 
-        watchSettings()
-
         isInitialized = true
+
+        watchSettings()
     }
 
     private fun watchSettings() {

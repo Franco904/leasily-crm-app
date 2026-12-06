@@ -92,6 +92,7 @@ class CorretorLocalStorageTest {
                     profilePictureUrl = "https://other",
                 )
 
+                sut.saveUpdatePending()
                 sut.saveSignedIn(response)
 
                 sut.watchProfile().first() shouldBeEqualTo AppResult.Success(

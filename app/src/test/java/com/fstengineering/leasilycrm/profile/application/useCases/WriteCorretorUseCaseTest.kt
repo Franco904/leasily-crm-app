@@ -67,6 +67,34 @@ class WriteCorretorUseCaseTest {
             }
 
         @Test
+        fun `Deve devolver o erro sem chamar o back-end quando guardar o Creci no dispositivo falha`() =
+            runTest {
+                coEvery {
+                    corretorLocalStorageMock.saveCreci(creciNumber)
+                } returns AppResult.Error(ApplicationError.NoInternet)
+
+                val result = sut(creciNumber = creciNumber)
+
+                result shouldBeEqualTo AppResult.Error(ApplicationError.NoInternet)
+                coVerify(exactly = 0) { corretorApiMock.update(any()) }
+            }
+
+        @Test
+        fun `Deve devolver o erro quando marcar a atualização como sincronizada falha`() =
+            runTest {
+                coEvery {
+                    corretorApiMock.update(UpdateCorretorDto(creciNumber = creciNumber))
+                } returns AppResult.Success(Unit)
+                coEvery {
+                    corretorLocalStorageMock.saveUpdateSynced()
+                } returns AppResult.Error(ApplicationError.NoInternet)
+
+                val result = sut(creciNumber = creciNumber)
+
+                result shouldBeEqualTo AppResult.Error(ApplicationError.NoInternet)
+            }
+
+        @Test
         fun `Deve devolver o erro de validação sem guardar nada quando o Creci passa de 8 caracteres`() =
             runTest {
                 val result = sut(creciNumber = "123456789")

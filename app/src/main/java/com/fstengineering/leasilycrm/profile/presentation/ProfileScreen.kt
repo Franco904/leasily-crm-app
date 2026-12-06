@@ -78,7 +78,7 @@ fun ProfileScreen(
                     onUiEvent(ShowErrorBottomSheet(errorData))
                 }
 
-                is ProfileViewModel.UiEvent.EditCorretorSuccess -> {
+                is ProfileViewModel.UiEvent.ShowEditSuccessSnackbar -> {
                     onUiEvent(ShowSnackBar(uiEvent.messageId))
                 }
 

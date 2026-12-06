@@ -37,10 +37,10 @@ class HomeViewModel(
     fun init() {
         if (isInitialized) return
 
+        isInitialized = true
+
         watchCorretorProfilePictureUrl()
         watchTodayCheckInsAndCheckouts()
-
-        isInitialized = true
     }
 
     private fun watchCorretorProfilePictureUrl() {

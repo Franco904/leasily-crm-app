@@ -20,9 +20,9 @@ class RootViewModel(
     fun init() {
         if (isInitialized) return
 
-        checkIsCorretorSignedIn()
-
         isInitialized = true
+
+        checkIsCorretorSignedIn()
     }
 
     private fun checkIsCorretorSignedIn() {

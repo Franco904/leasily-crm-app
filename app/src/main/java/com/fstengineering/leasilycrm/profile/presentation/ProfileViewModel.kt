@@ -47,9 +47,9 @@ class ProfileViewModel(
     fun init() {
         if (isInitialized) return
 
-        watchCorretor()
-
         isInitialized = true
+
+        watchCorretor()
     }
 
     private fun watchCorretor() {
@@ -65,7 +65,7 @@ class ProfileViewModel(
     fun editCorretor(editedUiState: ProfileUiState.Loaded) {
         if (editedUiState == uiState.value) {
             _uiEvents.trySend(
-                UiEvent.EditCorretorSuccess(messageId = R.string.no_data_changed_success_message)
+                UiEvent.ShowEditSuccessSnackbar(messageId = R.string.no_data_changed_success_message)
             )
 
             return
@@ -88,7 +88,7 @@ class ProfileViewModel(
                 }
                 .onSuccess {
                     val event =
-                        UiEvent.EditCorretorSuccess(messageId = R.string.edit_user_creci_success_message)
+                        UiEvent.ShowEditSuccessSnackbar(messageId = R.string.edit_corretor_creci_success_message)
                     _uiEvents.trySend(event)
                 }
         }
@@ -128,7 +128,7 @@ class ProfileViewModel(
 
     sealed interface UiEvent {
         data class ShowError(val error: BaseError) : UiEvent
-        data class EditCorretorSuccess(val messageId: Int) : UiEvent
+        data class ShowEditSuccessSnackbar(val messageId: Int) : UiEvent
         data class ShowSignOutError(val error: BaseError) : UiEvent
         data object FinishSignOut : UiEvent
     }
