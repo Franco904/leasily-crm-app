@@ -1,0 +1,30 @@
+name: Guardrails
+
+# `pull_request_target` roda o workflow e o script da branch default, qualquer que seja a base do
+# PR: o PR não reescreve o job que o julga.
+# O job não deve fazer checkout do código do PR nem executar nada que venha dele.
+on:
+  pull_request_target:
+    # `edited` cobre a troca de base, que muda os arquivos do PR sem novo push
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  guardrails:
+    name: Guardrails
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar os arquivos do PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILES_ENDPOINT: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files
+        run: |
+          set -o pipefail
+          gh api --paginate "$FILES_ENDPOINT" --jq '.[] | {filename, previous_filename}' \
+            | python3 -B scripts/hooks/guardrail_job.py

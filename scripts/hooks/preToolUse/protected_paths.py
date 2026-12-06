@@ -40,9 +40,14 @@ _HOW_TO_PROCEED = (
 )
 
 
+def written_path(path: str) -> str:
+    """O caminho em que o `Write` grava quando recebe [path]."""
+    return _TRIMMED_ENDS.sub("", path)
+
+
 def write_reason(path: str) -> Optional[str]:
     """Motivo para negar a escrita em [path]; `None` quando o arquivo não é protegido."""
-    written = _TRIMMED_ENDS.sub("", path)
+    written = written_path(path)
     candidates = (os.path.normpath(written), os.path.realpath(written))
 
     # O sistema de arquivos do macOS ignora a caixa.

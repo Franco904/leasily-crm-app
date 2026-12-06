@@ -34,7 +34,7 @@ class ProtectedWritesTest(HookCase):
                     self.assertIsNotNone(self.respond(tool_name, {key: f" {self.project_dir}/{path}"}))
 
     def test_deve_permitir_escrita_quando_o_arquivo_nao_e_protegido(self):
-        for path in (".claude/notas.md", "README.md", "app/src/settings.json", "docs/hooks/x.md", "scripts/format/format.sh"):
+        for path in (".claude/notas.md", "README.md", "app/src/settings.json", "docs/hooks/x.md", "scripts/seed/seed.sql"):
             with self.subTest(path=path):
                 self.assertIsNone(self.respond("Write", {"file_path": os.path.join(self.project_dir, path)}))
 

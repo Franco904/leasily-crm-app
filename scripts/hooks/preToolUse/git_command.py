@@ -9,30 +9,73 @@ from preToolUse.invocations import Invocation
 
 _GLOBAL_OPTIONS_WITH_VALUE = {"-c", "--git-dir", "--work-tree", "--namespace", "--config-env"}
 _OTHER_REPOSITORY_OPTIONS = {"--git-dir", "--work-tree"}
+_HOOKS_PATH_KEY = "core.hookspath"
+_CONFIG_WRITING_ACTIONS = {"set", "unset", "--unset", "--unset-all", "--add", "--replace-all"}
+# No `commit`, o valor de `-u` e de `-S` só vem grudado na letra.
+_ATTACHED_VALUE_OPTIONS = ("-u", "-S")
 
 
 def deny_reason(git: Invocation) -> Optional[str]:
     """Motivo para negar um `git` que descarta trabalho; `None` quando ele o preserva."""
-    subcommand = _subcommand(git)
+    run = subcommand(git)
 
-    if subcommand is None:
+    if run is None:
         return None
 
-    if subcommand.program is None:
+    if run.program is None:
         return "subcomando do `git` que só se conhece na execução"
 
-    check = _CHECKS.get(subcommand.program)
+    check = _CHECKS.get(run.program)
 
     if check is None:
         return None
 
-    if any(arg.dynamic for arg in subcommand.args) or subcommand.may_expand_into_options():
-        return f"`git {subcommand.program}` com argumento que só se conhece na execução"
+    if any(arg.dynamic for arg in run.args) or run.may_expand_into_options():
+        return f"`git {run.program}` com argumento que só se conhece na execução"
 
-    return check(subcommand)
+    return check(run)
 
 
-def _subcommand(git: Invocation) -> Optional[Invocation]:
+def hook_bypass_reason(git: Invocation) -> Optional[str]:
+    """Motivo para negar um `git` que pula ou troca os hooks do repositório; `None` sem nenhum."""
+    run = subcommand(git)
+    global_options = git.args[:len(git.args) - len(run.args) - 1] if run else git.args
+
+    if any(_HOOKS_PATH_KEY in arg.text.casefold() for arg in global_options):
+        return "`git` com outro `core.hooksPath`"
+
+    if run is None:
+        return None
+
+    if run.has_long("--no-verify", shortest=len("--no-veri")):
+        return "`git --no-verify`, que pula os hooks"
+
+    if run.program == "commit" and _commit_skips_hooks(run):
+        return "`git commit -n`, que pula os hooks"
+
+    if run.program == "config" and _writes_hooks_path(run):
+        return "`git config` que troca o `core.hooksPath`"
+
+    return None
+
+
+def _commit_skips_hooks(commit: Invocation) -> bool:
+    args = [arg for arg in commit.args if not arg.text.startswith(_ATTACHED_VALUE_OPTIONS)]
+
+    return replace(commit, args=args).has_short("n", with_value="mFCct")
+
+
+def _writes_hooks_path(config: Invocation) -> bool:
+    texts = [arg.text.casefold() for arg in config.args]
+
+    if _HOOKS_PATH_KEY not in texts:
+        return False
+
+    # Sem ação de escrita, o `git config` só grava quando há um valor depois da chave.
+    return bool(_CONFIG_WRITING_ACTIONS & set(texts)) or texts[-1] != _HOOKS_PATH_KEY
+
+
+def subcommand(git: Invocation) -> Optional[Invocation]:
     """
     O subcomando como execução própria, no diretório que as opções globais definem. `program` é
     `None` quando o nome dele é dinâmico.
