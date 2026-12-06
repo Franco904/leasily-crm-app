@@ -1,5 +1,5 @@
 # ========================================================
-# QA — variáveis
+# QA — variáveis (PR de teste do job Guardrails, descartável)
 # ========================================================
 
 # DEVICE é a posição do aparelho em `adb devices` (padrão: 1), ex.: make wifi DEVICE=2
