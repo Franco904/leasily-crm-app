@@ -5,7 +5,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.DomainError
 import com.fstengineering.leasilycrm.core.domain.utils.ValidationErrors
 import kotlinx.collections.immutable.toPersistentList
 
-class ImovelFile private constructor(
+class ImovelPicture private constructor(
     val id: Long?,
     val uriString: String,
     val isMainPicture: Boolean,
@@ -15,15 +15,15 @@ class ImovelFile private constructor(
             id: Long? = null,
             uriString: String,
             isMainPicture: Boolean,
-        ): AppResult<ImovelFile> {
+        ): AppResult<ImovelPicture> {
             if (uriString.isBlank()) {
                 return AppResult.Error(
-                    ValidationErrors(listOf(DomainError.ImovelFileUri.Required).toPersistentList())
+                    ValidationErrors(listOf(DomainError.ImovelPictureUri.Required).toPersistentList())
                 )
             }
 
             return AppResult.Success(
-                data = ImovelFile(id = id, uriString = uriString, isMainPicture = isMainPicture)
+                data = ImovelPicture(id = id, uriString = uriString, isMainPicture = isMainPicture)
             )
         }
     }

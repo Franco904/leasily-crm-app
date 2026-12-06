@@ -23,8 +23,8 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.Cl
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelCharacteristicCrossRefOrm
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPictureOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPriceOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.InteracaoOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.MovimentacaoFinanceiraOrm
@@ -62,7 +62,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSource
         ClienteOrm::class,
         ImovelOrm::class,
         ImovelCharacteristicCrossRefOrm::class,
-        ImovelFileOrm::class,
+        ImovelPictureOrm::class,
         ProprietarioOrm::class,
         ProprietarioFileOrm::class,
         ImovelPriceOrm::class,

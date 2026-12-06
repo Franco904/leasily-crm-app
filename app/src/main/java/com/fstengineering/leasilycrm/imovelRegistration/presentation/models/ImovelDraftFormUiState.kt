@@ -4,7 +4,7 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
-import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
+import com.fstengineering.leasilycrm.core.presentation.models.ImovelPictureUiState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
@@ -42,12 +42,12 @@ sealed interface ImovelDraftFormUiState {
         val cleaningServiceTax: AppDecimal? = null,
         val hasCleaningServiceIncluded: Boolean = true,
         val prices: ImovelPricesUiState = ImovelPricesUiState(persistentMapOf()),
-        val files: ImmutableList<ImovelFileUiState> = persistentListOf(),
+        val files: ImmutableList<ImovelPictureUiState> = persistentListOf(),
         val observations: String? = null,
     ) : ImovelDraftFormUiState {
         val pricesByMonthYear get() = prices.pricesByMonthYear
 
-        fun addFile(newFile: ImovelFileUiState) = copy(
+        fun addFile(newFile: ImovelPictureUiState) = copy(
             files = (files + newFile).toPersistentList(),
         )
 

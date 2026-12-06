@@ -1,6 +1,6 @@
 package com.fstengineering.leasilycrm.imovelDashboard.presentation.mappers
 
-import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
+import com.fstengineering.leasilycrm.core.presentation.models.ImovelPictureUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ProprietarioUiState
 import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelOccupiedDateReadModel
 import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelReadModel
@@ -16,7 +16,7 @@ fun ImovelReadModel.toUiState(): ImovelUiState.Loaded {
     return ImovelUiState.Loaded(
         id = id,
         mainPicture = mainPictureUriString?.let {
-            ImovelFileUiState(uriString = it, isMainPicture = true)
+            ImovelPictureUiState(uriString = it, isMainPicture = true)
         },
         type = type,
         address = ImovelAddressUiState(

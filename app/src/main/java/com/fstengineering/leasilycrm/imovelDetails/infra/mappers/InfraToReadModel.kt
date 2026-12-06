@@ -2,10 +2,10 @@ package com.fstengineering.leasilycrm.imovelDetails.infra.mappers
 
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelFileOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPictureOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPriceOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.ImovelCompound
-import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelFileReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelPictureReadModel
 import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelPriceReadModel
 import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelReadModel
 import kotlinx.collections.immutable.toPersistentList
@@ -61,7 +61,7 @@ private fun ImovelPriceOrm.toReadModel() = ImovelPriceReadModel(
     amount = amount,
 )
 
-private fun ImovelFileOrm.toReadModel() = ImovelFileReadModel(
-    uriString = imovelFileUri,
+private fun ImovelPictureOrm.toReadModel() = ImovelPictureReadModel(
+    uriString = imovelPictureUri,
     isMainPicture = isMainPicture,
 )

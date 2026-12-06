@@ -43,7 +43,7 @@ abstract class ProprietarioWriteDataSource : KoinComponent {
 
     @Query(
         """
-        UPDATE property_owners
+        UPDATE proprietarios
         SET is_deleted = 1
         WHERE id = :proprietarioId
         """

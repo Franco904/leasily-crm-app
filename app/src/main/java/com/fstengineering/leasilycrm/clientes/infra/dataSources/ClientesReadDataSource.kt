@@ -18,21 +18,21 @@ private const val SELECT_CLIENTES = """
                 c.id AS id,
                 c.name AS name,
                 c.city AS city,
-                c.has_unfinished_assistance AS hasUnfinishedAtendimento,
+                c.has_unfinished_atendimento AS hasUnfinishedAtendimento,
                 (
                     SELECT a.adults + a.kids + a.babies
-                    FROM assistances a
-                    WHERE a.lead_tenant_id = c.id AND a.is_deleted = 0 AND a.is_finished = 0
+                    FROM atendimentos a
+                    WHERE a.cliente_id = c.id AND a.is_deleted = 0 AND a.is_finished = 0
                     LIMIT 1
                 ) AS hospedesCount,
                 c.has_upcoming_check_out AS hasUnfinishedEstadia,
                 (
                     SELECT s.id
-                    FROM stays s
-                    WHERE s.tenant_id = c.id AND s.is_deleted = 0 AND (s.status = 0 OR s.status = 1)
+                    FROM estadias s
+                    WHERE s.cliente_id = c.id AND s.is_deleted = 0 AND (s.status = 0 OR s.status = 1)
                     LIMIT 1
                 ) AS currentEstadiaId
-            FROM lead_tenants_read_view c
+            FROM clientes_read_view c
             WHERE c.is_deleted = 0
             AND (:statusId IS NULL OR c.status = :statusId)
             AND (

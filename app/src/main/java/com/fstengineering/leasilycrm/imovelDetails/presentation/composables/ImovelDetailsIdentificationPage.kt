@@ -10,7 +10,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
+import com.fstengineering.leasilycrm.core.presentation.models.ImovelPictureUiState
 import com.fstengineering.leasilycrm.imovelDetails.presentation.composables.items.ImovelIncludedItemsDetailsItem
 import com.fstengineering.leasilycrm.imovelDetails.presentation.composables.items.ImovelLocationDetailsItem
 import com.fstengineering.leasilycrm.imovelDetails.presentation.composables.items.ImovelObservationsDetailsItem
@@ -24,7 +24,7 @@ import com.fstengineering.leasilycrm.imovelDetails.presentation.models.ImovelUiS
 @Composable
 fun ImovelDetailsIdentificationPage(
     imovel: ImovelUiState.Loaded,
-    onViewImovelPicture: (ImovelFileUiState) -> Unit,
+    onViewImovelPicture: (ImovelPictureUiState) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scrollState = rememberScrollState()

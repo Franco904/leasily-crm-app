@@ -45,7 +45,7 @@ abstract class PeriodoOcupadoRegistrationReadDataSource {
         onDatabase { requireNotNull(selectPeriodoIndisponivel(periodoIndisponivelId)).toReadModel() }
 
     @Transaction
-    @Query("SELECT * FROM stays WHERE id = :estadiaId AND is_deleted = 0")
+    @Query("SELECT * FROM estadias WHERE id = :estadiaId AND is_deleted = 0")
     protected abstract suspend fun selectEstadia(estadiaId: Long): EstadiaRegistrationProjection?
 
     @Query(
@@ -54,8 +54,8 @@ abstract class PeriodoOcupadoRegistrationReadDataSource {
             id AS estadiaId,
             check_in_date_time AS checkInDateTime,
             check_out_date_time AS checkOutDateTime
-        FROM stays
-        WHERE property_id = :imovelId AND is_deleted = 0
+        FROM estadias
+        WHERE imovel_id = :imovelId AND is_deleted = 0
         ORDER BY check_in_date_time
         """
     )
@@ -64,7 +64,7 @@ abstract class PeriodoOcupadoRegistrationReadDataSource {
     ): List<PeriodoOcupadoProjection>
 
     @Transaction
-    @Query("SELECT * FROM stays WHERE id = :periodoIndisponivelId AND tenant_id IS NULL AND is_deleted = 0")
+    @Query("SELECT * FROM estadias WHERE id = :periodoIndisponivelId AND cliente_id IS NULL AND is_deleted = 0")
     protected abstract suspend fun selectPeriodoIndisponivel(
         periodoIndisponivelId: Long,
     ): PeriodoIndisponivelRegistrationProjection?

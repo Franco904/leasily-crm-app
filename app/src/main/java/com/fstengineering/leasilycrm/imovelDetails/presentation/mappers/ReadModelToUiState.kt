@@ -1,9 +1,9 @@
 package com.fstengineering.leasilycrm.imovelDetails.presentation.mappers
 
-import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
+import com.fstengineering.leasilycrm.core.presentation.models.ImovelPictureUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelPriceUiState
 import com.fstengineering.leasilycrm.core.presentation.models.PriceMonthYearUiState
-import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelFileReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelPictureReadModel
 import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelPriceReadModel
 import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelDetails.presentation.models.ImovelAddressUiState
@@ -76,7 +76,7 @@ private fun ImovelPriceReadModel.toUiState() = ImovelPriceUiState(
     amount = amount,
 )
 
-private fun ImovelFileReadModel.toUiState() = ImovelFileUiState(
+private fun ImovelPictureReadModel.toUiState() = ImovelPictureUiState(
     uriString = uriString,
     isMainPicture = isMainPicture,
 )

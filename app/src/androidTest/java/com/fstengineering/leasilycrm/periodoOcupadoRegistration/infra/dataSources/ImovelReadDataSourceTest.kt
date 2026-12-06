@@ -5,7 +5,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovel
-import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelFile
+import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelPicture
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeProprietario
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -112,7 +112,7 @@ class ImovelReadDataSourceTest : IntegrationTest() {
             neighborhood = neighborhood,
             streetAddress = streetAddress,
             files = pictureUris.map { (uri, isMain) ->
-                createFakeImovelFile(uriString = uri, isMainPicture = isMain)
+                createFakeImovelPicture(uriString = uri, isMainPicture = isMain)
             },
         )
         db.imovelWriteDataSource().save(imovel).shouldBeInstanceOf<AppResult.Success<*>>()

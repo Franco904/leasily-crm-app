@@ -9,20 +9,20 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 
 @Entity(
-    tableName = "stay_transfers",
+    tableName = "movimentacoes_financeiras",
     foreignKeys = [
         ForeignKey(
             entity = EstadiaOrm::class,
             parentColumns = ["id"],
-            childColumns = ["stay_id"],
+            childColumns = ["estadia_id"],
         ),
     ],
-    indices = [Index("stay_id")],
+    indices = [Index("estadia_id")],
 )
 data class MovimentacaoFinanceiraOrm(
     @PrimaryKey(autoGenerate = true) val id: Long?,
     @ColumnInfo(name = "transfer_date") val transferDate: AppDate,
     @ColumnInfo(name = "amount") val amount: AppDecimal,
     @ColumnInfo(name = "description") val description: String?,
-    @ColumnInfo(name = "stay_id") val estadiaId: Long,
+    @ColumnInfo(name = "estadia_id") val estadiaId: Long,
 )

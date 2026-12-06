@@ -12,11 +12,11 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.Im
 data class PeriodoIndisponivelRegistrationProjection(
     @Embedded val periodoIndisponivel: EstadiaOrm,
     @Relation(
-        parentColumn = "property_id",
+        parentColumn = "imovel_id",
         entityColumn = "id",
         entity = ImovelOrm::class,
         projection = [
-            "id", "property_type_id", "neighborhood", "street_address", "number", "is_deleted",
+            "id", "imovel_type_id", "neighborhood", "street_address", "number", "is_deleted",
         ],
     )
     val imovel: PeriodoOcupadoImovelProjection?,

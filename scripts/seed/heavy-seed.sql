@@ -7,7 +7,7 @@
 --   sqlite3 banco.db < scripts/seed/heavy-seed.sql    (a partir da raiz do repositório)
 --
 -- Depois, no Android Studio: App Inspection > Database Inspector > abra o banco e rode, por exemplo,
---   EXPLAIN QUERY PLAN SELECT id, neighborhood FROM properties WHERE is_deleted = 0 ORDER BY neighborhood;
+--   EXPLAIN QUERY PLAN SELECT id, neighborhood FROM imoveis WHERE is_deleted = 0 ORDER BY neighborhood;
 
 .bail on
 PRAGMA foreign_keys = ON;
@@ -44,24 +44,24 @@ CREATE TEMP TABLE seed_seq AS
     SELECT n FROM s;
 
 -- Limpeza (filhos primeiro)
-DELETE FROM stay_transfers;
-DELETE FROM stay_files;
-DELETE FROM assistance_interactions;
-DELETE FROM assistance_preferred_neighborhoods;
-DELETE FROM assistance_property_characteristics;
-DELETE FROM assistance_sent_properties;
-DELETE FROM stays;
-DELETE FROM assistances;
-DELETE FROM property_prices;
-DELETE FROM property_files;
-DELETE FROM property_characteristics_properties;
-DELETE FROM properties;
-DELETE FROM property_owner_files;
-DELETE FROM property_owners;
-DELETE FROM lead_tenants;
+DELETE FROM movimentacoes_financeiras;
+DELETE FROM estadia_files;
+DELETE FROM interacoes;
+DELETE FROM atendimento_preferred_neighborhoods;
+DELETE FROM atendimento_imovel_characteristics;
+DELETE FROM atendimento_imoveis_enviados;
+DELETE FROM estadias;
+DELETE FROM atendimentos;
+DELETE FROM imovel_prices;
+DELETE FROM imovel_pictures;
+DELETE FROM imovel_characteristics;
+DELETE FROM imoveis;
+DELETE FROM proprietario_files;
+DELETE FROM proprietarios;
+DELETE FROM clientes;
 
 -- Proprietários
-INSERT INTO property_owners (id, create_date_time, update_date_time, name, phone, email, payment_key, is_deleted, contract_version)
+INSERT INTO proprietarios (id, create_date_time, update_date_time, name, phone, email, payment_key, is_deleted, contract_version)
 SELECT
     n,
     now_ms - n * 60000,
@@ -75,12 +75,12 @@ SELECT
 FROM seed_seq, seed_params;
 
 -- Imóveis (1 Proprietário por Imóvel)
-INSERT INTO properties (
+INSERT INTO imoveis (
     id, create_date_time, update_date_time, neighborhood, street_address, cep_postal_code, number,
     address_line_2, parking_spot_number, parking_basement_level_number, hobby_box_number,
     bedrooms, en_suites, double_beds, single_beds, bathrooms, parking_spots, air_conditioners, max_guests,
     distance_to_sea, included_items, has_included_items, cleaning_service_tax, has_cleaning_service_included,
-    observations, is_deleted, property_owner_id, property_type_id, property_sea_proximity_type_id, contract_version
+    observations, is_deleted, proprietario_id, imovel_type_id, imovel_sea_proximity_type_id, contract_version
 )
 SELECT
     n,
@@ -101,10 +101,10 @@ SELECT
     1
 FROM seed_seq, seed_params;
 
-INSERT INTO property_files (id, property_file_uri, is_main_picture, property_id)
+INSERT INTO imovel_pictures (id, imovel_picture_uri, is_main_picture, imovel_id)
 SELECT n, 'content://seed/imovel/' || n || '.jpg', 1, n FROM seed_seq;
 
-INSERT INTO property_prices (id, start_date, end_date, amount, property_id)
+INSERT INTO imovel_prices (id, start_date, end_date, amount, imovel_id)
 SELECT
     n,
     (now_ms / 86400000) * 86400000,
@@ -114,7 +114,7 @@ SELECT
 FROM seed_seq, seed_params;
 
 -- Clientes
-INSERT INTO lead_tenants (id, create_date_time, update_date_time, tag, name, city, identity_document, phone, email, contact_origin, observations, is_deleted, contract_version)
+INSERT INTO clientes (id, create_date_time, update_date_time, tag, name, city, identity_document, phone, email, contact_origin, observations, is_deleted, contract_version)
 SELECT
     n,
     now_ms - n * 60000,
@@ -132,11 +132,11 @@ SELECT
 FROM seed_seq, seed_params;
 
 -- Atendimentos (1 por Cliente; metade finalizada)
-INSERT INTO assistances (
+INSERT INTO atendimentos (
     id, create_date_time, update_date_time, searched_start_date, searched_end_date, has_flexibility_for_period,
     max_accepted_nightly_rate, adults, kids, babies, animals, bedrooms, en_suites, double_beds, single_beds,
     bathrooms, parking_spots, distance_to_sea, observations, is_finished, is_deleted,
-    property_sea_proximity_type_id, lead_tenant_id, contract_version
+    imovel_sea_proximity_type_id, cliente_id, contract_version
 )
 SELECT
     n,
@@ -148,17 +148,17 @@ SELECT
     NULL, n, 1
 FROM seed_seq, seed_params;
 
-INSERT INTO assistance_interactions (id, date, title, description, assistance_id)
+INSERT INTO interacoes (id, date, title, description, atendimento_id)
 SELECT n, (now_ms / 86400000) * 86400000, 'Contato ' || n, NULL, n FROM seed_seq, seed_params;
 
-INSERT INTO assistance_sent_properties (assistance_id, property_id)
+INSERT INTO atendimento_imoveis_enviados (atendimento_id, imovel_id)
 SELECT n, (n * 7) % 20000 + 1 FROM seed_seq;
 
 -- Estadias (1 por Cliente, em Imóveis variados; status 0 = aguardando check-in, 1 = em andamento, 2 = finalizada)
-INSERT INTO stays (
+INSERT INTO estadias (
     id, create_date_time, update_date_time, vehicle_make, vehicle_color, vehicle_license_plate, guests,
     check_in_date_time, check_out_date_time, is_auto_check_in, is_auto_check_out, total_price, commission,
-    observations, is_deleted, status, property_id, tenant_id, contract_version
+    observations, is_deleted, status, imovel_id, cliente_id, contract_version
 )
 SELECT
     n,

@@ -12,6 +12,6 @@ abstract class ClienteSharedReadDataSource {
     suspend fun getName(clienteId: Long): AppResult<String> =
         onDatabase { selectName(clienteId) }
 
-    @Query("SELECT name FROM lead_tenants WHERE id = :clienteId AND is_deleted = 0")
+    @Query("SELECT name FROM clientes WHERE id = :clienteId AND is_deleted = 0")
     protected abstract suspend fun selectName(clienteId: Long): String
 }

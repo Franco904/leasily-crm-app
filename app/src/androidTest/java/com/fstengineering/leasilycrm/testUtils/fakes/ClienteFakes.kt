@@ -8,7 +8,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.AppDatabase
 import com.fstengineering.leasilycrm.testUtils.faker
-import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelFile
+import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelPicture
 import kotlinx.collections.immutable.toPersistentList
 import org.amshove.kluent.shouldBeInstanceOf
 
@@ -147,7 +147,7 @@ suspend fun AppDatabase.saveFakeImovelWithMainPicture(): Pair<Long, String> {
         proprietarioId = saveFakeProprietario(),
         id = imovelId,
         files = listOf(
-            createFakeImovelFile(
+            createFakeImovelPicture(
                 id = null,
                 uriString = mainPictureUri,
                 isMainPicture = true

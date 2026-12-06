@@ -43,7 +43,7 @@ sealed interface DomainError : BaseError {
         IsOverlappingOtherPricePeriod,
     }
 
-    enum class ImovelFileUri : DomainError {
+    enum class ImovelPictureUri : DomainError {
         Required,
     }
 

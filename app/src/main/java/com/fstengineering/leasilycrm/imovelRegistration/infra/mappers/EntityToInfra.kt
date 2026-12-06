@@ -3,11 +3,11 @@ package com.fstengineering.leasilycrm.imovelRegistration.infra.mappers
 import com.fstengineering.leasilycrm.BuildConfig
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelSeaProximityType
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPictureOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPriceOrm
 import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.Imovel
-import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelFile
+import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelPicture
 import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelPrice
 
 fun Imovel.toImovelOrm(now: AppDateTime): ImovelOrm {
@@ -55,10 +55,10 @@ fun ImovelPrice.toImovelPriceOrm(imovelId: Long): ImovelPriceOrm {
     )
 }
 
-fun ImovelFile.toImovelFileOrm(imovelId: Long): ImovelFileOrm {
-    return ImovelFileOrm(
+fun ImovelPicture.toImovelPictureOrm(imovelId: Long): ImovelPictureOrm {
+    return ImovelPictureOrm(
         id = id,
-        imovelFileUri = uriString,
+        imovelPictureUri = uriString,
         isMainPicture = isMainPicture,
         imovelId = imovelId,
     )

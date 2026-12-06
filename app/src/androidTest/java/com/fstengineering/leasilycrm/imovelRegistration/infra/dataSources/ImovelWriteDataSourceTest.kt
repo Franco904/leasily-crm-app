@@ -9,7 +9,7 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.co
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovel
-import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelFile
+import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelPicture
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelPrice
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeProprietario
 import kotlinx.collections.immutable.persistentListOf
@@ -74,12 +74,12 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
     fun devePersistirArquivosDoImovelQuandoDadosSaoValidos(): Unit =
         runBlocking(Dispatchers.Default) {
             val files = listOf(
-                createFakeImovelFile(
+                createFakeImovelPicture(
                     id = null,
                     uriString = faker.random.nextUUID(),
                     isMainPicture = true
                 ),
-                createFakeImovelFile(
+                createFakeImovelPicture(
                     id = null,
                     uriString = faker.random.nextUUID(),
                     isMainPicture = false
@@ -91,7 +91,7 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
 
             result.shouldBeInstanceOf<AppResult.Success<*>>()
             readImoveis().single().files
-                .map { it.imovelFileUri to it.isMainPicture }
+                .map { it.imovelPictureUri to it.isMainPicture }
                 .shouldContainSame(files.map { it.uriString to it.isMainPicture })
         }
 
@@ -138,7 +138,7 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
         // O trigger faz o banco recusar a inserção, como faria uma violação de constraint
         db.openHelper.writableDatabase.execSQL(
             """
-            CREATE TRIGGER fail_price_insertion BEFORE INSERT ON property_prices
+            CREATE TRIGGER fail_price_insertion BEFORE INSERT ON imovel_prices
             BEGIN SELECT RAISE(ABORT, 'price insertion failed'); END
             """
         )

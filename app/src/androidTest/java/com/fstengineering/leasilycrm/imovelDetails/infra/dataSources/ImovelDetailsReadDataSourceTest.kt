@@ -4,14 +4,14 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
-import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelFileReadModel
+import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelPictureReadModel
 import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelPriceReadModel
 import com.fstengineering.leasilycrm.imovelDetails.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovel
-import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelFile
+import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelPicture
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelPrice
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeProprietario
 import kotlinx.coroutines.Dispatchers
@@ -46,7 +46,7 @@ class ImovelDetailsReadDataSourceTest : IntegrationTest() {
             val characteristics = ImovelCharacteristic.entries.take(2)
             val price = createFakeImovelPrice()
             val file =
-                createFakeImovelFile(
+                createFakeImovelPicture(
                     id = null,
                     uriString = faker.random.nextUUID(),
                     isMainPicture = true
@@ -78,7 +78,7 @@ class ImovelDetailsReadDataSourceTest : IntegrationTest() {
                 ),
             )
             readModel.files shouldBeEqualTo listOf(
-                ImovelFileReadModel(uriString = file.uriString, isMainPicture = true),
+                ImovelPictureReadModel(uriString = file.uriString, isMainPicture = true),
             )
         }
 

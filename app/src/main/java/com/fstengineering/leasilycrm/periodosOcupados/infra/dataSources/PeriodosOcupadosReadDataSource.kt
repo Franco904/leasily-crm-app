@@ -26,18 +26,18 @@ abstract class PeriodosOcupadosReadDataSource {
         """
         SELECT
             s.id,
-            s.tenant_id,
+            s.cliente_id,
             s.check_in_date_time,
             s.check_out_date_time,
             s.is_auto_check_in,
             s.is_auto_check_out,
             s.status,
-            t.name AS tenant_name,
-            p.property_type_id,
+            t.name AS hospede_name,
+            p.imovel_type_id,
             p.neighborhood
-        FROM stays s
-        LEFT JOIN lead_tenants_read_view t ON s.tenant_id = t.id AND t.is_deleted = 0
-        LEFT JOIN properties p ON s.property_id = p.id AND p.is_deleted = 0
+        FROM estadias s
+        LEFT JOIN clientes_read_view t ON s.cliente_id = t.id AND t.is_deleted = 0
+        LEFT JOIN imoveis p ON s.imovel_id = p.id AND p.is_deleted = 0
         WHERE s.is_deleted = 0
         """
     )

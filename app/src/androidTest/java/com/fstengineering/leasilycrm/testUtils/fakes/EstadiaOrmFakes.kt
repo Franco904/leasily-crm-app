@@ -17,7 +17,7 @@ import org.amshove.kluent.shouldBeInstanceOf
  * `status` preenchido, linha excluída).
  */
 fun AppDatabase.insertEstadiaOrm(estadia: EstadiaOrm): Long = insertRow(
-    table = "stays",
+    table = "estadias",
     values = ContentValues().apply {
         estadia.id?.let { put("id", it) }
         put("create_date_time", estadia.createDateTime.toEpochMillisUTC())
@@ -35,33 +35,33 @@ fun AppDatabase.insertEstadiaOrm(estadia: EstadiaOrm): Long = insertRow(
         put("observations", estadia.observations)
         put("is_deleted", estadia.isDeleted)
         put("status", estadia.status)
-        put("property_id", estadia.imovelId)
-        put("tenant_id", estadia.clienteId)
+        put("imovel_id", estadia.imovelId)
+        put("cliente_id", estadia.clienteId)
         put("contract_version", estadia.contractVersion)
     },
 )
 
 /** Insere a linha do arquivo da Estadia como está e devolve o seu id. */
 fun AppDatabase.insertEstadiaFileOrm(file: EstadiaFileOrm): Long = insertRow(
-    table = "stay_files",
+    table = "estadia_files",
     values = ContentValues().apply {
         file.id?.let { put("id", it) }
-        put("stay_file_uri", file.estadiaFileUri)
-        put("stay_file_name", file.estadiaFileName)
-        put("stay_id", file.estadiaId)
+        put("estadia_file_uri", file.estadiaFileUri)
+        put("estadia_file_name", file.estadiaFileName)
+        put("estadia_id", file.estadiaId)
     },
 )
 
 /** Insere a linha da Movimentação financeira como está e devolve o seu id. */
 fun AppDatabase.insertMovimentacaoFinanceiraOrm(movimentacao: MovimentacaoFinanceiraOrm): Long =
     insertRow(
-        table = "stay_transfers",
+        table = "movimentacoes_financeiras",
         values = ContentValues().apply {
             movimentacao.id?.let { put("id", it) }
             put("transfer_date", movimentacao.transferDate.toEpochMillisUTC())
             put("amount", movimentacao.amount.toString())
             put("description", movimentacao.description)
-            put("stay_id", movimentacao.estadiaId)
+            put("estadia_id", movimentacao.estadiaId)
         },
     )
 

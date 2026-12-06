@@ -42,18 +42,18 @@ abstract class ImovelDashboardReadDataSource {
         """
         SELECT
             id,
-            property_owner_id AS proprietarioId,
-            property_type_id AS typeId,
+            proprietario_id AS proprietarioId,
+            imovel_type_id AS typeId,
             neighborhood,
             street_address AS streetAddress,
             number,
             (
-                SELECT property_file_uri
-                FROM property_files
-                WHERE property_id = properties.id AND is_main_picture = 1
+                SELECT imovel_picture_uri
+                FROM imovel_pictures
+                WHERE imovel_id = imoveis.id AND is_main_picture = 1
                 LIMIT 1
             ) AS mainPictureUriString
-        FROM properties
+        FROM imoveis
         WHERE id = :imovelId AND is_deleted = 0
         """
     )
@@ -63,11 +63,11 @@ abstract class ImovelDashboardReadDataSource {
         """
         SELECT
             id,
-            tenant_id AS tenantId,
+            cliente_id AS clienteId,
             check_in_date_time AS checkInDateTime,
             check_out_date_time AS checkOutDateTime
-        FROM stays
-        WHERE property_id = :imovelId AND is_deleted = 0
+        FROM estadias
+        WHERE imovel_id = :imovelId AND is_deleted = 0
         ORDER BY check_in_date_time
         """
     )

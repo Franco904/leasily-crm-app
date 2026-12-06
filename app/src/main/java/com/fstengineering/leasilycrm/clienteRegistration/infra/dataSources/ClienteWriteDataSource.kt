@@ -30,6 +30,6 @@ abstract class ClienteWriteDataSource : KoinComponent {
     @Upsert
     protected abstract suspend fun upsert(cliente: ClienteOrm): Long
 
-    @Query("UPDATE lead_tenants SET is_deleted = 1 WHERE id = :clienteId")
+    @Query("UPDATE clientes SET is_deleted = 1 WHERE id = :clienteId")
     protected abstract suspend fun markAsDeleted(clienteId: Long)
 }

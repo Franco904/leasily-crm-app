@@ -8,7 +8,7 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.domain.valueObjects.toDecimal
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.AppDatabase
 import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.Imovel
-import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelFile
+import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelPicture
 import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelPrice
 import com.fstengineering.leasilycrm.proprietarioRegistration.domain.entities.Proprietario
 import com.fstengineering.leasilycrm.testUtils.faker
@@ -43,7 +43,7 @@ fun createFakeImovel(
     streetAddress: String = faker.random.nextUUID(),
     prices: List<ImovelPrice> = emptyList(),
     characteristics: List<ImovelCharacteristic> = emptyList(),
-    files: List<ImovelFile> = emptyList(),
+    files: List<ImovelPicture> = emptyList(),
 ): Imovel = Imovel.parse(
     id = id,
     proprietarioId = proprietarioId,
@@ -52,7 +52,7 @@ fun createFakeImovel(
     streetAddress = streetAddress,
     characteristics = persistentListOf<ImovelCharacteristic>().addAll(characteristics),
     prices = persistentListOf<ImovelPrice>().addAll(prices),
-    files = persistentListOf<ImovelFile>().addAll(files),
+    files = persistentListOf<ImovelPicture>().addAll(files),
 ).shouldBeInstanceOf<AppResult.Success<*>>().data.shouldBeInstanceOf<Imovel>()
 
 fun createFakeImovelPrice(
@@ -65,10 +65,11 @@ fun createFakeImovelPrice(
     amount = amount,
 ).shouldBeInstanceOf<AppResult.Success<*>>().data.shouldBeInstanceOf<ImovelPrice>()
 
-/** [ImovelFile] válido para os testes de integração. */
-fun createFakeImovelFile(
+/** [ImovelPicture] válido para os testes de integração. */
+fun createFakeImovelPicture(
     id: Long? = null,
     uriString: String = "content://${faker.random.nextUUID()}",
     isMainPicture: Boolean = false,
-): ImovelFile = ImovelFile.parse(id = id, uriString = uriString, isMainPicture = isMainPicture)
-    .shouldBeInstanceOf<AppResult.Success<*>>().data.shouldBeInstanceOf<ImovelFile>()
+): ImovelPicture =
+    ImovelPicture.parse(id = id, uriString = uriString, isMainPicture = isMainPicture)
+        .shouldBeInstanceOf<AppResult.Success<*>>().data.shouldBeInstanceOf<ImovelPicture>()

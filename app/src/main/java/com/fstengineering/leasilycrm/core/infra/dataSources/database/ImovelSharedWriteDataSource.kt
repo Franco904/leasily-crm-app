@@ -14,7 +14,7 @@ abstract class ImovelSharedWriteDataSource {
 
     @Query(
         """
-        UPDATE properties
+        UPDATE imoveis
         SET is_deleted = 1
         WHERE id = :imovelId
         """

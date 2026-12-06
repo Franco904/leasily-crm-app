@@ -10,7 +10,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
-import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
+import com.fstengineering.leasilycrm.core.presentation.models.ImovelPictureUiState
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelRegistrationReadDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ProprietarioReadDataSource
@@ -107,10 +107,10 @@ class ImovelRegistrationViewModel(
         _draftFormUiState.update { form }
     }
 
-    fun onImovelFilePick(contentUriString: String) {
+    fun onImovelPicturePick(contentUriString: String) {
         val form = (draftFormUiState.value as? ImovelDraftFormUiState.Loaded) ?: return
 
-        val fileDraft = ImovelFileUiState(
+        val fileDraft = ImovelPictureUiState(
             uriString = contentUriString,
             isMainPicture = false,
         )

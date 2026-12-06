@@ -7,7 +7,7 @@ import com.fstengineering.leasilycrm.imovelRegistration.application.models.Imove
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovel
-import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelFile
+import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelPicture
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelPrice
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeProprietario
 import kotlinx.coroutines.Dispatchers
@@ -42,7 +42,7 @@ class ImovelRegistrationReadDataSourceTest : IntegrationTest() {
             val characteristics = ImovelCharacteristic.entries.take(2)
             val price = createFakeImovelPrice()
             val file =
-                createFakeImovelFile(
+                createFakeImovelPicture(
                     id = null,
                     uriString = faker.random.nextUUID(),
                     isMainPicture = true

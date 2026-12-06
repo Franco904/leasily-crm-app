@@ -23,6 +23,6 @@ abstract class ImovelDetailsReadDataSource {
             .asDatabaseFlowResult()
 
     @Transaction
-    @Query("SELECT * FROM properties WHERE id = :imovelId AND is_deleted = 0")
+    @Query("SELECT * FROM imoveis WHERE id = :imovelId AND is_deleted = 0")
     protected abstract fun observeImovel(imovelId: Long): Flow<ImovelCompound?>
 }

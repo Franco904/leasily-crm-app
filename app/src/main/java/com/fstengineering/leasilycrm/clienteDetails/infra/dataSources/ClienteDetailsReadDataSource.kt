@@ -29,7 +29,7 @@ abstract class ClienteDetailsReadDataSource {
         """
         SELECT id, tag, name, city, identity_document, phone, email, contact_origin, observations,
             status
-        FROM lead_tenants_read_view
+        FROM clientes_read_view
         WHERE id = :clienteId AND is_deleted = 0
         """
     )

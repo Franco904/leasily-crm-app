@@ -24,7 +24,7 @@ Convenções para a camada `domain/`: o núcleo isolado de regra de negócio.
   construtor privado), com retorno `AppResult<Self>`. A factory rejeita estado inválido com
   `AppResult.Error(ValidationErrors)` — nunca devolve um agregado meio-válido. Vale para toda
   `class` de `entities/` (exceto `enum` e `sealed`): `data class` não existe lá, e a `class` de
-  apoio (`ImovelFile`) também tem construtor privado e `parse`. Validação de
+  apoio (`ImovelPicture`) também tem construtor privado e `parse`. Validação de
   invariante de negócio em mapper, UseCase, ViewModel ou DataSource é proibido: a invariante
   tem um dono só.
 - **Comportamento no agregado**, não num objeto utilitário anêmico ao lado dele (e.g. `Validator`).

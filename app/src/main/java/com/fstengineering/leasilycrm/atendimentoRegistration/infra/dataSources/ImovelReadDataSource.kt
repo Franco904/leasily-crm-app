@@ -26,20 +26,20 @@ abstract class ImovelReadDataSource {
         """
         SELECT
             id,
-            property_type_id AS typeId,
+            imovel_type_id AS typeId,
             neighborhood,
             street_address AS streetAddress,
             number,
-            property_sea_proximity_type_id AS seaProximityTypeId,
+            imovel_sea_proximity_type_id AS seaProximityTypeId,
             distance_to_sea AS distanceToSea,
             bedrooms,
             (
-                SELECT property_file_uri
-                FROM property_files
-                WHERE property_id = properties.id AND is_main_picture = 1
+                SELECT imovel_picture_uri
+                FROM imovel_pictures
+                WHERE imovel_id = imoveis.id AND is_main_picture = 1
                 LIMIT 1
             ) AS mainPictureUriString
-        FROM properties
+        FROM imoveis
         WHERE is_deleted = 0
         AND (
             :matching IS NULL OR

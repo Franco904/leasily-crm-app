@@ -32,9 +32,9 @@ abstract class EstadiaSharedWriteDataSource {
     suspend fun undoRegisterCheckOut(estadiaId: Long): AppResult<Unit> =
         onDatabase { updateStatus(estadiaId, StatusEstadia.CheckInDone.id) }
 
-    @Query("UPDATE stays SET is_deleted = 1 WHERE id = :estadiaId")
+    @Query("UPDATE estadias SET is_deleted = 1 WHERE id = :estadiaId")
     protected abstract suspend fun markAsDeleted(estadiaId: Long)
 
-    @Query("UPDATE stays SET status = :status WHERE id = :estadiaId")
+    @Query("UPDATE estadias SET status = :status WHERE id = :estadiaId")
     protected abstract suspend fun updateStatus(estadiaId: Long, status: Int)
 }

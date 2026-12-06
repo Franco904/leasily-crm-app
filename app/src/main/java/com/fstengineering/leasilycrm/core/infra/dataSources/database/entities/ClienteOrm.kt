@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 
 @Entity(
-    tableName = "lead_tenants",
+    tableName = "clientes",
 )
 data class ClienteOrm(
     @PrimaryKey(autoGenerate = true) val id: Long?,

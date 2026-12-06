@@ -13,14 +13,14 @@ data class ProprietarioDetailsProjection(
     @ColumnInfo(name = "payment_key") val paymentKey: String?,
     @Relation(
         parentColumn = "id",
-        entityColumn = "property_owner_id",
+        entityColumn = "proprietario_id",
         entity = ProprietarioFileOrm::class,
-        projection = ["property_owner_file_uri", "property_owner_file_name"],
+        projection = ["proprietario_file_uri", "proprietario_file_name"],
     )
     val files: List<ProprietarioFileDetailsProjection>,
 )
 
 data class ProprietarioFileDetailsProjection(
-    @ColumnInfo(name = "property_owner_file_uri") val uriString: String,
-    @ColumnInfo(name = "property_owner_file_name") val name: String,
+    @ColumnInfo(name = "proprietario_file_uri") val uriString: String,
+    @ColumnInfo(name = "proprietario_file_name") val name: String,
 )

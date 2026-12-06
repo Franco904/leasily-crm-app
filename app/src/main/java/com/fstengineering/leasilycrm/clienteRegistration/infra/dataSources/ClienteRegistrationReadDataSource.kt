@@ -31,7 +31,7 @@ abstract class ClienteRegistrationReadDataSource {
         """
         SELECT id, create_date_time, tag, name, city, identity_document, phone, email,
             contact_origin, observations, status
-        FROM lead_tenants_read_view
+        FROM clientes_read_view
         WHERE id = :clienteId AND is_deleted = 0
         """
     )
@@ -40,7 +40,7 @@ abstract class ClienteRegistrationReadDataSource {
     @Query(
         """
         SELECT DISTINCT tag
-        FROM lead_tenants
+        FROM clientes
         WHERE tag IS NOT NULL AND is_deleted = 0
         ORDER BY tag
         """
@@ -50,7 +50,7 @@ abstract class ClienteRegistrationReadDataSource {
     @Query(
         """
         SELECT DISTINCT city
-        FROM lead_tenants
+        FROM clientes
         WHERE city IS NOT NULL AND is_deleted = 0
         ORDER BY city
         """
@@ -60,7 +60,7 @@ abstract class ClienteRegistrationReadDataSource {
     @Query(
         """
         SELECT DISTINCT contact_origin
-        FROM lead_tenants
+        FROM clientes
         WHERE contact_origin IS NOT NULL AND is_deleted = 0
         ORDER BY contact_origin
         """

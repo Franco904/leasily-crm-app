@@ -7,19 +7,19 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(
-    tableName = "property_owner_files",
+    tableName = "proprietario_files",
     foreignKeys = [
         ForeignKey(
             entity = ProprietarioOrm::class,
             parentColumns = ["id"],
-            childColumns = ["property_owner_id"],
+            childColumns = ["proprietario_id"],
         ),
     ],
-    indices = [Index("property_owner_id")],
+    indices = [Index("proprietario_id")],
 )
 data class ProprietarioFileOrm(
     @PrimaryKey(autoGenerate = true) val id: Long?,
-    @ColumnInfo(name = "property_owner_file_uri") val proprietarioFileUri: String,
-    @ColumnInfo(name = "property_owner_file_name") val proprietarioFileName: String,
-    @ColumnInfo(name = "property_owner_id") val proprietarioId: Long,
+    @ColumnInfo(name = "proprietario_file_uri") val proprietarioFileUri: String,
+    @ColumnInfo(name = "proprietario_file_name") val proprietarioFileName: String,
+    @ColumnInfo(name = "proprietario_id") val proprietarioId: Long,
 )

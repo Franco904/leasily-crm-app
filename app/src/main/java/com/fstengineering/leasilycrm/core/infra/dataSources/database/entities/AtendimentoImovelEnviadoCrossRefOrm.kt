@@ -6,25 +6,25 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 
 @Entity(
-    tableName = "assistance_sent_properties",
-    primaryKeys = ["assistance_id", "property_id"],
+    tableName = "atendimento_imoveis_enviados",
+    primaryKeys = ["atendimento_id", "imovel_id"],
     foreignKeys = [
         ForeignKey(
             entity = AtendimentoOrm::class,
             parentColumns = ["id"],
-            childColumns = ["assistance_id"],
+            childColumns = ["atendimento_id"],
         ),
         ForeignKey(
             entity = ImovelOrm::class,
             parentColumns = ["id"],
-            childColumns = ["property_id"],
+            childColumns = ["imovel_id"],
         ),
     ],
     indices = [
-        Index("property_id"),
+        Index("imovel_id"),
     ],
 )
 data class AtendimentoImovelEnviadoCrossRefOrm(
-    @ColumnInfo(name = "assistance_id") val atendimentoId: Long,
-    @ColumnInfo(name = "property_id") val imovelId: Long,
+    @ColumnInfo(name = "atendimento_id") val atendimentoId: Long,
+    @ColumnInfo(name = "imovel_id") val imovelId: Long,
 )

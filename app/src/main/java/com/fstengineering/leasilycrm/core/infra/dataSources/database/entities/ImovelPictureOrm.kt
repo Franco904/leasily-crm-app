@@ -7,19 +7,19 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(
-    tableName = "property_files",
+    tableName = "imovel_pictures",
     foreignKeys = [
         ForeignKey(
             entity = ImovelOrm::class,
             parentColumns = ["id"],
-            childColumns = ["property_id"],
+            childColumns = ["imovel_id"],
         ),
     ],
-    indices = [Index("property_id")],
+    indices = [Index("imovel_id")],
 )
-data class ImovelFileOrm(
+data class ImovelPictureOrm(
     @PrimaryKey(autoGenerate = true) val id: Long?,
-    @ColumnInfo(name = "property_file_uri") val imovelFileUri: String,
+    @ColumnInfo(name = "imovel_picture_uri") val imovelPictureUri: String,
     @ColumnInfo(name = "is_main_picture") val isMainPicture: Boolean,
-    @ColumnInfo(name = "property_id") val imovelId: Long,
+    @ColumnInfo(name = "imovel_id") val imovelId: Long,
 )

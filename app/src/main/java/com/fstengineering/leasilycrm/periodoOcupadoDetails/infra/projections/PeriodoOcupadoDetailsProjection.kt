@@ -7,8 +7,8 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ClienteOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaFileOrm
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPictureOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.MovimentacaoFinanceiraOrm
 
 /**
@@ -19,8 +19,8 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.Mo
  */
 data class PeriodoOcupadoDetailsProjection(
     val id: Long,
-    @ColumnInfo(name = "property_id") val imovelId: Long,
-    @ColumnInfo(name = "tenant_id") val clienteId: Long?,
+    @ColumnInfo(name = "imovel_id") val imovelId: Long,
+    @ColumnInfo(name = "cliente_id") val clienteId: Long?,
     @ColumnInfo(name = "vehicle_make") val vehicleMake: String?,
     @ColumnInfo(name = "vehicle_color") val vehicleColor: String?,
     @ColumnInfo(name = "vehicle_license_plate") val vehicleLicensePlate: String?,
@@ -35,29 +35,29 @@ data class PeriodoOcupadoDetailsProjection(
     val status: Int?,
     @Relation(
         parentColumn = "id",
-        entityColumn = "stay_id",
+        entityColumn = "estadia_id",
         entity = EstadiaFileOrm::class,
-        projection = ["stay_file_uri", "stay_file_name"],
+        projection = ["estadia_file_uri", "estadia_file_name"],
     )
     val files: List<EstadiaFileProjection>,
     @Relation(
         parentColumn = "id",
-        entityColumn = "stay_id",
+        entityColumn = "estadia_id",
         entity = MovimentacaoFinanceiraOrm::class,
         projection = ["id", "transfer_date", "amount", "description"],
     )
     val movimentacoesFinanceiras: List<MovimentacaoFinanceiraProjection>,
     @Relation(
-        parentColumn = "property_id",
+        parentColumn = "imovel_id",
         entityColumn = "id",
         entity = ImovelOrm::class,
         projection = [
-            "id", "property_type_id", "neighborhood", "street_address", "number", "is_deleted",
+            "id", "imovel_type_id", "neighborhood", "street_address", "number", "is_deleted",
         ],
     )
     val imovel: ImovelProjection?,
     @Relation(
-        parentColumn = "tenant_id",
+        parentColumn = "cliente_id",
         entityColumn = "id",
         entity = ClienteOrm::class,
         projection = ["id", "name", "city", "is_deleted"],
@@ -66,8 +66,8 @@ data class PeriodoOcupadoDetailsProjection(
 )
 
 data class EstadiaFileProjection(
-    @ColumnInfo(name = "stay_file_uri") val uriString: String,
-    @ColumnInfo(name = "stay_file_name") val name: String,
+    @ColumnInfo(name = "estadia_file_uri") val uriString: String,
+    @ColumnInfo(name = "estadia_file_name") val name: String,
 )
 
 data class MovimentacaoFinanceiraProjection(
@@ -79,22 +79,22 @@ data class MovimentacaoFinanceiraProjection(
 
 data class ImovelProjection(
     val id: Long,
-    @ColumnInfo(name = "property_type_id") val typeId: Long,
+    @ColumnInfo(name = "imovel_type_id") val typeId: Long,
     val neighborhood: String,
     @ColumnInfo(name = "street_address") val streetAddress: String,
     val number: Int?,
     @ColumnInfo(name = "is_deleted") val isDeleted: Boolean,
     @Relation(
         parentColumn = "id",
-        entityColumn = "property_id",
-        entity = ImovelFileOrm::class,
-        projection = ["property_file_uri", "is_main_picture"],
+        entityColumn = "imovel_id",
+        entity = ImovelPictureOrm::class,
+        projection = ["imovel_picture_uri", "is_main_picture"],
     )
-    val files: List<ImovelFileProjection>,
+    val files: List<ImovelPictureProjection>,
 )
 
-data class ImovelFileProjection(
-    @ColumnInfo(name = "property_file_uri") val uriString: String,
+data class ImovelPictureProjection(
+    @ColumnInfo(name = "imovel_picture_uri") val uriString: String,
     @ColumnInfo(name = "is_main_picture") val isMainPicture: Boolean,
 )
 

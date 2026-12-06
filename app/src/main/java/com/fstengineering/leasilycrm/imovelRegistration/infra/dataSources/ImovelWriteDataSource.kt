@@ -6,13 +6,13 @@ import androidx.room.Upsert
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelCharacteristicCrossRefOrm
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPictureOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPriceOrm
 import com.fstengineering.leasilycrm.core.infra.utils.onDatabase
 import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.Imovel
-import com.fstengineering.leasilycrm.imovelRegistration.infra.mappers.toImovelFileOrm
 import com.fstengineering.leasilycrm.imovelRegistration.infra.mappers.toImovelOrm
+import com.fstengineering.leasilycrm.imovelRegistration.infra.mappers.toImovelPictureOrm
 import com.fstengineering.leasilycrm.imovelRegistration.infra.mappers.toImovelPriceOrm
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -45,7 +45,7 @@ abstract class ImovelWriteDataSource : KoinComponent {
         }
 
         imovel.files.forEach {
-            upsert(imovelFile = it.toImovelFileOrm(imovelId))
+            upsert(imovelPicture = it.toImovelPictureOrm(imovelId))
         }
     }
 
@@ -59,5 +59,5 @@ abstract class ImovelWriteDataSource : KoinComponent {
     protected abstract suspend fun upsert(imovelPrice: ImovelPriceOrm): Long
 
     @Upsert
-    protected abstract suspend fun upsert(imovelFile: ImovelFileOrm): Long
+    protected abstract suspend fun upsert(imovelPicture: ImovelPictureOrm): Long
 }

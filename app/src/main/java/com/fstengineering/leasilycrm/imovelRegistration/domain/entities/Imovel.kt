@@ -45,7 +45,7 @@ class Imovel private constructor(
     val cleaningServiceTax: AppDecimal?,
     val hasCleaningServiceIncluded: Boolean,
     val prices: ImmutableList<ImovelPrice>,
-    val files: ImmutableList<ImovelFile>,
+    val files: ImmutableList<ImovelPicture>,
     val observations: String?,
 ) {
     companion object {
@@ -78,7 +78,7 @@ class Imovel private constructor(
             cleaningServiceTax: AppDecimal? = null,
             hasCleaningServiceIncluded: Boolean = false,
             prices: ImmutableList<ImovelPrice> = persistentListOf(),
-            files: ImmutableList<ImovelFile> = persistentListOf(),
+            files: ImmutableList<ImovelPicture> = persistentListOf(),
             observations: String? = null,
         ): AppResult<Imovel> {
             val errors = mutableListOf<DomainError>()

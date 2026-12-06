@@ -25,11 +25,11 @@ abstract class ImovelOcupacaoReadDataSource {
         """
         SELECT
             id,
-            tenant_id AS tenantId,
+            cliente_id AS clienteId,
             check_in_date_time AS checkInDateTime,
             check_out_date_time AS checkOutDateTime
-        FROM stays
-        WHERE property_id = :imovelId AND is_deleted = 0
+        FROM estadias
+        WHERE imovel_id = :imovelId AND is_deleted = 0
         ORDER BY check_in_date_time
         """
     )

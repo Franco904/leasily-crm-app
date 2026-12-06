@@ -22,7 +22,7 @@ abstract class ProprietarioReadDataSource {
     @Query(
         """
         SELECT id, name
-        FROM property_owners
+        FROM proprietarios
         WHERE is_deleted = 0
         ORDER BY name
         """

@@ -89,7 +89,7 @@ class UndoRegisterEstadiaCheckOutUseCaseTest : IntegrationTest() {
         // O trigger faz o banco recusar a atualização, como faria uma violação de constraint
         db.openHelper.writableDatabase.execSQL(
             """
-            CREATE TRIGGER fail_atendimento_update BEFORE UPDATE ON assistances
+            CREATE TRIGGER fail_atendimento_update BEFORE UPDATE ON atendimentos
             BEGIN SELECT RAISE(ABORT, 'atendimento update failed'); END
             """
         )
