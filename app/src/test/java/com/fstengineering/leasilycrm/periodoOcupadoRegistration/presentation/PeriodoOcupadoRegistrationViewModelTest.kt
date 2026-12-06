@@ -16,12 +16,12 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mode
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoIndisponivelReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadEstadiaUseCase
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadPeriodoIndisponivelUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadSelectableImoveisUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoIndisponivelWriteDataSource
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoOcupadoRegistrationReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.PeriodoOcupadoRegistrationViewModel.UiEvent
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.EstadiaFileUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoField
@@ -51,8 +51,8 @@ import java.time.LocalDateTime
 @ViewModelTest
 class PeriodoOcupadoRegistrationViewModelTest {
     private val readEstadiaMock: ReadEstadiaUseCase = mockk(relaxUnitFun = true)
-    private val periodoOcupadoRegistrationReadDataSourceMock:
-        PeriodoOcupadoRegistrationReadDataSource = mockk(relaxUnitFun = true)
+    private val readPeriodoIndisponivelMock: ReadPeriodoIndisponivelUseCase =
+        mockk(relaxUnitFun = true)
     private val readSelectableImoveisMock: ReadSelectableImoveisUseCase =
         mockk(relaxUnitFun = true)
     private val estadiaWriteDataSourceMock: EstadiaWriteDataSource = mockk(relaxUnitFun = true)
@@ -110,7 +110,7 @@ class PeriodoOcupadoRegistrationViewModelTest {
         fun `Deve exibir o Período indisponível armazenado quando o Período indisponível é editado`() =
             runTest {
                 coEvery {
-                    periodoOcupadoRegistrationReadDataSourceMock.getPeriodoIndisponivel(estadiaId)
+                    readPeriodoIndisponivelMock(estadiaId)
                 } returns AppResult.Success(createStoredPeriodoIndisponivel(observations = "Reforma"))
                 val sut = createSut(periodoOcupadoId = estadiaId, isPeriodoIndisponivel = true)
 
@@ -134,7 +134,7 @@ class PeriodoOcupadoRegistrationViewModelTest {
                     .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel>()
                     .id.shouldBeNull()
                 coVerify(exactly = 0) {
-                    periodoOcupadoRegistrationReadDataSourceMock.getPeriodoIndisponivel(any())
+                    readPeriodoIndisponivelMock(any())
                 }
             }
 
@@ -142,7 +142,7 @@ class PeriodoOcupadoRegistrationViewModelTest {
         fun `Deve informar falha quando o Período indisponível é editado, dado que a leitura falha`() =
             runTest {
                 coEvery {
-                    periodoOcupadoRegistrationReadDataSourceMock.getPeriodoIndisponivel(estadiaId)
+                    readPeriodoIndisponivelMock(estadiaId)
                 } returns AppResult.Error(ApplicationError.Unknown)
                 val sut = createSut(periodoOcupadoId = estadiaId, isPeriodoIndisponivel = true)
 
@@ -666,7 +666,7 @@ class PeriodoOcupadoRegistrationViewModelTest {
             isPeriodoIndisponivel = isPeriodoIndisponivel,
         ),
         readEstadia = readEstadiaMock,
-        periodoOcupadoRegistrationReadDataSource = periodoOcupadoRegistrationReadDataSourceMock,
+        readPeriodoIndisponivel = readPeriodoIndisponivelMock,
         readSelectableImoveis = readSelectableImoveisMock,
         estadiaWriteDataSource = estadiaWriteDataSourceMock,
         periodoIndisponivelWriteDataSource = periodoIndisponivelWriteDataSourceMock,

@@ -11,8 +11,8 @@ val periodoOcupadoRegistrationViewModelModule = module {
         PeriodoOcupadoRegistrationViewModel(
             route = get<SavedStateHandle>().toRoute(),
             readEstadia = get(),
+            readPeriodoIndisponivel = get(),
             readSelectableImoveis = get(),
-            periodoOcupadoRegistrationReadDataSource = get(),
             estadiaWriteDataSource = get(),
             periodoIndisponivelWriteDataSource = get(),
             imovelReadDataSource = get(),
