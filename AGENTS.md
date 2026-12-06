@@ -17,6 +17,14 @@ compactação: a conversa continua em outra sessão, a partir do documento gerad
 
 ---
 
+## Mensagem final
+
+A mensagem final ao dev deve ser um resumo curto: o que foi entregue, o que ficou sem conferir, as
+decisões que dependem do dev e o que falta. O detalhe (arquivos, diffs, relatórios de subagente)
+fica no commit, no PR ou no handoff.
+
+---
+
 ## Escrita de documentos
 
 Em prosa `.md`, regra ou requisito deve ser escrito como **"sujeito deve [ação]"** ou "sujeito não
