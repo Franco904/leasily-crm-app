@@ -129,6 +129,8 @@ A assimetria existe para **reduzir** o custo do lado de leitura, não para enriq
   pelo ViewModel, ou por um UseCase de leitura quando este existir.
 - **Nome da classe carrega o sufixo `ReadModel`** (e.g. `ImovelResumoReadModel`, nunca
   `ImovelResumo`).
+- **A instanciação do `ReadModel` é do `companion object` dele**: o UseCase não devem ter
+  função que só chama o construtor de um model; use `ReadModel.empty()`.
 - **Mora sempre em `application/models/`** — sem exceção, **inclusive em
   subdomínio de Suporte sem UseCase**: o módulo tem `application/models/` sem
   `application/useCases/`. Nunca em `infra/` (lá só mora Orm —

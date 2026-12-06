@@ -17,6 +17,7 @@ import com.fstengineering.leasilycrm.rules.r0001CrossCutting.InstantiationRule
 import com.fstengineering.leasilycrm.rules.r0001CrossCutting.LayerImportRule
 import com.fstengineering.leasilycrm.rules.r0001CrossCutting.LibraryImportRule
 import com.fstengineering.leasilycrm.rules.r0001CrossCutting.MapperRule
+import com.fstengineering.leasilycrm.rules.r0001CrossCutting.ModelInstantiationRule
 import com.fstengineering.leasilycrm.rules.r0001CrossCutting.ModelPackageRule
 import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestApisRule
 import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestDeclarationsRule
@@ -164,6 +165,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter a criação dos colaboradores na injeção quando o código evolui`() {
             val ruleViolations = InstantiationRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter a instanciação do model no companion object quando o código evolui`() {
+            val ruleViolations = ModelInstantiationRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }

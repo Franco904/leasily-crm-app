@@ -295,6 +295,9 @@ Convenções para a camada `presentation/`: telas novas em Compose seguindo MVVM
   `companion object` é metadado estático da classe (constantes, factory), não parte do contrato de
   instância que o resto do arquivo declara.
 
+- **A instanciação do `UiState` é do `companion object` dele**: o ViewModel não deve ter função que
+  só chama o construtor de um `UiState`; use `UiState.empty()`.
+
 - **Eventos declarados como `sealed interface UiEvent` (singular), no final do ViewModel** (dentro
   do escopo da própria classe, antes do `companion object`) — um `data class`/`data object` por
   evento. O único `UiEvent` top-level é o do kernel, em `core/presentation/models/` (ADR-0001), com
