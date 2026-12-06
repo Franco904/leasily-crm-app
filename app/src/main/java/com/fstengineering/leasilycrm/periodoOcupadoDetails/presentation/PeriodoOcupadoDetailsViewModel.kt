@@ -10,8 +10,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaSharedWriteDataSource
 import com.fstengineering.leasilycrm.core.infra.localStorage.interfaces.LocalStorage
 import com.fstengineering.leasilycrm.core.infra.localStorage.plain.PlainPreferences
-import com.fstengineering.leasilycrm.periodoOcupadoDetails.application.repositories.PeriodoOcupadoQueryRepository
-import com.fstengineering.leasilycrm.periodoOcupadoDetails.application.useCases.WatchPeriodoOcupadoUseCase
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.infra.dataSources.PeriodoOcupadoDetailsReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.models.PeriodoOcupadoDetailsUiState
 import kotlinx.coroutines.channels.Channel
@@ -24,12 +23,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class PeriodoOcupadoDetailsViewModel(
-    private val watchPeriodoOcupado: WatchPeriodoOcupadoUseCase,
+    private val periodoOcupadoDetailsReadDataSource: PeriodoOcupadoDetailsReadDataSource,
     private val registerEstadiaCheckOut: RegisterEstadiaCheckOutUseCase,
     private val undoRegisterEstadiaCheckOut: UndoRegisterEstadiaCheckOutUseCase,
     private val estadiaSharedWriteDataSource: EstadiaSharedWriteDataSource,
     private val plainLocalStorage: LocalStorage<PlainPreferences>,
-    private val periodoOcupadoQueryRepository: PeriodoOcupadoQueryRepository,
 ) : ViewModel() {
     private var isInitialized = false
 
@@ -54,28 +52,31 @@ class PeriodoOcupadoDetailsViewModel(
 
     private fun watchPeriodoOcupado(estadiaId: Long) {
         viewModelScope.launch {
-            watchPeriodoOcupado.invoke(estadiaId).collectLatest { result ->
-                result
-                    .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                    .onSuccess { storedPeriod ->
-                        if (storedPeriod == null) {
-                            _uiEvents.trySend(UiEvent.NavigateUp)
+            periodoOcupadoDetailsReadDataSource.watchPeriodoOcupado(estadiaId)
+                .collectLatest { result ->
+                    result
+                        .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                        .onSuccess { storedPeriod ->
+                            if (storedPeriod == null) {
+                                _uiEvents.trySend(UiEvent.NavigateUp)
 
-                            return@onSuccess
+                                return@onSuccess
+                            }
+
+                            _uiState.update { storedPeriod.toUiState() }
                         }
-
-                        _uiState.update { storedPeriod.toUiState() }
-                    }
-            }
+                }
         }
     }
 
     private fun watchCheckOutDialogPreference() {
         viewModelScope.launch {
-            periodoOcupadoQueryRepository.watchMustNotShowCheckOutDialogAnymore()
-                .collectLatest { result ->
-                    result.onSuccess { mustNotShowCheckOutDialog = it }
+            plainLocalStorage.readPreferences().onSuccess { preferencesFlow ->
+                preferencesFlow.collectLatest { preferences ->
+                    mustNotShowCheckOutDialog =
+                        preferences.mustNotShowCheckOutDialogAnymore ?: false
                 }
+            }
         }
     }
 

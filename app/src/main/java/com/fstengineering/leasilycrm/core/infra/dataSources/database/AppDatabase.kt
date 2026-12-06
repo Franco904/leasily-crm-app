@@ -42,13 +42,13 @@ import com.fstengineering.leasilycrm.imovelDetails.infra.dataSources.ImovelDetai
 import com.fstengineering.leasilycrm.imovelOcupacao.infra.dataSources.ImovelOcupacaoReadDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelRegistrationReadDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.infra.dataSources.PeriodoOcupadoDetailsReadDataSource
 import com.fstengineering.leasilycrm.proprietarioDetails.infra.dataSources.ProprietarioDetailsReadDataSource
 import com.fstengineering.leasilycrm.proprietarioRegistration.infra.dataSources.ProprietarioRegistrationReadDataSource
 import com.fstengineering.leasilycrm.proprietarioRegistration.infra.dataSources.ProprietarioWriteDataSource
 import com.fstengineering.leasilycrm.proprietarios.infra.dataSources.ProprietariosReadDataSource
 import com.fstengineering.leasilycrm.atendimentoRegistration.infra.dataSources.ImovelReadDataSource as AtendimentoRegistrationImovelReadDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ProprietarioReadDataSource as ImovelRegistrationProprietarioReadDataSource
-import com.fstengineering.leasilycrm.periodoOcupadoDetails.infra.dataSources.ClienteReadDataSource as PeriodoOcupadoDetailsClienteReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource as PeriodoOcupadoRegistrationClienteReadDataSource
 
 @Database(
@@ -109,7 +109,7 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun periodoOcupadoRegistrationClienteReadDataSource(): PeriodoOcupadoRegistrationClienteReadDataSource
 
-    abstract fun periodoOcupadoDetailsClienteReadDataSource(): PeriodoOcupadoDetailsClienteReadDataSource
+    abstract fun periodoOcupadoDetailsReadDataSource(): PeriodoOcupadoDetailsReadDataSource
 
     abstract fun imovelDao(): ImovelDao
 

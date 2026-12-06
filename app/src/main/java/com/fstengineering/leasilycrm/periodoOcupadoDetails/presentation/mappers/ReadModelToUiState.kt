@@ -1,11 +1,15 @@
 package com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.mappers
 
+import com.fstengineering.leasilycrm.core.domain.services.ImovelOccupiedDatesService
+import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelPeriodoOcupado
 import com.fstengineering.leasilycrm.core.presentation.models.ClienteUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCalendarOccupiedDateUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
+import com.fstengineering.leasilycrm.core.presentation.models.MovimentacaoFinanceiraUiState
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.application.models.ClienteReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.application.models.EstadiaFileReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.application.models.ImovelReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.application.models.MovimentacaoFinanceiraReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.application.models.PeriodoOcupadoReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.models.EstadiaFileUiState
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.models.PeriodoOcupadoDetailsUiState
@@ -35,8 +39,8 @@ fun PeriodoOcupadoReadModel.toUiState(): PeriodoOcupadoDetailsUiState.Loaded =
         isCheckInDone = isCheckInDone,
         isCheckOutDone = isCheckOutDone,
         files = files.map { it.toUiState() }.toPersistentList(),
-        transfers = persistentListOf(),
-        occupiedDatesGrouped = occupiedDatesGrouped
+        transfers = movimentacoesFinanceiras.map { it.toUiState() }.toPersistentList(),
+        occupiedDatesGrouped = toOccupiedDatesGrouped()
             .mapValues { (_, dates) ->
                 dates.map { date ->
                     ImovelCalendarOccupiedDateUiState(
@@ -72,3 +76,23 @@ fun EstadiaFileReadModel.toUiState(): EstadiaFileUiState = EstadiaFileUiState(
     uriString = uriString,
     name = name,
 )
+
+fun MovimentacaoFinanceiraReadModel.toUiState(): MovimentacaoFinanceiraUiState =
+    MovimentacaoFinanceiraUiState(
+        id = id,
+        date = date,
+        transferAmount = amount,
+        transferDescription = description,
+    )
+
+private fun PeriodoOcupadoReadModel.toOccupiedDatesGrouped() =
+    ImovelOccupiedDatesService.getOccupiedPeriodsGroupedByMonthYear(
+        occupiedPeriods = persistentListOf(
+            ImovelPeriodoOcupado(
+                id = id,
+                clienteId = clienteId,
+                checkInDateTime = checkInDateTime,
+                checkOutDateTime = checkOutDateTime,
+            ),
+        ),
+    )

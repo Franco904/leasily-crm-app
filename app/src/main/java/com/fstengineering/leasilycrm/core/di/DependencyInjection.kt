@@ -40,8 +40,7 @@ import com.fstengineering.leasilycrm.imovelRegistration.di.imovelRegistrationDat
 import com.fstengineering.leasilycrm.imovelRegistration.di.imovelRegistrationViewModelModule
 import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsRepositoryModule
 import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsViewModelModule
-import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsRepositoryModule
-import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsUseCaseModule
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsDataSourceModule
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsViewModelModule
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationRepositoryModule
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationUseCaseModule
@@ -171,8 +170,7 @@ fun Application.configureDependencyInjection() {
             periodoOcupadoRegistrationViewModelModule,
 
             // Feature: periodoOcupadoDetails
-            periodoOcupadoDetailsRepositoryModule,
-            periodoOcupadoDetailsUseCaseModule,
+            periodoOcupadoDetailsDataSourceModule,
             periodoOcupadoDetailsViewModelModule,
         )
     }

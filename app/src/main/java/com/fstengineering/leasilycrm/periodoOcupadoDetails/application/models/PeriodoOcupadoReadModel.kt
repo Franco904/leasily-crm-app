@@ -2,10 +2,7 @@ package com.fstengineering.leasilycrm.periodoOcupadoDetails.application.models
 
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
-import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
-import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelOccupiedDate
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.ImmutableMap
 
 data class PeriodoOcupadoReadModel(
     val id: Long,
@@ -28,38 +25,7 @@ data class PeriodoOcupadoReadModel(
     val isCheckInDone: Boolean,
     val isCheckOutDone: Boolean,
     val files: ImmutableList<EstadiaFileReadModel>,
-    val occupiedDatesGrouped: ImmutableMap<AppYearMonth, ImmutableList<ImovelOccupiedDate>>,
+    val movimentacoesFinanceiras: ImmutableList<MovimentacaoFinanceiraReadModel>,
 ) {
     val isUnavailablePeriod: Boolean get() = clienteId == null
-
-    companion object {
-        fun create(
-            raw: PeriodoOcupadoRawReadModel,
-            imovel: ImovelReadModel,
-            cliente: ClienteReadModel?,
-            occupiedDatesGrouped: ImmutableMap<AppYearMonth, ImmutableList<ImovelOccupiedDate>>,
-        ): PeriodoOcupadoReadModel = PeriodoOcupadoReadModel(
-            id = raw.id,
-            clienteId = raw.clienteId,
-            imovel = imovel,
-            cliente = cliente,
-            vehicleMake = raw.vehicleMake,
-            vehicleColor = raw.vehicleColor,
-            vehicleLicensePlate = raw.vehicleLicensePlate,
-            guests = raw.guests,
-            checkInDateTime = raw.checkInDateTime,
-            checkInHourMinute = raw.checkInHourMinute,
-            checkOutDateTime = raw.checkOutDateTime,
-            checkOutHourMinute = raw.checkOutHourMinute,
-            isAutoCheckIn = raw.isAutoCheckIn ?: false,
-            isAutoCheckOut = raw.isAutoCheckOut ?: false,
-            totalPrice = raw.totalPrice,
-            commission = raw.commission,
-            observations = raw.observations,
-            isCheckInDone = raw.isCheckInDone,
-            isCheckOutDone = raw.isCheckOutDone,
-            files = raw.files,
-            occupiedDatesGrouped = occupiedDatesGrouped,
-        )
-    }
 }
