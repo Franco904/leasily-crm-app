@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.amshove.kluent.shouldBeEqualTo
 import org.amshove.kluent.shouldBeInstanceOf
+import org.amshove.kluent.shouldBeNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
@@ -110,6 +111,45 @@ class PeriodoOcupadoDetailsViewModelTest {
 
                 loaded.cameFromImovel shouldBeEqualTo true
                 loaded.cameFromCliente shouldBeEqualTo false
+            }
+
+        @Test
+        fun `Deve tratar como não informados os textos opcionais em branco quando a tela de detalhes é aberta`() =
+            runTest {
+                loadSut(
+                    createPeriodoOcupadoReadModel(clienteId = clienteId).copy(
+                        observations = "  ",
+                        vehicleMake = "",
+                        vehicleColor = " ",
+                        vehicleLicensePlate = "",
+                    ),
+                )
+
+                val loaded =
+                    sut.uiState.value.shouldBeInstanceOf<PeriodoOcupadoDetailsUiState.Loaded>()
+
+                loaded.observations.shouldBeNull()
+
+                loaded.vehicleMake.shouldBeNull()
+                loaded.vehicleColor.shouldBeNull()
+                loaded.vehicleLicensePlate.shouldBeNull()
+            }
+
+        @Test
+        fun `Deve manter os textos opcionais informados quando a tela de detalhes é aberta`() =
+            runTest {
+                loadSut(
+                    createPeriodoOcupadoReadModel(clienteId = clienteId).copy(
+                        observations = "Chega de madrugada",
+                        vehicleMake = "Fiat",
+                    ),
+                )
+
+                val loaded =
+                    sut.uiState.value.shouldBeInstanceOf<PeriodoOcupadoDetailsUiState.Loaded>()
+
+                loaded.observations shouldBeEqualTo "Chega de madrugada"
+                loaded.vehicleMake shouldBeEqualTo "Fiat"
             }
 
         @Test
