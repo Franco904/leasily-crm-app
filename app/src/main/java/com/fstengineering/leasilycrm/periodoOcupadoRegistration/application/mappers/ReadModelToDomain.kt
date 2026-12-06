@@ -5,7 +5,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.valueObje
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toPersistentList
 
-fun ImmutableList<PeriodoOcupadoReadModel>.toIntervals(): ImmutableList<PeriodoOcupadoInterval> =
+fun List<PeriodoOcupadoReadModel>.toIntervals(): ImmutableList<PeriodoOcupadoInterval> =
     map {
         PeriodoOcupadoInterval(
             estadiaId = it.estadiaId,

@@ -3,18 +3,18 @@ package com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.use
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodReadModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.repositories.ImovelQueryRepository
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.repositories.PeriodoOcupadoQueryRepository
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoOcupadoRegistrationReadDataSource
 
 class ReadUnavailablePeriodUseCase(
-    private val periodoOcupadoQueryRepository: PeriodoOcupadoQueryRepository,
-    private val imovelQueryRepository: ImovelQueryRepository,
+    private val periodoOcupadoRegistrationReadDataSource: PeriodoOcupadoRegistrationReadDataSource,
+    private val imovelReadDataSource: ImovelReadDataSource,
 ) {
     suspend operator fun invoke(
         unavailablePeriodId: Long?,
     ): AppResult<UnavailablePeriodReadModel> {
         val unavailablePeriodRaw = unavailablePeriodId?.let {
-            periodoOcupadoQueryRepository.getUnavailablePeriodById(unavailablePeriodId)
+            periodoOcupadoRegistrationReadDataSource.getUnavailablePeriod(unavailablePeriodId)
                 .fold(
                     onError = { e -> return AppResult.Error(error = e) },
                     onSuccess = { storedUnavailablePeriod -> storedUnavailablePeriod },
@@ -22,7 +22,7 @@ class ReadUnavailablePeriodUseCase(
         }
 
         val imovel = unavailablePeriodRaw?.let {
-            imovelQueryRepository.getById(it.imovelId)
+            imovelReadDataSource.getImovel(it.imovelId)
                 .fold(
                     onError = { e -> return AppResult.Error(error = e) },
                     onSuccess = { storedImovel -> storedImovel },

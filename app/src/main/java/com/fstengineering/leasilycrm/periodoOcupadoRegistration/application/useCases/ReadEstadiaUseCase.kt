@@ -4,63 +4,57 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mappers.toIntervals
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaReadModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.repositories.ClienteQueryRepository
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.repositories.ImovelQueryRepository
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.repositories.PeriodoOcupadoQueryRepository
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.services.ImovelOccupiedDatesService
-import kotlinx.collections.immutable.persistentListOf
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoOcupadoRegistrationReadDataSource
 
 class ReadEstadiaUseCase(
-    private val periodoOcupadoQueryRepository: PeriodoOcupadoQueryRepository,
-    private val imovelQueryRepository: ImovelQueryRepository,
-    private val clienteQueryRepository: ClienteQueryRepository,
+    private val periodoOcupadoRegistrationReadDataSource: PeriodoOcupadoRegistrationReadDataSource,
 ) {
     suspend operator fun invoke(
         estadiaId: Long?,
     ): AppResult<EstadiaReadModel> {
-        val estadiaRaw = estadiaId?.let {
-            periodoOcupadoQueryRepository.getEstadiaById(estadiaId)
-                .fold(
-                    onError = { e -> return AppResult.Error(error = e) },
-                    onSuccess = { storedEstadia -> storedEstadia },
-                )
-        }
+        if (estadiaId == null) return AppResult.Success(data = newEstadia())
 
-        val imovel = estadiaRaw?.imovelId?.let {
-            imovelQueryRepository.getById(estadiaRaw.imovelId)
-                .fold(
-                    onError = { e -> return AppResult.Error(error = e) },
-                    onSuccess = { storedImovel -> storedImovel },
-                )
-        }
+        val estadia = periodoOcupadoRegistrationReadDataSource.getEstadia(estadiaId)
+            .fold(
+                onError = { e -> return AppResult.Error(error = e) },
+                onSuccess = { storedEstadia -> storedEstadia },
+            )
+        val imovel = estadia.imovel ?: return AppResult.Success(data = estadia)
 
-        val imovelPeriodosOcupados = imovel?.id?.let { imovelId ->
-            periodoOcupadoQueryRepository.getPeriodosOcupadosByImovelId(imovelId)
-                .fold(
-                    onError = { e -> return AppResult.Error(error = e) },
-                    onSuccess = { it },
-                )
-        } ?: persistentListOf()
+        val periodosOcupados = periodoOcupadoRegistrationReadDataSource
+            .getPeriodosOcupados(imovel.id)
+            .fold(
+                onError = { e -> return AppResult.Error(error = e) },
+                onSuccess = { storedPeriodosOcupados -> storedPeriodosOcupados },
+            )
 
         val imovelOccupiedDates = ImovelOccupiedDatesService.getOccupiedDates(
-            periodosOcupados = imovelPeriodosOcupados.toIntervals(),
+            periodosOcupados = periodosOcupados.toIntervals(),
             estadiaToEditId = estadiaId,
         )
 
-        val cliente = estadiaRaw?.clienteId?.let {
-            clienteQueryRepository.getById(estadiaRaw.clienteId)
-                .fold(
-                    onError = { e -> return AppResult.Error(error = e) },
-                    onSuccess = { storedCliente -> storedCliente },
-                )
-        }
-
-        val updatedReadModel = EstadiaReadModel.create(
-            estadiaRaw = estadiaRaw,
-            imovel = imovel?.copy(occupiedDates = imovelOccupiedDates),
-            cliente = cliente,
+        return AppResult.Success(
+            data = estadia.copy(imovel = imovel.copy(occupiedDates = imovelOccupiedDates)),
         )
-
-        return AppResult.Success(data = updatedReadModel)
     }
+
+    private fun newEstadia() = EstadiaReadModel(
+        id = null,
+        createDateTime = null,
+        imovel = null,
+        cliente = null,
+        vehicleMake = null,
+        vehicleColor = null,
+        vehicleLicensePlate = null,
+        guests = null,
+        checkInDateTime = null,
+        checkOutDateTime = null,
+        isAutoCheckIn = null,
+        isAutoCheckOut = null,
+        totalPrice = null,
+        commission = null,
+        files = null,
+        observations = null,
+    )
 }

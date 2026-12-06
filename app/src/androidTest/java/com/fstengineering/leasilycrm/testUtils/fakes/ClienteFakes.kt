@@ -4,13 +4,9 @@ import com.fstengineering.leasilycrm.atendimentoRegistration.domain.entities.Ate
 import com.fstengineering.leasilycrm.atendimentoRegistration.domain.entities.Interacao
 import com.fstengineering.leasilycrm.clienteRegistration.domain.entities.Cliente
 import com.fstengineering.leasilycrm.core.domain.providers.AppDateProviderImpl
-import com.fstengineering.leasilycrm.core.domain.providers.AppDateTimeProviderImpl
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
-import com.fstengineering.leasilycrm.core.domain.valueObjects.StatusEstadia
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.AppDatabase
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
 import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelFile
 import kotlinx.collections.immutable.toPersistentList
@@ -60,36 +56,6 @@ suspend fun AppDatabase.saveFakeImovelId(): Long {
 
     return imovelId
 }
-
-/** Insere uma Estadia do Cliente com o [status] informado e devolve o seu id. */
-suspend fun AppDatabase.insertFakeEstadia(
-    clienteId: Long,
-    imovelId: Long,
-    status: StatusEstadia,
-    checkIn: AppDateTime = AppDateTimeProviderImpl().now(),
-): Long = estadiaDao().insertOrUpdate(
-    EstadiaOrm(
-        id = null,
-        createDateTime = checkIn,
-        updateDateTime = checkIn,
-        vehicleMake = null,
-        vehicleColor = null,
-        vehicleLicensePlate = null,
-        guests = null,
-        checkInDateTime = checkIn,
-        checkOutDateTime = checkIn.plusDays(3),
-        isAutoCheckIn = null,
-        isAutoCheckOut = null,
-        totalPrice = null,
-        commission = null,
-        observations = null,
-        isDeleted = false,
-        status = status.id,
-        imovelId = imovelId,
-        clienteId = clienteId,
-        contractVersion = 1,
-    )
-)
 
 /** Cria um Atendimento válido do Cliente, com as Interações e Preferências informadas. */
 fun createFakeAtendimento(

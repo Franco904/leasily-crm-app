@@ -12,8 +12,8 @@ val periodoOcupadoRegistrationViewModelModule = module {
             readSelectableImoveis = get(),
             estadiaWriteDataSource = get(),
             writeUnavailablePeriod = get(),
-            imovelQueryRepository = get(),
-            clienteQueryRepository = get(),
+            imovelReadDataSource = get(),
+            clienteReadDataSource = get(),
             sharedStorage = get(),
         )
     }

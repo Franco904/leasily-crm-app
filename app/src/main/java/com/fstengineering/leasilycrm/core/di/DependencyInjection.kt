@@ -43,7 +43,6 @@ import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsViewModel
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsDataSourceModule
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsViewModelModule
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationDataSourceModule
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationRepositoryModule
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationUseCaseModule
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationViewModelModule
 import com.fstengineering.leasilycrm.profile.di.profileRepositoryModule
@@ -167,7 +166,6 @@ fun Application.configureDependencyInjection() {
 
             // Feature: periodoOcupadoRegistration
             periodoOcupadoRegistrationDataSourceModule,
-            periodoOcupadoRegistrationRepositoryModule,
             periodoOcupadoRegistrationUseCaseModule,
             periodoOcupadoRegistrationViewModelModule,
 

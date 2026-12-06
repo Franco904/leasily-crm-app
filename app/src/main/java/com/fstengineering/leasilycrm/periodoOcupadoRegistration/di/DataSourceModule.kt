@@ -6,4 +6,8 @@ import org.koin.dsl.module
 val periodoOcupadoRegistrationDataSourceModule = module {
     single { get<AppDatabase>().estadiaWriteDataSource() }
     single { get<AppDatabase>().unavailablePeriodWriteDataSource() }
+    single { get<AppDatabase>().periodoOcupadoRegistrationReadDataSource() }
+
+    single { get<AppDatabase>().periodoOcupadoRegistrationImovelReadDataSource() }
+    single { get<AppDatabase>().periodoOcupadoRegistrationClienteReadDataSource() }
 }

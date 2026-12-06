@@ -1,74 +1,87 @@
 package com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.mappers
 
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.EstadiaCompound
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.ImovelCompound
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ClienteReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaFileReadModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaRawReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoOcupadoReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodRawReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaFileProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaImovelProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaRegistrationProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoProjection
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentList
 
-fun EstadiaCompound.toEstadiaRawReadModel(): EstadiaRawReadModel {
-    val files = files
-        .map { it.toReadModel() }
-        .toPersistentList()
+/** Falha quando o Imóvel ou o Cliente da Estadia não existe ou foi excluído. */
+fun EstadiaRegistrationProjection.toReadModel(): EstadiaReadModel {
+    val storedImovel = requireNotNull(imovel?.takeUnless { it.isDeleted })
+    val storedCliente = requireNotNull(cliente?.takeUnless { it.isDeleted })
 
-    return EstadiaRawReadModel(
+    return EstadiaReadModel(
         id = estadia.id,
         createDateTime = estadia.createDateTime,
-        imovelId = estadia.imovelId,
-        clienteId = requireNotNull(estadia.clienteId),
+        imovel = storedImovel.toReadModel(),
+        cliente = ClienteReadModel(
+            id = storedCliente.id,
+            name = storedCliente.name,
+            city = storedCliente.city,
+        ),
         vehicleMake = estadia.vehicleMake,
         vehicleColor = estadia.vehicleColor,
         vehicleLicensePlate = estadia.vehicleLicensePlate,
         guests = requireNotNull(estadia.guests),
         checkInDateTime = estadia.checkInDateTime,
-        checkInTime = estadia.checkInDateTime.hour to estadia.checkInDateTime.minute,
         checkOutDateTime = estadia.checkOutDateTime,
-        checkOutTime = estadia.checkOutDateTime.hour to estadia.checkOutDateTime.minute,
         isAutoCheckIn = requireNotNull(estadia.isAutoCheckIn),
         isAutoCheckOut = requireNotNull(estadia.isAutoCheckOut),
         totalPrice = estadia.totalPrice,
         commission = estadia.commission,
-        files = files,
+        files = files.map { it.toReadModel() }.toPersistentList(),
         observations = estadia.observations,
     )
 }
 
-fun EstadiaCompound.toUnavailablePeriodRawReadModel() = UnavailablePeriodRawReadModel(
-    id = estadia.id,
-    createDateTime = estadia.createDateTime,
-    imovelId = estadia.imovelId,
-    checkInDateTime = estadia.checkInDateTime,
-    checkOutDateTime = estadia.checkOutDateTime,
-    observations = estadia.observations,
+fun ImovelProjection.toReadModel() = ImovelReadModel(
+    id = id,
+    type = requireNotNull(ImovelType.fromId(typeId)),
+    neighborhood = neighborhood,
+    streetAddress = streetAddress,
+    number = number,
+    mainPictureUriString = mainPictureUriString,
+    occupiedDates = persistentSetOf(),
 )
 
-fun EstadiaOrm.toCheckInCheckOutReadModel() = PeriodoOcupadoReadModel(
-    estadiaId = requireNotNull(id),
+fun PeriodoOcupadoProjection.toReadModel() = PeriodoOcupadoReadModel(
+    estadiaId = estadiaId,
     checkInDateTime = checkInDateTime,
     checkOutDateTime = checkOutDateTime,
 )
 
-private fun EstadiaFileOrm.toReadModel() = EstadiaFileReadModel(
+fun EstadiaOrm.toUnavailablePeriodRawReadModel() = UnavailablePeriodRawReadModel(
     id = id,
-    uriString = estadiaFileUri,
-    name = estadiaFileName,
+    createDateTime = createDateTime,
+    imovelId = imovelId,
+    checkInDateTime = checkInDateTime,
+    checkOutDateTime = checkOutDateTime,
+    observations = observations,
 )
 
-fun ImovelCompound.toReadModel() = ImovelReadModel(
-    id = requireNotNull(imovel.id),
-    type = requireNotNull(ImovelType.fromId(imovel.typeId)),
-    neighborhood = imovel.neighborhood,
-    streetAddress = imovel.streetAddress,
-    number = imovel.number,
-    mainPictureUriString = files
-        .find { picture -> picture.isMainPicture }
-        ?.imovelFileUri,
+private fun EstadiaImovelProjection.toReadModel() = ImovelReadModel(
+    id = id,
+    type = requireNotNull(ImovelType.fromId(typeId)),
+    neighborhood = neighborhood,
+    streetAddress = streetAddress,
+    number = number,
+    mainPictureUriString = files.find { it.isMainPicture }?.uriString,
     occupiedDates = persistentSetOf(),
+)
+
+private fun EstadiaFileProjection.toReadModel() = EstadiaFileReadModel(
+    id = id,
+    uriString = uriString,
+    name = name,
 )

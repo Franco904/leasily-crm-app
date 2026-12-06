@@ -15,13 +15,13 @@ import com.fstengineering.leasilycrm.core.infra.sharedStorage.SharedStorage
 import com.fstengineering.leasilycrm.core.presentation.models.ClienteUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.repositories.ClienteQueryRepository
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.repositories.ImovelQueryRepository
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadEstadiaUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadSelectableImoveisUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadUnavailablePeriodUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.WriteUnavailablePeriodUseCase
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toCommandModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadia
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toUiState
@@ -51,8 +51,8 @@ class PeriodoOcupadoRegistrationViewModel(
     private val readSelectableImoveis: ReadSelectableImoveisUseCase,
     private val estadiaWriteDataSource: EstadiaWriteDataSource,
     private val writeUnavailablePeriod: WriteUnavailablePeriodUseCase,
-    private val imovelQueryRepository: ImovelQueryRepository,
-    private val clienteQueryRepository: ClienteQueryRepository,
+    private val imovelReadDataSource: ImovelReadDataSource,
+    private val clienteReadDataSource: ClienteReadDataSource,
     private val sharedStorage: SharedStorage,
 ) : ViewModel() {
     private var isInitialized = false
@@ -134,7 +134,7 @@ class PeriodoOcupadoRegistrationViewModel(
 
     private fun loadImovelToAutofill(imovelId: Long) {
         viewModelScope.launch {
-            imovelQueryRepository.getById(imovelId)
+            imovelReadDataSource.getImovel(imovelId)
                 .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
                 .onSuccess { storedImovel ->
                     _draftFormUiState.update {
@@ -153,7 +153,7 @@ class PeriodoOcupadoRegistrationViewModel(
 
     private fun loadClienteToAutofill(clienteId: Long) {
         viewModelScope.launch {
-            clienteQueryRepository.getById(clienteId)
+            clienteReadDataSource.getCliente(clienteId)
                 .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
                 .onSuccess { storedCliente ->
                     _draftFormUiState.update {
@@ -191,7 +191,7 @@ class PeriodoOcupadoRegistrationViewModel(
                 .collectLatest { searchInput ->
                     val cliente = (formToEdit as? PeriodoOcupadoFormUiState.Loaded.Estadia)?.cliente
 
-                    clienteQueryRepository.getAllWithoutUpcomingEstadias(
+                    clienteReadDataSource.getClientesWithoutEstadiaAtiva(
                         matching = searchInput,
                         currentClienteId = cliente?.id,
                     )

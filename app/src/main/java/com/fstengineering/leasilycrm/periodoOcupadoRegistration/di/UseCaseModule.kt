@@ -8,24 +8,20 @@ import org.koin.dsl.module
 
 val periodoOcupadoRegistrationUseCaseModule = module {
     factory {
-        ReadEstadiaUseCase(
-            periodoOcupadoQueryRepository = get(),
-            imovelQueryRepository = get(),
-            clienteQueryRepository = get(),
-        )
+        ReadEstadiaUseCase(periodoOcupadoRegistrationReadDataSource = get())
     }
 
     factory {
         ReadUnavailablePeriodUseCase(
-            periodoOcupadoQueryRepository = get(),
-            imovelQueryRepository = get(),
+            periodoOcupadoRegistrationReadDataSource = get(),
+            imovelReadDataSource = get(),
         )
     }
 
     factory {
         ReadSelectableImoveisUseCase(
-            imovelQueryRepository = get(),
-            periodoOcupadoQueryRepository = get(),
+            imovelReadDataSource = get(),
+            periodoOcupadoRegistrationReadDataSource = get(),
         )
     }
 
