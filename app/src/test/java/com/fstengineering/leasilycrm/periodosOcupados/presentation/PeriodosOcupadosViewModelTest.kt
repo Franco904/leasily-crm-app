@@ -52,18 +52,26 @@ class PeriodosOcupadosViewModelTest {
     private val estadiaSharedReadDataSourceMock: EstadiaSharedReadDataSource =
         mockk(relaxUnitFun = true)
 
-    private lateinit var sut: PeriodosOcupadosViewModel
+    private val sut = PeriodosOcupadosViewModel(
+        registerEstadiaCheckOutUseCase = registerEstadiaCheckOutMock,
+        undoRegisterEstadiaCheckOutUseCase = undoRegisterEstadiaCheckOutMock,
+        estadiaSharedWriteDataSource = estadiaSharedWriteDataSourceMock,
+        plainLocalStorage = plainLocalStorageMock,
+        periodosOcupadosReadDataSource = periodosOcupadosReadDataSourceMock,
+        estadiaSharedReadDataSource = estadiaSharedReadDataSourceMock,
+    )
 
     private val checkIn = AppDateTime(LocalDateTime.of(2030, 1, 10, 14, 30))
 
-    private val upcomingReadModel = createPeriodoOcupado(id = 1, clienteId = 10, checkIn = checkIn)
-    private val inProgressReadModel = createPeriodoOcupado(
+    private val upcomingReadModel =
+        createFakePeriodoOcupado(id = 1, clienteId = 10, checkIn = checkIn)
+    private val inProgressReadModel = createFakePeriodoOcupado(
         id = 2,
         clienteId = 11,
         checkIn = checkIn.plusDays(1),
         isCheckInDone = true,
     )
-    private val finishedReadModel = createPeriodoOcupado(
+    private val finishedReadModel = createFakePeriodoOcupado(
         id = 3,
         clienteId = 12,
         checkIn = checkIn.plusDays(2),
@@ -71,7 +79,7 @@ class PeriodosOcupadosViewModelTest {
         isCheckOutDone = true,
     )
     private val periodoIndisponivelReadModel =
-        createPeriodoOcupado(id = 4, clienteId = null, checkIn = checkIn.plusDays(3))
+        createFakePeriodoOcupado(id = 4, clienteId = null, checkIn = checkIn.plusDays(3))
 
     private val upcoming = upcomingReadModel.toPeriodoOcupadoListItemUiState()
     private val inProgress = inProgressReadModel.toPeriodoOcupadoListItemUiState()
@@ -83,18 +91,16 @@ class PeriodosOcupadosViewModelTest {
         coEvery { plainLocalStorageMock.readPreferences() } returns
             AppResult.Success(flowOf(PlainPreferences()))
         every { estadiaSharedReadDataSourceMock.watchCheckInCheckOutPendentesCounts() } returns
-            flowOf(AppResult.Success(EstadiaCheckInCheckOutCountsReadModel(0, 0)))
+            flowOf(
+                AppResult.Success(
+                    EstadiaCheckInCheckOutCountsReadModel(
+                        estadiasAbleToCheckInCount = 0,
+                        estadiasAbleToCheckOutCount = 0,
+                    )
+                )
+            )
         every { periodosOcupadosReadDataSourceMock.watchPeriodosOcupados() } returns
             flowOf(AppResult.Success(listOf(finishedReadModel, upcomingReadModel, periodoIndisponivelReadModel, inProgressReadModel)))
-
-        sut = PeriodosOcupadosViewModel(
-            registerEstadiaCheckOutUseCase = registerEstadiaCheckOutMock,
-            undoRegisterEstadiaCheckOutUseCase = undoRegisterEstadiaCheckOutMock,
-            estadiaSharedWriteDataSource = estadiaSharedWriteDataSourceMock,
-            plainLocalStorage = plainLocalStorageMock,
-            periodosOcupadosReadDataSource = periodosOcupadosReadDataSourceMock,
-            estadiaSharedReadDataSource = estadiaSharedReadDataSourceMock,
-        )
     }
 
     @Nested
@@ -157,7 +163,14 @@ class PeriodosOcupadosViewModelTest {
         fun `Deve exibir os contadores de check-in e check-out pendentes quando a tela é aberta`() =
             runTest {
                 every { estadiaSharedReadDataSourceMock.watchCheckInCheckOutPendentesCounts() } returns
-                    flowOf(AppResult.Success(EstadiaCheckInCheckOutCountsReadModel(2, 3)))
+                    flowOf(
+                        AppResult.Success(
+                            EstadiaCheckInCheckOutCountsReadModel(
+                                estadiasAbleToCheckInCount = 2,
+                                estadiasAbleToCheckOutCount = 3,
+                            )
+                        )
+                    )
 
                 sut.init()
 
@@ -193,7 +206,7 @@ class PeriodosOcupadosViewModelTest {
             }
 
         @Test
-        fun `Deve observar os Períodos Ocupados uma única vez quando a tela chama init novamente`() =
+        fun `Deve observar os Períodos Ocupados uma única vez quando a tela é aberta novamente`() =
             runTest {
                 sut.init()
                 sut.init()
@@ -370,7 +383,7 @@ class PeriodosOcupadosViewModelTest {
     @DisplayName("onPause")
     inner class OnPauseTests {
         @Test
-        fun `Deve carregar a listagem de novo quando a tela chama init depois de pausar`() =
+        fun `Deve carregar a listagem de novo quando a tela volta depois de pausar`() =
             runTest {
                 sut.init()
 
@@ -381,7 +394,7 @@ class PeriodosOcupadosViewModelTest {
             }
 
         @Test
-        fun `Deve ignorar a listagem antiga quando a tela chama init depois de pausar`() =
+        fun `Deve ignorar a listagem antiga quando a tela volta depois de pausar`() =
             runTest {
                 val staleListing =
                     MutableSharedFlow<AppResult<List<PeriodoOcupadoListReadModel>>>(extraBufferCapacity = 1)
@@ -397,7 +410,7 @@ class PeriodosOcupadosViewModelTest {
             }
 
         @Test
-        fun `Deve ignorar os contadores antigos quando a tela chama init depois de pausar`() =
+        fun `Deve ignorar os contadores antigos quando a tela volta depois de pausar`() =
             runTest {
                 val staleCounts =
                     MutableSharedFlow<AppResult<EstadiaCheckInCheckOutCountsReadModel>>(extraBufferCapacity = 1)
@@ -407,14 +420,21 @@ class PeriodosOcupadosViewModelTest {
                 sut.onPause()
                 sut.init()
 
-                staleCounts.tryEmit(AppResult.Success(EstadiaCheckInCheckOutCountsReadModel(5, 6)))
+                staleCounts.tryEmit(
+                    AppResult.Success(
+                        EstadiaCheckInCheckOutCountsReadModel(
+                            estadiasAbleToCheckInCount = 5,
+                            estadiasAbleToCheckOutCount = 6,
+                        )
+                    )
+                )
 
                 sut.estadiasAbleToCheckInCount.value shouldBeEqualTo 0
                 sut.estadiasAbleToCheckOutCount.value shouldBeEqualTo 0
             }
 
         @Test
-        fun `Deve ignorar a preferência antiga quando a tela chama init depois de pausar`() =
+        fun `Deve ignorar a preferência antiga quando a tela volta depois de pausar`() =
             runTest {
                 val stalePreferences = MutableSharedFlow<PlainPreferences>(extraBufferCapacity = 1)
                 coEvery { plainLocalStorageMock.readPreferences() } returnsMany listOf(
@@ -484,7 +504,7 @@ class PeriodosOcupadosViewModelTest {
                 listing.emit(AppResult.Success(listOf(upcomingReadModel)))
 
                 val laterUpcomingReadModel =
-                    createPeriodoOcupado(id = 5, clienteId = 13, checkIn = checkIn.plusDays(4))
+                    createFakePeriodoOcupado(id = 5, clienteId = 13, checkIn = checkIn.plusDays(4))
 
                 sut.uiState.test {
                     awaitItem() shouldBeEqualTo loaded(upcoming)
@@ -592,7 +612,7 @@ class PeriodosOcupadosViewModelTest {
     private fun loaded(vararg periodosOcupados: PeriodoOcupadoListItemUiState) =
         PeriodosOcupadosUiState.Loaded(persistentListOf(*periodosOcupados))
 
-    private fun createPeriodoOcupado(
+    private fun createFakePeriodoOcupado(
         id: Long,
         clienteId: Long?,
         checkIn: AppDateTime,
