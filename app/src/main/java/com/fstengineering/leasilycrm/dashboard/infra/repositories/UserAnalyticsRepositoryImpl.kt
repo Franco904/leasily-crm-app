@@ -142,16 +142,16 @@ class UserAnalyticsRepositoryImpl(
 
     override fun watchNewStayBookingsPerMonth(): Flow<AppResult<ImmutableMap<CalendarMonthYear, Int>>> =
         flow {
-            val newStayBookingsPerMonthFlow = databaseDataSource
+            val newEstadiaBookingsPerMonthFlow = databaseDataSource
                 .watchNewStayBookingsPerMonth()
                 .fold(
                     onError = { return@flow emit(AppResult.Error(error = it)) },
                     onSuccess = { it }
                 )
 
-            val newStayBookingsPerMonthFlowMapped =
-                newStayBookingsPerMonthFlow.map { newStayBookingsPerMonth ->
-                    val newStayBookingsPerMonthMap = newStayBookingsPerMonth
+            val newEstadiaBookingsPerMonthFlowMapped =
+                newEstadiaBookingsPerMonthFlow.map { newEstadiaBookingsPerMonth ->
+                    val newEstadiaBookingsPerMonthMap = newEstadiaBookingsPerMonth
                         .associate {
                             val split = it.monthYear.split("-")
 
@@ -164,36 +164,37 @@ class UserAnalyticsRepositoryImpl(
                         }
                         .toPersistentMap()
 
-                    val newStayBookingsWithMissingMonthsMap = dateProvider.now().getLast12Months()
-                        .associateWith { 0 }
-                        .toMutableMap()
+                    val newEstadiaBookingsWithMissingMonthsMap =
+                        dateProvider.now().getLast12Months()
+                            .associateWith { 0 }
+                            .toMutableMap()
 
-                    newStayBookingsWithMissingMonthsMap.entries.forEach { (monthYear, _) ->
-                        val bookingsCount = newStayBookingsPerMonthMap[monthYear]
-                        newStayBookingsWithMissingMonthsMap[monthYear] = bookingsCount ?: 0
+                    newEstadiaBookingsWithMissingMonthsMap.entries.forEach { (monthYear, _) ->
+                        val bookingsCount = newEstadiaBookingsPerMonthMap[monthYear]
+                        newEstadiaBookingsWithMissingMonthsMap[monthYear] = bookingsCount ?: 0
                     }
 
                     AppResult.Success<ImmutableMap<CalendarMonthYear, Int>>(
-                        data = newStayBookingsWithMissingMonthsMap.toPersistentMap(),
+                        data = newEstadiaBookingsWithMissingMonthsMap.toPersistentMap(),
                     )
                 }
 
-            emitAll(newStayBookingsPerMonthFlowMapped)
+            emitAll(newEstadiaBookingsPerMonthFlowMapped)
         }
 
     override fun watchNewStayBookingsPerTenantTagPerMonth(): Flow<AppResult<ImmutableMap<CalendarMonthYear, ImmutableMap<String, Int>>>> =
         flow {
-            val newStayBookingsPerTenantSegmentPerMonthFlow = databaseDataSource
+            val newEstadiaBookingsPerTenantSegmentPerMonthFlow = databaseDataSource
                 .watchNewStayBookingsPerTenantTagPerMonth()
                 .fold(
                     onError = { return@flow emit(AppResult.Error(error = it)) },
                     onSuccess = { it }
                 )
 
-            val newStayBookingsPerTenantSegmentPerMonthFlowMapped =
-                newStayBookingsPerTenantSegmentPerMonthFlow.map { newStayBookingsPerTenantSegmentPerMonth ->
-                    val newStayBookingsPerTenantSegmentPerMonthMap =
-                        newStayBookingsPerTenantSegmentPerMonth
+            val newEstadiaBookingsPerTenantSegmentPerMonthFlowMapped =
+                newEstadiaBookingsPerTenantSegmentPerMonthFlow.map { newEstadiaBookingsPerTenantSegmentPerMonth ->
+                    val newEstadiaBookingsPerTenantSegmentPerMonthMap =
+                        newEstadiaBookingsPerTenantSegmentPerMonth
                             .groupBy {
                                 val split = it.monthYear.split("-")
 
@@ -209,39 +210,40 @@ class UserAnalyticsRepositoryImpl(
                             }
                             .toPersistentMap()
 
-                    val newStayBookingsWithMissingMonthsMap = dateProvider.now().getLast12Months()
-                        .associateWith { persistentMapOf<String, Int>() }
-                        .toMutableMap()
+                    val newEstadiaBookingsWithMissingMonthsMap =
+                        dateProvider.now().getLast12Months()
+                            .associateWith { persistentMapOf<String, Int>() }
+                            .toMutableMap()
 
-                    newStayBookingsWithMissingMonthsMap.entries.forEach { (monthYear, _) ->
+                    newEstadiaBookingsWithMissingMonthsMap.entries.forEach { (monthYear, _) ->
                         val bookingsCountPerTenantSegment =
-                            newStayBookingsPerTenantSegmentPerMonthMap[monthYear]
-                        newStayBookingsWithMissingMonthsMap[monthYear] =
+                            newEstadiaBookingsPerTenantSegmentPerMonthMap[monthYear]
+                        newEstadiaBookingsWithMissingMonthsMap[monthYear] =
                             bookingsCountPerTenantSegment ?: persistentMapOf()
                     }
 
                     AppResult.Success<ImmutableMap<CalendarMonthYear, ImmutableMap<String, Int>>>(
-                        data = newStayBookingsWithMissingMonthsMap
+                        data = newEstadiaBookingsWithMissingMonthsMap
                             .toPersistentMap(),
                     )
                 }
 
-            emitAll(newStayBookingsPerTenantSegmentPerMonthFlowMapped)
+            emitAll(newEstadiaBookingsPerTenantSegmentPerMonthFlowMapped)
         }
 
     override fun watchNewStayBookingsPerTop3NeighborhoodsPerMonth(): Flow<AppResult<ImmutableMap<CalendarMonthYear, ImmutableMap<String, Int>>>> =
         flow {
-            val newStayBookingsPerTop3NeighborhoodsPerMonthFlow = databaseDataSource
+            val newEstadiaBookingsPerTop3NeighborhoodsPerMonthFlow = databaseDataSource
                 .watchNewStayBookingsPerTop3NeighborhoodsPerMonth()
                 .fold(
                     onError = { return@flow emit(AppResult.Error(error = it)) },
                     onSuccess = { it }
                 )
 
-            val newStayBookingsPerTop3NeighborhoodsPerMonthFlowMapped =
-                newStayBookingsPerTop3NeighborhoodsPerMonthFlow.map { newStayBookingsPerTop3NeighborhoodsPerMonth ->
-                    val newStayBookingsPerTop3NeighborhoodsPerMonthMap =
-                        newStayBookingsPerTop3NeighborhoodsPerMonth
+            val newEstadiaBookingsPerTop3NeighborhoodsPerMonthFlowMapped =
+                newEstadiaBookingsPerTop3NeighborhoodsPerMonthFlow.map { newEstadiaBookingsPerTop3NeighborhoodsPerMonth ->
+                    val newEstadiaBookingsPerTop3NeighborhoodsPerMonthMap =
+                        newEstadiaBookingsPerTop3NeighborhoodsPerMonth
                             .groupBy {
                                 val split = it.monthYear.split("-")
 
@@ -258,24 +260,25 @@ class UserAnalyticsRepositoryImpl(
                             }
                             .toPersistentMap()
 
-                    val newStayBookingsWithMissingMonthsMap = dateProvider.now().getLast12Months()
-                        .associateWith { persistentMapOf<String, Int>() }
-                        .toMutableMap()
+                    val newEstadiaBookingsWithMissingMonthsMap =
+                        dateProvider.now().getLast12Months()
+                            .associateWith { persistentMapOf<String, Int>() }
+                            .toMutableMap()
 
-                    newStayBookingsWithMissingMonthsMap.entries.forEach { (monthYear, _) ->
+                    newEstadiaBookingsWithMissingMonthsMap.entries.forEach { (monthYear, _) ->
                         val bookingsCountPerTop3Neighborhoods =
-                            newStayBookingsPerTop3NeighborhoodsPerMonthMap[monthYear]
-                        newStayBookingsWithMissingMonthsMap[monthYear] =
+                            newEstadiaBookingsPerTop3NeighborhoodsPerMonthMap[monthYear]
+                        newEstadiaBookingsWithMissingMonthsMap[monthYear] =
                             bookingsCountPerTop3Neighborhoods ?: persistentMapOf()
                     }
 
                     AppResult.Success<ImmutableMap<CalendarMonthYear, ImmutableMap<String, Int>>>(
-                        data = newStayBookingsWithMissingMonthsMap
+                        data = newEstadiaBookingsWithMissingMonthsMap
                             .toPersistentMap(),
                     )
                 }
 
-            emitAll(newStayBookingsPerTop3NeighborhoodsPerMonthFlowMapped)
+            emitAll(newEstadiaBookingsPerTop3NeighborhoodsPerMonthFlowMapped)
         }
 
     override fun watchCommissionInvoicePerMonth(): Flow<AppResult<ImmutableMap<CalendarMonthYear, AppDecimal>>> =

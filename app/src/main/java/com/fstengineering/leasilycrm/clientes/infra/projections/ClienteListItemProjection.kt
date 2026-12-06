@@ -6,6 +6,6 @@ data class ClienteListItemProjection(
     val city: String?,
     val hasUnfinishedAtendimento: Boolean,
     val hospedesCount: Int?,
-    val hasUnfinishedStay: Boolean,
-    val currentStayId: Long?,
+    val hasUnfinishedEstadia: Boolean,
+    val currentEstadiaId: Long?,
 )

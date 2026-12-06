@@ -24,7 +24,7 @@ import com.fstengineering.leasilycrm.root.RootViewModel.UiEvent.NavigateToFirstD
 @Composable
 fun RootScreen(
     viewModel: RootViewModel,
-    startedFromStayNotificationPopUp: Boolean,
+    startedFromEstadiaNotificationPopUp: Boolean,
     onNavigateToFirstDestination: (Any) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -46,7 +46,7 @@ fun RootScreen(
                 is NavigateToFirstDestination -> {
                     val firstDestination = when {
                         uiEvent.isSessionAlive || BuildConfig.SKIP_AUTH -> {
-                            Destinations.Home(startedFromStayNotificationPopUp)
+                            Destinations.Home(startedFromEstadiaNotificationPopUp)
                         }
 
                         else -> Destinations.SignIn(hasSessionExpired = false)

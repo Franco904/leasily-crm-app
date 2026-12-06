@@ -35,7 +35,7 @@ import com.fstengineering.leasilycrm.core.presentation.composables.FullScreenLoa
 import com.fstengineering.leasilycrm.core.presentation.composables.SystemBarsTheme
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmDeleteImovelDialog
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.NoAppToShowFileContentDialog
-import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.OccupiedPeriodTypeDialog
+import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.PeriodoOcupadoTypeDialog
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
 import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
 import com.fstengineering.leasilycrm.core.presentation.utils.openFileWithChooser
@@ -54,7 +54,7 @@ fun ImovelDetailsScreen(
     viewModel: ImovelDetailsViewModel,
     onBack: () -> Unit,
     onEditImovel: () -> Unit,
-    onNewStay: (Boolean) -> Unit,
+    onNewEstadia: (Boolean) -> Unit,
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -68,7 +68,7 @@ fun ImovelDetailsScreen(
 
     var mustShowConfirmDeleteDialog by remember { mutableStateOf(false) }
     var mustShowNoAppToShowFileContentDialog by remember { mutableStateOf(false) }
-    var mustShowStayTypeDialog by rememberSaveable { mutableStateOf(false) }
+    var mustShowEstadiaTypeDialog by rememberSaveable { mutableStateOf(false) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
@@ -113,7 +113,7 @@ fun ImovelDetailsScreen(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 containerColor = MaterialTheme.colorScheme.primary,
-                onClick = { mustShowStayTypeDialog = true },
+                onClick = { mustShowEstadiaTypeDialog = true },
             ) {
                 Icon(
                     painter = painterResource(R.drawable.calendar_add_on),
@@ -216,17 +216,17 @@ fun ImovelDetailsScreen(
             )
         }
 
-        if (mustShowStayTypeDialog) {
-            OccupiedPeriodTypeDialog(
-                onTenantStayType = {
-                    mustShowStayTypeDialog = false
-                    onNewStay(false)
+        if (mustShowEstadiaTypeDialog) {
+            PeriodoOcupadoTypeDialog(
+                onClienteEstadiaType = {
+                    mustShowEstadiaTypeDialog = false
+                    onNewEstadia(false)
                 },
                 onUnavailablePeriodStayType = {
-                    mustShowStayTypeDialog = false
-                    onNewStay(true)
+                    mustShowEstadiaTypeDialog = false
+                    onNewEstadia(true)
                 },
-                onCancel = { mustShowStayTypeDialog = false }
+                onCancel = { mustShowEstadiaTypeDialog = false }
             )
         }
     }

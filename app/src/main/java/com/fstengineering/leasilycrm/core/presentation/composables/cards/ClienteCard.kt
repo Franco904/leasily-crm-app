@@ -40,8 +40,8 @@ fun ClienteCard(
     onEditCliente: () -> Unit = {},
     onDeleteCliente: () -> Unit = {},
     onNewAtendimento: () -> Unit = {},
-    onNewStay: () -> Unit = {},
-    onViewStay: () -> Unit = {},
+    onNewEstadia: () -> Unit = {},
+    onViewEstadia: () -> Unit = {},
     hasMoreOptionsMenu: Boolean = false,
     hasAtendimentoText: Boolean = false,
     hasPrimaryActions: Boolean = false,
@@ -158,10 +158,10 @@ fun ClienteCard(
                     Spacer(modifier = Modifier.width(4.dp))
                     AppPrimaryIconButton(
                         icon = when {
-                            cliente.hasUnfinishedStay -> painterResource(R.drawable.calendar_view)
+                            cliente.hasUnfinishedEstadia -> painterResource(R.drawable.calendar_view)
                             else -> painterResource(R.drawable.calendar_add_on)
                         },
-                        onClick = if (cliente.hasUnfinishedStay) onViewStay else onNewStay,
+                        onClick = if (cliente.hasUnfinishedEstadia) onViewEstadia else onNewEstadia,
                         modifier = Modifier
                             .width(52.dp)
                     )

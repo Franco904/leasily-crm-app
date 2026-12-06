@@ -36,7 +36,7 @@ private fun ImovelOccupiedDateReadModel.toUiState() = ImovelOccupiedDateUiState(
     firstHalfPeriodIndex = firstHalfPeriodIndex,
     secondHalfPeriodIndex = secondHalfPeriodIndex,
     periodId = periodId,
-    tenantName = tenantName,
+    clienteName = clienteName,
 )
 
 private fun ProprietarioReadModel.toUiState() = ProprietarioUiState(

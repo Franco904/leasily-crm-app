@@ -18,7 +18,7 @@ sealed interface ClienteDetailsUiState {
         val observations: String?,
         val isLead: Boolean,
         val isOld: Boolean,
-        val currentStayId: Long?,
+        val currentEstadiaId: Long?,
         val currentAtendimento: AtendimentoUiState?,
         val pastAtendimentos: ImmutableList<AtendimentoUiState>,
         val historyByYear: ImmutableMap<Int, ImmutableList<ClienteHistoryItemUiState>>,

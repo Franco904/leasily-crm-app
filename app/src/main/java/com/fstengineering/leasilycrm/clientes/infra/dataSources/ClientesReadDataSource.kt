@@ -25,13 +25,13 @@ private const val SELECT_CLIENTES = """
                     WHERE a.lead_tenant_id = c.id AND a.is_deleted = 0 AND a.is_finished = 0
                     LIMIT 1
                 ) AS hospedesCount,
-                c.has_upcoming_check_out AS hasUnfinishedStay,
+                c.has_upcoming_check_out AS hasUnfinishedEstadia,
                 (
                     SELECT s.id
                     FROM stays s
                     WHERE s.tenant_id = c.id AND s.is_deleted = 0 AND (s.status = 0 OR s.status = 1)
                     LIMIT 1
-                ) AS currentStayId
+                ) AS currentEstadiaId
             FROM lead_tenants_read_view c
             WHERE c.is_deleted = 0
             AND (:statusId IS NULL OR c.status = :statusId)

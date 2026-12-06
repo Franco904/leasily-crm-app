@@ -10,11 +10,11 @@ import com.fstengineering.leasilycrm.R
 
 @Composable
 fun ViewAllImovelEstadiasTextButton(
-    onViewAllImovelStays: () -> Unit,
+    onViewAllImovelEstadias: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     TextButton(
-        onClick = onViewAllImovelStays,
+        onClick = onViewAllImovelEstadias,
         modifier = modifier,
     ) {
         Text(

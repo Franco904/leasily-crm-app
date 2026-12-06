@@ -1,0 +1,14 @@
+package com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds
+
+import androidx.room.ColumnInfo
+import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
+
+data class PeriodoOcupadoNotificationProjection(
+    @ColumnInfo(name = "tenant_name") val clienteName: String,
+    @ColumnInfo(name = "property_type_id") val imovelTypeId: Long,
+    @ColumnInfo(name = "property_owner_name") val proprietarioName: String,
+    @ColumnInfo(name = "check_in_date_time") val checkInDateTime: AppDateTime,
+    @ColumnInfo(name = "check_out_date_time") val checkOutDateTime: AppDateTime,
+    @ColumnInfo(name = "is_check_in_today") val isCheckInToday: Boolean,
+    @ColumnInfo(name = "is_check_out_today") val isCheckOutToday: Boolean,
+)

@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.clienteRegistration.infra.dataSources
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.clienteRegistration.application.models.ClienteReadModel
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.core.domain.valueObjects.StayStatus
+import com.fstengineering.leasilycrm.core.domain.valueObjects.StatusEstadia
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeCliente
@@ -61,7 +61,7 @@ class ClienteRegistrationReadDataSourceTest : IntegrationTest() {
     fun deveIndicarQueClienteNaoEhLeadQuandoClienteTemEstadiaAtiva(): Unit =
         runBlocking(Dispatchers.Default) {
             val clienteId = db.saveFakeCliente()
-            db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StayStatus.Upcoming)
+            db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StatusEstadia.Upcoming)
 
             val result = sut.getCliente(clienteId)
 

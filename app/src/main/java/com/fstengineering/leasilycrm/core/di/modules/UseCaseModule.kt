@@ -1,20 +1,22 @@
 package com.fstengineering.leasilycrm.core.di.modules
 
-import com.fstengineering.leasilycrm.core.application.useCases.RegisterStayCheckOutUseCase
-import com.fstengineering.leasilycrm.core.application.useCases.UndoRegisterStayCheckOutUseCase
+import com.fstengineering.leasilycrm.core.application.useCases.RegisterEstadiaCheckOutUseCase
+import com.fstengineering.leasilycrm.core.application.useCases.UndoRegisterEstadiaCheckOutUseCase
 import org.koin.dsl.module
 
 val useCaseModule = module {
     factory {
-        RegisterStayCheckOutUseCase(
-            occupiedPeriodSharedCommandRepository = get(),
+        RegisterEstadiaCheckOutUseCase(
+            databaseAdapter = get(),
+            estadiaSharedWriteDataSource = get(),
             atendimentoSharedWriteDataSource = get(),
         )
     }
 
     factory {
-        UndoRegisterStayCheckOutUseCase(
-            occupiedPeriodSharedCommandRepository = get(),
+        UndoRegisterEstadiaCheckOutUseCase(
+            databaseAdapter = get(),
+            estadiaSharedWriteDataSource = get(),
             atendimentoSharedWriteDataSource = get(),
         )
     }

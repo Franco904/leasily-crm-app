@@ -16,25 +16,22 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.AppDateTypeConverter
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.AppDecimalConverter
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.ImovelDao
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.StayDao
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.StayFileDao
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.StayTransferDao
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.UserAnalyticsDao
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoImovelCharacteristicCrossRefOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoImovelEnviadoCrossRefOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoPreferredNeighborhoodOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ClienteOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaFileOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelCharacteristicCrossRefOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPriceOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.InteracaoOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.MovimentacaoFinanceiraOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ProprietarioFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ProprietarioOrm
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.StayEntity
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.StayFileEntity
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.StayTransferEntity
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.views.ClienteView
 import com.fstengineering.leasilycrm.imoveis.infra.dataSources.ImoveisReadDataSource
 import com.fstengineering.leasilycrm.imovelDashboard.infra.dataSources.ImovelDashboardReadDataSource
@@ -42,14 +39,19 @@ import com.fstengineering.leasilycrm.imovelDetails.infra.dataSources.ImovelDetai
 import com.fstengineering.leasilycrm.imovelOcupacao.infra.dataSources.ImovelOcupacaoReadDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelRegistrationReadDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
+import com.fstengineering.leasilycrm.occupiedPeriods.infra.dataSources.OccupiedPeriodsReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.infra.dataSources.PeriodoOcupadoDetailsReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoOcupadoRegistrationReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.UnavailablePeriodWriteDataSource
 import com.fstengineering.leasilycrm.proprietarioDetails.infra.dataSources.ProprietarioDetailsReadDataSource
 import com.fstengineering.leasilycrm.proprietarioRegistration.infra.dataSources.ProprietarioRegistrationReadDataSource
 import com.fstengineering.leasilycrm.proprietarioRegistration.infra.dataSources.ProprietarioWriteDataSource
 import com.fstengineering.leasilycrm.proprietarios.infra.dataSources.ProprietariosReadDataSource
 import com.fstengineering.leasilycrm.atendimentoRegistration.infra.dataSources.ImovelReadDataSource as AtendimentoRegistrationImovelReadDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ProprietarioReadDataSource as ImovelRegistrationProprietarioReadDataSource
-import com.fstengineering.leasilycrm.occupiedPeriodDetails.infra.dataSources.ClienteReadDataSource as OccupiedPeriodDetailsClienteReadDataSource
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.infra.dataSources.ClienteReadDataSource as OccupiedPeriodRegistrationClienteReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource as PeriodoOcupadoRegistrationClienteReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource as PeriodoOcupadoRegistrationImovelReadDataSource
 
 @Database(
     entities = [
@@ -65,9 +67,9 @@ import com.fstengineering.leasilycrm.occupiedPeriodRegistration.infra.dataSource
         ProprietarioOrm::class,
         ProprietarioFileOrm::class,
         ImovelPriceOrm::class,
-        StayEntity::class,
-        StayFileEntity::class,
-        StayTransferEntity::class,
+        EstadiaOrm::class,
+        EstadiaFileOrm::class,
+        MovimentacaoFinanceiraOrm::class,
     ],
     views = [
         ClienteView::class,
@@ -99,13 +101,19 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun atendimentoSharedWriteDataSource(): AtendimentoSharedWriteDataSource
 
+    abstract fun estadiaSharedWriteDataSource(): EstadiaSharedWriteDataSource
+
+    abstract fun estadiaSharedReadDataSource(): EstadiaSharedReadDataSource
+
     abstract fun atendimentoRegistrationReadDataSource(): AtendimentoRegistrationReadDataSource
 
     abstract fun atendimentoRegistrationImovelReadDataSource(): AtendimentoRegistrationImovelReadDataSource
 
-    abstract fun occupiedPeriodRegistrationClienteReadDataSource(): OccupiedPeriodRegistrationClienteReadDataSource
+    abstract fun periodoOcupadoRegistrationClienteReadDataSource(): PeriodoOcupadoRegistrationClienteReadDataSource
 
-    abstract fun occupiedPeriodDetailsClienteReadDataSource(): OccupiedPeriodDetailsClienteReadDataSource
+    abstract fun periodoOcupadoDetailsReadDataSource(): PeriodoOcupadoDetailsReadDataSource
+
+    abstract fun occupiedPeriodsReadDataSource(): OccupiedPeriodsReadDataSource
 
     abstract fun imovelDao(): ImovelDao
 
@@ -133,11 +141,13 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun imovelRegistrationProprietarioReadDataSource(): ImovelRegistrationProprietarioReadDataSource
 
-    abstract fun stayDao(): StayDao
+    abstract fun estadiaWriteDataSource(): EstadiaWriteDataSource
 
-    abstract fun stayFileDao(): StayFileDao
+    abstract fun unavailablePeriodWriteDataSource(): UnavailablePeriodWriteDataSource
 
-    abstract fun stayTransferDao(): StayTransferDao
+    abstract fun periodoOcupadoRegistrationReadDataSource(): PeriodoOcupadoRegistrationReadDataSource
+
+    abstract fun periodoOcupadoRegistrationImovelReadDataSource(): PeriodoOcupadoRegistrationImovelReadDataSource
 
     companion object {
         const val DB_VERSION = 1

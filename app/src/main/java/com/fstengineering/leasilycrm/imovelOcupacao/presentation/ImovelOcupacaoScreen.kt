@@ -24,7 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.FullScreenLoadingIndicator
 import com.fstengineering.leasilycrm.core.presentation.composables.SystemBarsTheme
-import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.OccupiedPeriodTypeDialog
+import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.PeriodoOcupadoTypeDialog
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
 import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
 import com.fstengineering.leasilycrm.core.presentation.utils.strategies.DefaultErrorBottomSheetDataPropertiesStrategy
@@ -39,8 +39,8 @@ import com.fstengineering.leasilycrm.imovelOcupacao.presentation.models.ImovelPe
 fun ImovelOcupacaoScreen(
     viewModel: ImovelOcupacaoViewModel,
     onBack: () -> Unit,
-    onNewStay: (Boolean) -> Unit,
-    onViewStay: (Long) -> Unit,
+    onNewEstadia: (Boolean) -> Unit,
+    onViewEstadia: (Long) -> Unit,
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -49,7 +49,7 @@ fun ImovelOcupacaoScreen(
     val occupiedPeriods by viewModel.occupiedPeriods.collectAsStateWithLifecycle()
     val selectedYear by viewModel.selectedYear.collectAsStateWithLifecycle()
 
-    var mustShowStayTypeDialog by rememberSaveable { mutableStateOf(false) }
+    var mustShowEstadiaTypeDialog by rememberSaveable { mutableStateOf(false) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
@@ -89,7 +89,7 @@ fun ImovelOcupacaoScreen(
         floatingActionButton = {
             FloatingActionButton(
                 containerColor = MaterialTheme.colorScheme.primary,
-                onClick = { mustShowStayTypeDialog = true },
+                onClick = { mustShowEstadiaTypeDialog = true },
             ) {
                 Icon(
                     painter = painterResource(R.drawable.calendar_add_on),
@@ -113,7 +113,7 @@ fun ImovelOcupacaoScreen(
                     occupiedPeriods = occupiedPeriods as ImovelPeriodosOcupadosUiState.Loaded,
                     selectedYear = selectedYear,
                     onYearChange = viewModel::onYearChange,
-                    onViewPeriod = onViewStay,
+                    onViewPeriod = onViewEstadia,
                     modifier = Modifier
                         .padding(innerPadding)
                         .padding(horizontal = 16.dp)
@@ -121,17 +121,17 @@ fun ImovelOcupacaoScreen(
             }
         }
 
-        if (mustShowStayTypeDialog) {
-            OccupiedPeriodTypeDialog(
-                onTenantStayType = {
-                    mustShowStayTypeDialog = false
-                    onNewStay(false)
+        if (mustShowEstadiaTypeDialog) {
+            PeriodoOcupadoTypeDialog(
+                onClienteEstadiaType = {
+                    mustShowEstadiaTypeDialog = false
+                    onNewEstadia(false)
                 },
                 onUnavailablePeriodStayType = {
-                    mustShowStayTypeDialog = false
-                    onNewStay(true)
+                    mustShowEstadiaTypeDialog = false
+                    onNewEstadia(true)
                 },
-                onCancel = { mustShowStayTypeDialog = false }
+                onCancel = { mustShowEstadiaTypeDialog = false }
             )
         }
     }

@@ -15,7 +15,7 @@ import com.fstengineering.leasilycrm.R
 
 @Composable
 fun ClienteDetailsFloatingActionButton(
-    hasCurrentStay: Boolean,
+    hasCurrentEstadia: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -24,7 +24,7 @@ fun ClienteDetailsFloatingActionButton(
         onClick = onClick,
         modifier = modifier
     ) {
-        if (hasCurrentStay) {
+        if (hasCurrentEstadia) {
             Icon(
                 painter = painterResource(R.drawable.calendar_view),
                 contentDescription = null,

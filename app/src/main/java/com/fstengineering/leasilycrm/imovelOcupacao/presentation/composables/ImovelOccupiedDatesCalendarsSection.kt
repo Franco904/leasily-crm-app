@@ -14,7 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.ColoredLabel
-import com.fstengineering.leasilycrm.core.presentation.composables.OccupiedPeriodsCalendar
+import com.fstengineering.leasilycrm.core.presentation.composables.PeriodosOcupadosCalendar
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.models.ImovelPeriodosOcupadosUiState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -24,25 +24,25 @@ import kotlin.math.roundToInt
 @Composable
 fun OccupiedDatesCalendarsSection(
     occupiedPeriods: ImovelPeriodosOcupadosUiState.Loaded,
-    stayColorToTenantsNames: ImmutableList<Triple<Long, @Composable () -> Color, String>>,
+    estadiaColorToTenantsNames: ImmutableList<Triple<Long, @Composable () -> Color, String>>,
     hasUnavailablePeriod: Boolean,
     onViewPeriod: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val stayColorToTenantsNamesChunked =
+    val estadiaColorToTenantsNamesChunked =
         when {
-            stayColorToTenantsNames.isEmpty() -> {
+            estadiaColorToTenantsNames.isEmpty() -> {
                 persistentListOf(persistentListOf(), persistentListOf())
             }
 
-            stayColorToTenantsNames.size == 1 -> {
-                val first = stayColorToTenantsNames.first()
+            estadiaColorToTenantsNames.size == 1 -> {
+                val first = estadiaColorToTenantsNames.first()
                 persistentListOf(persistentListOf(first), persistentListOf())
             }
 
             else -> {
-                stayColorToTenantsNames
-                    .chunked((stayColorToTenantsNames.size.toFloat() / 2).roundToInt())
+                estadiaColorToTenantsNames
+                    .chunked((estadiaColorToTenantsNames.size.toFloat() / 2).roundToInt())
                     .toImmutableList()
             }
         }
@@ -56,33 +56,33 @@ fun OccupiedDatesCalendarsSection(
                 modifier = Modifier
                     .weight(1f)
                     .then(
-                        if (stayColorToTenantsNamesChunked[1].isNotEmpty()) Modifier.widthIn(max = 360.dp)
+                        if (estadiaColorToTenantsNamesChunked[1].isNotEmpty()) Modifier.widthIn(max = 360.dp)
                         else Modifier
                     )
             ) {
-                stayColorToTenantsNamesChunked[0]
-                    .forEach { (stayId, stayTenantColor, tenantName) ->
+                estadiaColorToTenantsNamesChunked[0]
+                    .forEach { (estadiaId, estadiaTenantColor, clienteName) ->
                         ColoredLabel(
-                            color = stayTenantColor(),
-                            label = tenantName,
-                            onClick = { onViewPeriod(stayId) },
+                            color = estadiaTenantColor(),
+                            label = clienteName,
+                            onClick = { onViewPeriod(estadiaId) },
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                     }
             }
-            if (stayColorToTenantsNamesChunked[1].isNotEmpty()) {
+            if (estadiaColorToTenantsNamesChunked[1].isNotEmpty()) {
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .widthIn(max = 360.dp)
                 ) {
-                    stayColorToTenantsNamesChunked[1]
-                        .forEach { (stayId, stayTenantColor, tenantName) ->
+                    estadiaColorToTenantsNamesChunked[1]
+                        .forEach { (estadiaId, estadiaTenantColor, clienteName) ->
                             ColoredLabel(
-                                color = stayTenantColor(),
-                                label = tenantName,
-                                onClick = { onViewPeriod(stayId) },
+                                color = estadiaTenantColor(),
+                                label = clienteName,
+                                onClick = { onViewPeriod(estadiaId) },
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                         }
@@ -102,7 +102,7 @@ fun OccupiedDatesCalendarsSection(
             .map { it.toCalendarState() }
             .toImmutableList()
 
-        OccupiedPeriodsCalendar(
+        PeriodosOcupadosCalendar(
             month = yearMonth.month,
             year = yearMonth.year,
             occupiedPeriods = occupiedDatesStates,

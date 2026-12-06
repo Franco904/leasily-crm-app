@@ -7,5 +7,5 @@ data class ImovelOccupiedDateReadModel(
     val firstHalfPeriodIndex: Int?,
     val secondHalfPeriodIndex: Int?,
     val periodId: Long,
-    val tenantName: String?,
+    val clienteName: String?,
 )

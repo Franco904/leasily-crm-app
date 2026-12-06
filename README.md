@@ -45,7 +45,7 @@ ubíqua e o mapa dos contextos delimitados do domínio.
 
 Módulos são packages dentro de `app/src/main/java/com/fstengineering/leasilycrm/`. Os nomes em
 inglês são legado: a migração para os termos do [`GLOSSARY.md`](GLOSSARY.md) em português está
-planejada (ex.: `occupiedPeriodRegistration` → `periodoOcupadoRegistration`). Os módulos da tabela
+planejada (ex.: `occupiedPeriods` → `periodosOcupados`). Os módulos da tabela
 são exatamente os pacotes de primeiro nível.
 
 **Fronteira de contexto** (produção, `test/` e `androidTest/` do `:app`): o módulo deve importar só
@@ -84,9 +84,9 @@ a fronteira de contexto.
 | `clienteRegistration`        | Clientes              | Cadastro e edição de Clientes                                                                                                                           |
 | `clienteDetails`             | Clientes              | SCV: visão centralizada do Cliente; exclusão de Atendimento e Cliente                                                                                   |
 | `atendimentoRegistration`    | Atendimento           | Cadastro e gestão de Atendimentos                                                                                                                       |
-| `occupiedPeriodRegistration` | Períodos Ocupados     | Cadastro de Estadias e Períodos indisponíveis                                                                                                           |
+| `periodoOcupadoRegistration` | Períodos Ocupados     | Cadastro de Estadias e Períodos indisponíveis                                                                                                           |
 | `occupiedPeriods`            | Períodos Ocupados     | Listagem de Períodos Ocupados com filtros (status e subtipo)                                                                                            |
-| `occupiedPeriodDetails`      | Períodos Ocupados     | Detalhes de Período Ocupado; check-in e check-out                                                                                                       |
+| `periodoOcupadoDetails`      | Períodos Ocupados     | Detalhes de Período Ocupado; check-in e check-out                                                                                                       |
 | `dashboard`                  | Relatórios Analíticos | KPIs e relatórios de desempenho do Usuário                                                                                                              |
 
 **Scripts** (verificado pelos testes de arquitetura): o `.py`, `.sh` ou `.sql` versionado deve ficar

@@ -1,13 +1,13 @@
 package com.fstengineering.leasilycrm.occupiedPeriods.infra.mappers
 
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.OccupiedPeriodListProjection
-import com.fstengineering.leasilycrm.occupiedPeriods.application.models.OccupiedPeriodListReadModel
+import com.fstengineering.leasilycrm.occupiedPeriods.application.models.PeriodoOcupadoListReadModel
+import com.fstengineering.leasilycrm.occupiedPeriods.infra.projections.PeriodoOcupadoListProjection
 
-fun OccupiedPeriodListProjection.toReadModel() = OccupiedPeriodListReadModel(
+fun PeriodoOcupadoListProjection.toReadModel() = PeriodoOcupadoListReadModel(
     id = id,
-    tenantId = tenantId,
-    tenantName = tenantName,
+    clienteId = clienteId,
+    clienteName = clienteName,
     imovelType = imovelTypeId?.let { ImovelType.fromId(it) },
     imovelNeighborhood = neighborhood,
     checkInDateTime = checkInDateTime,

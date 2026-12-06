@@ -41,7 +41,7 @@ import com.fstengineering.leasilycrm.core.presentation.composables.ImoveisEmptyS
 import com.fstengineering.leasilycrm.core.presentation.composables.SystemBarsTheme
 import com.fstengineering.leasilycrm.core.presentation.composables.cards.ImovelCard
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmDeleteImovelDialog
-import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.OccupiedPeriodTypeDialog
+import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.PeriodoOcupadoTypeDialog
 import com.fstengineering.leasilycrm.core.presentation.models.ListState
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
 import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
@@ -60,7 +60,7 @@ fun ImoveisScreen(
     onRegisterImovel: (Long?) -> Unit,
     onViewImovelDashboard: (Long) -> Unit,
     onViewImovelDetails: (Long) -> Unit,
-    onNewStay: (Long, Boolean) -> Unit,
+    onNewEstadia: (Long, Boolean) -> Unit,
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -85,7 +85,7 @@ fun ImoveisScreen(
         mutableStateOf(status)
     }
 
-    var imovelIdToRegisterOccupiedPeriod by remember { mutableStateOf<Long?>(null) }
+    var imovelIdToRegisterPeriodoOcupado by remember { mutableStateOf<Long?>(null) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
@@ -208,8 +208,8 @@ fun ImoveisScreen(
                                 onViewImovelDetails = { onViewImovelDetails(imovel.id) },
                                 onEditImovel = { onRegisterImovel(imovel.id) },
                                 onDeleteImovel = { viewModel.onDeleteImovel(imovel = imovel) },
-                                onNewOccupiedPeriod = {
-                                    imovelIdToRegisterOccupiedPeriod = imovel.id
+                                onNewPeriodoOcupado = {
+                                    imovelIdToRegisterPeriodoOcupado = imovel.id
                                 }
                             )
                             Spacer(modifier = Modifier.height(8.dp))
@@ -229,17 +229,17 @@ fun ImoveisScreen(
             )
         }
 
-        imovelIdToRegisterOccupiedPeriod?.let { imovelId ->
-            OccupiedPeriodTypeDialog(
-                onTenantStayType = {
-                    onNewStay(imovelId, false)
-                    imovelIdToRegisterOccupiedPeriod = null
+        imovelIdToRegisterPeriodoOcupado?.let { imovelId ->
+            PeriodoOcupadoTypeDialog(
+                onClienteEstadiaType = {
+                    onNewEstadia(imovelId, false)
+                    imovelIdToRegisterPeriodoOcupado = null
                 },
                 onUnavailablePeriodStayType = {
-                    onNewStay(imovelId, true)
-                    imovelIdToRegisterOccupiedPeriod = null
+                    onNewEstadia(imovelId, true)
+                    imovelIdToRegisterPeriodoOcupado = null
                 },
-                onCancel = { imovelIdToRegisterOccupiedPeriod = null }
+                onCancel = { imovelIdToRegisterPeriodoOcupado = null }
             )
         }
     }

@@ -5,7 +5,7 @@ import app.cash.turbine.test
 import com.fstengineering.leasilycrm.clienteDetails.application.models.ClienteReadModel
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
-import com.fstengineering.leasilycrm.core.domain.valueObjects.StayStatus
+import com.fstengineering.leasilycrm.core.domain.valueObjects.StatusEstadia
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.insertFakeEstadia
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeAtendimento
@@ -67,15 +67,15 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
             val clienteId = db.saveFakeCliente()
             val atendimentoId = db.saveFakeAtendimento(clienteId, isFinished = false)
             val estadiaId =
-                db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StayStatus.CheckOutDone)
+                db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StatusEstadia.CheckOutDone)
 
             val cliente = watchCliente(clienteId)
 
             cliente.atendimentos.single().id shouldBeEqualTo atendimentoId
             cliente.atendimentos.single().isFinished shouldBeEqualTo false
 
-            cliente.stays.single().id shouldBeEqualTo estadiaId
-            cliente.stays.single().isCheckOutDone shouldBeEqualTo true
+            cliente.estadias.single().id shouldBeEqualTo estadiaId
+            cliente.estadias.single().isCheckOutDone shouldBeEqualTo true
             cliente.isLead shouldBeEqualTo true
         }
 
@@ -83,7 +83,7 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
     fun deveMarcarClienteComoHospedeAntigoQuandoSoTemEstadiasFinalizadas(): Unit =
         runBlocking(Dispatchers.Default) {
             val clienteId = db.saveFakeCliente()
-            db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StayStatus.CheckOutDone)
+            db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StatusEstadia.CheckOutDone)
 
             val cliente = watchCliente(clienteId)
 
@@ -184,14 +184,15 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
         runBlocking(Dispatchers.Default) {
             val clienteId = db.saveFakeCliente()
             val imovelId = db.saveFakeImovelId()
-            val keptEstadiaId = db.insertFakeEstadia(clienteId, imovelId, StayStatus.CheckOutDone)
+            val keptEstadiaId =
+                db.insertFakeEstadia(clienteId, imovelId, StatusEstadia.CheckOutDone)
             val deletedEstadiaId =
-                db.insertFakeEstadia(clienteId, imovelId, StayStatus.CheckOutDone)
-            db.stayDao().delete(deletedEstadiaId)
+                db.insertFakeEstadia(clienteId, imovelId, StatusEstadia.CheckOutDone)
+            db.estadiaSharedWriteDataSource().delete(deletedEstadiaId)
 
             val cliente = watchCliente(clienteId)
 
-            cliente.stays.map { it.id } shouldBeEqualTo listOf(keptEstadiaId)
+            cliente.estadias.map { it.id } shouldBeEqualTo listOf(keptEstadiaId)
         }
 
     private suspend fun watchCliente(clienteId: Long): ClienteReadModel =

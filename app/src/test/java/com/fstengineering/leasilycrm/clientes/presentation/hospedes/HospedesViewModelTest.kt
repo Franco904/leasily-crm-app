@@ -250,7 +250,7 @@ class HospedesViewModelTest {
         city = faker.random.nextUUID(),
         hasUnfinishedAtendimento = false,
         hospedesCount = null,
-        hasUnfinishedStay = true,
-        currentStayId = faker.random.nextLong(bound = 9999),
+        hasUnfinishedEstadia = true,
+        currentEstadiaId = faker.random.nextLong(bound = 9999),
     )
 }

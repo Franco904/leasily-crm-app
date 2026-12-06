@@ -15,5 +15,5 @@ data class ClienteReadModel(
     val isLead: Boolean,
     val isOld: Boolean,
     val atendimentos: ImmutableList<AtendimentoReadModel>,
-    val stays: ImmutableList<StayReadModel>,
+    val estadias: ImmutableList<EstadiaReadModel>,
 )

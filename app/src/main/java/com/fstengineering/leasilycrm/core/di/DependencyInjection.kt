@@ -38,14 +38,13 @@ import com.fstengineering.leasilycrm.imovelOcupacao.di.imovelOcupacaoUseCaseModu
 import com.fstengineering.leasilycrm.imovelOcupacao.di.imovelOcupacaoViewModelModule
 import com.fstengineering.leasilycrm.imovelRegistration.di.imovelRegistrationDataSourceModule
 import com.fstengineering.leasilycrm.imovelRegistration.di.imovelRegistrationViewModelModule
-import com.fstengineering.leasilycrm.occupiedPeriodDetails.di.occupiedPeriodDetailsRepositoryModule
-import com.fstengineering.leasilycrm.occupiedPeriodDetails.di.occupiedPeriodDetailsUseCaseModule
-import com.fstengineering.leasilycrm.occupiedPeriodDetails.di.occupiedPeriodDetailsViewModelModule
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.di.occupiedPeriodRegistrationRepositoryModule
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.di.occupiedPeriodRegistrationUseCaseModule
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.di.occupiedPeriodRegistrationViewModelModule
-import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsRepositoryModule
+import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsDataSourceModule
 import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsViewModelModule
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsDataSourceModule
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsViewModelModule
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationDataSourceModule
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationUseCaseModule
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationViewModelModule
 import com.fstengineering.leasilycrm.profile.di.profileRepositoryModule
 import com.fstengineering.leasilycrm.profile.di.profileUseCaseModule
 import com.fstengineering.leasilycrm.profile.di.profileViewModelModule
@@ -162,18 +161,17 @@ fun Application.configureDependencyInjection() {
             atendimentoRegistrationViewModelModule,
 
             // Feature: occupiedPeriods
-            occupiedPeriodsRepositoryModule,
+            occupiedPeriodsDataSourceModule,
             occupiedPeriodsViewModelModule,
 
-            // Feature: occupiedPeriodRegistration
-            occupiedPeriodRegistrationRepositoryModule,
-            occupiedPeriodRegistrationUseCaseModule,
-            occupiedPeriodRegistrationViewModelModule,
+            // Feature: periodoOcupadoRegistration
+            periodoOcupadoRegistrationDataSourceModule,
+            periodoOcupadoRegistrationUseCaseModule,
+            periodoOcupadoRegistrationViewModelModule,
 
-            // Feature: occupiedPeriodDetails
-            occupiedPeriodDetailsRepositoryModule,
-            occupiedPeriodDetailsUseCaseModule,
-            occupiedPeriodDetailsViewModelModule,
+            // Feature: periodoOcupadoDetails
+            periodoOcupadoDetailsDataSourceModule,
+            periodoOcupadoDetailsViewModelModule,
         )
     }
 }

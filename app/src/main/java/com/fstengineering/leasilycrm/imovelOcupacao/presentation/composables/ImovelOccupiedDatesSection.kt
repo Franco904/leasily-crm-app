@@ -15,7 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.OccupiedPeriodsEmptySection
-import com.fstengineering.leasilycrm.core.presentation.models.OccupiedPeriodFilterType
+import com.fstengineering.leasilycrm.core.presentation.models.PeriodoOcupadoFilterType
 import com.fstengineering.leasilycrm.core.presentation.theme.customColors
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.models.ImovelPeriodosOcupadosUiState
 import kotlinx.collections.immutable.toPersistentList
@@ -37,7 +37,7 @@ fun ImovelOccupiedDatesSection(
         occupiedPeriods.selected.values.flatten()
     }
 
-    val stayColorToTenantsNames = remember(occupiedPeriods.selected) {
+    val estadiaColorToTenantsNames = remember(occupiedPeriods.selected) {
         val idsGroup = occupiedDates.groupBy { it.periodId }
 
         idsGroup
@@ -49,10 +49,10 @@ fun ImovelOccupiedDatesSection(
                     ?.let { i -> @Composable { customColors[i] } }
                     ?: @Composable { Color.Transparent }
 
-                val tenantName = firstDate.tenantName
+                val clienteName = firstDate.clienteName
                     ?: context.getString(R.string.unknown_text)
 
-                Triple(periodId, tenantColor, tenantName)
+                Triple(periodId, tenantColor, clienteName)
             }
             .toPersistentList()
     }
@@ -66,11 +66,11 @@ fun ImovelOccupiedDatesSection(
         Column {
             Spacer(modifier = Modifier.height(16.dp))
             if (occupiedDates.isEmpty()) {
-                OccupiedPeriodsEmptySection(occupiedPeriodFilterType = OccupiedPeriodFilterType.All)
+                OccupiedPeriodsEmptySection(periodoOcupadoFilterType = PeriodoOcupadoFilterType.All)
             } else {
                 OccupiedDatesCalendarsSection(
                     occupiedPeriods = occupiedPeriods,
-                    stayColorToTenantsNames = stayColorToTenantsNames,
+                    estadiaColorToTenantsNames = estadiaColorToTenantsNames,
                     hasUnavailablePeriod = occupiedDates.any { it.isUnavailablePeriod },
                     onViewPeriod = onViewPeriod,
                 )

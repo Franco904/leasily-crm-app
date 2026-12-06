@@ -35,16 +35,16 @@ import kotlinx.collections.immutable.toPersistentList
 
 @Composable
 fun MonthlyNewStayBookingsAnalyticsCard(
-    newStayBookingsPerMonth: ImmutableMap<CalendarMonthYear, Int>,
+    newEstadiaBookingsPerMonth: ImmutableMap<CalendarMonthYear, Int>,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val deepOrange = deepOrange
 
-    val totalLast12Months = newStayBookingsPerMonth.entries.sumOf { it.value }
+    val totalLast12Months = newEstadiaBookingsPerMonth.entries.sumOf { it.value }
 
-    val rows = remember(newStayBookingsPerMonth) {
-        val rows = newStayBookingsPerMonth.entries
+    val rows = remember(newEstadiaBookingsPerMonth) {
+        val rows = newEstadiaBookingsPerMonth.entries
             .map { (monthYear, bookingsCount) ->
                 Bars(
                     label = context

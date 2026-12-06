@@ -36,14 +36,14 @@ import kotlin.math.roundToInt
 
 @Composable
 fun MonthlyNewStayBookingsPerTop3NeighborhoodsAnalyticsCard(
-    newStayBookingsPerTop3NeighborhoodsPerMonth: ImmutableMap<CalendarMonthYear, ImmutableMap<String, Int>>,
+    newEstadiaBookingsPerTop3NeighborhoodsPerMonth: ImmutableMap<CalendarMonthYear, ImmutableMap<String, Int>>,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val rowColors = customColorsV4
 
-    val neighborhoods = remember(newStayBookingsPerTop3NeighborhoodsPerMonth) {
-        newStayBookingsPerTop3NeighborhoodsPerMonth.entries
+    val neighborhoods = remember(newEstadiaBookingsPerTop3NeighborhoodsPerMonth) {
+        newEstadiaBookingsPerTop3NeighborhoodsPerMonth.entries
             .flatMap { it.value.entries.map { neighborhoodToInvoice -> neighborhoodToInvoice.key } }
             .toPersistentSet()
     }
@@ -55,8 +55,8 @@ fun MonthlyNewStayBookingsPerTop3NeighborhoodsAnalyticsCard(
         }
         .toPersistentMap()
 
-    val rows = remember(newStayBookingsPerTop3NeighborhoodsPerMonth) {
-        val rows = newStayBookingsPerTop3NeighborhoodsPerMonth.entries
+    val rows = remember(newEstadiaBookingsPerTop3NeighborhoodsPerMonth) {
+        val rows = newEstadiaBookingsPerTop3NeighborhoodsPerMonth.entries
             .map { (monthYear, neighborhoodToBookingsCount) ->
                 Bars(
                     label = context
