@@ -12,8 +12,16 @@ Repositório do backend: `leasily-crm-server/`
 ## Janela de Contexto
 
 Ao chegar a ~40% da janela de contexto (margem de ±10%, ou seja, de 30% a 50%), conclua a demanda em
-andamento se ela couber na margem e sugira `/fst:handoff` em uma linha. O handoff substitui a
+andamento se ela couber na margem e sugira `/fst:handoff` numa linha. O handoff substitui a
 compactação: a conversa continua em outra sessão, a partir do documento gerado.
+
+---
+
+## Escrita de documentos
+
+Em prosa `.md`, regra ou requisito deve ser escrito como **"sujeito deve [ação]"** ou "sujeito não
+deve [ação]": "o teste de domínio não deve importar o MockK", em vez de "não importa" ou "é proibido
+importar". A descrição de fato continua no presente.
 
 ---
 
@@ -33,14 +41,6 @@ escrever ou revisar uma regra, decida o que ela proíbe pelo **critério mecâni
 - **Legado primeiro:** o código que viola deve ser migrado antes da regra ligar; portanto, toda
   regra entra com 0 violações.
 
-```kotlin
-// BOM: critério mecânico (leitura pontual × coletor lançado), então a API fica
-val imovel = sut.watchImovel(imovelId).first()
-
-// RUIM: sem critério mecânico, a API é banida. O coletor lançado foge do controle do teste
-launch { sut.watchImovel(imovelId).collect { received += it } }
-```
-
 Ao desenhar uma regra, pergunte:
 
 - Existe um critério mecânico que um teste automatizado consegue verificar?
@@ -48,11 +48,19 @@ Ao desenhar uma regra, pergunte:
 
 ---
 
-## Escrita de documentos
+## Guardrails
 
-Em prosa `.md`, regra ou requisito deve ser escrito como **"sujeito deve [ação]"** ou "sujeito não
-deve [ação]": "o teste de domínio não deve importar o MockK", em vez de "não importa" ou "é proibido
-importar". A descrição de fato continua no presente.
+Os hooks de `scripts/hooks/` bloqueiam comandos destrutivos e a alteração dos arquivos guardrails.
+
+- **Comando bloqueado:** o agente deve parar nele e sugerir ao dev que o execute no próprio chat da
+  sessão, com o prefixo `!` (ex.: `! rmdir pasta/vazia`), em vez de contorná-lo por outro comando,
+  ferramenta ou caminho.
+- **Cada comando:** a sugestão deve trazer o comando completo, pronto para colar, e dizer em uma
+  linha o motivo do bloqueio e o que o comando faz.
+- **Várias sugestões:** o agente deve reuni-las na mensagem final, uma por bloqueio, e seguir com o
+  que não depende delas.
+- **Guardrail a editar:** o agente deve pedir ao dev que crie o interruptor e o apague ao terminar,
+  e deve listar os arquivos que pretende alterar.
 
 ---
 
@@ -72,8 +80,7 @@ importar". A descrição de fato continua no presente.
     - `doc`: documentação markdown/html
 - **Descrição:** extremamente concisa. Priorize concisão em detrimento de gramática.
 - **Atomicidade:** cada commit deve conter uma única mudança logicamente coesa.
-- **Formatador, linter e testes automatizados:** rode `make ci` antes de cada commit com alteração
-  no código coberto.
+- **Formatador, linter e testes automatizados:** rode `make ci` antes de cada commit.
 
 ---
 
