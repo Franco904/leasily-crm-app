@@ -75,6 +75,17 @@ sealed interface PeriodoOcupadoFormUiState {
                 checkInDateTime != null ||
                 checkOutDateTime != null ||
                 observations != null
+
+            companion object {
+                fun empty(): UnavailablePeriod = UnavailablePeriod(
+                    id = null,
+                    createDateTime = null,
+                    imovel = null,
+                    checkInDateTime = null,
+                    checkOutDateTime = null,
+                    observations = null,
+                )
+            }
         }
     }
 }

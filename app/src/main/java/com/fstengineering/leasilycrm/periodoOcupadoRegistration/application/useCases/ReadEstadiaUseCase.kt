@@ -13,7 +13,7 @@ class ReadEstadiaUseCase(
     suspend operator fun invoke(
         estadiaId: Long?,
     ): AppResult<EstadiaReadModel> {
-        if (estadiaId == null) return AppResult.Success(data = newEstadia())
+        if (estadiaId == null) return AppResult.Success(data = EstadiaReadModel.empty())
 
         val estadia = periodoOcupadoRegistrationReadDataSource.getEstadia(estadiaId)
             .fold(
@@ -38,23 +38,4 @@ class ReadEstadiaUseCase(
             data = estadia.copy(imovel = imovel.copy(occupiedDates = imovelOccupiedDates)),
         )
     }
-
-    private fun newEstadia() = EstadiaReadModel(
-        id = null,
-        createDateTime = null,
-        imovel = null,
-        cliente = null,
-        vehicleMake = null,
-        vehicleColor = null,
-        vehicleLicensePlate = null,
-        guests = null,
-        checkInDateTime = null,
-        checkOutDateTime = null,
-        isAutoCheckIn = null,
-        isAutoCheckOut = null,
-        totalPrice = null,
-        commission = null,
-        files = null,
-        observations = null,
-    )
 }

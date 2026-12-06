@@ -115,7 +115,8 @@ class PeriodoOcupadoRegistrationViewModel(
         val periodoOcupadoId = route.periodoOcupadoId
 
         val draftForm = when {
-            route.isUnavailablePeriod && periodoOcupadoId == null -> newUnavailablePeriodForm()
+            route.isUnavailablePeriod && periodoOcupadoId == null ->
+                PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod.empty()
 
             route.isUnavailablePeriod && periodoOcupadoId != null ->
                 periodoOcupadoRegistrationReadDataSource.getUnavailablePeriod(periodoOcupadoId)
@@ -137,15 +138,6 @@ class PeriodoOcupadoRegistrationViewModel(
         _draftFormUiState.update { draftForm }
         formToEdit = periodoOcupadoId?.let { draftForm }
     }
-
-    private fun newUnavailablePeriodForm() = PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod(
-        id = null,
-        createDateTime = null,
-        imovel = null,
-        checkInDateTime = null,
-        checkOutDateTime = null,
-        observations = null,
-    )
 
     private fun loadImovelToAutofill(imovelId: Long) {
         viewModelScope.launch {
