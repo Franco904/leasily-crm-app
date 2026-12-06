@@ -11,7 +11,9 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.Im
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPriceOrm
 import com.fstengineering.leasilycrm.core.infra.utils.onDatabase
 import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.Imovel
-import com.fstengineering.leasilycrm.imovelRegistration.infra.mappers.toLocalDataModel
+import com.fstengineering.leasilycrm.imovelRegistration.infra.mappers.toImovelFileOrm
+import com.fstengineering.leasilycrm.imovelRegistration.infra.mappers.toImovelOrm
+import com.fstengineering.leasilycrm.imovelRegistration.infra.mappers.toImovelPriceOrm
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
@@ -29,7 +31,7 @@ abstract class ImovelWriteDataSource : KoinComponent {
 
     @Transaction
     protected open suspend fun saveInTransaction(imovel: Imovel) {
-        val imovelId = upsert(imovel.toLocalDataModel(now = dateTimeProvider.now()))
+        val imovelId = upsert(imovel.toImovelOrm(now = dateTimeProvider.now()))
             .let { generatedId -> imovel.id ?: generatedId }
 
         imovel.characteristics.forEach {
@@ -39,11 +41,11 @@ abstract class ImovelWriteDataSource : KoinComponent {
         }
 
         imovel.prices.forEach {
-            upsert(imovelPrice = it.toLocalDataModel(imovelId))
+            upsert(imovelPrice = it.toImovelPriceOrm(imovelId))
         }
 
         imovel.files.forEach {
-            upsert(imovelFile = it.toLocalDataModel(imovelId))
+            upsert(imovelFile = it.toImovelFileOrm(imovelId))
         }
     }
 

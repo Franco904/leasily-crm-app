@@ -2,7 +2,7 @@ package com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.use
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mappers.toIntervals
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mappers.toPeriodoOcupadoIntervals
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.services.ImovelOccupiedDatesService
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
@@ -34,7 +34,7 @@ class ReadSelectableImoveisUseCase(
                     )
 
                 val occupiedDates = ImovelOccupiedDatesService.getOccupiedDates(
-                    periodosOcupados = periodosOcupados.toIntervals(),
+                    periodosOcupados = periodosOcupados.toPeriodoOcupadoIntervals(),
                     periodoOcupadoToEditId = estadiaId,
                 )
 
