@@ -2,6 +2,7 @@ package com.fstengineering.leasilycrm.signin.application.useCases
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.fold
+import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.infra.api.CorretorApi
 import com.fstengineering.leasilycrm.core.infra.api.requestDtos.corretor.SignInRequestDto
 import com.fstengineering.leasilycrm.core.infra.localStorage.CorretorLocalStorage
@@ -20,5 +21,6 @@ class SignInUseCase(
             )
 
         return corretorLocalStorage.saveSignedIn(response = signInResponseDto)
+            .onError { corretorLocalStorage.clearSession() }
     }
 }

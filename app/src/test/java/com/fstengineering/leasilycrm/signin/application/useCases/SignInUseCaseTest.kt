@@ -53,8 +53,9 @@ class SignInUseCaseTest {
         }
 
         @Test
-        fun `Deve devolver o erro quando o login foi aceito mas guardar no dispositivo falha`() =
+        fun `Deve encerrar a sessão e devolver o erro quando o login foi aceito mas guardar no dispositivo falha`() =
             runTest {
+                coEvery { corretorLocalStorageMock.clearSession() } returns AppResult.Success(Unit)
                 coEvery {
                     corretorApiMock.signIn(SignInRequestDto(idToken = idToken))
                 } returns AppResult.Success(signInResponseDto)
@@ -65,6 +66,7 @@ class SignInUseCaseTest {
                 val result = sut(idToken = idToken)
 
                 result shouldBeEqualTo AppResult.Error(ApplicationError.NoInternet)
+                coVerify { corretorLocalStorageMock.clearSession() }
             }
 
         @Test
