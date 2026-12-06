@@ -45,12 +45,12 @@ fun ImovelDashboardSection(
 
     val scrollState = rememberScrollState()
 
-    val (currentYearMonth, occupiedPeriods) = imovel.currentMonthOccupiedPeriods
+    val (currentYearMonth, periodosOcupados) = imovel.currentMonthPeriodosOcupados
 
-    val estadiaColorToTenantsNames = remember(occupiedPeriods) {
-        if (occupiedPeriods.isEmpty()) return@remember persistentListOf()
+    val estadiaColorToTenantsNames = remember(periodosOcupados) {
+        if (periodosOcupados.isEmpty()) return@remember persistentListOf()
 
-        occupiedPeriods
+        periodosOcupados
             .groupBy { it.periodId }
             .filter { (_, dates) ->
                 val isPeriodoIndisponivel =
@@ -132,10 +132,10 @@ fun ImovelDashboardSection(
         PeriodosOcupadosCalendar(
             month = currentYearMonth.month,
             year = currentYearMonth.year,
-            occupiedPeriods = occupiedPeriods.map { it.toCalendarState() }.toPersistentList(),
+            periodosOcupados = periodosOcupados.map { it.toCalendarState() }.toPersistentList(),
             onViewPeriod = onViewEstadia,
             actions = {
-                if (occupiedPeriods.isNotEmpty()) {
+                if (periodosOcupados.isNotEmpty()) {
                     ViewAllImovelEstadiasTextButton(onViewAllImovelEstadias = onViewAllImovelEstadias)
                     Spacer(modifier = Modifier.width(8.dp))
                 }
@@ -187,7 +187,7 @@ fun ImovelDashboardSection(
                 }
             }
 
-            if (occupiedPeriods.any { it.isPeriodoIndisponivel }) {
+            if (periodosOcupados.any { it.isPeriodoIndisponivel }) {
                 ColoredLabel(label = stringResource(R.string.stay_type_unavailable_period_title))
             }
         }

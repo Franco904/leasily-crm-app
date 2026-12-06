@@ -14,10 +14,10 @@ import kotlinx.collections.immutable.toPersistentList
 import kotlinx.collections.immutable.toPersistentMap
 
 object ImovelOccupiedDatesService {
-    fun getOccupiedPeriodsGroupedByMonthYear(
-        occupiedPeriods: ImmutableList<ImovelPeriodoOcupado>
+    fun getPeriodosOcupadosGroupedByMonthYear(
+        periodosOcupados: ImmutableList<ImovelPeriodoOcupado>
     ): ImmutableMap<AppYearMonth, ImmutableList<ImovelOccupiedDate>> {
-        if (occupiedPeriods.isEmpty()) return persistentMapOf()
+        if (periodosOcupados.isEmpty()) return persistentMapOf()
 
         val occupiedDatesGrouped =
             mutableMapOf<AppYearMonth, PersistentList<ImovelOccupiedDate>>()
@@ -25,12 +25,12 @@ object ImovelOccupiedDatesService {
         var previousIndex: Int? = null
         var periodIndex = 0
 
-        occupiedPeriods.forEachIndexed { i, periodoOcupado ->
+        periodosOcupados.forEachIndexed { i, periodoOcupado ->
             val currentIndex =
                 if (periodoOcupado.isPeriodoIndisponivel) PERIODO_INDISPONIVEL_INDEX else periodIndex
 
-            val isLast = occupiedPeriods.last() == periodoOcupado
-            val next = occupiedPeriods.getOrNull(i + 1)
+            val isLast = periodosOcupados.last() == periodoOcupado
+            val next = periodosOcupados.getOrNull(i + 1)
             val isNextAdjacentToCurrentOne = periodoOcupado.checkOutDateTime.toDate() ==
                 next?.checkInDateTime?.toDate()
 

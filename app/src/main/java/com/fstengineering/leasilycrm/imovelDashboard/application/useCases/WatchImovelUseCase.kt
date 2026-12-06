@@ -27,42 +27,42 @@ class WatchImovelUseCase(
         imovelId: Long,
     ): Flow<AppResult<ImovelReadModel>> {
         val imovelFlow = imovelDashboardReadDataSource.watchImovel(imovelId = imovelId)
-        val occupiedPeriodsFlow =
+        val periodosOcupadosFlow =
             imovelDashboardReadDataSource.watchPeriodosOcupados(imovelId = imovelId)
 
-        return imovelFlow.combine(occupiedPeriodsFlow) { imovelResult, occupiedPeriodsResult ->
-            imovelResult to occupiedPeriodsResult
+        return imovelFlow.combine(periodosOcupadosFlow) { imovelResult, periodosOcupadosResult ->
+            imovelResult to periodosOcupadosResult
         }
-            .map outer@{ (imovelResult, occupiedPeriodsResult) ->
+            .map outer@{ (imovelResult, periodosOcupadosResult) ->
                 val imovelSummary = imovelResult
                     .fold(
                         onError = { e -> return@outer AppResult.Error(error = e) },
                         onSuccess = { it },
                     )
 
-                val currentMonthOccupiedPeriods =
-                    getCurrentMonthOccupiedPeriods(occupiedPeriodsResult)
+                val currentMonthPeriodosOcupados =
+                    getCurrentMonthPeriodosOcupados(periodosOcupadosResult)
                         .fold(
                             onError = { e -> return@outer AppResult.Error(error = e) },
                             onSuccess = { it },
                         )
 
                 AppResult.Success(
-                    data = imovelSummary.toReadModel(currentMonthOccupiedPeriods),
+                    data = imovelSummary.toReadModel(currentMonthPeriodosOcupados),
                 )
             }
     }
 
-    private suspend fun getCurrentMonthOccupiedPeriods(
-        occupiedPeriodsResult: AppResult<List<ImovelPeriodoOcupado>>,
+    private suspend fun getCurrentMonthPeriodosOcupados(
+        periodosOcupadosResult: AppResult<List<ImovelPeriodoOcupado>>,
     ): AppResult<Pair<AppYearMonth, ImmutableList<ImovelOccupiedDateReadModel>>> {
-        val occupiedPeriods = occupiedPeriodsResult
+        val periodosOcupados = periodosOcupadosResult
             .fold(
                 onError = { e -> return AppResult.Error(error = e) },
                 onSuccess = { periods -> periods.toPersistentList() },
             )
 
-        val tenantNamesById = occupiedPeriods
+        val tenantNamesById = periodosOcupados
             .mapNotNull { it.clienteId }
             .distinct()
             .associateWith { clienteId ->
@@ -76,10 +76,10 @@ class WatchImovelUseCase(
         val now = dateProvider.now()
         val currentYearMonth = AppYearMonth.of(now.year, now.month)
 
-        val occupiedPeriodsGrouped = ImovelOccupiedDatesService
-            .getOccupiedPeriodsGroupedByMonthYear(occupiedPeriods)
+        val periodosOcupadosGrouped = ImovelOccupiedDatesService
+            .getPeriodosOcupadosGroupedByMonthYear(periodosOcupados)
 
-        val currentMonthOccupiedPeriods = occupiedPeriodsGrouped[currentYearMonth]
+        val currentMonthPeriodosOcupados = periodosOcupadosGrouped[currentYearMonth]
             ?.map { date ->
                 val clienteName = date.clienteId?.let(tenantNamesById::get)
                 date.toReadModel(clienteName)
@@ -87,6 +87,6 @@ class WatchImovelUseCase(
             ?.toPersistentList()
             ?: persistentListOf()
 
-        return AppResult.Success(data = currentYearMonth to currentMonthOccupiedPeriods)
+        return AppResult.Success(data = currentYearMonth to currentMonthPeriodosOcupados)
     }
 }

@@ -13,5 +13,5 @@ data class ImovelReadModel(
     val streetAddress: String,
     val number: Int?,
     val proprietario: ProprietarioReadModel?,
-    val currentMonthOccupiedPeriods: Pair<AppYearMonth, ImmutableList<ImovelOccupiedDateReadModel>>,
+    val currentMonthPeriodosOcupados: Pair<AppYearMonth, ImmutableList<ImovelOccupiedDateReadModel>>,
 )

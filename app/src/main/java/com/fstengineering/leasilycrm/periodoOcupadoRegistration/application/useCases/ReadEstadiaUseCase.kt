@@ -31,7 +31,7 @@ class ReadEstadiaUseCase(
 
         val imovelOccupiedDates = ImovelOccupiedDatesService.getOccupiedDates(
             periodosOcupados = periodosOcupados.toIntervals(),
-            estadiaToEditId = estadiaId,
+            periodoOcupadoToEditId = estadiaId,
         )
 
         return AppResult.Success(

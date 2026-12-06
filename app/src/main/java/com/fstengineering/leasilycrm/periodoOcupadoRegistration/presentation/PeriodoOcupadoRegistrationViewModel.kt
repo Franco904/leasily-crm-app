@@ -17,12 +17,12 @@ import com.fstengineering.leasilycrm.core.presentation.models.ClienteUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadEstadiaUseCase
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadPeriodoIndisponivelUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadSelectableImoveisUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoIndisponivelWriteDataSource
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoOcupadoRegistrationReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toClienteUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadia
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadiaFormUiState
@@ -55,7 +55,7 @@ class PeriodoOcupadoRegistrationViewModel(
     private val route: Destinations.PeriodoOcupadoRegistration,
     private val readEstadia: ReadEstadiaUseCase,
     private val readSelectableImoveis: ReadSelectableImoveisUseCase,
-    private val periodoOcupadoRegistrationReadDataSource: PeriodoOcupadoRegistrationReadDataSource,
+    private val readPeriodoIndisponivel: ReadPeriodoIndisponivelUseCase,
     private val estadiaWriteDataSource: EstadiaWriteDataSource,
     private val periodoIndisponivelWriteDataSource: PeriodoIndisponivelWriteDataSource,
     private val imovelReadDataSource: ImovelReadDataSource,
@@ -119,7 +119,7 @@ class PeriodoOcupadoRegistrationViewModel(
                 PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel.empty()
 
             route.isPeriodoIndisponivel && periodoOcupadoId != null ->
-                periodoOcupadoRegistrationReadDataSource.getPeriodoIndisponivel(periodoOcupadoId)
+                readPeriodoIndisponivel(periodoIndisponivelId = periodoOcupadoId)
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                     .fold(
                         onError = { null },

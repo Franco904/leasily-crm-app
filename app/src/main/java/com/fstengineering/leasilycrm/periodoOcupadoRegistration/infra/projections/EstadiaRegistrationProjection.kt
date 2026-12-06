@@ -30,7 +30,7 @@ data class EstadiaRegistrationProjection(
             "id", "property_type_id", "neighborhood", "street_address", "number", "is_deleted",
         ],
     )
-    val imovel: EstadiaImovelProjection?,
+    val imovel: PeriodoOcupadoImovelProjection?,
     @Relation(
         parentColumn = "tenant_id",
         entityColumn = "id",
@@ -46,7 +46,7 @@ data class EstadiaFileProjection(
     @ColumnInfo(name = "stay_file_name") val name: String,
 )
 
-data class EstadiaImovelProjection(
+data class PeriodoOcupadoImovelProjection(
     val id: Long,
     @ColumnInfo(name = "property_type_id") val typeId: Long,
     val neighborhood: String,

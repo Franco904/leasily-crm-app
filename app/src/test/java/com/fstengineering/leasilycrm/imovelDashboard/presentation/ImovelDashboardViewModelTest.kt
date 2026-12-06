@@ -146,6 +146,6 @@ class ImovelDashboardViewModelTest {
             id = faker.random.nextLong(bound = 9999),
             name = faker.random.nextUUID(),
         ),
-        currentMonthOccupiedPeriods = AppYearMonth.of(2026, 3) to persistentListOf(),
+        currentMonthPeriodosOcupados = AppYearMonth.of(2026, 3) to persistentListOf(),
     )
 }

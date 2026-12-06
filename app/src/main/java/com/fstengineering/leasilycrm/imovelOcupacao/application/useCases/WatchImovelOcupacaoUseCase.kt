@@ -20,8 +20,8 @@ class WatchImovelOcupacaoUseCase(
         imovelId: Long,
     ): Flow<AppResult<ImovelPeriodosOcupadosReadModel>> {
         return imovelOcupacaoReadDataSource.watchPeriodosOcupados(imovelId = imovelId)
-            .map { occupiedPeriodsResult ->
-                val occupiedPeriods = occupiedPeriodsResult
+            .map { periodosOcupadosResult ->
+                val periodosOcupados = periodosOcupadosResult
                     .fold(
                         onError = { e -> return@map AppResult.Error(error = e) },
                         onSuccess = { periods ->
@@ -29,7 +29,7 @@ class WatchImovelOcupacaoUseCase(
                         },
                     )
 
-                val tenantNamesById = occupiedPeriods
+                val tenantNamesById = periodosOcupados
                     .mapNotNull { it.clienteId }
                     .distinct()
                     .associateWith { clienteId ->
@@ -40,8 +40,8 @@ class WatchImovelOcupacaoUseCase(
                             )
                     }
 
-                val occupiedPeriodsGrouped = ImovelOccupiedDatesService
-                    .getOccupiedPeriodsGroupedByMonthYear(occupiedPeriods)
+                val periodosOcupadosGrouped = ImovelOccupiedDatesService
+                    .getPeriodosOcupadosGroupedByMonthYear(periodosOcupados)
                     .mapValues { (_, dates) ->
                         dates.map { date ->
                             val clienteName = date.clienteId?.let(tenantNamesById::get)
@@ -51,7 +51,7 @@ class WatchImovelOcupacaoUseCase(
                     .toPersistentMap()
 
                 val readModel = ImovelPeriodosOcupadosReadModel(
-                    occupiedPeriods = occupiedPeriodsGrouped,
+                    periodosOcupados = periodosOcupadosGrouped,
                 )
 
                 AppResult.Success(data = readModel)

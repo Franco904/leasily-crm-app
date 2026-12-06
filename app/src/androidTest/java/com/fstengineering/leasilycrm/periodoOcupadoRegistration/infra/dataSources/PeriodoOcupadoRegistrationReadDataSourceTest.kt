@@ -154,6 +154,14 @@ class PeriodoOcupadoRegistrationReadDataSourceTest : IntegrationTest() {
         }
 
     @Test
+    fun deveFalharAoBuscarPeriodoIndisponivelQuandoIdEhDeEstadia(): Unit =
+        runBlocking(Dispatchers.Default) {
+            val estadiaId = db.saveFakeEstadia(db.saveFakeImovelId(), db.saveFakeCliente())
+
+            sut.getPeriodoIndisponivel(estadiaId).shouldBeInstanceOf<AppResult.Error>()
+        }
+
+    @Test
     fun deveFalharAoBuscarPeriodoIndisponivelQuandoImovelDoPeriodoIndisponivelFoiExcluido(): Unit =
         runBlocking(Dispatchers.Default) {
             val imovelId = db.saveFakeImovelId()

@@ -77,7 +77,7 @@ fun PeriodosOcupadosCalendar(
     year: Int,
     modifier: Modifier = Modifier,
     periodDailiesCount: Int? = null,
-    occupiedPeriods: ImmutableList<ImovelCalendarOccupiedDateUiState> = persistentListOf(),
+    periodosOcupados: ImmutableList<ImovelCalendarOccupiedDateUiState> = persistentListOf(),
     singlePeriodColor: Color? = null,
     onViewPeriod: ((Long) -> Unit)? = null,
     actions: (@Composable RowScope.() -> Unit)? = null,
@@ -132,7 +132,7 @@ fun PeriodosOcupadosCalendar(
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
-            if (occupiedPeriods.isEmpty()) {
+            if (periodosOcupados.isEmpty()) {
                 CurrentMonthPeriodsEmptySection(
                     modifier = Modifier
                         .padding(start = 16.dp)
@@ -143,7 +143,7 @@ fun PeriodosOcupadosCalendar(
                     daysOfWeekLabels = daysOfWeekLabels.toPersistentList(),
                     firstDayOfWeek = firstDayOfWeek,
                     daysOfMonth = daysOfMonth.toPersistentList(),
-                    occupiedPeriods = occupiedPeriods,
+                    periodosOcupados = periodosOcupados,
                     now = now,
                     month = month,
                     year = year,
@@ -218,7 +218,7 @@ fun OccupiedDatesSection(
     daysOfWeekLabels: ImmutableList<String>,
     firstDayOfWeek: Int,
     daysOfMonth: ImmutableList<String>,
-    occupiedPeriods: ImmutableList<ImovelCalendarOccupiedDateUiState>,
+    periodosOcupados: ImmutableList<ImovelCalendarOccupiedDateUiState>,
     singlePeriodColor: Color?,
     now: AppDate,
     month: Int,
@@ -260,7 +260,7 @@ fun OccupiedDatesSection(
                 && month == now.month
                 && year == now.year
 
-            if (occupiedPeriods.none { it.dayOfMonth == day }) {
+            if (periodosOcupados.none { it.dayOfMonth == day }) {
                 UnselectedCalendarDate(
                     day = day,
                     daysOfMonth = daysOfMonth,
@@ -269,7 +269,7 @@ fun OccupiedDatesSection(
                 )
             } else {
                 SelectedCalendarDate(
-                    selectedDate = occupiedPeriods.find { it.dayOfMonth == day },
+                    selectedDate = periodosOcupados.find { it.dayOfMonth == day },
                     day = day,
                     daysOfMonth = daysOfMonth,
                     isToday = isToday,
@@ -427,14 +427,14 @@ fun CalendarDate(
             ) {}
         }
         if (selectedDate != null) {
-            val isAllUnavailableDate =
+            val isAllPeriodoIndisponivelDate =
                 selectedDate.firstHalfPeriodIndex == PERIODO_INDISPONIVEL_INDEX
                     && selectedDate.secondHalfPeriodIndex == PERIODO_INDISPONIVEL_INDEX
 
             Box(
                 contentAlignment = Alignment.Center,
             ) {
-                if (isAllUnavailableDate) PeriodoIndisponivelDateCircle(sizeDp = 28.dp)
+                if (isAllPeriodoIndisponivelDate) PeriodoIndisponivelDateCircle(sizeDp = 28.dp)
                 else {
                     OccupiedDateCircle(
                         firstHalfPeriodIndex = selectedDate.firstHalfPeriodIndex,
@@ -541,7 +541,7 @@ fun PeriodosOcupadosCalendarPreview(
         PeriodosOcupadosCalendar(
             month = 1,
             year = 2026,
-            occupiedPeriods = persistentListOf(
+            periodosOcupados = persistentListOf(
                 ImovelCalendarOccupiedDateUiState(
                     dayOfMonth = "4",
                     firstHalfPeriodIndex = null,

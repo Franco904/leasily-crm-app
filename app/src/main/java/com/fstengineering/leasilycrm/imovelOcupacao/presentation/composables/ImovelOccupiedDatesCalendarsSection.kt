@@ -23,7 +23,7 @@ import kotlin.math.roundToInt
 
 @Composable
 fun OccupiedDatesCalendarsSection(
-    occupiedPeriods: ImovelPeriodosOcupadosUiState.Loaded,
+    periodosOcupados: ImovelPeriodosOcupadosUiState.Loaded,
     estadiaColorToTenantsNames: ImmutableList<Triple<Long, @Composable () -> Color, String>>,
     hasPeriodoIndisponivel: Boolean,
     onViewPeriod: (Long) -> Unit,
@@ -94,8 +94,8 @@ fun OccupiedDatesCalendarsSection(
         }
     }
     Spacer(modifier = Modifier.height(24.dp))
-    occupiedPeriods.selected.forEach { (yearMonth, occupiedDates) ->
-        val isNotFirst = yearMonth != occupiedPeriods.selected.keys.first()
+    periodosOcupados.selected.forEach { (yearMonth, occupiedDates) ->
+        val isNotFirst = yearMonth != periodosOcupados.selected.keys.first()
         if (isNotFirst) Spacer(modifier = Modifier.height(8.dp))
 
         val occupiedDatesStates = occupiedDates
@@ -105,7 +105,7 @@ fun OccupiedDatesCalendarsSection(
         PeriodosOcupadosCalendar(
             month = yearMonth.month,
             year = yearMonth.year,
-            occupiedPeriods = occupiedDatesStates,
+            periodosOcupados = occupiedDatesStates,
             onViewPeriod = onViewPeriod,
         )
     }

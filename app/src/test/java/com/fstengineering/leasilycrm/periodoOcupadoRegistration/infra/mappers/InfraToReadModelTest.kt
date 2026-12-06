@@ -8,11 +8,11 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mode
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoOcupadoReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaClienteProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaFileProjection
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaRegistrationProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelFileProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoIndisponivelRegistrationProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoProjection
 import com.fstengineering.leasilycrm.testUtils.faker
 import kotlinx.collections.immutable.persistentSetOf
@@ -156,7 +156,7 @@ class InfraToReadModelTest {
     private fun createImovel(
         isDeleted: Boolean = false,
         files: List<ImovelFileProjection> = emptyList(),
-    ) = EstadiaImovelProjection(
+    ) = PeriodoOcupadoImovelProjection(
         id = 1L,
         typeId = ImovelType.Apartment.id,
         neighborhood = faker.random.nextUUID(),
@@ -167,7 +167,7 @@ class InfraToReadModelTest {
     )
 
     private fun createPeriodoIndisponivelProjection(
-        imovel: EstadiaImovelProjection? = createImovel(),
+        imovel: PeriodoOcupadoImovelProjection? = createImovel(),
         checkIn: AppDateTime = AppDateTime(LocalDateTime.of(2030, 1, 5, 12, 0)),
         observations: String? = null,
     ) = PeriodoIndisponivelRegistrationProjection(
@@ -196,7 +196,7 @@ class InfraToReadModelTest {
     )
 
     private fun createProjection(
-        imovel: EstadiaImovelProjection = createImovel(),
+        imovel: PeriodoOcupadoImovelProjection = createImovel(),
         cliente: EstadiaClienteProjection = EstadiaClienteProjection(
             id = 2L,
             name = "Maria",

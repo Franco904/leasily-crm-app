@@ -59,7 +59,7 @@ fun EstadiaPeriodDetailsItem(
                     month = monthYear.month,
                     year = monthYear.year,
                     periodDailiesCount = if (isPeriodoIndisponivel) null else periodDailiesCount,
-                    occupiedPeriods = estadiaDates,
+                    periodosOcupados = estadiaDates,
                     singlePeriodColor = defaultPeriodColor,
                 )
             }

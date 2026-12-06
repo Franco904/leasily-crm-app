@@ -19,5 +19,5 @@ data class PeriodoIndisponivelRegistrationProjection(
             "id", "property_type_id", "neighborhood", "street_address", "number", "is_deleted",
         ],
     )
-    val imovel: EstadiaImovelProjection?,
+    val imovel: PeriodoOcupadoImovelProjection?,
 )

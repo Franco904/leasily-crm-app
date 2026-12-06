@@ -29,9 +29,9 @@ class ImovelOcupacaoViewModel(
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents = _uiEvents.receiveAsFlow()
 
-    private val _occupiedPeriods =
+    private val _periodosOcupados =
         MutableStateFlow<ImovelPeriodosOcupadosUiState>(ImovelPeriodosOcupadosUiState.Loading)
-    val occupiedPeriods = _occupiedPeriods.asStateFlow()
+    val periodosOcupados = _periodosOcupados.asStateFlow()
 
     private val _selectedYear = MutableStateFlow(dateProvider.now().year)
     val selectedYear = _selectedYear.asStateFlow()
@@ -47,18 +47,18 @@ class ImovelOcupacaoViewModel(
     private fun watchImovelOcupacao(imovelId: Long) {
         viewModelScope.launch {
             watchImovelOcupacao.invoke(imovelId)
-                .combine(selectedYear) { occupiedPeriodsResult, selectedYear ->
-                    occupiedPeriodsResult to selectedYear
+                .combine(selectedYear) { periodosOcupadosResult, selectedYear ->
+                    periodosOcupadosResult to selectedYear
                 }
                 .collectLatest { (result, selectedYear) ->
                     result
                         .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                        .onSuccess { storedOccupiedPeriods ->
-                            if (storedOccupiedPeriods != occupiedPeriods) {
-                                _occupiedPeriods.update { storedOccupiedPeriods.toUiState() }
+                        .onSuccess { storedPeriodosOcupados ->
+                            if (storedPeriodosOcupados != periodosOcupados) {
+                                _periodosOcupados.update { storedPeriodosOcupados.toUiState() }
                             }
 
-                            _occupiedPeriods.update {
+                            _periodosOcupados.update {
                                 val loaded = it as? ImovelPeriodosOcupadosUiState.Loaded
 
                                 loaded?.setPeriodsSelection(selectedYear)

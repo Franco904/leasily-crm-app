@@ -93,8 +93,8 @@ fun MovimentacaoFinanceiraReadModel.toMovimentacaoFinanceiraUiState(): Movimenta
     )
 
 private fun PeriodoOcupadoReadModel.toOccupiedDatesGrouped() =
-    ImovelOccupiedDatesService.getOccupiedPeriodsGroupedByMonthYear(
-        occupiedPeriods = persistentListOf(
+    ImovelOccupiedDatesService.getPeriodosOcupadosGroupedByMonthYear(
+        periodosOcupados = persistentListOf(
             ImovelPeriodoOcupado(
                 id = id,
                 clienteId = clienteId,

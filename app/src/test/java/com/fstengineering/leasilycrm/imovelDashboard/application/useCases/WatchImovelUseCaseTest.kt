@@ -94,13 +94,13 @@ class WatchImovelUseCaseTest {
                     streetAddress = imovel.streetAddress,
                     number = imovel.number,
                     proprietario = imovel.proprietario,
-                    currentMonthOccupiedPeriods = imovelReadModel.currentMonthOccupiedPeriods,
+                    currentMonthPeriodosOcupados = imovelReadModel.currentMonthPeriodosOcupados,
                 )
-                imovelReadModel.currentMonthOccupiedPeriods.first shouldBeEqualTo AppYearMonth.of(
+                imovelReadModel.currentMonthPeriodosOcupados.first shouldBeEqualTo AppYearMonth.of(
                     2026,
                     3
                 )
-                imovelReadModel.currentMonthOccupiedPeriods.second
+                imovelReadModel.currentMonthPeriodosOcupados.second
                     .map {
                         Triple(
                             it.date.date.dayOfMonth,
@@ -125,7 +125,7 @@ class WatchImovelUseCaseTest {
 
             val imovelReadModel = result.shouldBeInstanceOf<AppResult.Success<*>>().data
                 .shouldBeInstanceOf<ImovelReadModel>()
-            imovelReadModel.currentMonthOccupiedPeriods.second shouldBeEqualTo
+            imovelReadModel.currentMonthPeriodosOcupados.second shouldBeEqualTo
                 persistentListOf()
         }
 
@@ -153,7 +153,7 @@ class WatchImovelUseCaseTest {
 
                 val imovelReadModel = result.shouldBeInstanceOf<AppResult.Success<*>>().data
                     .shouldBeInstanceOf<ImovelReadModel>()
-                imovelReadModel.currentMonthOccupiedPeriods.second
+                imovelReadModel.currentMonthPeriodosOcupados.second
                     .map { it.date.date.dayOfMonth to it.clienteName } shouldBeEqualTo
                     (12..14).map { it to clienteName } + (20..22).map { it to otherClienteName }
             }
@@ -173,7 +173,7 @@ class WatchImovelUseCaseTest {
 
                 val imovelReadModel = result.shouldBeInstanceOf<AppResult.Success<*>>().data
                     .shouldBeInstanceOf<ImovelReadModel>()
-                imovelReadModel.currentMonthOccupiedPeriods.second
+                imovelReadModel.currentMonthPeriodosOcupados.second
                     .map {
                         Triple(
                             it.date.date.dayOfMonth,

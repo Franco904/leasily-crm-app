@@ -35,7 +35,7 @@ class ReadSelectableImoveisUseCase(
 
                 val occupiedDates = ImovelOccupiedDatesService.getOccupiedDates(
                     periodosOcupados = periodosOcupados.toIntervals(),
-                    estadiaToEditId = estadiaId,
+                    periodoOcupadoToEditId = estadiaId,
                 )
 
                 imovel.copy(occupiedDates = occupiedDates)
