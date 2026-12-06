@@ -60,7 +60,7 @@ import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toBottomS
 import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.FinishPeriodoOcupadoDelete
 import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.RegisterCheckInSuccess
 import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.RegisterCheckOutSuccess
-import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.ShowError
+import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.ShowErrorBottomSheet
 import com.fstengineering.leasilycrm.occupiedPeriods.presentation.composables.PeriodoOcupadoCard
 import com.fstengineering.leasilycrm.occupiedPeriods.presentation.composables.PeriodoOcupadoFilterButtonGroup
 import kotlinx.collections.immutable.PersistentMap
@@ -125,7 +125,7 @@ fun OccupiedPeriodsPage(
     LaunchedEffect(viewModel, lifecycleOwner.lifecycle) {
         viewModel.uiEvents.collectWithLifecycle(lifecycleOwner.lifecycle) { uiEvent ->
             when (uiEvent) {
-                is ShowError -> {
+                is ShowErrorBottomSheet -> {
                     val errorData = uiEvent.error.toBottomSheetData(
                         DefaultErrorBottomSheetDataPropertiesStrategy,
                     )

@@ -39,7 +39,7 @@ class OccupiedPeriodsViewModel(
     private val occupiedPeriodsReadDataSource: OccupiedPeriodsReadDataSource,
     private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource,
 ) : ViewModel() {
-    private var isInitialized = false
+    private var isLoaded = false
 
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -71,24 +71,24 @@ class OccupiedPeriodsViewModel(
     val isLoading = _isLoading.asStateFlow()
 
     fun init() {
-        if (isInitialized) return
+        if (isLoaded) return
+
+        isLoaded = true
 
         watchMustNotShowCheckOutDialogAnymore()
 
-        watchEstadias()
+        watchPeriodosOcupados()
         watchTodayCheckInsAndCheckouts()
-
-        isInitialized = true
     }
 
     fun onPause() {
-        isInitialized = false
+        isLoaded = false
     }
 
     private fun watchMustNotShowCheckOutDialogAnymore() {
         viewModelScope.launch {
             plainLocalStorage.readPreferences()
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                 .onSuccess { preferencesFlow ->
                     preferencesFlow.collectLatest { preferences ->
                         mustNotShowCheckOutDialog =
@@ -99,7 +99,7 @@ class OccupiedPeriodsViewModel(
     }
 
     @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
-    private fun watchEstadias() {
+    private fun watchPeriodosOcupados() {
         viewModelScope.launch {
             currentPeriodoOcupadoFilterType
                 .flatMapLatest { newFilter ->
@@ -110,7 +110,7 @@ class OccupiedPeriodsViewModel(
                 }
                 .collectLatest { (watchAllResult, newFilter) ->
                     watchAllResult
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                        .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                         .onSuccess { estadias ->
                             _occupiedPeriods.update {
                                 estadias.filterAndSortEstadias(filterType = newFilter)
@@ -149,7 +149,7 @@ class OccupiedPeriodsViewModel(
             estadiaSharedReadDataSource.watchCheckInCheckOutPendentesCounts()
                 .collectLatest { result ->
                     result
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                        .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                         .onSuccess { (estadiasAbleToCheckInCount, estadiasAbleToCheckOutCount) ->
                             _staysAbleToCheckInCount.update { estadiasAbleToCheckInCount }
                             _staysAbleToCheckOutCount.update { estadiasAbleToCheckOutCount }
@@ -172,7 +172,7 @@ class OccupiedPeriodsViewModel(
                 this@OccupiedPeriodsViewModel.periodoOcupadoToDelete.value ?: return@launch
 
             estadiaSharedWriteDataSource.delete(estadiaId = estadiaToDelete.id)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
 
             _uiEvents.trySend(UiEvent.FinishPeriodoOcupadoDelete)
         }
@@ -183,7 +183,7 @@ class OccupiedPeriodsViewModel(
             estadiaIdToRegisterCheckIn = estadia.id
 
             estadiaSharedWriteDataSource.registerCheckIn(estadiaId = estadia.id)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                 .onSuccess {
                     _uiEvents.trySend(UiEvent.RegisterCheckInSuccess)
 
@@ -198,7 +198,7 @@ class OccupiedPeriodsViewModel(
 
         viewModelScope.launch {
             estadiaSharedWriteDataSource.undoRegisterCheckIn(estadiaId = id)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
         }
     }
 
@@ -217,7 +217,7 @@ class OccupiedPeriodsViewModel(
                 clienteId = estadia.clienteId,
             )
                 .onError { error ->
-                    _uiEvents.trySend(UiEvent.ShowError(error))
+                    _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(error))
                 }
                 .onSuccess {
                     _uiEvents.trySend(UiEvent.RegisterCheckOutSuccess)
@@ -231,7 +231,7 @@ class OccupiedPeriodsViewModel(
             plainLocalStorage.savePreferences { prefs ->
                 prefs.copy(mustNotShowCheckOutDialogAnymore = mustNotShowCheckOutDialogAnymore)
             }
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
         }
     }
 
@@ -244,13 +244,13 @@ class OccupiedPeriodsViewModel(
                 clienteId = estadia.clienteId,
             )
                 .onError { error ->
-                    _uiEvents.trySend(UiEvent.ShowError(error))
+                    _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(error))
                 }
         }
     }
 
     sealed interface UiEvent {
-        data class ShowError(val error: BaseError) : UiEvent
+        data class ShowErrorBottomSheet(val error: BaseError) : UiEvent
         data object FinishPeriodoOcupadoDelete : UiEvent
         data object RegisterCheckInSuccess : UiEvent
         data object RegisterCheckOutSuccess : UiEvent
