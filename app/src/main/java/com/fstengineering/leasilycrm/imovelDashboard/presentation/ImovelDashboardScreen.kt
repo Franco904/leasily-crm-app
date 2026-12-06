@@ -19,7 +19,7 @@ import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.FullScreenLoadingIndicator
 import com.fstengineering.leasilycrm.core.presentation.composables.SystemBarsTheme
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmDeleteImovelDialog
-import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.OccupiedPeriodTypeDialog
+import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.PeriodoOcupadoTypeDialog
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
 import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycle
 import com.fstengineering.leasilycrm.core.presentation.utils.strategies.DefaultErrorBottomSheetDataPropertiesStrategy
@@ -38,16 +38,16 @@ fun ImovelDashboardScreen(
     onEditImovel: () -> Unit,
     onViewImovelDetails: () -> Unit,
     onViewProprietarioDetails: (Long) -> Unit,
-    onViewAllImovelStays: () -> Unit,
-    onNewStay: (Boolean) -> Unit,
-    onViewStay: (Long) -> Unit,
+    onViewAllImovelEstadias: () -> Unit,
+    onNewEstadia: (Boolean) -> Unit,
+    onViewEstadia: (Long) -> Unit,
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val imovel by viewModel.imovel.collectAsStateWithLifecycle()
 
     var mustShowConfirmDeleteDialog by rememberSaveable { mutableStateOf(false) }
-    var mustShowStayTypeDialog by rememberSaveable { mutableStateOf(false) }
+    var mustShowEstadiaTypeDialog by rememberSaveable { mutableStateOf(false) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
@@ -108,9 +108,9 @@ fun ImovelDashboardScreen(
                     onViewProprietarioDetails = {
                         loadedImovel.proprietario?.let { onViewProprietarioDetails(it.id) }
                     },
-                    onViewAllImovelStays = onViewAllImovelStays,
-                    onNewStay = { mustShowStayTypeDialog = true },
-                    onViewStay = onViewStay,
+                    onViewAllImovelEstadias = onViewAllImovelEstadias,
+                    onNewEstadia = { mustShowEstadiaTypeDialog = true },
+                    onViewEstadia = onViewEstadia,
                     modifier = Modifier
                         .padding(innerPadding)
                         .padding(horizontal = 16.dp)
@@ -130,17 +130,17 @@ fun ImovelDashboardScreen(
             )
         }
 
-        if (mustShowStayTypeDialog) {
-            OccupiedPeriodTypeDialog(
-                onTenantStayType = {
-                    mustShowStayTypeDialog = false
-                    onNewStay(false)
+        if (mustShowEstadiaTypeDialog) {
+            PeriodoOcupadoTypeDialog(
+                onClienteEstadiaType = {
+                    mustShowEstadiaTypeDialog = false
+                    onNewEstadia(false)
                 },
                 onUnavailablePeriodStayType = {
-                    mustShowStayTypeDialog = false
-                    onNewStay(true)
+                    mustShowEstadiaTypeDialog = false
+                    onNewEstadia(true)
                 },
-                onCancel = { mustShowStayTypeDialog = false }
+                onCancel = { mustShowEstadiaTypeDialog = false }
             )
         }
     }

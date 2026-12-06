@@ -6,5 +6,5 @@ data class ClienteUiState(
     val city: String?,
     val hospedesCount: Int? = null,
     val hasUnfinishedAtendimento: Boolean = false,
-    val hasUnfinishedStay: Boolean = false,
+    val hasUnfinishedEstadia: Boolean = false,
 )

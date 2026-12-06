@@ -59,8 +59,8 @@ class WatchImovelUseCaseTest {
     )
 
     private val estadiaId = faker.random.nextLong(bound = 9999) + 1
-    private val tenantId = faker.random.nextLong(bound = 9999) + 1
-    private val tenantName = faker.random.nextUUID()
+    private val clienteId = faker.random.nextLong(bound = 9999) + 1
+    private val clienteName = faker.random.nextUUID()
 
     @BeforeEach
     fun setUp() {
@@ -74,13 +74,13 @@ class WatchImovelUseCaseTest {
         fun `Deve compor o painel com o Imóvel, o Proprietário e as datas ocupadas com o nome do Hóspede quando há Estadia no mês corrente`() =
             runTest {
                 val currentMonthEstadia =
-                    periodoOcupado(id = estadiaId, tenantId = tenantId, checkIn = 12, checkOut = 15)
+                    periodoOcupado(id = estadiaId, clienteId = clienteId, checkIn = 12, checkOut = 15)
                 every { imovelDashboardReadDataSourceMock.watchImovel(imovel.id) } returns
                     flowOf(AppResult.Success(imovel))
                 every { imovelDashboardReadDataSourceMock.watchPeriodosOcupados(imovel.id) } returns
                     flowOf(AppResult.Success(listOf(currentMonthEstadia)))
-                coEvery { clienteSharedReadDataSourceMock.getName(tenantId) } returns
-                    AppResult.Success(tenantName)
+                coEvery { clienteSharedReadDataSourceMock.getName(clienteId) } returns
+                    AppResult.Success(clienteName)
 
                 val result = sut(imovel.id).first()
 
@@ -105,16 +105,16 @@ class WatchImovelUseCaseTest {
                         Triple(
                             it.date.date.dayOfMonth,
                             it.periodId,
-                            it.tenantName
+                            it.clienteName
                         )
                     } shouldBeEqualTo
-                    (12..15).map { Triple(it, estadiaId, tenantName) }
+                    (12..15).map { Triple(it, estadiaId, clienteName) }
             }
 
         @Test
         fun `Deve ignorar as datas ocupadas quando o Período Ocupado é de outro mês`() = runTest {
             val nextMonthEstadia = periodoOcupado(
-                id = estadiaId, tenantId = null, checkIn = 20, checkOut = 22, month = 4,
+                id = estadiaId, clienteId = null, checkIn = 20, checkOut = 22, month = 4,
             )
             every { imovelDashboardReadDataSourceMock.watchImovel(imovel.id) } returns
                 flowOf(AppResult.Success(imovel))
@@ -132,37 +132,37 @@ class WatchImovelUseCaseTest {
         @Test
         fun `Deve associar cada data ocupada ao nome do seu Hóspede quando há Estadias de Hóspedes diferentes no mês corrente`() =
             runTest {
-                val otherTenantId = tenantId + 1
-                val otherTenantName = faker.random.nextUUID()
+                val otherClienteId = clienteId + 1
+                val otherClienteName = faker.random.nextUUID()
                 val firstEstadia = periodoOcupado(
-                    id = estadiaId, tenantId = tenantId, checkIn = 12, checkOut = 14,
+                    id = estadiaId, clienteId = clienteId, checkIn = 12, checkOut = 14,
                 )
                 val secondEstadia = periodoOcupado(
-                    id = estadiaId + 1, tenantId = otherTenantId, checkIn = 20, checkOut = 22,
+                    id = estadiaId + 1, clienteId = otherClienteId, checkIn = 20, checkOut = 22,
                 )
                 every { imovelDashboardReadDataSourceMock.watchImovel(imovel.id) } returns
                     flowOf(AppResult.Success(imovel))
                 every { imovelDashboardReadDataSourceMock.watchPeriodosOcupados(imovel.id) } returns
                     flowOf(AppResult.Success(listOf(firstEstadia, secondEstadia)))
-                coEvery { clienteSharedReadDataSourceMock.getName(tenantId) } returns
-                    AppResult.Success(tenantName)
-                coEvery { clienteSharedReadDataSourceMock.getName(otherTenantId) } returns
-                    AppResult.Success(otherTenantName)
+                coEvery { clienteSharedReadDataSourceMock.getName(clienteId) } returns
+                    AppResult.Success(clienteName)
+                coEvery { clienteSharedReadDataSourceMock.getName(otherClienteId) } returns
+                    AppResult.Success(otherClienteName)
 
                 val result = sut(imovel.id).first()
 
                 val imovelReadModel = result.shouldBeInstanceOf<AppResult.Success<*>>().data
                     .shouldBeInstanceOf<ImovelReadModel>()
                 imovelReadModel.currentMonthOccupiedPeriods.second
-                    .map { it.date.date.dayOfMonth to it.tenantName } shouldBeEqualTo
-                    (12..14).map { it to tenantName } + (20..22).map { it to otherTenantName }
+                    .map { it.date.date.dayOfMonth to it.clienteName } shouldBeEqualTo
+                    (12..14).map { it to clienteName } + (20..22).map { it to otherClienteName }
             }
 
         @Test
         fun `Deve compor a data ocupada sem nome de Hóspede quando o Período Ocupado é Indisponível no mês corrente`() =
             runTest {
                 val unavailablePeriod = periodoOcupado(
-                    id = estadiaId, tenantId = null, checkIn = 5, checkOut = 7,
+                    id = estadiaId, clienteId = null, checkIn = 5, checkOut = 7,
                 )
                 every { imovelDashboardReadDataSourceMock.watchImovel(imovel.id) } returns
                     flowOf(AppResult.Success(imovel))
@@ -178,7 +178,7 @@ class WatchImovelUseCaseTest {
                         Triple(
                             it.date.date.dayOfMonth,
                             it.periodId,
-                            it.tenantName
+                            it.clienteName
                         )
                     } shouldBeEqualTo
                     (5..7).map { Triple(it, estadiaId, null) }
@@ -213,12 +213,12 @@ class WatchImovelUseCaseTest {
         @Test
         fun `Deve falhar quando a leitura do nome do Hóspede falha`() = runTest {
             val estadia =
-                periodoOcupado(id = estadiaId, tenantId = tenantId, checkIn = 12, checkOut = 15)
+                periodoOcupado(id = estadiaId, clienteId = clienteId, checkIn = 12, checkOut = 15)
             every { imovelDashboardReadDataSourceMock.watchImovel(imovel.id) } returns
                 flowOf(AppResult.Success(imovel))
             every { imovelDashboardReadDataSourceMock.watchPeriodosOcupados(imovel.id) } returns
                 flowOf(AppResult.Success(listOf(estadia)))
-            coEvery { clienteSharedReadDataSourceMock.getName(tenantId) } returns
+            coEvery { clienteSharedReadDataSourceMock.getName(clienteId) } returns
                 AppResult.Error(ApplicationError.Unknown)
 
             val result = sut(imovel.id).first()
@@ -230,13 +230,13 @@ class WatchImovelUseCaseTest {
 
     private fun periodoOcupado(
         id: Long,
-        tenantId: Long?,
+        clienteId: Long?,
         checkIn: Int,
         checkOut: Int,
         month: Int = 3,
     ) = ImovelPeriodoOcupado(
         id = id,
-        tenantId = tenantId,
+        clienteId = clienteId,
         checkInDateTime = AppDateTime(LocalDateTime.of(2026, month, checkIn, 14, 0)),
         checkOutDateTime = AppDateTime(LocalDateTime.of(2026, month, checkOut, 11, 0)),
     )

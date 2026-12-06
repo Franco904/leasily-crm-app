@@ -9,6 +9,6 @@ fun ClienteListItemProjection.toReadModel() = ClienteReadModel(
     city = city,
     hasUnfinishedAtendimento = hasUnfinishedAtendimento,
     hospedesCount = hospedesCount,
-    hasUnfinishedStay = hasUnfinishedStay,
-    currentStayId = currentStayId,
+    hasUnfinishedEstadia = hasUnfinishedEstadia,
+    currentEstadiaId = currentEstadiaId,
 )

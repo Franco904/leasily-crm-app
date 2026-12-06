@@ -44,8 +44,8 @@ import com.fstengineering.leasilycrm.home.presentation.models.BottomNavBarDestin
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
-    startedFromStayCheckInCheckOutNotification: Boolean,
-    isStayRegistrationSuccess: Boolean,
+    startedFromEstadiaCheckInCheckOutNotification: Boolean,
+    isEstadiaRegistrationSuccess: Boolean,
     onSettingsSelect: () -> Unit,
     onProfileSelect: () -> Unit,
     dashboardPage: @Composable () -> Unit,
@@ -63,10 +63,10 @@ fun HomeScreen(
     val todayCheckInsAndCheckOutsCount by viewModel.todayCheckInsAndCheckoutsCount.collectAsStateWithLifecycle()
 
     var currentBottomNavDestination: BottomNavBarDestination by rememberSaveable(
-        startedFromStayCheckInCheckOutNotification,
+        startedFromEstadiaCheckInCheckOutNotification,
     ) {
         val startNavDestination =
-            if (startedFromStayCheckInCheckOutNotification) BottomNavBarDestination.Occupation
+            if (startedFromEstadiaCheckInCheckOutNotification) BottomNavBarDestination.Occupation
             else BottomNavBarDestination.Dashboard
 
         mutableStateOf(startNavDestination)
@@ -94,8 +94,8 @@ fun HomeScreen(
         }
     }
 
-    LaunchedEffect(isStayRegistrationSuccess) {
-        if (isStayRegistrationSuccess) {
+    LaunchedEffect(isEstadiaRegistrationSuccess) {
+        if (isEstadiaRegistrationSuccess) {
             currentBottomNavDestination = BottomNavBarDestination.Occupation
 
             navController.navigate(BottomNavBarDestination.Occupation.navDestination) {
@@ -174,12 +174,12 @@ fun HomeScreen(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Destinations.Home(startedFromStayCheckInCheckOutNotification),
+            startDestination = Destinations.Home(startedFromEstadiaCheckInCheckOutNotification),
             modifier = Modifier
                 .padding(innerPadding)
         ) {
             navigation<Destinations.Home>(
-                startDestination = if (startedFromStayCheckInCheckOutNotification) {
+                startDestination = if (startedFromEstadiaCheckInCheckOutNotification) {
                     Destinations.Home.OccupiedPeriods
                 } else Destinations.Home.Dashboard,
             ) {

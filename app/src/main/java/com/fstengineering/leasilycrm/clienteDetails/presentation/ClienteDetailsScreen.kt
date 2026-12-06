@@ -70,8 +70,8 @@ fun ClienteDetailsScreen(
     viewModel: ClienteDetailsViewModel,
     onEditCliente: () -> Unit,
     onRegisterAtendimento: (Long?) -> Unit,
-    onNewStay: () -> Unit,
-    onViewStay: (Long) -> Unit,
+    onNewEstadia: () -> Unit,
+    onViewEstadia: (Long) -> Unit,
     onViewSentImovelDetails: (Long) -> Unit,
     onBack: () -> Unit,
     onUiEvent: (UiEvent) -> Unit,
@@ -193,10 +193,10 @@ fun ClienteDetailsScreen(
         floatingActionButton = {
             if (loaded != null) {
                 ClienteDetailsFloatingActionButton(
-                    hasCurrentStay = loaded.currentStayId != null,
+                    hasCurrentEstadia = loaded.currentEstadiaId != null,
                     onClick = {
-                        if (loaded.currentStayId != null) onViewStay(loaded.currentStayId)
-                        else onNewStay()
+                        if (loaded.currentEstadiaId != null) onViewEstadia(loaded.currentEstadiaId)
+                        else onNewEstadia()
                     },
                 )
             }
@@ -370,7 +370,7 @@ fun ClienteDetailsScreen(
                                                     .find { it.id == id }
                                             }
 
-                                            else -> onViewStay(id)
+                                            else -> onViewEstadia(id)
                                         }
                                     }
                                 )

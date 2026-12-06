@@ -4,7 +4,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.clientes.application.models.ClienteReadModel
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ClienteStatus
-import com.fstengineering.leasilycrm.core.domain.valueObjects.StayStatus
+import com.fstengineering.leasilycrm.core.domain.valueObjects.StatusEstadia
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.insertFakeEstadia
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeAtendimento
@@ -35,10 +35,10 @@ class ClientesReadDataSourceTest : IntegrationTest() {
         val lead = db.saveFakeCliente()
 
         val hospede = db.saveFakeCliente()
-        db.insertFakeEstadia(hospede, db.saveFakeImovelId(), StayStatus.Upcoming)
+        db.insertFakeEstadia(hospede, db.saveFakeImovelId(), StatusEstadia.Upcoming)
 
         val hospedeAntigo = db.saveFakeCliente()
-        db.insertFakeEstadia(hospedeAntigo, db.saveFakeImovelId(), StayStatus.CheckOutDone)
+        db.insertFakeEstadia(hospedeAntigo, db.saveFakeImovelId(), StatusEstadia.CheckOutDone)
 
         val clientes = sut.watchClientes(status = ClienteStatus.Lead).first().successData()
 
@@ -51,15 +51,15 @@ class ClientesReadDataSourceTest : IntegrationTest() {
             db.saveFakeCliente()
             val hospede = db.saveFakeCliente()
             val estadiaId =
-                db.insertFakeEstadia(hospede, db.saveFakeImovelId(), StayStatus.CheckInDone)
+                db.insertFakeEstadia(hospede, db.saveFakeImovelId(), StatusEstadia.CheckInDone)
             val hospedeAntigo = db.saveFakeCliente()
-            db.insertFakeEstadia(hospedeAntigo, db.saveFakeImovelId(), StayStatus.CheckOutDone)
+            db.insertFakeEstadia(hospedeAntigo, db.saveFakeImovelId(), StatusEstadia.CheckOutDone)
 
             val clientes = sut.watchClientes(status = ClienteStatus.Hospede).first().successData()
 
             clientes.single().id shouldBeEqualTo hospede
-            clientes.single().hasUnfinishedStay shouldBeEqualTo true
-            clientes.single().currentStayId shouldBeEqualTo estadiaId
+            clientes.single().hasUnfinishedEstadia shouldBeEqualTo true
+            clientes.single().currentEstadiaId shouldBeEqualTo estadiaId
         }
 
     @Test
@@ -67,7 +67,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
         runBlocking(Dispatchers.Default) {
             db.saveFakeCliente()
             val hospedeAntigo = db.saveFakeCliente()
-            db.insertFakeEstadia(hospedeAntigo, db.saveFakeImovelId(), StayStatus.CheckOutDone)
+            db.insertFakeEstadia(hospedeAntigo, db.saveFakeImovelId(), StatusEstadia.CheckOutDone)
 
             val clientes =
                 sut.watchClientes(status = ClienteStatus.HospedeAntigo).first().successData()
@@ -79,7 +79,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
     fun deveTratarHospedeAntigoComoLeadQuandoTemAtendimentoNaoFinalizado(): Unit =
         runBlocking(Dispatchers.Default) {
             val clienteId = db.saveFakeCliente()
-            db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StayStatus.CheckOutDone)
+            db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StatusEstadia.CheckOutDone)
             db.saveFakeAtendimento(clienteId, isFinished = false)
 
             val leads = sut.watchClientes(status = ClienteStatus.Lead).first().successData()
@@ -164,7 +164,7 @@ class ClientesReadDataSourceTest : IntegrationTest() {
             db.saveFakeCliente(name = "Pedro")
 
             val hospede = db.saveFakeCliente(name = "Silvio")
-            db.insertFakeEstadia(hospede, db.saveFakeImovelId(), StayStatus.Upcoming)
+            db.insertFakeEstadia(hospede, db.saveFakeImovelId(), StatusEstadia.Upcoming)
 
             val result = sut.getLeads(matching = "silv", orderTypeId = 1)
 

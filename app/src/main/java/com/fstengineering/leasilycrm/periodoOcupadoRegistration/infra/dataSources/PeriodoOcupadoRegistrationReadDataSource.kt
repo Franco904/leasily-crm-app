@@ -1,0 +1,65 @@
+package com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources
+
+import androidx.room.Dao
+import androidx.room.Query
+import androidx.room.Transaction
+import com.fstengineering.leasilycrm.core.domain.utils.AppResult
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
+import com.fstengineering.leasilycrm.core.infra.utils.onDatabase
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoOcupadoReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodRawReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.mappers.toReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.mappers.toUnavailablePeriodRawReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaRegistrationProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoProjection
+
+/** Leitura do cadastro de Período Ocupado: a Estadia a editar e os períodos do Imóvel. */
+@Dao
+abstract class PeriodoOcupadoRegistrationReadDataSource {
+    /**
+     * Busca a Estadia não excluída com arquivos, Imóvel com a foto principal e Cliente, lidos numa
+     * única transação; falha quando a Estadia não existe ou quando o Imóvel ou o Cliente dela foi
+     * excluído.
+     */
+    suspend fun getEstadia(estadiaId: Long): AppResult<EstadiaReadModel> =
+        onDatabase { requireNotNull(selectEstadia(estadiaId)).toReadModel() }
+
+    /**
+     * Lista os Períodos Ocupados não excluídos do Imóvel (Estadias e Períodos indisponíveis), em
+     * ordem de check-in.
+     */
+    suspend fun getPeriodosOcupados(imovelId: Long): AppResult<List<PeriodoOcupadoReadModel>> =
+        onDatabase { selectPeriodosOcupados(imovelId).map { it.toReadModel() } }
+
+    /**
+     * Busca o Período indisponível não excluído; falha quando ele não existe. Provisório, até a
+     * issue própria do Período indisponível.
+     */
+    suspend fun getUnavailablePeriod(
+        unavailablePeriodId: Long,
+    ): AppResult<UnavailablePeriodRawReadModel> =
+        onDatabase { selectUnavailablePeriod(unavailablePeriodId).toUnavailablePeriodRawReadModel() }
+
+    @Transaction
+    @Query("SELECT * FROM stays WHERE id = :estadiaId AND is_deleted = 0")
+    protected abstract suspend fun selectEstadia(estadiaId: Long): EstadiaRegistrationProjection?
+
+    @Query(
+        """
+        SELECT
+            id AS estadiaId,
+            check_in_date_time AS checkInDateTime,
+            check_out_date_time AS checkOutDateTime
+        FROM stays
+        WHERE property_id = :imovelId AND is_deleted = 0
+        ORDER BY check_in_date_time
+        """
+    )
+    protected abstract suspend fun selectPeriodosOcupados(
+        imovelId: Long,
+    ): List<PeriodoOcupadoProjection>
+
+    @Query("SELECT * FROM stays WHERE id = :unavailablePeriodId AND is_deleted = 0")
+    protected abstract suspend fun selectUnavailablePeriod(unavailablePeriodId: Long): EstadiaOrm
+}

@@ -9,10 +9,10 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.At
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoImovelEnviadoCrossRefOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoPreferredNeighborhoodOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.InteracaoOrm
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.StayEntity
 
 /**
  * Cliente da SCV com tudo que a tela exibe, lido numa única transação: colunas da view de leitura
@@ -39,7 +39,7 @@ data class ClienteDetailsProjection(
     @Relation(
         parentColumn = "id",
         entityColumn = "tenant_id",
-        entity = StayEntity::class,
+        entity = EstadiaOrm::class,
         projection = ["id", "check_in_date_time", "status", "is_deleted"],
     )
     val estadias: List<EstadiaProjection>,

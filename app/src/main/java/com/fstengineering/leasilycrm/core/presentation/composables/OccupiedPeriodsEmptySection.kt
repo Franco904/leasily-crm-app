@@ -17,11 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
-import com.fstengineering.leasilycrm.core.presentation.models.OccupiedPeriodFilterType
+import com.fstengineering.leasilycrm.core.presentation.models.PeriodoOcupadoFilterType
 
 @Composable
 fun OccupiedPeriodsEmptySection(
-    occupiedPeriodFilterType: OccupiedPeriodFilterType,
+    periodoOcupadoFilterType: PeriodoOcupadoFilterType,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -40,12 +40,12 @@ fun OccupiedPeriodsEmptySection(
         Spacer(modifier = Modifier.height(12.dp))
         Text(
             text = stringResource(
-                when (occupiedPeriodFilterType) {
-                    OccupiedPeriodFilterType.UpcomingCheckIn -> R.string.stays_upcoming_check_in_empty_text
-                    OccupiedPeriodFilterType.UpcomingCheckOut -> R.string.stays_upcoming_check_out_empty_text
-                    OccupiedPeriodFilterType.Finished -> R.string.stays_finished_empty_text
-                    OccupiedPeriodFilterType.UnavailablePeriod -> R.string.stays_unavailable_period_empty_text
-                    OccupiedPeriodFilterType.All -> R.string.stays_generic_empty_text
+                when (periodoOcupadoFilterType) {
+                    PeriodoOcupadoFilterType.UpcomingCheckIn -> R.string.stays_upcoming_check_in_empty_text
+                    PeriodoOcupadoFilterType.UpcomingCheckOut -> R.string.stays_upcoming_check_out_empty_text
+                    PeriodoOcupadoFilterType.Finished -> R.string.stays_finished_empty_text
+                    PeriodoOcupadoFilterType.UnavailablePeriod -> R.string.stays_unavailable_period_empty_text
+                    PeriodoOcupadoFilterType.All -> R.string.stays_generic_empty_text
                 },
             ),
             style = MaterialTheme.typography.bodyMedium,

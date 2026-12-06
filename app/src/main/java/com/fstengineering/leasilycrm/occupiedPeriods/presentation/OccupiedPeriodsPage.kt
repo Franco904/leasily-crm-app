@@ -43,12 +43,12 @@ import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.domain.valueObjects.CalendarMonthYear
 import com.fstengineering.leasilycrm.core.presentation.composables.AppCircularProgressIndicator
 import com.fstengineering.leasilycrm.core.presentation.composables.OccupiedPeriodsEmptySection
-import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmDeleteStayDialog
-import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmRegisterStayCheckOutDialog
-import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.OccupiedPeriodTypeDialog
+import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmDeleteEstadiaDialog
+import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.ConfirmRegisterEstadiaCheckOutDialog
+import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.PeriodoOcupadoTypeDialog
 import com.fstengineering.leasilycrm.core.presentation.composables.rememberHorizontalCenterScroller
 import com.fstengineering.leasilycrm.core.presentation.models.ListState
-import com.fstengineering.leasilycrm.core.presentation.models.OccupiedPeriodFilterType
+import com.fstengineering.leasilycrm.core.presentation.models.PeriodoOcupadoFilterType
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
 import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.presentation.utils.capitalizeFirst
@@ -57,12 +57,12 @@ import com.fstengineering.leasilycrm.core.presentation.utils.getMonthLabelByNumb
 import com.fstengineering.leasilycrm.core.presentation.utils.itemsIndexed
 import com.fstengineering.leasilycrm.core.presentation.utils.strategies.DefaultErrorBottomSheetDataPropertiesStrategy
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toBottomSheetData
-import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.FinishOccupiedPeriodDelete
+import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.FinishPeriodoOcupadoDelete
 import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.RegisterCheckInSuccess
 import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.RegisterCheckOutSuccess
-import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.ShowError
-import com.fstengineering.leasilycrm.occupiedPeriods.presentation.composables.OccupiedPeriodCard
-import com.fstengineering.leasilycrm.occupiedPeriods.presentation.composables.OccupiedPeriodFilterButtonGroup
+import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel.UiEvent.ShowErrorBottomSheet
+import com.fstengineering.leasilycrm.occupiedPeriods.presentation.composables.PeriodoOcupadoCard
+import com.fstengineering.leasilycrm.occupiedPeriods.presentation.composables.PeriodoOcupadoFilterButtonGroup
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.toPersistentMap
 import kotlinx.coroutines.launch
@@ -70,8 +70,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun OccupiedPeriodsPage(
     viewModel: OccupiedPeriodsViewModel,
-    onRegisterOccupiedPeriod: (Long?, Boolean) -> Unit,
-    onViewOccupiedPeriodDetails: (Long) -> Unit,
+    onRegisterPeriodoOcupado: (Long?, Boolean) -> Unit,
+    onViewPeriodoOcupadoDetails: (Long) -> Unit,
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -86,8 +86,8 @@ fun OccupiedPeriodsPage(
 
     var scrollContainerCoords by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var buttonsCoords by remember {
-        mutableStateOf<PersistentMap<OccupiedPeriodFilterType, LayoutCoordinates?>>(
-            OccupiedPeriodFilterType.entries
+        mutableStateOf<PersistentMap<PeriodoOcupadoFilterType, LayoutCoordinates?>>(
+            PeriodoOcupadoFilterType.entries
                 .associateWith { null }
                 .toPersistentMap(),
         )
@@ -98,14 +98,14 @@ fun OccupiedPeriodsPage(
     val currentYear = remember { dateProvider.now().year }
 
     val occupiedPeriods by viewModel.occupiedPeriods.collectAsStateWithLifecycle()
-    val occupiedPeriodToDelete by viewModel.occupiedPeriodToDelete.collectAsStateWithLifecycle()
+    val periodoOcupadoToDelete by viewModel.periodoOcupadoToDelete.collectAsStateWithLifecycle()
 
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
 
-    val currentOccupiedPeriodFilterType by viewModel.currentOccupiedPeriodFilterType.collectAsStateWithLifecycle()
+    val currentPeriodoOcupadoFilterType by viewModel.currentPeriodoOcupadoFilterType.collectAsStateWithLifecycle()
 
-    val staysAbleToCheckInCount by viewModel.staysAbleToCheckInCount.collectAsStateWithLifecycle()
-    val staysAbleToCheckOutCount by viewModel.staysAbleToCheckOutCount.collectAsStateWithLifecycle()
+    val estadiasAbleToCheckInCount by viewModel.estadiasAbleToCheckInCount.collectAsStateWithLifecycle()
+    val estadiasAbleToCheckOutCount by viewModel.estadiasAbleToCheckOutCount.collectAsStateWithLifecycle()
 
     val listStatus = remember(isLoading, occupiedPeriods) {
         when {
@@ -115,8 +115,8 @@ fun OccupiedPeriodsPage(
         }
     }
 
-    var mustShowOccupiedPeriodTypeDialog by rememberSaveable { mutableStateOf(false) }
-    var mustShowConfirmRegisterStayCheckOutDialog by rememberSaveable { mutableStateOf(false) }
+    var mustShowPeriodoOcupadoTypeDialog by rememberSaveable { mutableStateOf(false) }
+    var mustShowConfirmRegisterEstadiaCheckOutDialog by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.init()
@@ -125,15 +125,15 @@ fun OccupiedPeriodsPage(
     LaunchedEffect(viewModel, lifecycleOwner.lifecycle) {
         viewModel.uiEvents.collectWithLifecycle(lifecycleOwner.lifecycle) { uiEvent ->
             when (uiEvent) {
-                is ShowError -> {
+                is ShowErrorBottomSheet -> {
                     val errorData = uiEvent.error.toBottomSheetData(
                         DefaultErrorBottomSheetDataPropertiesStrategy,
                     )
                     onUiEvent(UiEvent.ShowErrorBottomSheet(errorData))
                 }
 
-                is FinishOccupiedPeriodDelete -> {
-                    val deletedPeriod = occupiedPeriodToDelete ?: return@collectWithLifecycle
+                is FinishPeriodoOcupadoDelete -> {
+                    val deletedPeriod = periodoOcupadoToDelete ?: return@collectWithLifecycle
 
                     val messageId = if (deletedPeriod.isUnavailablePeriod) {
                         R.string.delete_unavailable_period_success_message
@@ -142,7 +142,7 @@ fun OccupiedPeriodsPage(
                     }
 
                     onUiEvent(UiEvent.ShowSnackBar(messageId))
-                    viewModel.onDeleteStay(stay = null)
+                    viewModel.onDeleteEstadia(estadia = null)
                 }
 
                 RegisterCheckInSuccess -> {
@@ -150,7 +150,7 @@ fun OccupiedPeriodsPage(
                         UiEvent.ShowActionSnackBar(
                             R.string.register_check_in_stay_success_message,
                             R.string.undo_button_text,
-                            viewModel::undoRegisterStayCheckIn,
+                            viewModel::undoRegisterEstadiaCheckIn,
                         )
                     )
                 }
@@ -160,7 +160,7 @@ fun OccupiedPeriodsPage(
                         UiEvent.ShowActionSnackBar(
                             R.string.register_check_out_stay_success_message,
                             R.string.undo_button_text,
-                            viewModel::undoRegisterStayCheckOut,
+                            viewModel::undoRegisterEstadiaCheckOut,
                         )
                     )
                 }
@@ -168,9 +168,9 @@ fun OccupiedPeriodsPage(
         }
     }
 
-    LaunchedEffect(currentOccupiedPeriodFilterType, buttonsCoords) {
+    LaunchedEffect(currentPeriodoOcupadoFilterType, buttonsCoords) {
         val filterTypeButtonCoords =
-            buttonsCoords[currentOccupiedPeriodFilterType] ?: return@LaunchedEffect
+            buttonsCoords[currentPeriodoOcupadoFilterType] ?: return@LaunchedEffect
 
         coroutineScope.launch {
             centerHorizontalScrollState(
@@ -196,7 +196,7 @@ fun OccupiedPeriodsPage(
         floatingActionButton = {
             FloatingActionButton(
                 containerColor = MaterialTheme.colorScheme.primary,
-                onClick = { mustShowOccupiedPeriodTypeDialog = true },
+                onClick = { mustShowPeriodoOcupadoTypeDialog = true },
             ) {
                 Icon(
                     painter = painterResource(R.drawable.calendar_add_on),
@@ -212,13 +212,13 @@ fun OccupiedPeriodsPage(
                 .padding(innerPadding)
         ) {
             Spacer(modifier = Modifier.height(16.dp))
-            OccupiedPeriodFilterButtonGroup(
-                selectedFilterType = currentOccupiedPeriodFilterType,
-                onFilterTypeSelect = viewModel::onStayFilterTypeChange,
+            PeriodoOcupadoFilterButtonGroup(
+                selectedFilterType = currentPeriodoOcupadoFilterType,
+                onFilterTypeSelect = viewModel::onEstadiaFilterTypeChange,
                 buttonsCoords = buttonsCoords,
                 onButtonGroupCoords = { coords -> buttonsCoords = coords },
-                staysAbleToCheckInCount = staysAbleToCheckInCount,
-                staysAbleToCheckOutCount = staysAbleToCheckOutCount,
+                estadiasAbleToCheckInCount = estadiasAbleToCheckInCount,
+                estadiasAbleToCheckOutCount = estadiasAbleToCheckOutCount,
                 modifier = Modifier
                     .horizontalScroll(horizontalScrollState)
                     .onGloballyPositioned { coords -> scrollContainerCoords = coords }
@@ -241,7 +241,7 @@ fun OccupiedPeriodsPage(
                     }
 
                     ListState.Empty -> {
-                        OccupiedPeriodsEmptySection(occupiedPeriodFilterType = currentOccupiedPeriodFilterType)
+                        OccupiedPeriodsEmptySection(periodoOcupadoFilterType = currentPeriodoOcupadoFilterType)
                     }
 
                     ListState.Idle -> {
@@ -253,15 +253,15 @@ fun OccupiedPeriodsPage(
                         ) {
                             item { Spacer(modifier = Modifier.height(16.dp)) }
                             itemsIndexed(
-                                items = occupiedPeriods.groupBy { stay ->
+                                items = occupiedPeriods.groupBy { estadia ->
                                     CalendarMonthYear(
-                                        month = stay.checkInDateTime.month,
-                                        year = stay.checkInDateTime.year,
+                                        month = estadia.checkInDateTime.month,
+                                        year = estadia.checkInDateTime.year,
                                     )
                                 },
                                 key = { i, (monthYear, _) -> monthYear.id },
                                 contentType = { _, entryType -> entryType },
-                            ) { i, (monthYear, stays) ->
+                            ) { i, (monthYear, estadias) ->
                                 val monthLabel = when {
                                     monthYear.month == currentMonth -> stringResource(R.string.this_month_label)
                                     else -> context
@@ -280,29 +280,30 @@ fun OccupiedPeriodsPage(
                                 )
                                 Spacer(modifier = Modifier.height(16.dp))
                                 Column {
-                                    stays.forEach { stay ->
-                                        OccupiedPeriodCard(
-                                            occupiedPeriod = stay,
-                                            onCardClick = { onViewOccupiedPeriodDetails(stay.id) },
+                                    estadias.forEach { estadia ->
+                                        PeriodoOcupadoCard(
+                                            periodoOcupado = estadia,
+                                            onCardClick = { onViewPeriodoOcupadoDetails(estadia.id) },
                                             onEditPeriod = {
-                                                onRegisterOccupiedPeriod(
-                                                    stay.id,
-                                                    stay.isUnavailablePeriod,
+                                                onRegisterPeriodoOcupado(
+                                                    estadia.id,
+                                                    estadia.isUnavailablePeriod,
                                                 )
                                             },
-                                            onDeletePeriod = { viewModel.onDeleteStay(stay) },
-                                            onRegisterStayCheckIn = {
-                                                viewModel.registerStayCheckIn(
-                                                    stay
+                                            onDeletePeriod = { viewModel.onDeleteEstadia(estadia) },
+                                            onRegisterEstadiaCheckIn = {
+                                                viewModel.registerEstadiaCheckIn(
+                                                    estadia
                                                 )
                                             },
-                                            onRegisterStayCheckOut = {
-                                                viewModel.onRegisterStayCheckOut(stay)
+                                            onRegisterEstadiaCheckOut = {
+                                                viewModel.onRegisterEstadiaCheckOut(estadia)
 
                                                 if (viewModel.mustNotShowCheckOutDialog) {
-                                                    viewModel.registerStayCheckOut()
+                                                    viewModel.registerEstadiaCheckOut()
                                                 } else {
-                                                    mustShowConfirmRegisterStayCheckOutDialog = true
+                                                    mustShowConfirmRegisterEstadiaCheckOutDialog =
+                                                        true
                                                 }
                                             },
                                         )
@@ -316,35 +317,35 @@ fun OccupiedPeriodsPage(
                 }
             }
         }
-        occupiedPeriodToDelete?.let { periodToDelete ->
-            ConfirmDeleteStayDialog(
+        periodoOcupadoToDelete?.let { periodToDelete ->
+            ConfirmDeleteEstadiaDialog(
                 isUnavailablePeriod = periodToDelete.isUnavailablePeriod,
-                onConfirmDelete = viewModel::deleteStay,
-                onCancel = { viewModel.onDeleteStay(stay = null) },
+                onConfirmDelete = viewModel::deleteEstadia,
+                onCancel = { viewModel.onDeleteEstadia(estadia = null) },
             )
         }
-        if (mustShowOccupiedPeriodTypeDialog) {
-            OccupiedPeriodTypeDialog(
-                onTenantStayType = {
-                    onRegisterOccupiedPeriod(null, false)
-                    mustShowOccupiedPeriodTypeDialog = false
+        if (mustShowPeriodoOcupadoTypeDialog) {
+            PeriodoOcupadoTypeDialog(
+                onClienteEstadiaType = {
+                    onRegisterPeriodoOcupado(null, false)
+                    mustShowPeriodoOcupadoTypeDialog = false
                 },
                 onUnavailablePeriodStayType = {
-                    onRegisterOccupiedPeriod(null, true)
-                    mustShowOccupiedPeriodTypeDialog = false
+                    onRegisterPeriodoOcupado(null, true)
+                    mustShowPeriodoOcupadoTypeDialog = false
                 },
-                onCancel = { mustShowOccupiedPeriodTypeDialog = false }
+                onCancel = { mustShowPeriodoOcupadoTypeDialog = false }
             )
         }
-        if (mustShowConfirmRegisterStayCheckOutDialog) {
-            ConfirmRegisterStayCheckOutDialog(
+        if (mustShowConfirmRegisterEstadiaCheckOutDialog) {
+            ConfirmRegisterEstadiaCheckOutDialog(
                 onConfirmCheckOut = { mustNotShowCheckOutDialogAnymore ->
-                    viewModel.registerStayCheckOut(
+                    viewModel.registerEstadiaCheckOut(
                         mustNotShowCheckOutDialogAnymore = mustNotShowCheckOutDialogAnymore,
                     )
-                    mustShowConfirmRegisterStayCheckOutDialog = false
+                    mustShowConfirmRegisterEstadiaCheckOutDialog = false
                 },
-                onCancel = { mustShowConfirmRegisterStayCheckOutDialog = false },
+                onCancel = { mustShowConfirmRegisterEstadiaCheckOutDialog = false },
             )
         }
     }

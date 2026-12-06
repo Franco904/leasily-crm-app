@@ -5,7 +5,7 @@ import com.fstengineering.leasilycrm.imovelOcupacao.infra.projections.PeriodoOcu
 
 fun PeriodoOcupadoProjection.toValueObject() = ImovelPeriodoOcupado(
     id = id,
-    tenantId = tenantId,
+    clienteId = clienteId,
     checkInDateTime = checkInDateTime,
     checkOutDateTime = checkOutDateTime,
 )

@@ -5,5 +5,5 @@ data class ImovelOccupiedDate(
     val firstHalfPeriodIndex: Int?,
     val secondHalfPeriodIndex: Int?,
     val periodId: Long,
-    val tenantId: Long?,
+    val clienteId: Long?,
 )

@@ -2,16 +2,18 @@ package com.fstengineering.leasilycrm.occupiedPeriods.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedCommandRepository
-import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedQueryRepository
-import com.fstengineering.leasilycrm.core.application.useCases.RegisterStayCheckOutUseCase
-import com.fstengineering.leasilycrm.core.application.useCases.UndoRegisterStayCheckOutUseCase
+import com.fstengineering.leasilycrm.core.application.useCases.RegisterEstadiaCheckOutUseCase
+import com.fstengineering.leasilycrm.core.application.useCases.UndoRegisterEstadiaCheckOutUseCase
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
-import com.fstengineering.leasilycrm.core.presentation.models.OccupiedPeriodFilterType
-import com.fstengineering.leasilycrm.occupiedPeriods.application.models.OccupiedPeriodListReadModel
-import com.fstengineering.leasilycrm.occupiedPeriods.application.repositories.OccupiedPeriodQueryRepository
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaSharedReadDataSource
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaSharedWriteDataSource
+import com.fstengineering.leasilycrm.core.infra.localStorage.interfaces.LocalStorage
+import com.fstengineering.leasilycrm.core.infra.localStorage.plain.PlainPreferences
+import com.fstengineering.leasilycrm.core.presentation.models.PeriodoOcupadoFilterType
+import com.fstengineering.leasilycrm.occupiedPeriods.application.models.PeriodoOcupadoListReadModel
+import com.fstengineering.leasilycrm.occupiedPeriods.infra.dataSources.OccupiedPeriodsReadDataSource
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
@@ -30,86 +32,89 @@ import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
 class OccupiedPeriodsViewModel(
-    private val registerStayCheckOutUseCase: RegisterStayCheckOutUseCase,
-    private val undoRegisterStayCheckOutUseCase: UndoRegisterStayCheckOutUseCase,
-    private val occupiedPeriodSharedCommandRepository: OccupiedPeriodSharedCommandRepository,
-    private val occupiedPeriodQueryRepository: OccupiedPeriodQueryRepository,
-    private val occupiedPeriodSharedQueryRepository: OccupiedPeriodSharedQueryRepository,
+    private val registerEstadiaCheckOutUseCase: RegisterEstadiaCheckOutUseCase,
+    private val undoRegisterEstadiaCheckOutUseCase: UndoRegisterEstadiaCheckOutUseCase,
+    private val estadiaSharedWriteDataSource: EstadiaSharedWriteDataSource,
+    private val plainLocalStorage: LocalStorage<PlainPreferences>,
+    private val occupiedPeriodsReadDataSource: OccupiedPeriodsReadDataSource,
+    private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource,
 ) : ViewModel() {
-    private var isInitialized = false
+    private var isLoaded = false
 
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents = _uiEvents.receiveAsFlow()
 
     private val _occupiedPeriods =
-        MutableStateFlow<ImmutableList<OccupiedPeriodListReadModel>>(persistentListOf())
+        MutableStateFlow<ImmutableList<PeriodoOcupadoListReadModel>>(persistentListOf())
     val occupiedPeriods = _occupiedPeriods.asStateFlow()
 
-    private val _occupiedPeriodToDelete = MutableStateFlow<OccupiedPeriodListReadModel?>(null)
-    val occupiedPeriodToDelete = _occupiedPeriodToDelete.asStateFlow()
+    private val _occupiedPeriodToDelete = MutableStateFlow<PeriodoOcupadoListReadModel?>(null)
+    val periodoOcupadoToDelete = _occupiedPeriodToDelete.asStateFlow()
 
-    private var stayIdToRegisterCheckIn: Long? = null
-    private var stayToRegisterCheckOut: OccupiedPeriodListReadModel? = null
+    private var estadiaIdToRegisterCheckIn: Long? = null
+    private var estadiaToRegisterCheckOut: PeriodoOcupadoListReadModel? = null
 
     var mustNotShowCheckOutDialog: Boolean = true
         private set
 
-    private val _currentOccupiedPeriodFilterType =
-        MutableStateFlow(OccupiedPeriodFilterType.UpcomingCheckIn)
-    val currentOccupiedPeriodFilterType = _currentOccupiedPeriodFilterType.asStateFlow()
+    private val _currentPeriodoOcupadoFilterType =
+        MutableStateFlow(PeriodoOcupadoFilterType.UpcomingCheckIn)
+    val currentPeriodoOcupadoFilterType = _currentPeriodoOcupadoFilterType.asStateFlow()
 
     private val _staysAbleToCheckInCount = MutableStateFlow(0)
-    val staysAbleToCheckInCount = _staysAbleToCheckInCount.asStateFlow()
+    val estadiasAbleToCheckInCount = _staysAbleToCheckInCount.asStateFlow()
 
     private val _staysAbleToCheckOutCount = MutableStateFlow(0)
-    val staysAbleToCheckOutCount = _staysAbleToCheckOutCount.asStateFlow()
+    val estadiasAbleToCheckOutCount = _staysAbleToCheckOutCount.asStateFlow()
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
     fun init() {
-        if (isInitialized) return
+        if (isLoaded) return
+
+        isLoaded = true
 
         watchMustNotShowCheckOutDialogAnymore()
 
-        watchStays()
+        watchPeriodosOcupados()
         watchTodayCheckInsAndCheckouts()
-
-        isInitialized = true
     }
 
     fun onPause() {
-        isInitialized = false
+        isLoaded = false
     }
 
     private fun watchMustNotShowCheckOutDialogAnymore() {
         viewModelScope.launch {
-            occupiedPeriodQueryRepository.watchMustNotShowCheckOutDialogAnymore()
-                .collectLatest { result ->
-                    result
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                        .onSuccess { mustNotShowCheckOutDialogAnymore ->
-                            mustNotShowCheckOutDialog = mustNotShowCheckOutDialogAnymore
-                        }
+            plainLocalStorage.readPreferences()
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                .onSuccess { preferencesFlow ->
+                    preferencesFlow.collectLatest { preferences ->
+                        mustNotShowCheckOutDialog =
+                            preferences.mustNotShowCheckOutDialogAnymore ?: false
+                    }
                 }
         }
     }
 
     @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
-    private fun watchStays() {
+    private fun watchPeriodosOcupados() {
         viewModelScope.launch {
-            currentOccupiedPeriodFilterType
+            currentPeriodoOcupadoFilterType
                 .flatMapLatest { newFilter ->
                     _isLoading.update { true }
 
-                    occupiedPeriodQueryRepository.watchAll()
+                    occupiedPeriodsReadDataSource.watchPeriodosOcupados()
                         .map { it to newFilter }
                 }
                 .collectLatest { (watchAllResult, newFilter) ->
                     watchAllResult
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                        .onSuccess { stays ->
-                            _occupiedPeriods.update { stays.filterAndSortStays(filterType = newFilter) }
+                        .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                        .onSuccess { estadias ->
+                            _occupiedPeriods.update {
+                                estadias.filterAndSortEstadias(filterType = newFilter)
+                            }
                         }
 
                     _isLoading.update { false }
@@ -117,136 +122,136 @@ class OccupiedPeriodsViewModel(
         }
     }
 
-    private fun ImmutableList<OccupiedPeriodListReadModel>.filterAndSortStays(
-        filterType: OccupiedPeriodFilterType,
-    ): ImmutableList<OccupiedPeriodListReadModel> {
-        val filteredStays = filter { stay ->
+    private fun List<PeriodoOcupadoListReadModel>.filterAndSortEstadias(
+        filterType: PeriodoOcupadoFilterType,
+    ): ImmutableList<PeriodoOcupadoListReadModel> {
+        val filteredEstadias = filter { estadia ->
             when (filterType) {
-                OccupiedPeriodFilterType.UpcomingCheckIn -> !stay.isCheckInDone && !stay.isCheckOutDone && !stay.isUnavailablePeriod
-                OccupiedPeriodFilterType.UpcomingCheckOut -> stay.isCheckInDone && !stay.isCheckOutDone && !stay.isUnavailablePeriod
-                OccupiedPeriodFilterType.Finished -> stay.isCheckInDone && stay.isCheckOutDone && !stay.isUnavailablePeriod
-                OccupiedPeriodFilterType.UnavailablePeriod -> stay.isUnavailablePeriod
-                OccupiedPeriodFilterType.All -> true
+                PeriodoOcupadoFilterType.UpcomingCheckIn -> !estadia.isCheckInDone && !estadia.isCheckOutDone && !estadia.isUnavailablePeriod
+                PeriodoOcupadoFilterType.UpcomingCheckOut -> estadia.isCheckInDone && !estadia.isCheckOutDone && !estadia.isUnavailablePeriod
+                PeriodoOcupadoFilterType.Finished -> estadia.isCheckInDone && estadia.isCheckOutDone && !estadia.isUnavailablePeriod
+                PeriodoOcupadoFilterType.UnavailablePeriod -> estadia.isUnavailablePeriod
+                PeriodoOcupadoFilterType.All -> true
             }
         }
 
-        val sortedStays = when (filterType) {
-            OccupiedPeriodFilterType.Finished, OccupiedPeriodFilterType.All -> filteredStays.sortedByDescending { it.checkInDateTime }
-            OccupiedPeriodFilterType.UpcomingCheckOut -> filteredStays.sortedBy { it.checkOutDateTime }
-            else -> filteredStays.sortedBy { it.checkInDateTime }
+        val sortedEstadias = when (filterType) {
+            PeriodoOcupadoFilterType.Finished, PeriodoOcupadoFilterType.All -> filteredEstadias.sortedByDescending { it.checkInDateTime }
+            PeriodoOcupadoFilterType.UpcomingCheckOut -> filteredEstadias.sortedBy { it.checkOutDateTime }
+            else -> filteredEstadias.sortedBy { it.checkInDateTime }
         }
 
-        return sortedStays.toPersistentList()
+        return sortedEstadias.toPersistentList()
     }
 
     private fun watchTodayCheckInsAndCheckouts() {
         viewModelScope.launch {
-            occupiedPeriodSharedQueryRepository.watchAllPastCheckInCheckOutNotDoneCounts()
+            estadiaSharedReadDataSource.watchCheckInCheckOutPendentesCounts()
                 .collectLatest { result ->
                     result
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                        .onSuccess { (staysAbleToCheckInCount, staysAbleToCheckOutCount) ->
-                            _staysAbleToCheckInCount.update { staysAbleToCheckInCount }
-                            _staysAbleToCheckOutCount.update { staysAbleToCheckOutCount }
+                        .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                        .onSuccess { (estadiasAbleToCheckInCount, estadiasAbleToCheckOutCount) ->
+                            _staysAbleToCheckInCount.update { estadiasAbleToCheckInCount }
+                            _staysAbleToCheckOutCount.update { estadiasAbleToCheckOutCount }
                         }
                 }
         }
     }
 
-    fun onStayFilterTypeChange(occupiedPeriodFilterType: OccupiedPeriodFilterType) {
-        _currentOccupiedPeriodFilterType.update { occupiedPeriodFilterType }
+    fun onEstadiaFilterTypeChange(periodoOcupadoFilterType: PeriodoOcupadoFilterType) {
+        _currentPeriodoOcupadoFilterType.update { periodoOcupadoFilterType }
     }
 
-    fun onDeleteStay(stay: OccupiedPeriodListReadModel?) {
-        _occupiedPeriodToDelete.update { stay }
+    fun onDeleteEstadia(estadia: PeriodoOcupadoListReadModel?) {
+        _occupiedPeriodToDelete.update { estadia }
     }
 
-    fun deleteStay() {
+    fun deleteEstadia() {
         viewModelScope.launch {
-            val stayToDelete =
-                this@OccupiedPeriodsViewModel.occupiedPeriodToDelete.value ?: return@launch
+            val estadiaToDelete =
+                this@OccupiedPeriodsViewModel.periodoOcupadoToDelete.value ?: return@launch
 
-            occupiedPeriodSharedCommandRepository.delete(id = stayToDelete.id)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+            estadiaSharedWriteDataSource.delete(estadiaId = estadiaToDelete.id)
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
 
-            _uiEvents.trySend(UiEvent.FinishOccupiedPeriodDelete)
+            _uiEvents.trySend(UiEvent.FinishPeriodoOcupadoDelete)
         }
     }
 
-    fun registerStayCheckIn(stay: OccupiedPeriodListReadModel) {
+    fun registerEstadiaCheckIn(estadia: PeriodoOcupadoListReadModel) {
         viewModelScope.launch {
-            stayIdToRegisterCheckIn = stay.id
+            estadiaIdToRegisterCheckIn = estadia.id
 
-            occupiedPeriodSharedCommandRepository.registerCheckIn(id = stay.id)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+            estadiaSharedWriteDataSource.registerCheckIn(estadiaId = estadia.id)
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                 .onSuccess {
                     _uiEvents.trySend(UiEvent.RegisterCheckInSuccess)
 
                     delay(100.milliseconds)
-                    _currentOccupiedPeriodFilterType.update { OccupiedPeriodFilterType.UpcomingCheckOut }
+                    _currentPeriodoOcupadoFilterType.update { PeriodoOcupadoFilterType.UpcomingCheckOut }
                 }
         }
     }
 
-    fun undoRegisterStayCheckIn() {
-        val id = stayIdToRegisterCheckIn ?: return
+    fun undoRegisterEstadiaCheckIn() {
+        val id = estadiaIdToRegisterCheckIn ?: return
 
         viewModelScope.launch {
-            occupiedPeriodSharedCommandRepository.undoRegisterCheckIn(id = id)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+            estadiaSharedWriteDataSource.undoRegisterCheckIn(estadiaId = id)
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
         }
     }
 
-    fun onRegisterStayCheckOut(stay: OccupiedPeriodListReadModel) {
-        stayToRegisterCheckOut = stay
+    fun onRegisterEstadiaCheckOut(estadia: PeriodoOcupadoListReadModel) {
+        estadiaToRegisterCheckOut = estadia
     }
 
-    fun registerStayCheckOut(
+    fun registerEstadiaCheckOut(
         mustNotShowCheckOutDialogAnymore: Boolean = true,
     ) {
-        val stay = stayToRegisterCheckOut ?: return
+        val estadia = estadiaToRegisterCheckOut ?: return
 
         viewModelScope.launch {
-            registerStayCheckOutUseCase(
-                stayId = stay.id,
-                tenantId = stay.tenantId,
+            registerEstadiaCheckOutUseCase(
+                estadiaId = estadia.id,
+                clienteId = estadia.clienteId,
             )
                 .onError { error ->
-                    _uiEvents.trySend(UiEvent.ShowError(error))
+                    _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(error))
                 }
                 .onSuccess {
                     _uiEvents.trySend(UiEvent.RegisterCheckOutSuccess)
 
                     delay(100.milliseconds)
-                    _currentOccupiedPeriodFilterType.update { OccupiedPeriodFilterType.Finished }
+                    _currentPeriodoOcupadoFilterType.update { PeriodoOcupadoFilterType.Finished }
                 }
         }
 
         viewModelScope.launch {
-            occupiedPeriodSharedCommandRepository.setMustNotShowCheckOutDialogAnymore(
-                mustNotShowCheckOutDialogAnymore = mustNotShowCheckOutDialogAnymore,
-            )
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+            plainLocalStorage.savePreferences { prefs ->
+                prefs.copy(mustNotShowCheckOutDialogAnymore = mustNotShowCheckOutDialogAnymore)
+            }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
         }
     }
 
-    fun undoRegisterStayCheckOut() {
-        val stay = stayToRegisterCheckOut ?: return
+    fun undoRegisterEstadiaCheckOut() {
+        val estadia = estadiaToRegisterCheckOut ?: return
 
         viewModelScope.launch {
-            undoRegisterStayCheckOutUseCase(
-                stayId = stay.id,
-                tenantId = stay.tenantId,
+            undoRegisterEstadiaCheckOutUseCase(
+                estadiaId = estadia.id,
+                clienteId = estadia.clienteId,
             )
                 .onError { error ->
-                    _uiEvents.trySend(UiEvent.ShowError(error))
+                    _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(error))
                 }
         }
     }
 
     sealed interface UiEvent {
-        data class ShowError(val error: BaseError) : UiEvent
-        data object FinishOccupiedPeriodDelete : UiEvent
+        data class ShowErrorBottomSheet(val error: BaseError) : UiEvent
+        data object FinishPeriodoOcupadoDelete : UiEvent
         data object RegisterCheckInSuccess : UiEvent
         data object RegisterCheckOutSuccess : UiEvent
     }

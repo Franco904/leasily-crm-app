@@ -63,10 +63,10 @@ class WatchImovelUseCase(
             )
 
         val tenantNamesById = occupiedPeriods
-            .mapNotNull { it.tenantId }
+            .mapNotNull { it.clienteId }
             .distinct()
-            .associateWith { tenantId ->
-                clienteSharedReadDataSource.getName(clienteId = tenantId)
+            .associateWith { clienteId ->
+                clienteSharedReadDataSource.getName(clienteId = clienteId)
                     .fold(
                         onError = { e -> return AppResult.Error(error = e) },
                         onSuccess = { it },
@@ -81,8 +81,8 @@ class WatchImovelUseCase(
 
         val currentMonthOccupiedPeriods = occupiedPeriodsGrouped[currentYearMonth]
             ?.map { date ->
-                val tenantName = date.tenantId?.let(tenantNamesById::get)
-                date.toReadModel(tenantName)
+                val clienteName = date.clienteId?.let(tenantNamesById::get)
+                date.toReadModel(clienteName)
             }
             ?.toPersistentList()
             ?: persistentListOf()

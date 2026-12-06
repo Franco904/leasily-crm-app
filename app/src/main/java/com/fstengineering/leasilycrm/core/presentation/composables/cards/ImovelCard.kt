@@ -48,7 +48,7 @@ fun ImovelCard(
     onViewImovelDetails: () -> Unit = {},
     onEditImovel: () -> Unit = {},
     onDeleteImovel: () -> Unit = {},
-    onNewOccupiedPeriod: () -> Unit = {},
+    onNewPeriodoOcupado: () -> Unit = {},
     hasMoreOptionsMenu: Boolean = true,
     hasCharacteristicsChipsRow: Boolean = true,
     hasViewDetailsButton: Boolean = false,
@@ -125,7 +125,7 @@ fun ImovelCard(
                 if (hasCharacteristicsChipsRow) {
                     AppPrimaryIconButton(
                         icon = painterResource(R.drawable.calendar_add_on),
-                        onClick = onNewOccupiedPeriod,
+                        onClick = onNewPeriodoOcupado,
                         modifier = Modifier
                             .padding(bottom = 8.dp, end = 8.dp)
                             .align(Alignment.BottomEnd)

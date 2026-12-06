@@ -14,7 +14,7 @@ sealed interface DomainError : BaseError {
     }
 
     enum class AtendimentoOtherFields : DomainError {
-        TenantRequired,
+        ClienteRequired,
         PreferredPeriodRequired,
         PreferredPeriodStartAndEndDatesAreTheSame,
         PreferredPeriodStartDateIsAfterEndDate,
@@ -47,11 +47,11 @@ sealed interface DomainError : BaseError {
         Required,
     }
 
-    enum class StayFileUri : DomainError {
+    enum class EstadiaFileUri : DomainError {
         Required,
     }
 
-    enum class StayFileName : DomainError {
+    enum class EstadiaFileName : DomainError {
         Required,
     }
 
@@ -93,30 +93,30 @@ sealed interface DomainError : BaseError {
         LengthIsGreaterThan120Chars,
     }
 
-    enum class StayImovel : DomainError {
+    enum class EstadiaImovel : DomainError {
         Required,
     }
 
-    enum class StayTenant : DomainError {
+    enum class EstadiaCliente : DomainError {
         Required,
     }
 
-    enum class StayPeriod : DomainError {
+    enum class EstadiaPeriod : DomainError {
         Required,
         StartAndEndDatesAreTheSame,
         StartDateIsAfterEndDate,
         Overbooking,
     }
 
-    enum class StayCheckInTime : DomainError {
+    enum class EstadiaCheckInTime : DomainError {
         Required,
     }
 
-    enum class StayCheckOutTime : DomainError {
+    enum class EstadiaCheckOutTime : DomainError {
         Required,
     }
 
-    enum class StayCommission : DomainError {
+    enum class EstadiaCommission : DomainError {
         Required,
     }
 

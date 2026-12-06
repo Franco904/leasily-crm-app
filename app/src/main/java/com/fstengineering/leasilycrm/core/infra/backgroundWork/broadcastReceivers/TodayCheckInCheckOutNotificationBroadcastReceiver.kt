@@ -5,11 +5,11 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationManagerCompat
-import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedQueryRepository
 import com.fstengineering.leasilycrm.core.application.stores.SettingsSharedStore
 import com.fstengineering.leasilycrm.core.application.stores.UserSessionSharedStore
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.utils.fold
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaSharedReadDataSource
 import com.fstengineering.leasilycrm.core.infra.notifications.TodayCheckInCheckOutNotification
 import com.fstengineering.leasilycrm.core.infra.utils.hasNotificationPermission
 import kotlinx.coroutines.CoroutineScope
@@ -23,7 +23,7 @@ class TodayCheckInCheckOutNotificationBroadcastReceiver : BroadcastReceiver(),
     private val settingsSharedStore: SettingsSharedStore by inject()
     private val userSessionSharedStore: UserSessionSharedStore by inject()
     private val dateTimeProvider: AppDateTimeProvider by inject()
-    private val occupiedSharedQueryRepository: OccupiedPeriodSharedQueryRepository by inject()
+    private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource by inject()
 
     private val applicationScope: CoroutineScope by inject()
 
@@ -48,7 +48,7 @@ class TodayCheckInCheckOutNotificationBroadcastReceiver : BroadcastReceiver(),
             }
 
             val todayCheckInsCheckOutsToNotify =
-                occupiedSharedQueryRepository.getAllTodayCheckInsAndCheckOutsToNotify()
+                estadiaSharedReadDataSource.getCheckInsAndCheckOutsOfToday()
                     .fold(onError = { emptyList() }, onSuccess = { it })
 
             todayCheckInsCheckOutsToNotify.forEach {

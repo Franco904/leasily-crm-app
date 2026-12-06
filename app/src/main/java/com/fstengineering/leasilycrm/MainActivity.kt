@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
 
     @OptIn(ExperimentalMaterial3Api::class)
     private fun setContent() {
-        val startedFromStayNotificationPopUp = intent
+        val startedFromEstadiaNotificationPopUp = intent
             ?.getBooleanExtra(NAVIGATE_TO_STAYS_EXTRA, false) == true
 
         setContent {
@@ -147,7 +147,7 @@ class MainActivity : ComponentActivity() {
                             builder = {
                                 destinations(
                                     navController = navController,
-                                    startedFromStayNotificationPopUp = startedFromStayNotificationPopUp,
+                                    startedFromEstadiaNotificationPopUp = startedFromEstadiaNotificationPopUp,
                                     onSignIn = { enqueueAppWorkers() },
                                     onUiEvent = { uiEvent -> onUiEvent(uiEvent) }
                                 )

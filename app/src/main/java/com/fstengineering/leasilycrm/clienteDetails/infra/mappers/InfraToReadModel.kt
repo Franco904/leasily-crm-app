@@ -2,9 +2,9 @@ package com.fstengineering.leasilycrm.clienteDetails.infra.mappers
 
 import com.fstengineering.leasilycrm.clienteDetails.application.models.AtendimentoReadModel
 import com.fstengineering.leasilycrm.clienteDetails.application.models.ClienteReadModel
+import com.fstengineering.leasilycrm.clienteDetails.application.models.EstadiaReadModel
 import com.fstengineering.leasilycrm.clienteDetails.application.models.ImovelEnviadoReadModel
 import com.fstengineering.leasilycrm.clienteDetails.application.models.InteracaoReadModel
-import com.fstengineering.leasilycrm.clienteDetails.application.models.StayReadModel
 import com.fstengineering.leasilycrm.clienteDetails.infra.projections.AtendimentoProjection
 import com.fstengineering.leasilycrm.clienteDetails.infra.projections.ClienteDetailsProjection
 import com.fstengineering.leasilycrm.clienteDetails.infra.projections.EstadiaProjection
@@ -33,7 +33,7 @@ fun ClienteDetailsProjection.toReadModel() = ClienteReadModel(
         .filterNot { it.atendimento.isDeleted }
         .map { it.toReadModel() }
         .toPersistentList(),
-    stays = estadias
+    estadias = estadias
         .filterNot { it.isDeleted }
         .map { it.toReadModel() }
         .toPersistentList(),
@@ -105,7 +105,7 @@ private fun ImovelEnviadoProjection.toReadModel() = ImovelEnviadoReadModel(
     type = requireNotNull(ImovelType.fromId(typeId)),
 )
 
-private fun EstadiaProjection.toReadModel() = StayReadModel(
+private fun EstadiaProjection.toReadModel() = EstadiaReadModel(
     id = id,
     checkInDateTime = checkInDateTime,
     isCheckOutDone = status == 2,

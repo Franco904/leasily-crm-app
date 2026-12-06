@@ -28,9 +28,9 @@ import com.fstengineering.leasilycrm.imovelRegistration.presentation.ImovelRegis
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.ImovelRegistrationStep2Screen
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.ImovelRegistrationStep3Screen
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.ImovelRegistrationStep4Screen
-import com.fstengineering.leasilycrm.occupiedPeriodDetails.presentation.OccupiedPeriodDetailsScreen
-import com.fstengineering.leasilycrm.occupiedPeriodRegistration.presentation.OccupiedPeriodRegistrationScreen
 import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsPage
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.PeriodoOcupadoDetailsScreen
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.PeriodoOcupadoRegistrationScreen
 import com.fstengineering.leasilycrm.profile.presentation.ProfileScreen
 import com.fstengineering.leasilycrm.proprietarioDetails.presentation.ProprietarioDetailsScreen
 import com.fstengineering.leasilycrm.proprietarioRegistration.presentation.ProprietarioRegistrationScreen
@@ -45,31 +45,32 @@ private fun newAtendimentoOf(clienteId: Long) = Destinations.AtendimentoRegistra
     clienteId = clienteId,
 )
 
-private fun newStayOf(clienteId: Long) = Destinations.OccupiedPeriodRegistration(
-    occupiedPeriodId = null,
+private fun newEstadiaOf(clienteId: Long) = Destinations.PeriodoOcupadoRegistration(
+    periodoOcupadoId = null,
     imovelId = null,
     clienteId = clienteId,
     isUnavailablePeriod = false,
 )
 
-private fun viewStayOf(stayId: Long, cameFromCliente: Boolean) = Destinations.OccupiedPeriodDetails(
-    occupiedPeriodId = stayId,
-    cameFromImovel = false,
-    cameFromTenant = cameFromCliente,
-)
+private fun viewEstadiaOf(estadiaId: Long, cameFromCliente: Boolean) =
+    Destinations.PeriodoOcupadoDetails(
+        periodoOcupadoId = estadiaId,
+        cameFromImovel = false,
+        cameFromCliente = cameFromCliente,
+    )
 
 private const val STAY_REGISTRATION_SUCCESS_KEY = "stay_registration_success"
 
 fun NavGraphBuilder.destinations(
     navController: NavController,
-    startedFromStayNotificationPopUp: Boolean,
+    startedFromEstadiaNotificationPopUp: Boolean,
     onSignIn: () -> Unit,
     onUiEvent: (UiEvent) -> Unit,
 ) {
     composable<Destinations.Root> {
         RootScreen(
             viewModel = koinViewModel(),
-            startedFromStayNotificationPopUp = startedFromStayNotificationPopUp,
+            startedFromEstadiaNotificationPopUp = startedFromEstadiaNotificationPopUp,
             onNavigateToFirstDestination = { firstDestination ->
                 navController.navigate(firstDestination) {
                     val startDestination =
@@ -90,7 +91,7 @@ fun NavGraphBuilder.destinations(
             onSignIn = {
                 onSignIn()
 
-                val destination = Destinations.Home(startedFromStayNotificationPopUp = false)
+                val destination = Destinations.Home(startedFromEstadiaNotificationPopUp = false)
                 navController.navigate(destination) {
                     val startDestination =
                         navController.graph.startDestinationRoute ?: return@navigate
@@ -107,21 +108,21 @@ fun NavGraphBuilder.destinations(
         val savedStateHandle = navController.currentBackStackEntry
             ?.savedStateHandle
 
-        var isStayRegistrationSuccess by remember { mutableStateOf(false) }
+        var isEstadiaRegistrationSuccess by remember { mutableStateOf(false) }
 
         LaunchedEffect(Unit) {
             savedStateHandle
                 ?.getLiveData<Boolean>(STAY_REGISTRATION_SUCCESS_KEY)
                 ?.observeForever { success ->
-                    isStayRegistrationSuccess = success
+                    isEstadiaRegistrationSuccess = success
                     savedStateHandle.remove<String>(STAY_REGISTRATION_SUCCESS_KEY)
                 }
         }
 
         HomeScreen(
             viewModel = koinViewModel(),
-            startedFromStayCheckInCheckOutNotification = args.startedFromStayNotificationPopUp,
-            isStayRegistrationSuccess = isStayRegistrationSuccess,
+            startedFromEstadiaCheckInCheckOutNotification = args.startedFromEstadiaNotificationPopUp,
+            isEstadiaRegistrationSuccess = isEstadiaRegistrationSuccess,
             onSettingsSelect = {
                 navController.navigateAndPopAllTo(Destinations.Settings)
             },
@@ -151,11 +152,11 @@ fun NavGraphBuilder.destinations(
                             newAtendimentoOf(clienteId)
                         )
                     },
-                    onNewStay = { clienteId -> navController.navigate(newStayOf(clienteId)) },
-                    onViewStay = { stayId ->
+                    onNewEstadia = { clienteId -> navController.navigate(newEstadiaOf(clienteId)) },
+                    onViewEstadia = { estadiaId ->
                         navController.navigate(
-                            viewStayOf(
-                                stayId,
+                            viewEstadiaOf(
+                                estadiaId,
                                 cameFromCliente = true
                             )
                         )
@@ -179,11 +180,11 @@ fun NavGraphBuilder.destinations(
                             newAtendimentoOf(clienteId)
                         )
                     },
-                    onNewStay = { clienteId -> navController.navigate(newStayOf(clienteId)) },
-                    onViewStay = { stayId ->
+                    onNewEstadia = { clienteId -> navController.navigate(newEstadiaOf(clienteId)) },
+                    onViewEstadia = { estadiaId ->
                         navController.navigate(
-                            viewStayOf(
-                                stayId,
+                            viewEstadiaOf(
+                                estadiaId,
                                 cameFromCliente = true
                             )
                         )
@@ -194,9 +195,9 @@ fun NavGraphBuilder.destinations(
             occupiedPeriodsPage = {
                 OccupiedPeriodsPage(
                     viewModel = koinViewModel(),
-                    onRegisterOccupiedPeriod = { stayId, isUnavailablePeriod ->
-                        val destination = Destinations.OccupiedPeriodRegistration(
-                            occupiedPeriodId = stayId,
+                    onRegisterPeriodoOcupado = { estadiaId, isUnavailablePeriod ->
+                        val destination = Destinations.PeriodoOcupadoRegistration(
+                            periodoOcupadoId = estadiaId,
                             imovelId = null,
                             clienteId = null,
                             isUnavailablePeriod = isUnavailablePeriod,
@@ -204,8 +205,8 @@ fun NavGraphBuilder.destinations(
 
                         navController.navigate(destination)
                     },
-                    onViewOccupiedPeriodDetails = { stayId ->
-                        navController.navigate(viewStayOf(stayId, cameFromCliente = false))
+                    onViewPeriodoOcupadoDetails = { estadiaId ->
+                        navController.navigate(viewEstadiaOf(estadiaId, cameFromCliente = false))
                     },
                     onUiEvent = onUiEvent,
                 )
@@ -243,9 +244,9 @@ fun NavGraphBuilder.destinations(
             onViewImovelDetails = { imovelId ->
                 navController.navigate(Destinations.ImovelDetails(imovelId))
             },
-            onNewStay = { imovelId, isUnavailablePeriod ->
-                val destination = Destinations.OccupiedPeriodRegistration(
-                    occupiedPeriodId = null,
+            onNewEstadia = { imovelId, isUnavailablePeriod ->
+                val destination = Destinations.PeriodoOcupadoRegistration(
+                    periodoOcupadoId = null,
                     imovelId = imovelId,
                     clienteId = null,
                     isUnavailablePeriod = isUnavailablePeriod,
@@ -357,12 +358,12 @@ fun NavGraphBuilder.destinations(
             onViewProprietarioDetails = { proprietarioId ->
                 navController.navigate(Destinations.ProprietarioDetails(proprietarioId))
             },
-            onViewAllImovelStays = {
+            onViewAllImovelEstadias = {
                 navController.navigate(Destinations.ImovelOcupacao(args.imovelId))
             },
-            onNewStay = { isUnavailablePeriod ->
-                val destination = Destinations.OccupiedPeriodRegistration(
-                    occupiedPeriodId = null,
+            onNewEstadia = { isUnavailablePeriod ->
+                val destination = Destinations.PeriodoOcupadoRegistration(
+                    periodoOcupadoId = null,
                     imovelId = args.imovelId,
                     clienteId = null,
                     isUnavailablePeriod = isUnavailablePeriod,
@@ -370,11 +371,11 @@ fun NavGraphBuilder.destinations(
 
                 navController.navigate(destination)
             },
-            onViewStay = { stayId ->
-                val destination = Destinations.OccupiedPeriodDetails(
-                    occupiedPeriodId = stayId,
+            onViewEstadia = { estadiaId ->
+                val destination = Destinations.PeriodoOcupadoDetails(
+                    periodoOcupadoId = estadiaId,
                     cameFromImovel = true,
-                    cameFromTenant = false,
+                    cameFromCliente = false,
                 )
 
                 navController.navigate(destination)
@@ -394,9 +395,9 @@ fun NavGraphBuilder.destinations(
                     Destinations.ImovelRegistration(args.imovelId),
                 )
             },
-            onNewStay = { isUnavailablePeriod ->
-                val destination = Destinations.OccupiedPeriodRegistration(
-                    occupiedPeriodId = null,
+            onNewEstadia = { isUnavailablePeriod ->
+                val destination = Destinations.PeriodoOcupadoRegistration(
+                    periodoOcupadoId = null,
                     imovelId = args.imovelId,
                     clienteId = null,
                     isUnavailablePeriod = isUnavailablePeriod,
@@ -414,9 +415,9 @@ fun NavGraphBuilder.destinations(
         ImovelOcupacaoScreen(
             viewModel = koinViewModel(),
             onBack = { navController.navigateUp() },
-            onNewStay = { isUnavailablePeriod ->
-                val destination = Destinations.OccupiedPeriodRegistration(
-                    occupiedPeriodId = null,
+            onNewEstadia = { isUnavailablePeriod ->
+                val destination = Destinations.PeriodoOcupadoRegistration(
+                    periodoOcupadoId = null,
                     imovelId = args.imovelId,
                     clienteId = null,
                     isUnavailablePeriod = isUnavailablePeriod,
@@ -424,11 +425,11 @@ fun NavGraphBuilder.destinations(
 
                 navController.navigate(destination)
             },
-            onViewStay = { stayId ->
-                val destination = Destinations.OccupiedPeriodDetails(
-                    occupiedPeriodId = stayId,
+            onViewEstadia = { estadiaId ->
+                val destination = Destinations.PeriodoOcupadoDetails(
+                    periodoOcupadoId = estadiaId,
                     cameFromImovel = true,
-                    cameFromTenant = false,
+                    cameFromCliente = false,
                 )
 
                 navController.navigate(destination)
@@ -497,9 +498,9 @@ fun NavGraphBuilder.destinations(
                 )
                 navController.navigate(destination)
             },
-            onNewStay = {
-                val destination = Destinations.OccupiedPeriodRegistration(
-                    occupiedPeriodId = null,
+            onNewEstadia = {
+                val destination = Destinations.PeriodoOcupadoRegistration(
+                    periodoOcupadoId = null,
                     imovelId = null,
                     clienteId = args.clienteId,
                     isUnavailablePeriod = false,
@@ -507,11 +508,11 @@ fun NavGraphBuilder.destinations(
 
                 navController.navigate(destination)
             },
-            onViewStay = { stayId ->
-                val destination = Destinations.OccupiedPeriodDetails(
-                    occupiedPeriodId = stayId,
+            onViewEstadia = { estadiaId ->
+                val destination = Destinations.PeriodoOcupadoDetails(
+                    periodoOcupadoId = estadiaId,
                     cameFromImovel = false,
-                    cameFromTenant = true,
+                    cameFromCliente = true,
                 )
 
                 navController.navigate(destination)
@@ -588,15 +589,10 @@ fun NavGraphBuilder.destinations(
         }
     }
 
-    composable<Destinations.OccupiedPeriodRegistration> { backStackEntry ->
-        val args = backStackEntry.toRoute<Destinations.OccupiedPeriodRegistration>()
+    composable<Destinations.PeriodoOcupadoRegistration> {
         val previousBackStackEntry = navController.previousBackStackEntry
 
-        OccupiedPeriodRegistrationScreen(
-            stayId = args.occupiedPeriodId,
-            imovelId = args.imovelId,
-            tenantId = args.clienteId,
-            isUnavailablePeriod = args.isUnavailablePeriod,
+        PeriodoOcupadoRegistrationScreen(
             viewModel = koinViewModel(),
             onBack = { success ->
                 previousBackStackEntry
@@ -609,19 +605,14 @@ fun NavGraphBuilder.destinations(
         )
     }
 
-    composable<Destinations.OccupiedPeriodDetails> { backStackEntry ->
-        val args = backStackEntry.toRoute<Destinations.OccupiedPeriodDetails>()
-
-        OccupiedPeriodDetailsScreen(
-            occupiedPeriodId = args.occupiedPeriodId,
-            cameFromImovel = args.cameFromImovel,
-            cameFromTenant = args.cameFromTenant,
+    composable<Destinations.PeriodoOcupadoDetails> {
+        PeriodoOcupadoDetailsScreen(
             viewModel = koinViewModel(),
-            onEdit = { stayId, imovelId, tenantId, isUnavailablePeriod ->
-                val destination = Destinations.OccupiedPeriodRegistration(
-                    occupiedPeriodId = stayId,
+            onEdit = { estadiaId, imovelId, clienteId, isUnavailablePeriod ->
+                val destination = Destinations.PeriodoOcupadoRegistration(
+                    periodoOcupadoId = estadiaId,
                     imovelId = imovelId,
-                    clienteId = tenantId,
+                    clienteId = clienteId,
                     isUnavailablePeriod = isUnavailablePeriod,
                 )
 
@@ -630,8 +621,8 @@ fun NavGraphBuilder.destinations(
             onViewImovelDashboard = { imovelId ->
                 navController.navigate(Destinations.ImovelDashboard(imovelId))
             },
-            onViewTenantDetails = { tenantId ->
-                navController.navigate(Destinations.ClienteDetails(tenantId))
+            onViewClienteDetails = { clienteId ->
+                navController.navigate(Destinations.ClienteDetails(clienteId))
             },
             onBack = { navController.navigateUp() },
             onUiEvent = onUiEvent,

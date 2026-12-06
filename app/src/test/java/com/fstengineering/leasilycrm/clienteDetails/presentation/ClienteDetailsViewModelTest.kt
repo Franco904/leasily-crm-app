@@ -223,6 +223,6 @@ class ClienteDetailsViewModelTest {
         isLead = isLead,
         isOld = false,
         atendimentos = persistentListOf(),
-        stays = persistentListOf(),
+        estadias = persistentListOf(),
     )
 }

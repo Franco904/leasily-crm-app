@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.domain.constants.UNAVAILABLE_PERIOD_INDEX
 import com.fstengineering.leasilycrm.core.presentation.composables.ColoredLabel
-import com.fstengineering.leasilycrm.core.presentation.composables.OccupiedPeriodsCalendar
+import com.fstengineering.leasilycrm.core.presentation.composables.PeriodosOcupadosCalendar
 import com.fstengineering.leasilycrm.core.presentation.composables.cards.ImovelCard
 import com.fstengineering.leasilycrm.core.presentation.composables.cards.ProprietarioCard
 import com.fstengineering.leasilycrm.core.presentation.theme.customColors
@@ -36,9 +36,9 @@ fun ImovelDashboardSection(
     imovel: ImovelUiState.Loaded,
     onViewImovelDetails: () -> Unit,
     onViewProprietarioDetails: () -> Unit,
-    onViewAllImovelStays: () -> Unit,
-    onNewStay: () -> Unit,
-    onViewStay: (Long) -> Unit,
+    onViewAllImovelEstadias: () -> Unit,
+    onNewEstadia: () -> Unit,
+    onViewEstadia: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -47,7 +47,7 @@ fun ImovelDashboardSection(
 
     val (currentYearMonth, occupiedPeriods) = imovel.currentMonthOccupiedPeriods
 
-    val stayColorToTenantsNames = remember(occupiedPeriods) {
+    val estadiaColorToTenantsNames = remember(occupiedPeriods) {
         if (occupiedPeriods.isEmpty()) return@remember persistentListOf()
 
         occupiedPeriods
@@ -64,28 +64,28 @@ fun ImovelDashboardSection(
                     ?.let { i -> @Composable { customColors[i] } }
                     ?: @Composable { Color.Transparent }
 
-                val tenantName = firstDate.tenantName
+                val clienteName = firstDate.clienteName
                     ?: context.getString(R.string.unknown_text)
 
-                Triple(periodId, tenantColor, tenantName)
+                Triple(periodId, tenantColor, clienteName)
             }
             .toPersistentList()
     }
 
-    val stayColorToTenantsNamesChunked =
+    val estadiaColorToTenantsNamesChunked =
         when {
-            stayColorToTenantsNames.isEmpty() -> {
+            estadiaColorToTenantsNames.isEmpty() -> {
                 persistentListOf(persistentListOf(), persistentListOf())
             }
 
-            stayColorToTenantsNames.size == 1 -> {
-                val first = stayColorToTenantsNames.first()
+            estadiaColorToTenantsNames.size == 1 -> {
+                val first = estadiaColorToTenantsNames.first()
                 persistentListOf(persistentListOf(first), persistentListOf())
             }
 
             else -> {
-                stayColorToTenantsNames
-                    .chunked((stayColorToTenantsNames.size.toDouble() / 2).roundToInt())
+                estadiaColorToTenantsNames
+                    .chunked((estadiaColorToTenantsNames.size.toDouble() / 2).roundToInt())
                     .toImmutableList()
             }
         }
@@ -129,17 +129,17 @@ fun ImovelDashboardSection(
             color = MaterialTheme.colorScheme.onSurface,
         )
         Spacer(modifier = Modifier.height(16.dp))
-        OccupiedPeriodsCalendar(
+        PeriodosOcupadosCalendar(
             month = currentYearMonth.month,
             year = currentYearMonth.year,
             occupiedPeriods = occupiedPeriods.map { it.toCalendarState() }.toPersistentList(),
-            onViewPeriod = onViewStay,
+            onViewPeriod = onViewEstadia,
             actions = {
                 if (occupiedPeriods.isNotEmpty()) {
-                    ViewAllImovelEstadiasTextButton(onViewAllImovelStays = onViewAllImovelStays)
+                    ViewAllImovelEstadiasTextButton(onViewAllImovelEstadias = onViewAllImovelEstadias)
                     Spacer(modifier = Modifier.width(8.dp))
                 }
-                NewEstadiaPrimaryButton(onNewStay = onNewStay)
+                NewEstadiaPrimaryButton(onNewEstadia = onNewEstadia)
             },
         )
         Spacer(modifier = Modifier.height(24.dp))
@@ -152,34 +152,34 @@ fun ImovelDashboardSection(
                     modifier = Modifier
                         .weight(1f)
                         .then(
-                            if (stayColorToTenantsNamesChunked[1].isNotEmpty()) Modifier.widthIn(max = 360.dp)
+                            if (estadiaColorToTenantsNamesChunked[1].isNotEmpty()) Modifier.widthIn(max = 360.dp)
                             else Modifier
                         )
                 ) {
-                    stayColorToTenantsNamesChunked[0]
-                        .forEach { (stayId, stayTenantColor, tenantName) ->
+                    estadiaColorToTenantsNamesChunked[0]
+                        .forEach { (estadiaId, estadiaTenantColor, clienteName) ->
                             ColoredLabel(
-                                color = stayTenantColor(),
-                                label = tenantName,
-                                onClick = { onViewStay(stayId) },
+                                color = estadiaTenantColor(),
+                                label = clienteName,
+                                onClick = { onViewEstadia(estadiaId) },
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                         }
                 }
 
-                if (stayColorToTenantsNamesChunked[1].isNotEmpty()) {
+                if (estadiaColorToTenantsNamesChunked[1].isNotEmpty()) {
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .widthIn(max = 360.dp)
                     ) {
-                        stayColorToTenantsNamesChunked[1]
-                            .forEach { (stayId, stayTenantColor, tenantName) ->
+                        estadiaColorToTenantsNamesChunked[1]
+                            .forEach { (estadiaId, estadiaTenantColor, clienteName) ->
                                 ColoredLabel(
-                                    color = stayTenantColor(),
-                                    label = tenantName,
-                                    onClick = { onViewStay(stayId) },
+                                    color = estadiaTenantColor(),
+                                    label = clienteName,
+                                    onClick = { onViewEstadia(estadiaId) },
                                 )
                                 Spacer(modifier = Modifier.height(16.dp))
                             }
