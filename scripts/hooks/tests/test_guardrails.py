@@ -2,19 +2,23 @@ import os
 
 from tests.hook_case import HookCase
 
+# A lista do hook: o agente não escreve nestes sem o interruptor.
 GUARDRAILS = (
+    ".github/workflows/pr.yml",
+    "scripts/githooks/pre-commit",
+    "ci/gradle.properties",
+)
+# Só o CI guarda: o hook deixa o agente alterar.
+LEFT_TO_THE_CI = (
     "architecture/src/test/java/NovaRuleTest.kt",
     "codeLayout/build.gradle.kts",
     "docs/guidelines/0002-all-tests.md",
-    ".github/workflows/pr.yml",
     "scripts/format/format.sh",
-    "scripts/githooks/pre-commit",
     ".editorconfig",
     "app/.editorconfig",
     "Makefile",
     "build.gradle.kts",
     "settings.gradle.kts",
-    "ci/gradle.properties",
 )
 OTHERS = (
     "scripts/seed/seed.sql",
@@ -58,14 +62,14 @@ class GuardrailWriteTest(GuardrailCase):
                     self.assertIsNotNone(self.write_response(self.in_project(path), tool))
 
     def test_deve_negar_escrita_quando_o_guardrail_vem_disfarcado(self):
-        os.symlink(self.in_project("architecture"), self.in_project("atalho"))
+        os.symlink(self.in_project("ci"), self.in_project("atalho"))
         disguised = (
-            "app/../Makefile",
-            "atalho/src/Nova.kt",
-            "makefile",
-            "Docs/Guidelines/0013-naming.md",
-            ".claude/worktrees/ramo/architecture/Nova.kt",
-            ".claude/worktrees/ramo/Makefile",
+            "app/../ci/gradle.properties",
+            "atalho/gradle.properties",
+            "CI/gradle.properties",
+            ".GitHub/Workflows/novo.yml",
+            ".claude/worktrees/ramo/ci/gradle.properties",
+            ".claude/worktrees/ramo/.github/workflows/pr.yml",
         )
 
         for path in disguised:
@@ -73,95 +77,97 @@ class GuardrailWriteTest(GuardrailCase):
                 self.assertIsNotNone(self.write_response(self.in_project(path)))
 
     def test_deve_negar_escrita_quando_o_caminho_vem_relativo_ou_com_espaco_nas_pontas(self):
-        for path in ("Makefile", f" {self.in_project('Makefile')}\n"):
+        for path in ("ci/gradle.properties", f" {self.in_project('ci/gradle.properties')}\n"):
             with self.subTest(path=path):
                 self.assertIsNotNone(self.write_response(path))
 
-    def test_deve_permitir_escrita_quando_o_arquivo_nao_e_guardrail(self):
-        outside = os.path.join(self.scratchpad_dir, "architecture/Nova.kt")
+    def test_deve_permitir_escrita_quando_o_arquivo_nao_e_guardrail_do_hook(self):
+        outside = os.path.join(self.scratchpad_dir, "ci/gradle.properties")
+        paths = [self.in_project(path) for path in OTHERS + LEFT_TO_THE_CI] + [outside]
 
-        for path in [self.in_project(path) for path in OTHERS] + [outside]:
-            with self.subTest(path=path):
-                self.assertIsNone(self.write_response(path))
+        for path in paths:
+            for tool in WRITE_TOOLS:
+                with self.subTest(path=path, tool=tool[0]):
+                    self.assertIsNone(self.write_response(path, tool))
 
 
 class GuardrailCommandTest(GuardrailCase):
     def test_deve_negar_comando_quando_o_redirecionamento_escreve_num_guardrail(self):
         self.assert_denied(
-            "echo x > Makefile",
-            "echo x >> docs/guidelines/0012-comments.md",
+            "echo x > ci/gradle.properties",
+            "echo x >> .github/workflows/pr.yml",
             "git log &> ci/log.txt",
-            "echo x 2>codeLayout/erro.txt",
-            "echo x >| .editorconfig",
-            "cat <> Makefile",
-            "cat > architecture/src/Nova.kt <<'FIM'\nx\nFIM",
+            "echo x 2>scripts/githooks/erro.txt",
+            "echo x >| scripts/githooks/pre-commit",
+            "cat <> ci/gradle.properties",
+            "cat > .github/workflows/novo.yml <<'FIM'\nx\nFIM",
         )
 
     def test_deve_negar_comando_quando_um_programa_de_escrita_alcanca_um_guardrail(self):
         self.assert_denied(
-            "rm Makefile",
-            "rm -f architecture/src/Nova.kt",
-            "mv settings.gradle.kts antigo.kts",
+            "rm ci/gradle.properties",
+            "rm -f .github/workflows/pr.yml",
+            "mv ci/gradle.properties antigo.properties",
             "mv README.md ci/README.md",
-            "cp README.md Makefile",
-            "cp /tmp/build.gradle.kts .",
+            "cp README.md ci/gradle.properties",
+            "cp /tmp/pr.yml .github/workflows/",
             "cp -t ci README.md",
             "cp --target-directory=ci README.md",
-            "ln -sf README.md Makefile",
-            "rsync -a /tmp/x/ docs/guidelines/",
-            "echo x | tee -a README.md Makefile",
-            "truncate -s 0 Makefile",
-            "sed -i '' s/a/b/ Makefile",
-            "sed -i.bak -e s/a/b/ .editorconfig",
-            "sed --in-place=.bak s/a/b/ docs/guidelines/0012-comments.md",
-            "git mv Makefile Makefile.antigo",
-            "git rm -r codeLayout",
-            "git checkout main -- docs/guidelines",
-            "git restore --source=main Makefile",
-            "git restore --staged --worktree Makefile",
-            "git restore -SW Makefile",
-            "git -C docs restore guidelines",
+            "ln -sf README.md ci/gradle.properties",
+            "rsync -a /tmp/x/ scripts/githooks/",
+            "echo x | tee -a README.md ci/gradle.properties",
+            "truncate -s 0 ci/gradle.properties",
+            "sed -i '' s/a/b/ ci/gradle.properties",
+            "sed -i.bak -e s/a/b/ scripts/githooks/pre-commit",
+            "sed --in-place=.bak s/a/b/ .github/workflows/pr.yml",
+            "git mv ci/gradle.properties ci/antigo.properties",
+            "git rm -r ci",
+            "git checkout main -- scripts/githooks",
+            "git restore --source=main ci/gradle.properties",
+            "git restore --staged --worktree ci/gradle.properties",
+            "git restore -SW ci/gradle.properties",
+            "git -C .github restore workflows",
         )
 
     def test_deve_negar_comando_quando_o_alvo_contem_um_guardrail(self):
         self.assert_denied(
             "git restore .",
             "git checkout -- .",
-            "mv docs documentos",
+            "mv .github github-antigo",
             "mv scripts /tmp/scripts-antigos",
             "git rm -r --cached .github",
-            "rm *.kts",
-            "mv Make* /tmp",
+            "mv c? /tmp",
+            "mv .gith* /tmp",
         )
 
     def test_deve_negar_comando_quando_o_guardrail_e_alcancado_por_outro_caminho(self):
         self.assert_denied(
-            "cd docs/guidelines && rm 0012-comments.md",
-            "cd architecture; echo x > build.gradle.kts",
-            "bash -c 'rm Makefile'",
-            "env rm ./Makefile",
-            "find . -name x -exec rm Makefile \\;",
-            "bash -c 'echo x > Makefile'",
+            "cd .github/workflows && rm pr.yml",
+            "cd ci; echo x > gradle.properties",
+            "bash -c 'rm ci/gradle.properties'",
+            "env rm ./ci/gradle.properties",
+            "find . -name x -exec rm ci/gradle.properties \\;",
+            "bash -c 'echo x > ci/gradle.properties'",
             "sh -c 'cd ci && echo x > gradle.properties'",
-            "git checkout main docs/guidelines",
-            f"rm {self.project_dir}/Makefile",
+            "git checkout main scripts/githooks",
+            f"rm {self.project_dir}/ci/gradle.properties",
             "(cd ci && tee gradle.properties)",
         )
 
     def test_deve_permitir_comando_quando_so_le_executa_ou_copia_de_um_guardrail(self):
         self.assert_allowed(
-            "cat Makefile docs/guidelines/0012-comments.md",
-            "ls architecture codeLayout",
-            "grep -r TODO architecture",
-            "cp Makefile /tmp/Makefile",
-            "cp -r docs/guidelines app/src",
+            "cat ci/gradle.properties .github/workflows/pr.yml",
+            "ls ci scripts/githooks",
+            "grep -r TODO ci",
+            "cp ci/gradle.properties /tmp/gradle.properties",
+            "cp -r .github/workflows app/src",
             "cp README.md .",
-            "cat Makefile > saida.txt",
-            "cat < Makefile",
-            "sed -n 1,10p Makefile",
-            "sed s/a/b/ Makefile > saida.txt",
-            "git diff -- architecture docs/guidelines",
-            "git add Makefile architecture",
+            "cat ci/gradle.properties > saida.txt",
+            "cat < ci/gradle.properties",
+            "sed -n 1,10p ci/gradle.properties",
+            "sed s/a/b/ ci/gradle.properties > saida.txt",
+            "git diff -- ci .github/workflows",
+            "git add ci scripts/githooks",
             "git checkout main",
             "git checkout -b chore/guardrails",
             "git checkout ci/ajuste",
@@ -172,12 +178,45 @@ class GuardrailCommandTest(GuardrailCase):
             "make format",
             "scripts/format/format.sh",
             "cd architecture && ../gradlew test",
-            "echo 'rm Makefile'",
+            "echo 'rm ci/gradle.properties'",
+        )
+
+    def test_deve_permitir_comando_quando_altera_o_que_so_o_ci_guarda(self):
+        self.assert_allowed(
+            "echo x > Makefile",
+            "echo x >> docs/guidelines/0012-comments.md",
+            "echo x >| .editorconfig",
+            "cat > architecture/src/Nova.kt <<'FIM'\nx\nFIM",
+            "rm Makefile",
+            "rm -f architecture/src/Nova.kt",
+            "mv settings.gradle.kts antigo.kts",
+            "mv README.md docs/guidelines/README.md",
+            "cp README.md Makefile",
+            "ln -sf README.md Makefile",
+            "rsync -a /tmp/x/ docs/guidelines/",
+            "truncate -s 0 Makefile",
+            "sed -i '' s/a/b/ Makefile",
+            "sed -i.bak -e s/a/b/ .editorconfig",
+            "git mv Makefile Makefile.antigo",
+            "git rm -r codeLayout",
+            "git checkout main -- docs/guidelines",
+            "git restore --source=main Makefile",
+            "git -C docs restore guidelines",
+            "cd docs/guidelines && rm 0012-comments.md",
+            "cd architecture; echo x > build.gradle.kts",
+            "bash -c 'rm Makefile'",
+            "mv docs documentos",
+            "rm *.kts",
+            "mv Make* /tmp",
+            "find architecture -name '*.kt' -exec sed -i '' s/a/b/ {} +",
+            "find docs/guidelines -type f -exec truncate -s 0 {} \\;",
+            "rm -rf architecture/build",
+            "./gradlew :architecture:test > architecture/build/log.txt 2>&1",
         )
 
     def plant_copy(self):
         copy = os.path.join(self.scratchpad_dir, "copia")
-        os.makedirs(os.path.join(copy, "docs/guidelines"))
+        os.makedirs(os.path.join(copy, "ci"))
         with open(os.path.join(copy, "Makefile"), "w", encoding="utf-8"):
             pass
 
@@ -192,7 +231,7 @@ class GuardrailCommandTest(GuardrailCase):
             f"rsync -a {copy}/ .",
             f"cp {copy}/* .",
             f"cp -R {copy}/* .",
-            f"cp -R {copy}/docs/ .",
+            f"cp -R {copy}/ci/ .",
         )
 
     def test_deve_permitir_comando_quando_copia_o_conteudo_de_uma_pasta_longe_dos_guardrails(self):
@@ -207,51 +246,42 @@ class GuardrailCommandTest(GuardrailCase):
 
     def test_deve_negar_comando_quando_o_find_entrega_a_um_programa_de_escrita_o_que_acha_num_guardrail(self):
         self.assert_denied(
-            "find architecture -name '*.kt' -exec sed -i '' s/a/b/ {} +",
-            "find docs/guidelines -type f -exec truncate -s 0 {} \\;",
-            "find . -name Makefile -exec sed -i '' s/a/b/ {} \\;",
+            "find ci -name '*.properties' -exec sed -i '' s/a/b/ {} +",
+            "find .github/workflows -type f -exec truncate -s 0 {} \\;",
+            "find . -name pre-commit -exec sed -i '' s/a/b/ {} \\;",
             "find -L ci -exec mv {} /tmp \\;",
         )
 
     def test_deve_permitir_comando_quando_o_find_so_le_ou_escreve_longe_dos_guardrails(self):
         self.assert_allowed(
             "find app/src -name '*.kt' -exec sed -i '' s/a/b/ {} +",
-            "find architecture -name '*.kt' -exec cp {} /tmp \\;",
-            "find architecture -type f -exec grep -l x {} +",
+            "find ci -name '*.properties' -exec cp {} /tmp \\;",
+            "find ci -type f -exec grep -l x {} +",
         )
 
     def test_deve_negar_comando_quando_o_pathspec_do_git_alcanca_um_guardrail(self):
         self.assert_denied(
             "git restore :/",
-            "git restore ':/Makefile'",
-            "git checkout main -- ':(top)docs/guidelines'",
-            "git checkout main -- '*.kts'",
+            "git restore ':/ci/gradle.properties'",
+            "git checkout main -- ':(top)scripts/githooks'",
+            "git checkout main -- '*.properties'",
             "git checkout main ':/'",
             "cd app && git restore ':/'",
         )
         self.assert_allowed("git rm 'app/src/*.kt'", "git checkout main -- 'app/src/*.kt'")
 
-    def test_deve_permitir_comando_quando_escreve_na_saida_de_build_de_um_modulo_de_regra(self):
-        self.assert_allowed(
-            "rm -rf architecture/build",
-            "rm -rf codeLayout/build",
-            "./gradlew :architecture:test > architecture/build/log.txt 2>&1",
-            "echo x | tee codeLayout/build/x.log",
-        )
-        self.assert_denied("rm codeLayout/build.gradle.kts", "echo x > architecture/buildNotes.md")
-
     def test_deve_negar_comando_quando_o_alvo_usa_a_pasta_atual_ou_a_do_projeto(self):
         self.assert_denied(
-            'echo x > "$PWD/Makefile"',
-            "echo x > $CLAUDE_PROJECT_DIR/Makefile",
+            'echo x > "$PWD/ci/gradle.properties"',
+            "echo x > $CLAUDE_PROJECT_DIR/ci/gradle.properties",
             'cd ci && echo x > "${PWD}/gradle.properties"',
-            'rm "${CLAUDE_PROJECT_DIR}/Makefile"',
+            'rm "${CLAUDE_PROJECT_DIR}/ci/gradle.properties"',
         )
         self.assert_allowed(
             'echo x > "$PWD/saida.txt"',
-            "echo x > $PWDX/Makefile",
+            "echo x > $PWDX/ci/gradle.properties",
             'echo x > "$PWD/$ALVO"',
-            'echo x > "$ALVO/../Makefile"',
+            'echo x > "$ALVO/../ci/gradle.properties"',
         )
 
 
