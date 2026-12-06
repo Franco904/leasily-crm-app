@@ -51,10 +51,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PeriodoOcupadoRegistrationScreen(
-    estadiaId: Long?,
-    imovelId: Long?,
-    clienteId: Long?,
-    isUnavailablePeriod: Boolean,
     viewModel: PeriodoOcupadoRegistrationViewModel,
     onBack: (success: Boolean) -> Unit,
     onUiEvent: (UiEvent) -> Unit,
@@ -62,6 +58,9 @@ fun PeriodoOcupadoRegistrationScreen(
 ) {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
+
+    val isEditing = viewModel.isEditing
+    val isUnavailablePeriod = viewModel.isUnavailablePeriod
 
     val draftForm by viewModel.draftFormUiState.collectAsStateWithLifecycle()
     val estadiaForm = (draftForm as? PeriodoOcupadoFormUiState.Loaded.Estadia)
@@ -110,19 +109,12 @@ fun PeriodoOcupadoRegistrationScreen(
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
-    LaunchedEffect(Unit) {
-        viewModel.init(
-            periodoOcupadoId = estadiaId,
-            imovelId = imovelId,
-            clienteId = clienteId,
-            isUnavailablePeriod = isUnavailablePeriod,
-        )
-    }
+    LaunchedEffect(Unit) { viewModel.init() }
 
     LaunchedEffect(viewModel, lifecycle) {
         viewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
             when (uiEvent) {
-                is PeriodoOcupadoRegistrationViewModel.UiEvent.ShowError -> {
+                is PeriodoOcupadoRegistrationViewModel.UiEvent.ShowErrorBottomSheet -> {
                     val errorData = uiEvent.error.toBottomSheetData(
                         DefaultErrorBottomSheetDataPropertiesStrategy,
                     )
@@ -190,7 +182,7 @@ fun PeriodoOcupadoRegistrationScreen(
 
             Column {
                 EstadiaRegistrationTopAppBar(
-                    isEditing = estadiaId != null,
+                    isEditing = isEditing,
                     onSaveEstadia = {
                         val form = estadiaForm ?: return@EstadiaRegistrationTopAppBar
 
@@ -391,7 +383,7 @@ fun PeriodoOcupadoRegistrationScreen(
 
         if (mustShowConfirmLeaveRegistrationDialog) {
             ConfirmLeaveRegistrationDialog(
-                isEditing = estadiaId != null,
+                isEditing = isEditing,
                 onConfirmLeave = {
                     mustShowConfirmLeaveRegistrationDialog = false
                     onBack(false)

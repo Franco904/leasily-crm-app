@@ -2,6 +2,7 @@ package com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fstengineering.leasilycrm.Destinations
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
@@ -22,9 +23,12 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useC
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toClienteUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toCommandModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadia
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toUiState
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadiaFormUiState
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toImovelCardUiState
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toUnavailablePeriodFormUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.EstadiaFileUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoErrorUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoField
@@ -36,7 +40,9 @@ import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
@@ -46,6 +52,7 @@ import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
 class PeriodoOcupadoRegistrationViewModel(
+    private val route: Destinations.PeriodoOcupadoRegistration,
     private val readEstadia: ReadEstadiaUseCase,
     private val readUnavailablePeriod: ReadUnavailablePeriodUseCase,
     private val readSelectableImoveis: ReadSelectableImoveisUseCase,
@@ -55,94 +62,90 @@ class PeriodoOcupadoRegistrationViewModel(
     private val clienteReadDataSource: ClienteReadDataSource,
     private val sharedStorage: SharedStorage,
 ) : ViewModel() {
-    private var isInitialized = false
+    private var isLoaded = false
+
+    val isEditing: Boolean = route.periodoOcupadoId != null
+
+    val isUnavailablePeriod: Boolean = route.isUnavailablePeriod
 
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
-    val uiEvents = _uiEvents.receiveAsFlow()
+    val uiEvents: Flow<UiEvent> = _uiEvents.receiveAsFlow()
 
     private val _imoveis =
         MutableStateFlow<ImmutableList<ImovelCardUiState>>(persistentListOf())
-    val imoveis = _imoveis.asStateFlow()
+    val imoveis: StateFlow<ImmutableList<ImovelCardUiState>> = _imoveis.asStateFlow()
 
-    private val _tenants = MutableStateFlow<ImmutableList<ClienteUiState>>(persistentListOf())
-    val clientes = _tenants.asStateFlow()
+    private val _clientes = MutableStateFlow<ImmutableList<ClienteUiState>>(persistentListOf())
+    val clientes: StateFlow<ImmutableList<ClienteUiState>> = _clientes.asStateFlow()
 
     private val _draftFormUiState =
         MutableStateFlow<PeriodoOcupadoFormUiState>(PeriodoOcupadoFormUiState.Loading)
-    val draftFormUiState = _draftFormUiState.asStateFlow()
+    val draftFormUiState: StateFlow<PeriodoOcupadoFormUiState> = _draftFormUiState.asStateFlow()
 
     private var formToEdit: PeriodoOcupadoFormUiState? = null
 
     private val _formErrors = MutableStateFlow(PeriodoOcupadoErrorUiState())
-    val formErrors = _formErrors.asStateFlow()
+    val formErrors: StateFlow<PeriodoOcupadoErrorUiState> = _formErrors.asStateFlow()
 
     private val _imovelSearchInput = MutableStateFlow<String?>(null)
-    val imovelSearchInput = _imovelSearchInput.asStateFlow()
+    val imovelSearchInput: StateFlow<String?> = _imovelSearchInput.asStateFlow()
 
-    private val _tenantSearchInput = MutableStateFlow<String?>(null)
-    val clienteSearchInput = _tenantSearchInput.asStateFlow()
+    private val _clienteSearchInput = MutableStateFlow<String?>(null)
+    val clienteSearchInput: StateFlow<String?> = _clienteSearchInput.asStateFlow()
 
-    fun init(
-        periodoOcupadoId: Long?,
-        imovelId: Long?,
-        clienteId: Long?,
-        isUnavailablePeriod: Boolean,
-    ) {
-        if (isInitialized) return
+    fun init() {
+        if (isLoaded) return
 
-        loadData(periodoOcupadoId, imovelId, clienteId, isUnavailablePeriod)
+        isLoaded = true
 
-        isInitialized = true
-    }
-
-    private fun loadData(
-        periodoOcupadoId: Long?,
-        imovelId: Long?,
-        clienteId: Long?,
-        isUnavailablePeriod: Boolean,
-    ) {
         viewModelScope.launch {
-            if (isUnavailablePeriod) {
-                readUnavailablePeriod(unavailablePeriodId = periodoOcupadoId)
-                    .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                    .onSuccess { storedUnavailablePeriod ->
-                        val draftForm = storedUnavailablePeriod.toUiState()
+            loadPeriodoOcupado()
 
-                        _draftFormUiState.update { draftForm }
-                        formToEdit = periodoOcupadoId?.let { draftForm }
-                    }
-            } else {
-                readEstadia(estadiaId = periodoOcupadoId)
-                    .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                    .onSuccess { storedEstadia ->
-                        val draftForm = storedEstadia.toUiState()
-
-                        _draftFormUiState.update { draftForm }
-                        formToEdit = periodoOcupadoId?.let { draftForm }
-                    }
+            if (route.periodoOcupadoId == null) {
+                route.imovelId?.let { loadImovelToAutofill(it) }
+                route.clienteId?.let { loadClienteToAutofill(it) }
             }
 
-            if (periodoOcupadoId == null) {
-                if (imovelId != null) loadImovelToAutofill(imovelId)
-                if (clienteId != null) loadClienteToAutofill(clienteId)
-            }
-
-            watchImovelSearchInput(periodoOcupadoId)
+            watchImovelSearchInput()
             watchClienteSearchInput()
         }
+    }
+
+    private suspend fun loadPeriodoOcupado() {
+        val periodoOcupadoId = route.periodoOcupadoId
+
+        val draftForm = if (route.isUnavailablePeriod) {
+            readUnavailablePeriod(unavailablePeriodId = periodoOcupadoId)
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                .fold(
+                    onError = { null },
+                    onSuccess = { it.toUnavailablePeriodFormUiState() },
+                )
+        } else {
+            readEstadia(estadiaId = periodoOcupadoId)
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                .fold(
+                    onError = { null },
+                    onSuccess = { it.toEstadiaFormUiState() },
+                )
+        } ?: return
+
+        _draftFormUiState.update { draftForm }
+        formToEdit = periodoOcupadoId?.let { draftForm }
     }
 
     private fun loadImovelToAutofill(imovelId: Long) {
         viewModelScope.launch {
             imovelReadDataSource.getImovel(imovelId)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                 .onSuccess { storedImovel ->
                     _draftFormUiState.update {
                         when (it) {
-                            is PeriodoOcupadoFormUiState.Loaded.Estadia -> it.copy(imovel = storedImovel.toUiState())
-                            is PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod -> it.copy(
-                                imovel = storedImovel.toUiState()
-                            )
+                            is PeriodoOcupadoFormUiState.Loaded.Estadia ->
+                                it.copy(imovel = storedImovel.toImovelCardUiState())
+
+                            is PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod ->
+                                it.copy(imovel = storedImovel.toImovelCardUiState())
 
                             else -> it
                         }
@@ -154,11 +157,13 @@ class PeriodoOcupadoRegistrationViewModel(
     private fun loadClienteToAutofill(clienteId: Long) {
         viewModelScope.launch {
             clienteReadDataSource.getCliente(clienteId)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                 .onSuccess { storedCliente ->
                     _draftFormUiState.update {
                         when (it) {
-                            is PeriodoOcupadoFormUiState.Loaded.Estadia -> it.copy(cliente = storedCliente.toUiState())
+                            is PeriodoOcupadoFormUiState.Loaded.Estadia ->
+                                it.copy(cliente = storedCliente.toClienteUiState())
+
                             else -> it
                         }
                     }
@@ -167,16 +172,21 @@ class PeriodoOcupadoRegistrationViewModel(
     }
 
     @OptIn(FlowPreview::class)
-    fun watchImovelSearchInput(estadiaId: Long?) {
+    private fun watchImovelSearchInput() {
         viewModelScope.launch {
             imovelSearchInput
                 .debounce(500.milliseconds)
                 .collectLatest { searchInput ->
-                    readSelectableImoveis(matching = searchInput, estadiaId = estadiaId)
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                    readSelectableImoveis(
+                        matching = searchInput,
+                        estadiaId = route.periodoOcupadoId,
+                    )
+                        .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                         .onSuccess { matchingImoveis ->
-                            val imoveis =
-                                matchingImoveis.map { it.toUiState() }.toPersistentList()
+                            val imoveis = matchingImoveis
+                                .map { it.toImovelCardUiState() }
+                                .toPersistentList()
+
                             _imoveis.update { imoveis }
                         }
                 }
@@ -184,22 +194,25 @@ class PeriodoOcupadoRegistrationViewModel(
     }
 
     @OptIn(FlowPreview::class)
-    fun watchClienteSearchInput() {
+    private fun watchClienteSearchInput() {
         viewModelScope.launch {
             clienteSearchInput
                 .debounce(500.milliseconds)
                 .collectLatest { searchInput ->
-                    val cliente = (formToEdit as? PeriodoOcupadoFormUiState.Loaded.Estadia)?.cliente
+                    val cliente =
+                        (formToEdit as? PeriodoOcupadoFormUiState.Loaded.Estadia)?.cliente
 
                     clienteReadDataSource.getClientesWithoutEstadiaAtiva(
                         matching = searchInput,
                         currentClienteId = cliente?.id,
                     )
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                        .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                         .onSuccess { matchingClientes ->
-                            val clientes =
-                                matchingClientes.map { it.toUiState() }.toPersistentList()
-                            _tenants.update { clientes }
+                            val clientes = matchingClientes
+                                .map { it.toClienteUiState() }
+                                .toPersistentList()
+
+                            _clientes.update { clientes }
                         }
                 }
         }
@@ -210,7 +223,7 @@ class PeriodoOcupadoRegistrationViewModel(
     }
 
     fun onClienteSearchInputChange(searchInput: String?) {
-        _tenantSearchInput.update { searchInput?.ifBlank { null } }
+        _clienteSearchInput.update { searchInput?.ifBlank { null } }
     }
 
     fun onOwnedEstadiaFormChange(newForm: PeriodoOcupadoFormUiState.Loaded.Estadia) {
@@ -233,7 +246,7 @@ class PeriodoOcupadoRegistrationViewModel(
             it.copy(errors = newErrors)
         }
 
-        _draftFormUiState.update { form }
+        _draftFormUiState.update { newForm }
     }
 
     fun onUnavailablePeriodFormChange(newForm: PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod) {
@@ -251,7 +264,7 @@ class PeriodoOcupadoRegistrationViewModel(
             it.copy(errors = newErrors)
         }
 
-        _draftFormUiState.update { form }
+        _draftFormUiState.update { newForm }
     }
 
     fun clearCommissionError() {
@@ -304,7 +317,7 @@ class PeriodoOcupadoRegistrationViewModel(
                 when (error) {
                     is ValidationErrors -> setFieldErrors(error.errors)
                     is DomainError -> setFieldErrors(listOf(error))
-                    is ApplicationError -> _uiEvents.trySend(UiEvent.ShowError(error))
+                    is ApplicationError -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(error))
                 }
 
                 return@launch
@@ -371,7 +384,7 @@ class PeriodoOcupadoRegistrationViewModel(
     }
 
     sealed interface UiEvent {
-        data class ShowError(val error: BaseError) : UiEvent
+        data class ShowErrorBottomSheet(val error: BaseError) : UiEvent
 
         data class ScrollToField(val field: PeriodoOcupadoField) : UiEvent
 

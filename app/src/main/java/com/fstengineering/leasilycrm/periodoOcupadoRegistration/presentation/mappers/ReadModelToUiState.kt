@@ -12,12 +12,12 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mod
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 
-fun EstadiaReadModel.toUiState(): PeriodoOcupadoFormUiState.Loaded.Estadia =
+fun EstadiaReadModel.toEstadiaFormUiState(): PeriodoOcupadoFormUiState.Loaded.Estadia =
     PeriodoOcupadoFormUiState.Loaded.Estadia(
         id = id,
         createDateTime = createDateTime,
-        imovel = imovel?.toUiState(),
-        cliente = cliente?.toUiState(),
+        imovel = imovel?.toImovelCardUiState(),
+        cliente = cliente?.toClienteUiState(),
         vehicleMake = vehicleMake,
         vehicleColor = vehicleColor,
         vehicleLicensePlate = vehicleLicensePlate,
@@ -30,21 +30,21 @@ fun EstadiaReadModel.toUiState(): PeriodoOcupadoFormUiState.Loaded.Estadia =
         isAutoCheckOut = isAutoCheckOut == true,
         totalPrice = totalPrice,
         commission = commission,
-        files = files?.map { it.toUiState() }?.toPersistentList() ?: persistentListOf(),
+        files = files?.map { it.toEstadiaFileUiState() }?.toPersistentList() ?: persistentListOf(),
         observations = observations,
     )
 
-fun UnavailablePeriodReadModel.toUiState(): PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod =
+fun UnavailablePeriodReadModel.toUnavailablePeriodFormUiState(): PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod =
     PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod(
         id = id,
         createDateTime = createDateTime,
-        imovel = imovel?.toUiState(),
+        imovel = imovel?.toImovelCardUiState(),
         checkInDateTime = checkInDateTime,
         checkOutDateTime = checkOutDateTime,
         observations = observations,
     )
 
-fun ImovelReadModel.toUiState(): ImovelCardUiState {
+fun ImovelReadModel.toImovelCardUiState(): ImovelCardUiState {
     val numberText = if (number != null) ", $number" else ""
     val streetAddressAndNumber = "${streetAddress}$numberText"
 
@@ -58,13 +58,13 @@ fun ImovelReadModel.toUiState(): ImovelCardUiState {
     )
 }
 
-fun ClienteReadModel.toUiState(): ClienteUiState = ClienteUiState(
+fun ClienteReadModel.toClienteUiState(): ClienteUiState = ClienteUiState(
     id = id,
     name = name,
     city = city,
 )
 
-fun EstadiaFileReadModel.toUiState(): EstadiaFileUiState = EstadiaFileUiState(
+fun EstadiaFileReadModel.toEstadiaFileUiState(): EstadiaFileUiState = EstadiaFileUiState(
     id = id,
     uriString = uriString,
     name = name,

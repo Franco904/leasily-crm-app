@@ -589,15 +589,10 @@ fun NavGraphBuilder.destinations(
         }
     }
 
-    composable<Destinations.PeriodoOcupadoRegistration> { backStackEntry ->
-        val args = backStackEntry.toRoute<Destinations.PeriodoOcupadoRegistration>()
+    composable<Destinations.PeriodoOcupadoRegistration> {
         val previousBackStackEntry = navController.previousBackStackEntry
 
         PeriodoOcupadoRegistrationScreen(
-            estadiaId = args.periodoOcupadoId,
-            imovelId = args.imovelId,
-            clienteId = args.clienteId,
-            isUnavailablePeriod = args.isUnavailablePeriod,
             viewModel = koinViewModel(),
             onBack = { success ->
                 previousBackStackEntry
