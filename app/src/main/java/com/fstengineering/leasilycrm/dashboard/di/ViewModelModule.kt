@@ -6,6 +6,9 @@ import org.koin.dsl.module
 
 val dashboardViewModelModule = module {
     viewModel {
-        DashboardViewModel(userAnalyticsRepository = get())
+        DashboardViewModel(
+            dashboardReadDataSource = get(),
+            dateProvider = get(),
+        )
     }
 }

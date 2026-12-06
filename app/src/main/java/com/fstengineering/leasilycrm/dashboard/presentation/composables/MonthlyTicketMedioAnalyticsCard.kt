@@ -23,7 +23,7 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.CalendarMonthYear
 import com.fstengineering.leasilycrm.core.presentation.composables.AppCard
 import com.fstengineering.leasilycrm.core.presentation.composables.ColoredLabel
 import com.fstengineering.leasilycrm.core.presentation.composables.charts.AppRowChart
-import com.fstengineering.leasilycrm.core.presentation.theme.teal
+import com.fstengineering.leasilycrm.core.presentation.theme.deepPurple
 import com.fstengineering.leasilycrm.core.presentation.utils.capitalizeFirst
 import com.fstengineering.leasilycrm.core.presentation.utils.getMonthLabelAbbreviationByNumber
 import ir.ehsannarmani.compose_charts.models.Bars
@@ -32,18 +32,16 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 
 @Composable
-fun MonthlyCommissionInvoiceAnalyticsCard(
-    commissionInvoicePerMonth: ImmutableMap<CalendarMonthYear, AppDecimal>,
+fun MonthlyTicketMedioAnalyticsCard(
+    ticketMedioPerMonth: ImmutableMap<CalendarMonthYear, AppDecimal>,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val teal = teal
+    val deepPurple = deepPurple
 
-    val totalLast12Months = commissionInvoicePerMonth.entries.sumOf { it.value.decimal }
-
-    val rows = remember(commissionInvoicePerMonth) {
-        val rows = commissionInvoicePerMonth.entries
-            .map { (monthYear, commissionInvoice) ->
+    val rows = remember(ticketMedioPerMonth) {
+        val rows = ticketMedioPerMonth.entries
+            .map { (monthYear, ticketMedio) ->
                 Bars(
                     label = context
                         .getMonthLabelAbbreviationByNumber(monthNumber = monthYear.month)
@@ -51,10 +49,10 @@ fun MonthlyCommissionInvoiceAnalyticsCard(
                         .capitalizeFirst(),
                     values = persistentListOf(
                         Bars.Data(
-                            value = commissionInvoice.doubleValue,
+                            value = ticketMedio.doubleValue,
                             color = Brush.linearGradient(
-                                0.0f to teal,
-                                1.0f to teal,
+                                0.0f to deepPurple,
+                                1.0f to deepPurple,
                             ),
                         ),
                     ),
@@ -74,44 +72,24 @@ fun MonthlyCommissionInvoiceAnalyticsCard(
                 .padding(16.dp)
         ) {
             Text(
-                text = stringResource(R.string.dashboard_monthly_commission_invoice_metric_title),
+                text = stringResource(R.string.dashboard_average_monthly_ticket_metric_title),
                 style = MaterialTheme.typography.titleMedium,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = stringResource(R.string.dashboard_monthly_commission_invoice_metric_description),
+                text = stringResource(R.string.dashboard_average_monthly_ticket_metric_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(24.dp))
             if (rows.isEmpty()) {
-                UserAnalyticsChartEmptySection(
+                DashboardChartEmptySection(
                     icon = Icons.Outlined.BarChart,
                     labelId = R.string.dashboard_crm_metric_chart_last_12_months_empty_text,
                     modifier = Modifier
                         .padding(vertical = 64.dp)
                 )
             } else {
-                Text(
-                    text = stringResource(R.string.dashboard_last_12_months_body_text),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = stringResource(
-                        R.string.dashboard_plus_generic_body_text,
-                        stringResource(
-                            R.string.reais_currency_value,
-                            totalLast12Months
-                                .toString()
-                                .replace(".", ","),
-                        ),
-                    ),
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = MaterialTheme.colorScheme.tertiary,
-                )
-                Spacer(modifier = Modifier.height(16.dp))
                 AppRowChart(
                     rows = rows,
                     height = 520.dp,
@@ -120,8 +98,8 @@ fun MonthlyCommissionInvoiceAnalyticsCard(
                 )
                 Spacer(modifier = Modifier.height(32.dp))
                 ColoredLabel(
-                    color = teal,
-                    label = stringResource(R.string.dashboard_commission_invoice_body_text),
+                    color = deepPurple,
+                    label = stringResource(R.string.dashboard_average_ticket_body_text),
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
                 )

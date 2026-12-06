@@ -87,7 +87,7 @@ fun MonthlyLeadGenerationAnalyticsCard(
             )
             Spacer(modifier = Modifier.height(24.dp))
             if (rows.isEmpty()) {
-                UserAnalyticsChartEmptySection(
+                DashboardChartEmptySection(
                     icon = Icons.Outlined.BarChart,
                     labelId = R.string.dashboard_crm_metric_chart_last_12_months_empty_text,
                     modifier = Modifier

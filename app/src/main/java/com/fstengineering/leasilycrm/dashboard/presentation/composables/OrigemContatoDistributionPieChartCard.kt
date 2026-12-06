@@ -34,8 +34,8 @@ import kotlinx.collections.immutable.toPersistentList
 import kotlin.math.roundToInt
 
 @Composable
-fun LeadContactChannelsDistributionPieChartCard(
-    leadContactChannelDistribution: ImmutableMap<String?, Double>,
+fun OrigemContatoDistributionPieChartCard(
+    origemContatoDistribution: ImmutableMap<String?, Double>,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -43,8 +43,8 @@ fun LeadContactChannelsDistributionPieChartCard(
     val pieColors = customColors.filter { it != grey }
     val greyColor = grey
 
-    var pies by remember(leadContactChannelDistribution) {
-        val pies = leadContactChannelDistribution.entries
+    var pies by remember(origemContatoDistribution) {
+        val pies = origemContatoDistribution.entries
             .filter { it.key != null }
             .mapIndexed { i, (label, percent) ->
                 Pie(
@@ -55,7 +55,7 @@ fun LeadContactChannelsDistributionPieChartCard(
             }
             .toPersistentList()
             .mutate {
-                val noContactChannelPercent = leadContactChannelDistribution[null]
+                val noContactChannelPercent = origemContatoDistribution[null]
 
                 if (noContactChannelPercent != null) {
                     val label = context.getString(R.string.not_registered_info_var_1_body_text)
@@ -113,7 +113,7 @@ fun LeadContactChannelsDistributionPieChartCard(
             )
             Spacer(modifier = Modifier.height(32.dp))
             if (pies.isEmpty()) {
-                UserAnalyticsChartEmptySection(
+                DashboardChartEmptySection(
                     icon = Icons.Outlined.PieChart,
                     labelId = R.string.dashboard_crm_metric_chart_empty_text,
                     modifier = Modifier

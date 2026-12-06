@@ -22,7 +22,7 @@ import com.fstengineering.leasilycrm.core.di.modules.repositoryModule
 import com.fstengineering.leasilycrm.core.di.modules.sharedStorageModule
 import com.fstengineering.leasilycrm.core.di.modules.useCaseModule
 import com.fstengineering.leasilycrm.core.di.modules.workerModule
-import com.fstengineering.leasilycrm.dashboard.di.dashboardRepositoryModule
+import com.fstengineering.leasilycrm.dashboard.di.dashboardDataSourceModule
 import com.fstengineering.leasilycrm.dashboard.di.dashboardViewModelModule
 import com.fstengineering.leasilycrm.home.di.homeRepositoryModule
 import com.fstengineering.leasilycrm.home.di.homeViewModelModule
@@ -106,8 +106,8 @@ fun Application.configureDependencyInjection() {
             homeRepositoryModule,
             homeViewModelModule,
 
-            // Feature: userAnalytics
-            dashboardRepositoryModule,
+            // Feature: dashboard
+            dashboardDataSourceModule,
             dashboardViewModelModule,
 
             // Feature: imoveis

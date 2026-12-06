@@ -16,7 +16,6 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.AppDateTypeConverter
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.AppDecimalConverter
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.ImovelDao
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.UserAnalyticsDao
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoImovelCharacteristicCrossRefOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoImovelEnviadoCrossRefOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoOrm
@@ -33,6 +32,7 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.Mo
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ProprietarioFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ProprietarioOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.views.ClienteView
+import com.fstengineering.leasilycrm.dashboard.infra.dataSources.DashboardReadDataSource
 import com.fstengineering.leasilycrm.imoveis.infra.dataSources.ImoveisReadDataSource
 import com.fstengineering.leasilycrm.imovelDashboard.infra.dataSources.ImovelDashboardReadDataSource
 import com.fstengineering.leasilycrm.imovelDetails.infra.dataSources.ImovelDetailsReadDataSource
@@ -85,7 +85,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSource
 )
 @RewriteQueriesToDropUnusedColumns
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun userAnalyticsDao(): UserAnalyticsDao
+    abstract fun dashboardReadDataSource(): DashboardReadDataSource
 
     abstract fun clienteSharedReadDataSource(): ClienteSharedReadDataSource
 
