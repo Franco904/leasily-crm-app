@@ -13,7 +13,7 @@ Convenções para a camada `infra/`: acesso a dados e serviços externos.
   `0001-subdomains.md`).
 - **`DataSource` é só o `@Dao` do Room.** As demais tecnologias de infra têm pacote e sufixo
   próprios em `core/infra/<tecnologia>/`: chave-valor (`localStorage/`, `*LocalStorage`),
-  armazenamento compartilhado (`sharedStorage/`, `SharedStorage`), web API (`api/`, `UserApi`),
+  armazenamento compartilhado (`sharedStorage/`, `SharedStorage`), web API (`api/`, `CorretorApi`),
   memória (`inMemory/`, `InMemoryStorage`), além de serializers, criptografia e adapters. São
   classes concretas, sem `Impl`. Quando um `ReadModel`/write precisa de dado de 2 tecnologias, a
   composição mora um nível acima (ver "Write-side" e "Read-side"): cada tecnologia tem schema,
@@ -230,7 +230,7 @@ Não faz CommandModel → Agregado (é `application/`,
 ### Nomes
 
 - Em `mappers/`, o que não é `private` é extension function top-level (sem `class`/`object`
-  visível); nome `to<TipoDoRetorno>`: `fun ImovelOrm.toImovelResumoReadModel()`,
+  visível); nome começa por `to` seguido de maiúscula (por convenção, o tipo devolvido): `fun ImovelOrm.toImovelResumoReadModel()`,
   `fun Estadia.toEstadiaOrm()`. Regra de sufixo completa em
   `0007-application-use-cases.md` ("Sufixo de tipo no nome do model").
 - **Orm** = `@Entity` (Room) que espelha a tabela. É o
@@ -243,7 +243,7 @@ Não faz CommandModel → Agregado (é `application/`,
 - `core/infra/localStorage/{plain,encrypted}` para chave-valor (DataStore): `PlainLocalStorage`,
   `EncryptedLocalStorage`; os serializers mantêm `*Serializer`. Do módulo:
   `<modulo>/infra/localStorage/ClientesLocalStorage`.
-- `core/infra/sharedStorage/SharedStorage`, `core/infra/api/` (`UserApi`, `extensions/`,
+- `core/infra/sharedStorage/SharedStorage`, `core/infra/api/` (`CorretorApi`, `extensions/`,
   `requestDtos/`, `responseDtos/`) e `core/infra/inMemory/InMemoryStorage`: classes concretas.
 - Colaborador (`UseCase`, `Service`, `DataSource`, `Adapter`, `Repository`, `Store`, `Gateway`,
   `Provider`, `Storage`, `Api`, `Worker`) deve ser instanciado só nos pacotes `di` e no

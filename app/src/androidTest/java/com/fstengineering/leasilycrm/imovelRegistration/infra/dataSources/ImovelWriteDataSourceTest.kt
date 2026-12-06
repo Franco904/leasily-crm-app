@@ -4,7 +4,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.domain.valueObjects.toDecimal
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.ImovelDao
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.ImovelSharedReadDataSource
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.ImovelCompound
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovel
@@ -27,12 +28,12 @@ import org.junit.runner.RunWith
 class ImovelWriteDataSourceTest : IntegrationTest() {
     private lateinit var sut: ImovelWriteDataSource
 
-    private lateinit var imovelDao: ImovelDao
+    private lateinit var imovelSharedReadDataSource: ImovelSharedReadDataSource
 
     @Before
     fun setUp() {
         sut = db.imovelWriteDataSource()
-        imovelDao = db.imovelDao()
+        imovelSharedReadDataSource = db.imovelSharedReadDataSource()
     }
 
     // region save
@@ -50,7 +51,7 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
             val result = sut.save(imovel)
 
             result.shouldBeInstanceOf<AppResult.Error>()
-            imovelDao.getAll().shouldBeEmpty()
+            readImoveis().shouldBeEmpty()
         }
 
     @Test
@@ -65,7 +66,7 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
             val result = sut.save(imovel)
 
             result.shouldBeInstanceOf<AppResult.Success<*>>()
-            imovelDao.getAll().single().characteristics.map { it.imovelCharacteristicId }
+            readImoveis().single().characteristics.map { it.imovelCharacteristicId }
                 .shouldContainSame(characteristics.map { it.id })
         }
 
@@ -89,7 +90,7 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
             val result = sut.save(imovel)
 
             result.shouldBeInstanceOf<AppResult.Success<*>>()
-            imovelDao.getAll().single().files
+            readImoveis().single().files
                 .map { it.imovelFileUri to it.isMainPicture }
                 .shouldContainSame(files.map { it.uriString to it.isMainPicture })
         }
@@ -104,7 +105,7 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
                     prices = listOf(createFakeImovelPrice()),
                 )
             ).shouldBeInstanceOf<AppResult.Success<*>>()
-            val saved = imovelDao.getAll().single()
+            val saved = readImoveis().single()
             val savedPrice = saved.prices.single()
 
             val editedNeighborhood = faker.random.nextUUID()
@@ -119,7 +120,7 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
             val result = sut.save(edited)
 
             result.shouldBeInstanceOf<AppResult.Success<*>>()
-            val imoveis = imovelDao.getAll()
+            val imoveis = readImoveis()
             imoveis.shouldHaveSize(1)
 
             imoveis.single().imovel.neighborhood shouldBeEqualTo editedNeighborhood
@@ -142,4 +143,7 @@ class ImovelWriteDataSourceTest : IntegrationTest() {
             """
         )
     }
+
+    private suspend fun readImoveis(): List<ImovelCompound> =
+        (imovelSharedReadDataSource.getImoveis() as AppResult.Success).data
 }

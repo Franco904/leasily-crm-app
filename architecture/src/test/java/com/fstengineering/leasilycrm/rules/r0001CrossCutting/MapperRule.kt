@@ -9,6 +9,7 @@ import com.lemonappdev.konsist.api.provider.KoNameProvider
 import com.lemonappdev.konsist.api.provider.modifier.KoVisibilityModifierProvider
 
 object MapperRule {
+    private val conversionName = Regex("""to[A-Z]\w*""")
     private val modelMapperName =
         Regex("""to\w*(?:ReadModel|CommandModel|QueryModel|Orm|UiState)s?(?:List|Set|Map)?""")
 
@@ -16,6 +17,8 @@ object MapperRule {
      * Avalia as declarações de topo da produção:
      *
      * - em `mappers/`, a declaração não privada deve ser extension function;
+     * - em `mappers/`, a extension function não privada deve se chamar `to*`: `to` seguido de
+     *   maiúscula;
      * - a extension function `to*ReadModel`, `to*CommandModel`, `to*QueryModel`, `to*Orm` ou
      *   `to*UiState`, também no plural ou seguida de `List`, `Set` ou `Map`, deve ficar em
      *   `mappers/`.
@@ -42,13 +45,22 @@ object MapperRule {
             file.properties(includeNested = false) +
             file.typeAliases
 
-        return declarations
+        val shape = declarations
             .filterNot { (it as KoVisibilityModifierProvider).hasPrivateModifier }
             .map {
                 "${file.nameWithExtension}: `${(it as KoNameProvider).name}` não cabe em " +
                     "`mappers/`: o que não é `private` deve ser extension function"
             }
+        val names = topLevelFunctions(file)
+            .filter { isExtension(it) && !it.hasPrivateModifier }
+            .mapNotNull { nameViolation(file, it) }
+
+        return shape + names
     }
+
+    private fun nameViolation(file: KoFileDeclaration, function: KoFunctionDeclaration) =
+        "${file.nameWithExtension}: `${function.name}` deve começar por `to` seguido de maiúscula"
+            .takeUnless { conversionName.matches(function.name) }
 
     private fun locationViolations(file: KoFileDeclaration) = topLevelFunctions(file)
         .filter { isExtension(it) && modelMapperName.matches(it.name) }

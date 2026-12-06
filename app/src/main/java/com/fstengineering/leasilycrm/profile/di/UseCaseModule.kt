@@ -1,10 +1,10 @@
 package com.fstengineering.leasilycrm.profile.di
 
-import com.fstengineering.leasilycrm.profile.application.useCases.WriteUserUseCase
+import com.fstengineering.leasilycrm.profile.application.useCases.WriteCorretorUseCase
 import org.koin.dsl.module
 
 val profileUseCaseModule = module {
     factory {
-        WriteUserUseCase(repository = get())
+        WriteCorretorUseCase(corretorLocalStorage = get(), corretorApi = get())
     }
 }

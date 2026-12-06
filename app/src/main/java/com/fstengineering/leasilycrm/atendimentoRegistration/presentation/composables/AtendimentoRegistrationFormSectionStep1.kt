@@ -45,13 +45,13 @@ import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.compos
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredStayPeriodFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.AtendimentoDraftFormUiState
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.fields.AtendimentoStep1Field
+import com.fstengineering.leasilycrm.core.di.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.domain.valueObjects.toDate
 import com.fstengineering.leasilycrm.core.domain.valueObjects.toDecimalOrNull
 import com.fstengineering.leasilycrm.core.presentation.composables.AppCheckbox
 import com.fstengineering.leasilycrm.core.presentation.composables.buttons.NextStepButton
 import com.fstengineering.leasilycrm.core.presentation.composables.centerVisibleLazyItemByKey
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.DateRangePickerDialog
-import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.presentation.utils.getMonthTimestamp
 import com.fstengineering.leasilycrm.core.presentation.utils.getSelectableDates
 import kotlinx.collections.immutable.ImmutableMap

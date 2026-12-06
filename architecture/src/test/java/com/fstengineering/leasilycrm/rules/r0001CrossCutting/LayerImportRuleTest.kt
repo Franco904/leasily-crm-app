@@ -41,19 +41,19 @@ class LayerImportRuleTest {
         fun `Deve reportar o import quando a camada depende da apresentação ou do banco`(
             @TempDir dir: File,
         ) {
-            plant(dir, "foo.application", "A", "$ROOT.core.presentation.utils.a")
+            plant(dir, "foo.application.useCases", "A", "$ROOT.core.presentation.utils.a")
             plant(dir, "foo.infra.mappers", "B", "$ROOT.core.presentation.utils.b")
 
-            plant(dir, "foo.presentation", "C", "$ROOT.core.infra.api.UserApi")
+            plant(dir, "foo.presentation", "C", "$ROOT.core.infra.api.CorretorApi")
             plant(dir, "foo.presentation", "D", "$ROOT.core.infra.dataSources.FooOrm")
-            plant(dir, "foo.application", "E", "$ROOT.core.infra.projections.FooProjection")
+            plant(dir, "foo.application.useCases", "E", "$ROOT.core.infra.projections.FooProjection")
 
             val result = LayerImportRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
                 forbidden("A.kt", "application", "$ROOT.core.presentation.utils.a"),
                 forbidden("B.kt", "infra", "$ROOT.core.presentation.utils.b"),
-                forbidden("C.kt", "presentation", "$ROOT.core.infra.api.UserApi"),
+                forbidden("C.kt", "presentation", "$ROOT.core.infra.api.CorretorApi"),
                 forbidden("D.kt", "presentation", "$ROOT.core.infra.dataSources.FooOrm"),
                 forbidden("E.kt", "application", "$ROOT.core.infra.projections.FooProjection"),
             )
@@ -82,6 +82,7 @@ class LayerImportRuleTest {
             )
             plant(dir, "foo.infra", "C", "$ROOT.core.infra.dataSources.FooOrm")
             plant(dir, "foo.di", "D", "$ROOT.core.presentation.utils.a")
+            plant(dir, "foo.infra", "E", "$ROOT.foo.application.models.FooReadModel")
 
             val result = LayerImportRule.violations(scopeOf(dir))
 
@@ -92,19 +93,50 @@ class LayerImportRuleTest {
         fun `Deve reportar o import quando o módulo sem camadas é a origem ou o alvo`(
             @TempDir dir: File,
         ) {
-            plant(dir, "settings", "A", "$ROOT.core.infra.api.UserApi")
+            plant(dir, "settings", "A", "$ROOT.core.infra.api.CorretorApi")
             plant(dir, "home", "B", "$ROOT.core.infra.dataSources.FooOrm")
 
             plant(dir, "foo.infra", "C", "$ROOT.settings.SettingsViewModel")
-            plant(dir, "settings.di", "D", "$ROOT.core.infra.api.UserApi")
+            plant(dir, "settings.di", "D", "$ROOT.core.infra.api.CorretorApi")
 
             val result = LayerImportRule.violations(scopeOf(dir))
 
             result shouldBeEqualTo listOf(
-                forbidden("A.kt", "presentation", "$ROOT.core.infra.api.UserApi"),
+                forbidden("A.kt", "presentation", "$ROOT.core.infra.api.CorretorApi"),
                 forbidden("B.kt", "presentation", "$ROOT.core.infra.dataSources.FooOrm"),
                 forbidden("C.kt", "infra", "$ROOT.settings.SettingsViewModel"),
             )
+        }
+
+        @Test
+        fun `Deve reportar o import quando a infra depende da aplicação além dos models`(
+            @TempDir dir: File,
+        ) {
+            plant(dir, "foo.infra", "A", "$ROOT.foo.application.useCases.FooUseCase")
+            plant(dir, "foo.infra", "B", "$ROOT.core.application.services.FooService")
+
+            val result = LayerImportRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                forbidden("A.kt", "infra", "$ROOT.foo.application.useCases.FooUseCase"),
+                forbidden("B.kt", "infra", "$ROOT.core.application.services.FooService"),
+            )
+        }
+
+        @Test
+        fun `Deve reportar o pacote quando o arquivo da aplicação está fora do conjunto`(
+            @TempDir dir: File,
+        ) {
+            plant(dir, "foo.application", "Loose")
+            plant(dir, "foo.application.repositories", "FooRepository")
+            plant(dir, "foo.application.useCases", "FooUseCase")
+
+            val result = LayerImportRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("FooRepository.kt", "Loose.kt").map {
+                "$it: o arquivo de `application/` deve ficar em `models`, `useCases`, " +
+                    "`services`, `mappers`"
+            }
         }
 
         @Test

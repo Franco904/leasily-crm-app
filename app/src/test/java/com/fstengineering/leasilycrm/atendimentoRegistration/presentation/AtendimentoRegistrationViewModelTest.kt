@@ -8,8 +8,8 @@ import com.fstengineering.leasilycrm.atendimentoRegistration.infra.dataSources.A
 import com.fstengineering.leasilycrm.atendimentoRegistration.infra.dataSources.AtendimentoWriteDataSource
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.AtendimentoDraftFormUiState
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.InteracaoDraftFormUiState
-import com.fstengineering.leasilycrm.core.domain.providers.AppDateProviderImpl
-import com.fstengineering.leasilycrm.core.domain.providers.AppDateTimeProviderImpl
+import com.fstengineering.leasilycrm.core.domain.providers.AppDateProvider
+import com.fstengineering.leasilycrm.core.domain.providers.SystemAppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ClienteSharedReadDataSource
@@ -128,7 +128,7 @@ class AtendimentoRegistrationViewModelTest {
                         interacoes = persistentListOf(
                             InteracaoDraftFormUiState.Loaded(
                                 id = null,
-                                date = AppDateProviderImpl().now(),
+                                date = AppDateProvider().now(),
                                 title = "",
                                 description = null,
                             ),
@@ -355,7 +355,7 @@ class AtendimentoRegistrationViewModelTest {
         id = id,
         clienteId = clienteId,
         clienteName = faker.random.nextUUID(),
-        createDateTime = AppDateTimeProviderImpl().now(),
+        createDateTime = SystemAppDateTimeProvider().now(),
         preferredStartDate = null,
         preferredEndDate = null,
         hasFlexibilityForPeriod = false,

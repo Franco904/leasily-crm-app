@@ -2,7 +2,7 @@ package com.fstengineering.leasilycrm.core.infra.api.extensions
 
 import com.fstengineering.leasilycrm.core.infra.constants.SIGN_IN_ROUTE
 import com.fstengineering.leasilycrm.core.infra.constants.SIGN_OUT_ROUTE
-import com.fstengineering.leasilycrm.core.infra.constants.UPDATE_USER_ROUTE
+import com.fstengineering.leasilycrm.core.infra.constants.UPDATE_CORRETOR_ROUTE
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -29,7 +29,7 @@ class SessionValidationTest {
             runTest {
                 coEvery { onSessionExpiredMock() } just runs
 
-                request(route = UPDATE_USER_ROUTE, status = HttpStatusCode.Unauthorized)
+                request(route = UPDATE_CORRETOR_ROUTE, status = HttpStatusCode.Unauthorized)
 
                 coVerify(exactly = 1) { onSessionExpiredMock() }
             }
@@ -39,21 +39,21 @@ class SessionValidationTest {
             runTest {
                 coEvery { onSessionExpiredMock() } just runs
 
-                request(route = UPDATE_USER_ROUTE, status = HttpStatusCode.Forbidden)
+                request(route = UPDATE_CORRETOR_ROUTE, status = HttpStatusCode.Forbidden)
 
                 coVerify(exactly = 1) { onSessionExpiredMock() }
             }
 
         @Test
         fun `Deve manter a sessão quando o back-end atende a requisição`() = runTest {
-            request(route = UPDATE_USER_ROUTE, status = HttpStatusCode.OK)
+            request(route = UPDATE_CORRETOR_ROUTE, status = HttpStatusCode.OK)
 
             coVerify(exactly = 0) { onSessionExpiredMock() }
         }
 
         @Test
         fun `Deve manter a sessão quando o back-end falha por motivo alheio à sessão`() = runTest {
-            request(route = UPDATE_USER_ROUTE, status = HttpStatusCode.InternalServerError)
+            request(route = UPDATE_CORRETOR_ROUTE, status = HttpStatusCode.InternalServerError)
 
             coVerify(exactly = 0) { onSessionExpiredMock() }
         }

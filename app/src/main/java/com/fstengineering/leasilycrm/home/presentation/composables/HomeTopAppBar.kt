@@ -38,7 +38,7 @@ import com.fstengineering.leasilycrm.home.presentation.models.BottomNavBarDestin
 fun HomeTopAppBar(
     currentBottomNavDestination: BottomNavBarDestination,
     hasSearchButton: Boolean,
-    userProfilePictureUrl: String?,
+    corretorProfilePictureUrl: String?,
     isSearching: Boolean,
     searchInput: String?,
     onSearchInputChange: (String) -> Unit,
@@ -122,7 +122,7 @@ fun HomeTopAppBar(
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 AsyncImage(
-                    model = userProfilePictureUrl,
+                    model = corretorProfilePictureUrl,
                     contentDescription = null,
                     modifier = modifier
                         .padding(end = 16.dp)

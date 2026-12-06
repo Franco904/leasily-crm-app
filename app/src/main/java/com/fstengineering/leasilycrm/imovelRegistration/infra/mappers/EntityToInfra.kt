@@ -10,7 +10,7 @@ import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.Imovel
 import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelFile
 import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelPrice
 
-fun Imovel.toLocalDataModel(now: AppDateTime): ImovelOrm {
+fun Imovel.toImovelOrm(now: AppDateTime): ImovelOrm {
     return ImovelOrm(
         id = id,
         createDateTime = createDateTime ?: now,
@@ -45,7 +45,7 @@ fun Imovel.toLocalDataModel(now: AppDateTime): ImovelOrm {
     )
 }
 
-fun ImovelPrice.toLocalDataModel(imovelId: Long): ImovelPriceOrm {
+fun ImovelPrice.toImovelPriceOrm(imovelId: Long): ImovelPriceOrm {
     return ImovelPriceOrm(
         id = id,
         startDate = period.startDate,
@@ -55,7 +55,7 @@ fun ImovelPrice.toLocalDataModel(imovelId: Long): ImovelPriceOrm {
     )
 }
 
-fun ImovelFile.toLocalDataModel(imovelId: Long): ImovelFileOrm {
+fun ImovelFile.toImovelFileOrm(imovelId: Long): ImovelFileOrm {
     return ImovelFileOrm(
         id = id,
         imovelFileUri = uriString,

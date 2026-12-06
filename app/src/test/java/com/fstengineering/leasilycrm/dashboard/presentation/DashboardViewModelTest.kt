@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.dashboard.presentation
 
 import app.cash.turbine.test
-import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateProvider
+import com.fstengineering.leasilycrm.core.domain.providers.AppDateProvider
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
 import com.fstengineering.leasilycrm.core.domain.valueObjects.CalendarMonthYear

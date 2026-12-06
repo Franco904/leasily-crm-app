@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.testUtils.fakes
 import com.fstengineering.leasilycrm.atendimentoRegistration.domain.entities.Atendimento
 import com.fstengineering.leasilycrm.atendimentoRegistration.domain.entities.Interacao
 import com.fstengineering.leasilycrm.clienteRegistration.domain.entities.Cliente
-import com.fstengineering.leasilycrm.core.domain.providers.AppDateProviderImpl
+import com.fstengineering.leasilycrm.core.domain.providers.AppDateProvider
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.AppDatabase
@@ -77,7 +77,7 @@ fun createFakeAtendimento(
     val interacoes = interacoesTitles.map {
         Interacao.parse(
             id = null,
-            date = AppDateProviderImpl().now(),
+            date = AppDateProvider().now(),
             title = it,
             description = null
         )

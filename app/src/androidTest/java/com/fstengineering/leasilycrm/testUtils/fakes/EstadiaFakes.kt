@@ -1,6 +1,6 @@
 package com.fstengineering.leasilycrm.testUtils.fakes
 
-import com.fstengineering.leasilycrm.core.domain.providers.AppDateTimeProviderImpl
+import com.fstengineering.leasilycrm.core.domain.providers.SystemAppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
@@ -21,7 +21,7 @@ fun createFakeEstadia(
     imovelId: Long,
     clienteId: Long,
     id: Long? = null,
-    checkIn: AppDateTime = AppDateTimeProviderImpl().now(),
+    checkIn: AppDateTime = SystemAppDateTimeProvider().now(),
     fileNames: List<String> = emptyList(),
     observations: String? = null,
 ): Estadia {
@@ -56,7 +56,7 @@ suspend fun AppDatabase.saveFakeEstadia(
     imovelId: Long,
     clienteId: Long,
     id: Long = faker.random.nextLong(bound = Long.MAX_VALUE) + 1,
-    checkIn: AppDateTime = AppDateTimeProviderImpl().now(),
+    checkIn: AppDateTime = SystemAppDateTimeProvider().now(),
     fileNames: List<String> = emptyList(),
     observations: String? = null,
 ): Long {
@@ -72,7 +72,7 @@ suspend fun AppDatabase.insertFakeEstadia(
     clienteId: Long,
     imovelId: Long,
     status: StatusEstadia,
-    checkIn: AppDateTime = AppDateTimeProviderImpl().now(),
+    checkIn: AppDateTime = SystemAppDateTimeProvider().now(),
 ): Long {
     val estadiaId = saveFakeEstadia(imovelId = imovelId, clienteId = clienteId, checkIn = checkIn)
 

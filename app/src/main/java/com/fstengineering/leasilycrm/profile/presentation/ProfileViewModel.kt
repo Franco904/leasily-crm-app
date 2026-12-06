@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.profile.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fstengineering.leasilycrm.R
-import com.fstengineering.leasilycrm.core.application.services.UserSessionService
+import com.fstengineering.leasilycrm.core.application.services.CorretorSessionService
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.DomainError
@@ -12,9 +12,9 @@ import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.domain.utils.toDomainErrors
 import com.fstengineering.leasilycrm.core.infra.adapters.CredentialManagerAdapter
+import com.fstengineering.leasilycrm.core.infra.localStorage.CorretorLocalStorage
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
-import com.fstengineering.leasilycrm.profile.application.repositories.UserQueryRepository
-import com.fstengineering.leasilycrm.profile.application.useCases.WriteUserUseCase
+import com.fstengineering.leasilycrm.profile.application.useCases.WriteCorretorUseCase
 import com.fstengineering.leasilycrm.profile.domain.valueObjects.Creci
 import com.fstengineering.leasilycrm.profile.presentation.mappers.toProfileUiState
 import com.fstengineering.leasilycrm.profile.presentation.models.ProfileUiState
@@ -28,10 +28,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class ProfileViewModel(
-    private val writeUser: WriteUserUseCase,
+    private val writeCorretor: WriteCorretorUseCase,
     private val credentialManager: CredentialManagerAdapter,
-    private val userSessionService: UserSessionService,
-    private val userQueryRepository: UserQueryRepository,
+    private val corretorSessionService: CorretorSessionService,
+    private val corretorLocalStorage: CorretorLocalStorage,
 ) : ViewModel() {
     private var isInitialized = false
 
@@ -47,32 +47,32 @@ class ProfileViewModel(
     fun init() {
         if (isInitialized) return
 
-        watchUser()
-
         isInitialized = true
+
+        watchCorretor()
     }
 
-    private fun watchUser() {
+    private fun watchCorretor() {
         viewModelScope.launch {
-            userQueryRepository.watch().collectLatest { result ->
+            corretorLocalStorage.watchProfile().collectLatest { result ->
                 result
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                    .onSuccess { user -> _uiState.update { user.toProfileUiState() } }
+                    .onSuccess { corretor -> _uiState.update { corretor.toProfileUiState() } }
             }
         }
     }
 
-    fun editUser(editedUiState: ProfileUiState.Loaded) {
+    fun editCorretor(editedUiState: ProfileUiState.Loaded) {
         if (editedUiState == uiState.value) {
             _uiEvents.trySend(
-                UiEvent.EditUserSuccess(messageId = R.string.no_data_changed_success_message)
+                UiEvent.ShowEditSuccessSnackbar(messageId = R.string.no_data_changed_success_message)
             )
 
             return
         }
 
         viewModelScope.launch {
-            writeUser(creciNumber = editedUiState.creciNumber)
+            writeCorretor(creciNumber = editedUiState.creciNumber)
                 .onError { error ->
                     when (error) {
                         is ValidationErrors -> {
@@ -88,7 +88,7 @@ class ProfileViewModel(
                 }
                 .onSuccess {
                     val event =
-                        UiEvent.EditUserSuccess(messageId = R.string.edit_user_creci_success_message)
+                        UiEvent.ShowEditSuccessSnackbar(messageId = R.string.edit_corretor_creci_success_message)
                     _uiEvents.trySend(event)
                 }
         }
@@ -111,7 +111,7 @@ class ProfileViewModel(
         _creciFieldError.update { null }
     }
 
-    fun signOutUser() {
+    fun signOut() {
         viewModelScope.launch {
             credentialManager.clearGoogleCredentialState()
                 .onError { error ->
@@ -120,7 +120,7 @@ class ProfileViewModel(
                     return@launch
                 }
 
-            userSessionService.onUserInitiatedSignOut()
+            corretorSessionService.onCorretorInitiatedSignOut()
 
             _uiEvents.trySend(UiEvent.FinishSignOut)
         }
@@ -128,7 +128,7 @@ class ProfileViewModel(
 
     sealed interface UiEvent {
         data class ShowError(val error: BaseError) : UiEvent
-        data class EditUserSuccess(val messageId: Int) : UiEvent
+        data class ShowEditSuccessSnackbar(val messageId: Int) : UiEvent
         data class ShowSignOutError(val error: BaseError) : UiEvent
         data object FinishSignOut : UiEvent
     }

@@ -1,5 +1,7 @@
 package com.fstengineering.leasilycrm.home.di
 
+import androidx.lifecycle.SavedStateHandle
+import androidx.navigation.toRoute
 import com.fstengineering.leasilycrm.home.HomeViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -7,8 +9,9 @@ import org.koin.dsl.module
 val homeViewModelModule = module {
     viewModel {
         HomeViewModel(
+            route = get<SavedStateHandle>().toRoute(),
             estadiaSharedReadDataSource = get(),
-            userQueryRepository = get(),
+            corretorLocalStorage = get(),
         )
     }
 }

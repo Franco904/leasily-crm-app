@@ -52,7 +52,9 @@ import com.fstengineering.leasilycrm.rules.r0008DomainGuideline.DomainModelRule
 import com.fstengineering.leasilycrm.rules.r0008DomainGuideline.DomainServiceRule
 import com.fstengineering.leasilycrm.rules.r0009InfraGuideline.DataSourceRule
 import com.fstengineering.leasilycrm.rules.r0009InfraGuideline.EntityPackageRule
+import com.fstengineering.leasilycrm.rules.r0009InfraGuideline.InfraNamingRule
 import com.fstengineering.leasilycrm.rules.r0010InterfaceDesignGuideline.GlobalStateRule
+import com.fstengineering.leasilycrm.rules.r0010InterfaceDesignGuideline.InterfaceRule
 import com.fstengineering.leasilycrm.rules.r0010InterfaceDesignGuideline.PartialMockRule
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.DebugLogRule
 import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.ErrorWhenRule
@@ -498,6 +500,13 @@ class ArchitectureRulesTest {
         }
 
         @Test
+        fun `Deve manter os nomes da infra no vocabulário da diretriz quando o código evolui`() {
+            val ruleViolations = InfraNamingRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
         fun `Deve manter o schema do banco sem módulo dono quando o código evolui`() {
             val ruleViolations = EntityPackageRule.violations(Konsist.scopeFromProject())
 
@@ -508,6 +517,13 @@ class ArchitectureRulesTest {
     @Nested
     @DisplayName("Design de interfaces (0010)")
     inner class InterfaceDesignGuidelineTests {
+        @Test
+        fun `Deve manter as interfaces com 2 ou mais implementações e sem Impl quando o código evolui`() {
+            val ruleViolations = InterfaceRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
         @Test
         fun `Deve manter o código sem estado mutável global quando evolui`() {
             val ruleViolations = GlobalStateRule.violations(Konsist.scopeFromProject())

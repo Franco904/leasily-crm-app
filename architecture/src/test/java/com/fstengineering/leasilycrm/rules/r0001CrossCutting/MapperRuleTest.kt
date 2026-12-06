@@ -104,6 +104,54 @@ class MapperRuleTest {
         }
 
         @Test
+        fun `Deve reportar o nome quando o mapper não começa por to`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/infra/mappers/Foo",
+                """
+                |fun Foo.asFooOrm(): FooOrm = FooOrm()
+                |
+                |fun Foo.toorm(): FooOrm = FooOrm()
+                |
+                |fun Foo.convert(): FooOrm = FooOrm()
+                """.trimMargin(),
+            )
+
+            val result = MapperRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("asFooOrm", "convert", "toorm").map {
+                violation("Foo", "`$it` deve começar por `to` seguido de maiúscula")
+            }
+        }
+
+        @Test
+        fun `Deve aceitar o nome quando o mapper começa por to e é público ou privado`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/infra/mappers/Foo",
+                """
+                |fun Foo.toBar(): Bar = Bar()
+                |
+                |fun List<Foo>.toBars(): List<Bar> = emptyList()
+                |
+                |fun Foo.toReadModel(): FooReadModel = FooReadModel()
+                |
+                |private fun Foo.anything(): Bar = Bar()
+                """.trimMargin(),
+            )
+
+            val result = MapperRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
         fun `Deve aceitar o mapper quando é extension function em mappers`(
             @TempDir dir: File,
         ) {

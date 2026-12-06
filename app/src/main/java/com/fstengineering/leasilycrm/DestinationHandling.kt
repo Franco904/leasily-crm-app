@@ -1,10 +1,8 @@
 package com.fstengineering.leasilycrm
 
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -82,11 +80,8 @@ fun NavGraphBuilder.destinations(
         )
     }
 
-    composable<Destinations.SignIn> { backStackEntry ->
-        val args = backStackEntry.toRoute<Destinations.SignIn>()
-
+    composable<Destinations.SignIn> {
         SignInScreen(
-            hasSessionExpired = args.hasSessionExpired,
             viewModel = koinViewModel(),
             onSignIn = {
                 onSignIn()
@@ -104,25 +99,16 @@ fun NavGraphBuilder.destinations(
     }
 
     composable<Destinations.Home> { backStackEntry ->
-        val args = backStackEntry.toRoute<Destinations.Home>()
-        val savedStateHandle = navController.currentBackStackEntry
-            ?.savedStateHandle
-
-        var isEstadiaRegistrationSuccess by remember { mutableStateOf(false) }
-
-        LaunchedEffect(Unit) {
-            savedStateHandle
-                ?.getLiveData<Boolean>(STAY_REGISTRATION_SUCCESS_KEY)
-                ?.observeForever { success ->
-                    isEstadiaRegistrationSuccess = success
-                    savedStateHandle.remove<String>(STAY_REGISTRATION_SUCCESS_KEY)
-                }
-        }
+        val isEstadiaRegistrationSuccess by backStackEntry.savedStateHandle
+            .getStateFlow(STAY_REGISTRATION_SUCCESS_KEY, false)
+            .collectAsStateWithLifecycle()
 
         HomeScreen(
             viewModel = koinViewModel(),
-            startedFromEstadiaCheckInCheckOutNotification = args.startedFromEstadiaNotificationPopUp,
             isEstadiaRegistrationSuccess = isEstadiaRegistrationSuccess,
+            onEstadiaRegistrationSuccessHandle = {
+                backStackEntry.savedStateHandle[STAY_REGISTRATION_SUCCESS_KEY] = false
+            },
             onSettingsSelect = {
                 navController.navigateAndPopAllTo(Destinations.Settings)
             },

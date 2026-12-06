@@ -26,11 +26,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.work.WorkManager
-import com.fstengineering.leasilycrm.core.application.services.UserSessionService
-import com.fstengineering.leasilycrm.core.application.services.UserSessionService.UserSessionEvent
-import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateProvider
+import com.fstengineering.leasilycrm.core.application.services.CorretorSessionService
+import com.fstengineering.leasilycrm.core.application.services.CorretorSessionService.CorretorSessionEvent
+import com.fstengineering.leasilycrm.core.di.LocalAppDateProvider
+import com.fstengineering.leasilycrm.core.di.LocalAppDateTimeProvider
+import com.fstengineering.leasilycrm.core.di.LocalAppTimeProvider
+import com.fstengineering.leasilycrm.core.domain.providers.AppDateProvider
+import com.fstengineering.leasilycrm.core.domain.providers.AppTimeProvider
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
-import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppTimeProvider
 import com.fstengineering.leasilycrm.core.infra.backgroundWork.enqueueBootstrappingWorker
 import com.fstengineering.leasilycrm.core.infra.backgroundWork.enqueueLazyWritesWorker
 import com.fstengineering.leasilycrm.core.infra.backgroundWork.workers.BootstrappingWorker
@@ -41,14 +44,11 @@ import com.fstengineering.leasilycrm.core.presentation.composables.AppSnackbarHo
 import com.fstengineering.leasilycrm.core.presentation.models.ErrorBottomSheetUiState
 import com.fstengineering.leasilycrm.core.presentation.models.UiEvent
 import com.fstengineering.leasilycrm.core.presentation.theme.AppTheme
-import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateProvider
-import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateTimeProvider
-import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppTimeProvider
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
 class MainActivity : ComponentActivity() {
-    private val userSessionService: UserSessionService by inject()
+    private val corretorSessionService: CorretorSessionService by inject()
     private val dateProvider: AppDateProvider by inject()
     private val dateTimeProvider: AppDateTimeProvider by inject()
     private val timeProvider: AppTimeProvider by inject()
@@ -118,8 +118,8 @@ class MainActivity : ComponentActivity() {
                     }
 
                     LaunchedEffect(Unit) {
-                        userSessionService.userSessionEvents.collect { event ->
-                            val isSessionExpired = event is UserSessionEvent.SessionExpiredEvent
+                        corretorSessionService.corretorSessionEvents.collect { event ->
+                            val isSessionExpired = event is CorretorSessionEvent.SessionExpiredEvent
 
                             cancelAppWorkers()
                             navController.navigate(Destinations.SignIn(isSessionExpired))

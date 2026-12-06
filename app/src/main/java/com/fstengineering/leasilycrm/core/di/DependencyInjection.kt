@@ -24,7 +24,6 @@ import com.fstengineering.leasilycrm.core.di.modules.useCaseModule
 import com.fstengineering.leasilycrm.core.di.modules.workerModule
 import com.fstengineering.leasilycrm.dashboard.di.dashboardDataSourceModule
 import com.fstengineering.leasilycrm.dashboard.di.dashboardViewModelModule
-import com.fstengineering.leasilycrm.home.di.homeRepositoryModule
 import com.fstengineering.leasilycrm.home.di.homeViewModelModule
 import com.fstengineering.leasilycrm.imoveis.di.imoveisDataSourceModule
 import com.fstengineering.leasilycrm.imoveis.di.imoveisViewModelModule
@@ -45,7 +44,6 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupad
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationViewModelModule
 import com.fstengineering.leasilycrm.periodosOcupados.di.periodosOcupadosDataSourceModule
 import com.fstengineering.leasilycrm.periodosOcupados.di.periodosOcupadosViewModelModule
-import com.fstengineering.leasilycrm.profile.di.profileRepositoryModule
 import com.fstengineering.leasilycrm.profile.di.profileUseCaseModule
 import com.fstengineering.leasilycrm.profile.di.profileViewModelModule
 import com.fstengineering.leasilycrm.proprietarioDetails.di.proprietarioDetailsDataSourceModule
@@ -56,7 +54,6 @@ import com.fstengineering.leasilycrm.proprietarios.di.proprietariosDataSourceMod
 import com.fstengineering.leasilycrm.proprietarios.di.proprietariosViewModelModule
 import com.fstengineering.leasilycrm.root.di.rootViewModelModule
 import com.fstengineering.leasilycrm.settings.di.settingsViewModelModule
-import com.fstengineering.leasilycrm.signin.di.signinRepositoryModule
 import com.fstengineering.leasilycrm.signin.di.signinUseCaseModule
 import com.fstengineering.leasilycrm.signin.di.signinViewModelModule
 import org.koin.android.ext.koin.androidContext
@@ -90,7 +87,6 @@ fun Application.configureDependencyInjection() {
             rootViewModelModule,
 
             // Feature: signin
-            signinRepositoryModule,
             signinUseCaseModule,
             signinViewModelModule,
 
@@ -98,12 +94,10 @@ fun Application.configureDependencyInjection() {
             settingsViewModelModule,
 
             // Feature: profile
-            profileRepositoryModule,
             profileUseCaseModule,
             profileViewModelModule,
 
             // Feature: home
-            homeRepositoryModule,
             homeViewModelModule,
 
             // Feature: dashboard

@@ -29,7 +29,6 @@ import com.fstengineering.leasilycrm.signin.presentation.utils.strategies.SignIn
 
 @Composable
 fun SignInScreen(
-    hasSessionExpired: Boolean,
     viewModel: SignInViewModel,
     modifier: Modifier = Modifier,
     onSignIn: () -> Unit = {},
@@ -99,7 +98,7 @@ fun SignInScreen(
                     if (!isSigningIn) {
                         isSigningIn = true
 
-                        viewModel.onSignInSelect(mustEnableAutoSelect = !hasSessionExpired)
+                        viewModel.onSignInSelect()
                     }
                 },
                 modifier = Modifier

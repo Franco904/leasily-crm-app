@@ -2,7 +2,8 @@ package com.fstengineering.leasilycrm.core.infra.dataSources.database
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.ImovelDao
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.ImovelSharedReadDataSource
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.ImovelCompound
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelId
 import kotlinx.coroutines.Dispatchers
@@ -17,12 +18,12 @@ import org.junit.runner.RunWith
 class ImovelSharedWriteDataSourceTest : IntegrationTest() {
     private lateinit var sut: ImovelSharedWriteDataSource
 
-    private lateinit var imovelDao: ImovelDao
+    private lateinit var imovelSharedReadDataSource: ImovelSharedReadDataSource
 
     @Before
     fun setUp() {
         sut = db.imovelSharedWriteDataSource()
-        imovelDao = db.imovelDao()
+        imovelSharedReadDataSource = db.imovelSharedReadDataSource()
     }
 
     // region delete
@@ -36,8 +37,11 @@ class ImovelSharedWriteDataSourceTest : IntegrationTest() {
             val result = sut.delete(imovelId)
 
             result.shouldBeInstanceOf<AppResult.Success<*>>()
-            imovelDao.getAll().map { it.imovel.id }.shouldBeEqualTo(listOf(outroImovelId))
+            readImoveis().map { it.imovel.id }.shouldBeEqualTo(listOf(outroImovelId))
         }
 
     // endregion
+
+    private suspend fun readImoveis(): List<ImovelCompound> =
+        (imovelSharedReadDataSource.getImoveis() as AppResult.Success).data
 }

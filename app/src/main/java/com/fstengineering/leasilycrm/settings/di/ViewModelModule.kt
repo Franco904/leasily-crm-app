@@ -6,6 +6,6 @@ import org.koin.dsl.module
 
 val settingsViewModelModule = module {
     viewModel {
-        SettingsViewModel(settingsSharedStore = get())
+        SettingsViewModel(settingsLocalStorage = get())
     }
 }

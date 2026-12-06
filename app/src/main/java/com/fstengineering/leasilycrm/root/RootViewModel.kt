@@ -2,15 +2,15 @@ package com.fstengineering.leasilycrm.root
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fstengineering.leasilycrm.core.application.stores.SettingsSharedStore
-import com.fstengineering.leasilycrm.core.application.stores.UserSessionSharedStore
+import com.fstengineering.leasilycrm.core.infra.localStorage.CorretorLocalStorage
+import com.fstengineering.leasilycrm.core.infra.localStorage.SettingsLocalStorage
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
 class RootViewModel(
-    private val userSessionSharedStore: UserSessionSharedStore,
-    private val settingsSharedStore: SettingsSharedStore,
+    private val corretorLocalStorage: CorretorLocalStorage,
+    private val settingsLocalStorage: SettingsLocalStorage,
 ) : ViewModel() {
     private var isInitialized = false
 
@@ -20,14 +20,14 @@ class RootViewModel(
     fun init() {
         if (isInitialized) return
 
-        checkIsUserSignedIn()
-
         isInitialized = true
+
+        checkIsCorretorSignedIn()
     }
 
-    private fun checkIsUserSignedIn() {
+    private fun checkIsCorretorSignedIn() {
         viewModelScope.launch {
-            val isSessionAlive = userSessionSharedStore.isSessionAlive()
+            val isSessionAlive = corretorLocalStorage.getIsSessionAlive()
 
             _uiEvents.trySend(UiEvent.NavigateToFirstDestination(isSessionAlive))
         }
@@ -35,7 +35,7 @@ class RootViewModel(
 
     fun uncheckAppNotificationSettings() {
         viewModelScope.launch {
-            settingsSharedStore
+            settingsLocalStorage
                 .setIsTodayCheckInCheckOutNotificationEnabled(isEnabled = false)
         }
     }

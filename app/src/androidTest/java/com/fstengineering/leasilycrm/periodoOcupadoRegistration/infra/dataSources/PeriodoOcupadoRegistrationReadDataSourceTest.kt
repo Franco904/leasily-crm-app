@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.fstengineering.leasilycrm.core.domain.providers.AppDateTimeProviderImpl
+import com.fstengineering.leasilycrm.core.domain.providers.SystemAppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoIndisponivelReadModel
@@ -100,7 +100,7 @@ class PeriodoOcupadoRegistrationReadDataSourceTest : IntegrationTest() {
         runBlocking(Dispatchers.Default) {
             val imovelId = db.saveFakeImovelId()
             val clienteId = db.saveFakeCliente()
-            val now = AppDateTimeProviderImpl().now()
+            val now = SystemAppDateTimeProvider().now()
 
             val later = db.saveFakeEstadia(imovelId, clienteId, checkIn = now.plusDays(30))
             val earlier = db.saveFakeEstadia(imovelId, clienteId, checkIn = now.plusDays(10))

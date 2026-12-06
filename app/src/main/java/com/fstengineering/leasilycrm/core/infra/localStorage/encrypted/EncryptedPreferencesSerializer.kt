@@ -26,7 +26,7 @@ object EncryptedPreferencesSerializer : Serializer<EncryptedPreferences> {
     /**
      * Quando a chave do Keystore foi invalidada pela plataforma ou o arquivo não pode ser
      * lido/desserializado, lança `CorruptionException`; o `corruptionHandler` do DataStore o
-     * substitui por [defaultValue] — sem Token de sessão, o Usuário faz novo login.
+     * substitui por [defaultValue] — sem Token de sessão, o Corretor faz novo login.
      * Dado que falha na autenticação da criptografia é adulteração: propaga e crasha.
      */
     override suspend fun readFrom(input: InputStream): EncryptedPreferences {

@@ -15,7 +15,6 @@ import com.fstengineering.leasilycrm.clientes.infra.dataSources.ClientesReadData
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.AppDateTimeTypeConverter
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.AppDateTypeConverter
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.AppDecimalConverter
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.ImovelDao
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoImovelCharacteristicCrossRefOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoImovelEnviadoCrossRefOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoOrm
@@ -115,7 +114,7 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun periodosOcupadosReadDataSource(): PeriodosOcupadosReadDataSource
 
-    abstract fun imovelDao(): ImovelDao
+    abstract fun imovelSharedReadDataSource(): ImovelSharedReadDataSource
 
     abstract fun proprietarioWriteDataSource(): ProprietarioWriteDataSource
 
