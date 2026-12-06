@@ -227,7 +227,7 @@ class LeadsViewModelTest {
         city = faker.random.nextUUID(),
         hasUnfinishedAtendimento = true,
         hospedesCount = 2,
-        hasUnfinishedStay = false,
-        currentStayId = null,
+        hasUnfinishedEstadia = false,
+        currentEstadiaId = null,
     )
 }

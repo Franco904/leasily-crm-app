@@ -2,7 +2,7 @@ package com.fstengineering.leasilycrm.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedQueryRepository
+import com.fstengineering.leasilycrm.core.application.repositories.PeriodoOcupadoSharedQueryRepository
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-    private val occupiedPeriodSharedQueryRepository: OccupiedPeriodSharedQueryRepository,
+    private val periodoOcupadoSharedQueryRepository: PeriodoOcupadoSharedQueryRepository,
     private val userQueryRepository: UserQueryRepository,
 ) : ViewModel() {
     private var isInitialized = false
@@ -51,13 +51,13 @@ class HomeViewModel(
 
     private fun watchTodayCheckInsAndCheckouts() {
         viewModelScope.launch {
-            occupiedPeriodSharedQueryRepository.watchAllPastCheckInCheckOutNotDoneCounts()
+            periodoOcupadoSharedQueryRepository.watchAllPastCheckInCheckOutNotDoneCounts()
                 .collectLatest { result ->
                     result
                         .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
                         .onSuccess { counts ->
                             val todayCheckInsAndCheckOutsCount =
-                                counts.staysAbleToCheckInCount + counts.staysAbleToCheckOutCount
+                                counts.estadiasAbleToCheckInCount + counts.estadiasAbleToCheckOutCount
 
                             _todayCheckInsAndCheckoutsCount.update { todayCheckInsAndCheckOutsCount }
                         }

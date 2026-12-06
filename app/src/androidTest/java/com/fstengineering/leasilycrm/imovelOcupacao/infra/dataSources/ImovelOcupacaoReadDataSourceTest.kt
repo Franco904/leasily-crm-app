@@ -4,7 +4,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelPeriodoOcupado
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.StayEntity
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovel
@@ -62,8 +62,8 @@ class ImovelOcupacaoReadDataSourceTest : IntegrationTest() {
         isDeleted: Boolean = false,
     ): ImovelPeriodoOcupado {
         val checkOut = checkIn.plusDays(3)
-        val id = db.stayDao().insertOrUpdate(
-            StayEntity(
+        val id = db.estadiaDao().insertOrUpdate(
+            EstadiaOrm(
                 id = null,
                 createDateTime = now,
                 updateDateTime = now,
@@ -81,14 +81,14 @@ class ImovelOcupacaoReadDataSourceTest : IntegrationTest() {
                 isDeleted = isDeleted,
                 status = null,
                 imovelId = imovelId,
-                tenantId = null,
+                clienteId = null,
                 contractVersion = 1,
             )
         )
 
         return ImovelPeriodoOcupado(
             id = id,
-            tenantId = null,
+            clienteId = null,
             checkInDateTime = checkIn,
             checkOutDateTime = checkOut,
         )

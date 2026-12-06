@@ -4,7 +4,7 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 
 data class PeriodoOcupadoProjection(
     val id: Long,
-    val tenantId: Long?,
+    val clienteId: Long?,
     val checkInDateTime: AppDateTime,
     val checkOutDateTime: AppDateTime,
 )

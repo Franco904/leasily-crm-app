@@ -2,7 +2,7 @@ package com.fstengineering.leasilycrm.core.infra.dataSources.database
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.core.domain.valueObjects.StayStatus
+import com.fstengineering.leasilycrm.core.domain.valueObjects.StatusEstadia
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.insertFakeEstadia
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeAtendimento
@@ -69,7 +69,7 @@ class AtendimentoSharedWriteDataSourceTest : IntegrationTest() {
     fun deveVoltarParaHospedeAntigoQuandoAtendimentoEhExcluido(): Unit =
         runBlocking(Dispatchers.Default) {
             val clienteId = db.saveFakeCliente()
-            db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StayStatus.CheckOutDone)
+            db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StatusEstadia.CheckOutDone)
             val atendimentoId = db.saveFakeAtendimento(clienteId)
 
             isLead(clienteId) shouldBeEqualTo true

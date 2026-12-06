@@ -25,7 +25,7 @@ private const val SELECT_CLIENTES = """
                     WHERE a.lead_tenant_id = c.id AND a.is_deleted = 0 AND a.is_finished = 0
                     LIMIT 1
                 ) AS hospedesCount,
-                c.has_upcoming_check_out AS hasUnfinishedStay,
+                c.has_upcoming_check_out AS hasUnfinishedEstadia,
                 (
                     SELECT s.id
                     FROM stays s

@@ -11,7 +11,7 @@ fun ClienteReadModel.toClienteListItemUiState(): ClienteListItemUiState = Client
         city = city,
         hospedesCount = hospedesCount,
         hasUnfinishedAtendimento = hasUnfinishedAtendimento,
-        hasUnfinishedStay = hasUnfinishedStay,
+        hasUnfinishedEstadia = hasUnfinishedEstadia,
     ),
-    currentStayId = currentStayId,
+    currentEstadiaId = currentEstadiaId,
 )

@@ -32,19 +32,19 @@ class DashboardViewModel(
         MutableStateFlow<ImmutableMap<String?, Double>>(persistentMapOf())
     val leadContactChannelDistribution = _leadContactChannelDistribution.asStateFlow()
 
-    private val _newStayBookingsPerMonth =
+    private val _newEstadiaBookingsPerMonth =
         MutableStateFlow<ImmutableMap<CalendarMonthYear, Int>>(persistentMapOf())
-    val newStayBookingsPerMonth = _newStayBookingsPerMonth.asStateFlow()
+    val newEstadiaBookingsPerMonth = _newEstadiaBookingsPerMonth.asStateFlow()
 
-    private val _newStayBookingsPerTenantTagPerMonth =
+    private val _newEstadiaBookingsPerTenantTagPerMonth =
         MutableStateFlow<ImmutableMap<CalendarMonthYear, ImmutableMap<String, Int>>>(persistentMapOf())
-    val newStayBookingsPerTenantTagPerMonth =
-        _newStayBookingsPerTenantTagPerMonth.asStateFlow()
+    val newEstadiaBookingsPerTenantTagPerMonth =
+        _newEstadiaBookingsPerTenantTagPerMonth.asStateFlow()
 
-    private val _newStayBookingsPerTop3NeighborhoodsPerMonth =
+    private val _newEstadiaBookingsPerTop3NeighborhoodsPerMonth =
         MutableStateFlow<ImmutableMap<CalendarMonthYear, ImmutableMap<String, Int>>>(persistentMapOf())
-    val newStayBookingsPerTop3NeighborhoodsPerMonth =
-        _newStayBookingsPerTop3NeighborhoodsPerMonth.asStateFlow()
+    val newEstadiaBookingsPerTop3NeighborhoodsPerMonth =
+        _newEstadiaBookingsPerTop3NeighborhoodsPerMonth.asStateFlow()
 
     private val _commissionInvoicePerMonth =
         MutableStateFlow<ImmutableMap<CalendarMonthYear, AppDecimal>>(persistentMapOf())
@@ -76,7 +76,7 @@ class DashboardViewModel(
         watchGeneratedLeadsPerTenantTagPerMonth()
         watchLeadContactChannelDistribution()
 
-        // Stay bookings CRM metrics
+        // Estadia bookings CRM metrics
         watchNewStayBookingsPerMonth()
         watchNewStayBookingsPerTenantTagPerMonth()
         watchNewStayBookingsPerTop3NeighborhoodsPerMonth()
@@ -135,8 +135,8 @@ class DashboardViewModel(
         viewModelScope.launch {
             userAnalyticsRepository.watchNewStayBookingsPerMonth().collectLatest { result ->
                 result
-                    .onSuccess { newStayBookingsPerMonth ->
-                        _newStayBookingsPerMonth.update { newStayBookingsPerMonth }
+                    .onSuccess { newEstadiaBookingsPerMonth ->
+                        _newEstadiaBookingsPerMonth.update { newEstadiaBookingsPerMonth }
                     }
             }
         }
@@ -147,9 +147,9 @@ class DashboardViewModel(
             userAnalyticsRepository.watchNewStayBookingsPerTenantTagPerMonth()
                 .collectLatest { result ->
                     result
-                        .onSuccess { newStayBookingsPerTenantSegmentPerMonth ->
-                            _newStayBookingsPerTenantTagPerMonth.update {
-                                newStayBookingsPerTenantSegmentPerMonth
+                        .onSuccess { newEstadiaBookingsPerTenantSegmentPerMonth ->
+                            _newEstadiaBookingsPerTenantTagPerMonth.update {
+                                newEstadiaBookingsPerTenantSegmentPerMonth
                             }
                         }
                 }
@@ -161,9 +161,9 @@ class DashboardViewModel(
             userAnalyticsRepository.watchNewStayBookingsPerTop3NeighborhoodsPerMonth()
                 .collectLatest { result ->
                     result
-                        .onSuccess { newStayBookingsPerTop3NeighborhoodsPerMonth ->
-                            _newStayBookingsPerTop3NeighborhoodsPerMonth.update {
-                                newStayBookingsPerTop3NeighborhoodsPerMonth
+                        .onSuccess { newEstadiaBookingsPerTop3NeighborhoodsPerMonth ->
+                            _newEstadiaBookingsPerTop3NeighborhoodsPerMonth.update {
+                                newEstadiaBookingsPerTop3NeighborhoodsPerMonth
                             }
                         }
                 }

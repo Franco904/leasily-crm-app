@@ -2,9 +2,9 @@ package com.fstengineering.leasilycrm.clienteDetails.presentation.mappers
 
 import com.fstengineering.leasilycrm.clienteDetails.application.models.AtendimentoReadModel
 import com.fstengineering.leasilycrm.clienteDetails.application.models.ClienteReadModel
+import com.fstengineering.leasilycrm.clienteDetails.application.models.EstadiaReadModel
 import com.fstengineering.leasilycrm.clienteDetails.application.models.ImovelEnviadoReadModel
 import com.fstengineering.leasilycrm.clienteDetails.application.models.InteracaoReadModel
-import com.fstengineering.leasilycrm.clienteDetails.application.models.StayReadModel
 import com.fstengineering.leasilycrm.clienteDetails.presentation.models.AtendimentoUiState
 import com.fstengineering.leasilycrm.clienteDetails.presentation.models.ClienteDetailsUiState
 import com.fstengineering.leasilycrm.clienteDetails.presentation.models.ClienteHistoryItemUiState
@@ -17,7 +17,7 @@ import kotlinx.collections.immutable.toPersistentList
 import kotlinx.collections.immutable.toPersistentMap
 
 fun ClienteReadModel.toClienteDetailsUiState(): ClienteDetailsUiState.Loaded {
-    val currentStayId = stays.find { !it.isCheckOutDone }?.id
+    val currentEstadiaId = estadias.find { !it.isCheckOutDone }?.id
 
     val allAtendimentosUiState = atendimentos.map { it.toUiState() }.toPersistentList()
     val currentAtendimento = allAtendimentosUiState.find { !it.isFinished }
@@ -25,7 +25,7 @@ fun ClienteReadModel.toClienteDetailsUiState(): ClienteDetailsUiState.Loaded {
 
     val historyByYear = buildHistory(
         atendimentos = pastAtendimentos,
-        stays = stays,
+        estadias = estadias,
     )
 
     return ClienteDetailsUiState.Loaded(
@@ -40,7 +40,7 @@ fun ClienteReadModel.toClienteDetailsUiState(): ClienteDetailsUiState.Loaded {
         observations = observations,
         isLead = isLead,
         isOld = isOld,
-        currentStayId = currentStayId,
+        currentEstadiaId = currentEstadiaId,
         currentAtendimento = currentAtendimento,
         pastAtendimentos = pastAtendimentos,
         historyByYear = historyByYear,
@@ -49,7 +49,7 @@ fun ClienteReadModel.toClienteDetailsUiState(): ClienteDetailsUiState.Loaded {
 
 private fun buildHistory(
     atendimentos: ImmutableList<AtendimentoUiState>,
-    stays: List<StayReadModel>,
+    estadias: List<EstadiaReadModel>,
 ): ImmutableMap<Int, ImmutableList<ClienteHistoryItemUiState>> {
     val atendimentoItems = atendimentos.map {
         ClienteHistoryItemUiState(
@@ -59,7 +59,7 @@ private fun buildHistory(
         )
     }
 
-    val stayItems = stays
+    val estadiaItems = estadias
         .filter { it.isCheckOutDone }
         .map {
             ClienteHistoryItemUiState(
@@ -69,7 +69,7 @@ private fun buildHistory(
             )
         }
 
-    return (atendimentoItems + stayItems)
+    return (atendimentoItems + estadiaItems)
         .sortedByDescending { it.dateTime }
         .groupBy { it.dateTime.year }
         .mapValues { (_, items) -> items.toPersistentList() }

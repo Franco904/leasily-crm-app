@@ -7,7 +7,7 @@ import org.koin.dsl.module
 val homeViewModelModule = module {
     viewModel {
         HomeViewModel(
-            occupiedPeriodSharedQueryRepository = get(),
+            periodoOcupadoSharedQueryRepository = get(),
             userQueryRepository = get(),
         )
     }

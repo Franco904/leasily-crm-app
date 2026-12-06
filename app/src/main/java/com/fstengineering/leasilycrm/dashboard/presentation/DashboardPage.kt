@@ -50,10 +50,10 @@ fun DashboardPage(
     val generatedLeadsPerTenantTagPerMonth by viewModel.generatedLeadsPerTenantTagPerMonth.collectAsStateWithLifecycle()
     val leadContactChannelDistribution by viewModel.leadContactChannelDistribution.collectAsStateWithLifecycle()
 
-    // Stay bookings CRM metrics
-    val newStayBookingsPerMonth by viewModel.newStayBookingsPerMonth.collectAsStateWithLifecycle()
-    val newStayBookingsPerTenantTagPerMonth by viewModel.newStayBookingsPerTenantTagPerMonth.collectAsStateWithLifecycle()
-    val newStayBookingsPerTop3NeighborhoodsPerMonth by viewModel.newStayBookingsPerTop3NeighborhoodsPerMonth.collectAsStateWithLifecycle()
+    // Estadia bookings CRM metrics
+    val newEstadiaBookingsPerMonth by viewModel.newEstadiaBookingsPerMonth.collectAsStateWithLifecycle()
+    val newEstadiaBookingsPerTenantTagPerMonth by viewModel.newEstadiaBookingsPerTenantTagPerMonth.collectAsStateWithLifecycle()
+    val newEstadiaBookingsPerTop3NeighborhoodsPerMonth by viewModel.newEstadiaBookingsPerTop3NeighborhoodsPerMonth.collectAsStateWithLifecycle()
 
     // Commission invoice CRM metrics
     val commissionInvoicePerMonth by viewModel.commissionInvoicePerMonth.collectAsStateWithLifecycle()
@@ -148,17 +148,17 @@ fun DashboardPage(
         }
 
         item { Spacer(modifier = Modifier.height(16.dp)) }
-        item { MonthlyNewStayBookingsAnalyticsCard(newStayBookingsPerMonth) }
+        item { MonthlyNewStayBookingsAnalyticsCard(newEstadiaBookingsPerMonth) }
         item { Spacer(modifier = Modifier.height(8.dp)) }
         item {
             MonthlyNewStayBookingsPerTenantSegmentAnalyticsCard(
-                newStayBookingsPerTenantTagPerMonth
+                newEstadiaBookingsPerTenantTagPerMonth
             )
         }
         item { Spacer(modifier = Modifier.height(8.dp)) }
         item {
             MonthlyNewStayBookingsPerTop3NeighborhoodsAnalyticsCard(
-                newStayBookingsPerTop3NeighborhoodsPerMonth
+                newEstadiaBookingsPerTop3NeighborhoodsPerMonth
             )
         }
 

@@ -4,7 +4,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.atendimentoRegistration.application.models.AtendimentoReadModel
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
-import com.fstengineering.leasilycrm.core.domain.valueObjects.StayStatus
+import com.fstengineering.leasilycrm.core.domain.valueObjects.StatusEstadia
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeAtendimento
 import com.fstengineering.leasilycrm.testUtils.fakes.insertFakeEstadia
@@ -92,7 +92,7 @@ class AtendimentoWriteDataSourceTest : IntegrationTest() {
     fun deveMoverHospedeAntigoParaLeadQuandoAtendimentoEhSalvo(): Unit =
         runBlocking(Dispatchers.Default) {
             val clienteId = db.saveFakeCliente()
-            db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StayStatus.CheckOutDone)
+            db.insertFakeEstadia(clienteId, db.saveFakeImovelId(), StatusEstadia.CheckOutDone)
             isLead(clienteId) shouldBeEqualTo false
 
             db.saveFakeAtendimento(clienteId)

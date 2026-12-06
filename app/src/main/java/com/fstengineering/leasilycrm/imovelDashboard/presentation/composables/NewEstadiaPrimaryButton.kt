@@ -8,13 +8,13 @@ import com.fstengineering.leasilycrm.core.presentation.composables.buttons.AppPr
 
 @Composable
 fun NewEstadiaPrimaryButton(
-    onNewStay: () -> Unit,
+    onNewEstadia: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     AppPrimaryButton(
         prefixIconDrawable = R.drawable.calendar_add_on,
         label = stringResource(R.string.new_property_stay_action_button_text),
-        onClick = onNewStay,
+        onClick = onNewEstadia,
         modifier = modifier
     )
 }

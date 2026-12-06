@@ -25,27 +25,27 @@ object ImovelOccupiedDatesService {
         var previousIndex: Int? = null
         var periodIndex = 0
 
-        occupiedPeriods.forEachIndexed { i, occupiedPeriod ->
+        occupiedPeriods.forEachIndexed { i, periodoOcupado ->
             val currentIndex =
-                if (occupiedPeriod.isUnavailablePeriod) UNAVAILABLE_PERIOD_INDEX else periodIndex
+                if (periodoOcupado.isUnavailablePeriod) UNAVAILABLE_PERIOD_INDEX else periodIndex
 
-            val isLast = occupiedPeriods.last() == occupiedPeriod
+            val isLast = occupiedPeriods.last() == periodoOcupado
             val next = occupiedPeriods.getOrNull(i + 1)
-            val isNextAdjacentToCurrentOne = occupiedPeriod.checkOutDateTime.toDate() ==
+            val isNextAdjacentToCurrentOne = periodoOcupado.checkOutDateTime.toDate() ==
                 next?.checkInDateTime?.toDate()
 
             val nextIndex = when {
                 isLast || !isNextAdjacentToCurrentOne -> null
                 next.isUnavailablePeriod -> UNAVAILABLE_PERIOD_INDEX
-                occupiedPeriod.isUnavailablePeriod -> periodIndex
+                periodoOcupado.isUnavailablePeriod -> periodIndex
                 else -> periodIndex + 1
             }
 
             val periodDatesGrouped = getPeriodOccupiedDatesGroupedByMonthAndYear(
-                checkInDate = occupiedPeriod.checkInDateTime.toDate(),
-                checkOutDate = occupiedPeriod.checkOutDateTime.toDate(),
-                periodId = occupiedPeriod.id,
-                tenantId = occupiedPeriod.tenantId,
+                checkInDate = periodoOcupado.checkInDateTime.toDate(),
+                checkOutDate = periodoOcupado.checkOutDateTime.toDate(),
+                periodId = periodoOcupado.id,
+                clienteId = periodoOcupado.clienteId,
                 previousIndex = previousIndex,
                 currentIndex = currentIndex,
                 nextIndex = nextIndex,
@@ -65,7 +65,7 @@ object ImovelOccupiedDatesService {
             }
 
             previousIndex = if (isNextAdjacentToCurrentOne) currentIndex else null
-            if (!occupiedPeriod.isUnavailablePeriod) periodIndex++
+            if (!periodoOcupado.isUnavailablePeriod) periodIndex++
         }
 
         return occupiedDatesGrouped.toPersistentMap()
@@ -75,7 +75,7 @@ object ImovelOccupiedDatesService {
         checkInDate: AppDate,
         checkOutDate: AppDate,
         periodId: Long,
-        tenantId: Long?,
+        clienteId: Long?,
         previousIndex: Int?,
         currentIndex: Int,
         nextIndex: Int?,
@@ -103,7 +103,7 @@ object ImovelOccupiedDatesService {
                             firstHalfPeriodIndex = if (isCheckInDate) previousIndex else currentIndex,
                             secondHalfPeriodIndex = if (isCheckOutDate) nextIndex else currentIndex,
                             periodId = periodId,
-                            tenantId = tenantId,
+                            clienteId = clienteId,
                         )
                     }
                     .toPersistentList()

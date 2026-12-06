@@ -10,7 +10,7 @@ sealed interface Destinations {
     data class SignIn(val hasSessionExpired: Boolean)
 
     @Serializable
-    data class Home(val startedFromStayNotificationPopUp: Boolean) {
+    data class Home(val startedFromEstadiaNotificationPopUp: Boolean) {
         @Serializable
         data object Dashboard
 
@@ -88,17 +88,17 @@ sealed interface Destinations {
     }
 
     @Serializable
-    data class OccupiedPeriodRegistration(
-        val occupiedPeriodId: Long?,
+    data class PeriodoOcupadoRegistration(
+        val periodoOcupadoId: Long?,
         val imovelId: Long?,
         val clienteId: Long?,
         val isUnavailablePeriod: Boolean,
     )
 
     @Serializable
-    data class OccupiedPeriodDetails(
-        val occupiedPeriodId: Long,
+    data class PeriodoOcupadoDetails(
+        val periodoOcupadoId: Long,
         val cameFromImovel: Boolean,
-        val cameFromTenant: Boolean,
+        val cameFromCliente: Boolean,
     )
 }

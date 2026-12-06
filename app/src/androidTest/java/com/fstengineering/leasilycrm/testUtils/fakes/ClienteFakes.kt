@@ -8,9 +8,9 @@ import com.fstengineering.leasilycrm.core.domain.providers.AppDateTimeProviderIm
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
-import com.fstengineering.leasilycrm.core.domain.valueObjects.StayStatus
+import com.fstengineering.leasilycrm.core.domain.valueObjects.StatusEstadia
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.AppDatabase
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.StayEntity
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
 import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovelFile
 import kotlinx.collections.immutable.toPersistentList
@@ -65,10 +65,10 @@ suspend fun AppDatabase.saveFakeImovelId(): Long {
 suspend fun AppDatabase.insertFakeEstadia(
     clienteId: Long,
     imovelId: Long,
-    status: StayStatus,
+    status: StatusEstadia,
     checkIn: AppDateTime = AppDateTimeProviderImpl().now(),
-): Long = stayDao().insertOrUpdate(
-    StayEntity(
+): Long = estadiaDao().insertOrUpdate(
+    EstadiaOrm(
         id = null,
         createDateTime = checkIn,
         updateDateTime = checkIn,
@@ -86,7 +86,7 @@ suspend fun AppDatabase.insertFakeEstadia(
         isDeleted = false,
         status = status.id,
         imovelId = imovelId,
-        tenantId = clienteId,
+        clienteId = clienteId,
         contractVersion = 1,
     )
 )

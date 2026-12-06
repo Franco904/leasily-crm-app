@@ -5,7 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationManagerCompat
-import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedQueryRepository
+import com.fstengineering.leasilycrm.core.application.repositories.PeriodoOcupadoSharedQueryRepository
 import com.fstengineering.leasilycrm.core.application.stores.SettingsSharedStore
 import com.fstengineering.leasilycrm.core.application.stores.UserSessionSharedStore
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
@@ -23,7 +23,7 @@ class TodayCheckInCheckOutNotificationBroadcastReceiver : BroadcastReceiver(),
     private val settingsSharedStore: SettingsSharedStore by inject()
     private val userSessionSharedStore: UserSessionSharedStore by inject()
     private val dateTimeProvider: AppDateTimeProvider by inject()
-    private val occupiedSharedQueryRepository: OccupiedPeriodSharedQueryRepository by inject()
+    private val occupiedSharedQueryRepository: PeriodoOcupadoSharedQueryRepository by inject()
 
     private val applicationScope: CoroutineScope by inject()
 

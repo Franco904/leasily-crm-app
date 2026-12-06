@@ -1,7 +1,7 @@
 package com.fstengineering.leasilycrm.core.di.modules
 
-import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedCommandRepository
-import com.fstengineering.leasilycrm.core.application.repositories.OccupiedPeriodSharedQueryRepository
+import com.fstengineering.leasilycrm.core.application.repositories.PeriodoOcupadoSharedCommandRepository
+import com.fstengineering.leasilycrm.core.application.repositories.PeriodoOcupadoSharedQueryRepository
 import com.fstengineering.leasilycrm.core.application.stores.SettingsSharedStore
 import com.fstengineering.leasilycrm.core.application.stores.UserSessionSharedStore
 import com.fstengineering.leasilycrm.core.di.qualifiers.encryptedPreferencesQualifier
@@ -12,24 +12,24 @@ import com.fstengineering.leasilycrm.core.domain.providers.AppTimeProviderImpl
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateProvider
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppTimeProvider
-import com.fstengineering.leasilycrm.core.infra.repositories.OccupiedPeriodSharedCommandRepositoryImpl
-import com.fstengineering.leasilycrm.core.infra.repositories.OccupiedPeriodSharedQueryRepositoryImpl
+import com.fstengineering.leasilycrm.core.infra.repositories.PeriodoOcupadoSharedCommandRepositoryImpl
+import com.fstengineering.leasilycrm.core.infra.repositories.PeriodoOcupadoSharedQueryRepositoryImpl
 import com.fstengineering.leasilycrm.core.infra.stores.SettingsSharedStoreImpl
 import com.fstengineering.leasilycrm.core.infra.stores.UserSessionSharedStoreImpl
 import org.koin.dsl.module
 
 val repositoryModule = module {
-    single<OccupiedPeriodSharedCommandRepository> {
-        OccupiedPeriodSharedCommandRepositoryImpl(
+    single<PeriodoOcupadoSharedCommandRepository> {
+        PeriodoOcupadoSharedCommandRepositoryImpl(
             databaseAdapter = get(),
-            occupiedPeriodDatabaseDataSource = get(),
+            periodoOcupadoDatabaseDataSource = get(),
             plainLocalStorage = get(plainPreferencesQualifier),
         )
     }
 
-    single<OccupiedPeriodSharedQueryRepository> {
-        OccupiedPeriodSharedQueryRepositoryImpl(
-            occupiedPeriodDatabaseDataSource = get(),
+    single<PeriodoOcupadoSharedQueryRepository> {
+        PeriodoOcupadoSharedQueryRepositoryImpl(
+            periodoOcupadoDatabaseDataSource = get(),
         )
     }
 

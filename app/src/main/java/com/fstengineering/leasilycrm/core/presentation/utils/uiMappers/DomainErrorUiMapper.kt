@@ -12,7 +12,7 @@ fun DomainError.toInlineMessage() = when (this) {
     DomainError.InteracaoDate.Required -> INLINE_REQUIRED
     DomainError.InteracaoTitle.Required -> INLINE_REQUIRED
 
-    DomainError.AtendimentoOtherFields.TenantRequired -> INLINE_REQUIRED
+    DomainError.AtendimentoOtherFields.ClienteRequired -> INLINE_REQUIRED
     DomainError.AtendimentoOtherFields.PreferredPeriodRequired -> INLINE_REQUIRED
     DomainError.AtendimentoOtherFields.PreferredPeriodStartAndEndDatesAreTheSame -> R.string.inline_period_start_end_date_are_same_period
     DomainError.AtendimentoOtherFields.PreferredPeriodStartDateIsAfterEndDate -> R.string.inline_period_start_date_is_after_end_date_period
@@ -44,18 +44,18 @@ fun DomainError.toInlineMessage() = when (this) {
 
     DomainError.ImovelOtherFields.MoreThanOneMainPictureFile -> INLINE_GENERIC_INVALID_DATA
     DomainError.ImovelFileUri.Required -> INLINE_GENERIC_INVALID_DATA
-    DomainError.StayFileUri.Required -> INLINE_GENERIC_INVALID_DATA
-    DomainError.StayFileName.Required -> INLINE_GENERIC_INVALID_DATA
+    DomainError.EstadiaFileUri.Required -> INLINE_GENERIC_INVALID_DATA
+    DomainError.EstadiaFileName.Required -> INLINE_GENERIC_INVALID_DATA
     DomainError.ProprietarioFileUri.Required -> INLINE_GENERIC_INVALID_DATA
     DomainError.ProprietarioFileName.Required -> INLINE_GENERIC_INVALID_DATA
 
-    DomainError.StayImovel.Required -> INLINE_REQUIRED
-    DomainError.StayTenant.Required -> INLINE_REQUIRED
-    DomainError.StayCheckInTime.Required -> INLINE_REQUIRED
-    DomainError.StayCheckOutTime.Required -> INLINE_REQUIRED
-    DomainError.StayPeriod.Required -> INLINE_REQUIRED
-    DomainError.StayPeriod.StartAndEndDatesAreTheSame -> R.string.inline_period_start_end_date_are_same_period
-    DomainError.StayPeriod.StartDateIsAfterEndDate -> R.string.inline_period_start_date_is_after_end_date_period
-    DomainError.StayPeriod.Overbooking -> R.string.inline_period_is_overlapping_other_property_stay_period
-    DomainError.StayCommission.Required -> INLINE_REQUIRED
+    DomainError.EstadiaImovel.Required -> INLINE_REQUIRED
+    DomainError.EstadiaCliente.Required -> INLINE_REQUIRED
+    DomainError.EstadiaCheckInTime.Required -> INLINE_REQUIRED
+    DomainError.EstadiaCheckOutTime.Required -> INLINE_REQUIRED
+    DomainError.EstadiaPeriod.Required -> INLINE_REQUIRED
+    DomainError.EstadiaPeriod.StartAndEndDatesAreTheSame -> R.string.inline_period_start_end_date_are_same_period
+    DomainError.EstadiaPeriod.StartDateIsAfterEndDate -> R.string.inline_period_start_date_is_after_end_date_period
+    DomainError.EstadiaPeriod.Overbooking -> R.string.inline_period_is_overlapping_other_property_stay_period
+    DomainError.EstadiaCommission.Required -> INLINE_REQUIRED
 }

@@ -9,7 +9,7 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import androidx.core.graphics.toColorInt
 import com.fstengineering.leasilycrm.R
-import com.fstengineering.leasilycrm.core.application.models.OccupiedPeriodNotificationReadModel
+import com.fstengineering.leasilycrm.core.application.models.PeriodoOcupadoNotificationReadModel
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.constants.NAVIGATE_TO_STAYS_EXTRA
 import com.fstengineering.leasilycrm.core.infra.utils.formatToTwoDigitsDateTime
@@ -35,7 +35,7 @@ object TodayCheckInCheckOutNotification {
 
     fun buildNotification(
         context: Context,
-        status: OccupiedPeriodNotificationReadModel,
+        status: PeriodoOcupadoNotificationReadModel,
     ): Notification {
         val title = when {
             status.isCheckInToday -> context.getString(R.string.upcoming_check_in_reminder_notification_title)
@@ -53,7 +53,7 @@ object TodayCheckInCheckOutNotification {
 
         val text = context.getString(
             textId,
-            status.tenantName,
+            status.clienteName,
             imovelTypeName,
             context.getString(status.imovelType.presentationLabel()).lowercase(),
             status.proprietarioName,

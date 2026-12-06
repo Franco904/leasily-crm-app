@@ -57,7 +57,7 @@ class InfraToReadModelTest {
         fun `Deve manter os dados do Período Ocupado quando o painel é montado`() {
             val sut = PeriodoOcupadoProjection(
                 id = faker.random.nextLong(bound = 9999),
-                tenantId = faker.random.nextLong(bound = 9999),
+                clienteId = faker.random.nextLong(bound = 9999),
                 checkInDateTime = AppDateTime(LocalDateTime.of(2026, 1, 5, 14, 0)),
                 checkOutDateTime = AppDateTime(LocalDateTime.of(2026, 1, 10, 11, 0)),
             )
@@ -66,7 +66,7 @@ class InfraToReadModelTest {
 
             result shouldBeEqualTo ImovelPeriodoOcupado(
                 id = sut.id,
-                tenantId = sut.tenantId,
+                clienteId = sut.clienteId,
                 checkInDateTime = sut.checkInDateTime,
                 checkOutDateTime = sut.checkOutDateTime,
             )

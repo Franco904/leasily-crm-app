@@ -30,7 +30,7 @@ class AtendimentoTest {
 
             result.shouldBeInstanceOf<AppResult.Error>().error
                 .shouldBeInstanceOf<ValidationErrors>().errors shouldContainSame listOf(
-                DomainError.AtendimentoOtherFields.TenantRequired,
+                DomainError.AtendimentoOtherFields.ClienteRequired,
                 DomainError.AtendimentoOtherFields.PreferredPeriodStartAndEndDatesAreTheSame,
                 DomainError.Neighborhood.Required,
             )

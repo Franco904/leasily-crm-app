@@ -124,6 +124,6 @@ class ImovelOcupacaoViewModelTest {
         firstHalfPeriodIndex = null,
         secondHalfPeriodIndex = 0,
         periodId = faker.random.nextLong(bound = 9999),
-        tenantName = faker.random.nextUUID(),
+        clienteName = faker.random.nextUUID(),
     )
 }

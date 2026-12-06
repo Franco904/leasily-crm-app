@@ -71,7 +71,7 @@ class Atendimento private constructor(
         ): AppResult<Atendimento> {
             val errors = mutableListOf<DomainError>()
 
-            if (clienteId == null) errors.add(DomainError.AtendimentoOtherFields.TenantRequired)
+            if (clienteId == null) errors.add(DomainError.AtendimentoOtherFields.ClienteRequired)
 
             val preferredPeriod =
                 if (preferredStartDate == null || preferredEndDate == null) null

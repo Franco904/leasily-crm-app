@@ -3,15 +3,15 @@ package com.fstengineering.leasilycrm.core.di.modules
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
 import com.fstengineering.leasilycrm.core.infra.adapters.DatabaseAdapter
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.AppDatabase
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaDatabaseDataSourceImpl
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaFileDatabaseDataSourceImpl
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ImovelDatabaseDataSourceImpl
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.StayDatabaseDataSourceImpl
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.StayFileDatabaseDataSourceImpl
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.StayTransferDatabaseDataSourceImpl
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.MovimentacaoFinanceiraDatabaseDataSourceImpl
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.UserAnalyticsDatabaseDataSourceImpl
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.EstadiaDatabaseDataSource
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.EstadiaFileDatabaseDataSource
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.ImovelDatabaseDataSource
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.StayDatabaseDataSource
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.StayFileDatabaseDataSource
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.StayTransferDatabaseDataSource
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.MovimentacaoFinanceiraDatabaseDataSource
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.interfaces.UserAnalyticsDatabaseDataSource
 import org.koin.dsl.module
 
@@ -30,15 +30,15 @@ val databaseDataSourceModule = module {
         ImovelDatabaseDataSourceImpl(dao = get())
     }
 
-    single<StayDatabaseDataSource> {
-        StayDatabaseDataSourceImpl(dao = get(), dateTimeProvider = get<AppDateTimeProvider>())
+    single<EstadiaDatabaseDataSource> {
+        EstadiaDatabaseDataSourceImpl(dao = get(), dateTimeProvider = get<AppDateTimeProvider>())
     }
 
-    single<StayFileDatabaseDataSource> {
-        StayFileDatabaseDataSourceImpl(dao = get())
+    single<EstadiaFileDatabaseDataSource> {
+        EstadiaFileDatabaseDataSourceImpl(dao = get())
     }
 
-    single<StayTransferDatabaseDataSource> {
-        StayTransferDatabaseDataSourceImpl(dao = get())
+    single<MovimentacaoFinanceiraDatabaseDataSource> {
+        MovimentacaoFinanceiraDatabaseDataSourceImpl(dao = get())
     }
 }
