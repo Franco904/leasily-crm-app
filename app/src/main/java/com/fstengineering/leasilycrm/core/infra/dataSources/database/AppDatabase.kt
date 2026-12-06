@@ -44,6 +44,8 @@ import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.Imovel
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
 import com.fstengineering.leasilycrm.occupiedPeriods.infra.dataSources.OccupiedPeriodsReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.infra.dataSources.PeriodoOcupadoDetailsReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.UnavailablePeriodWriteDataSource
 import com.fstengineering.leasilycrm.proprietarioDetails.infra.dataSources.ProprietarioDetailsReadDataSource
 import com.fstengineering.leasilycrm.proprietarioRegistration.infra.dataSources.ProprietarioRegistrationReadDataSource
 import com.fstengineering.leasilycrm.proprietarioRegistration.infra.dataSources.ProprietarioWriteDataSource
@@ -145,6 +147,10 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun estadiaFileDao(): EstadiaFileDao
 
     abstract fun movimentacaoFinanceiraDao(): MovimentacaoFinanceiraDao
+
+    abstract fun estadiaWriteDataSource(): EstadiaWriteDataSource
+
+    abstract fun unavailablePeriodWriteDataSource(): UnavailablePeriodWriteDataSource
 
     companion object {
         const val DB_VERSION = 1

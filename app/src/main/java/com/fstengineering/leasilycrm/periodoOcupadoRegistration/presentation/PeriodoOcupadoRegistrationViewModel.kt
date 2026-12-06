@@ -3,26 +3,27 @@ package com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fstengineering.leasilycrm.R
+import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.DomainError
 import com.fstengineering.leasilycrm.core.domain.utils.ValidationErrors
+import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.infra.sharedStorage.SharedStorage
 import com.fstengineering.leasilycrm.core.presentation.models.ClienteUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaCommandModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodCommandModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.repositories.ClienteQueryRepository
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.repositories.ImovelQueryRepository
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadEstadiaUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadSelectableImoveisUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadUnavailablePeriodUseCase
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.WriteEstadiaUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.WriteUnavailablePeriodUseCase
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toCommandModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadia
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.EstadiaFileUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoErrorUiState
@@ -48,7 +49,7 @@ class PeriodoOcupadoRegistrationViewModel(
     private val readEstadia: ReadEstadiaUseCase,
     private val readUnavailablePeriod: ReadUnavailablePeriodUseCase,
     private val readSelectableImoveis: ReadSelectableImoveisUseCase,
-    private val writeEstadia: WriteEstadiaUseCase,
+    private val estadiaWriteDataSource: EstadiaWriteDataSource,
     private val writeUnavailablePeriod: WriteUnavailablePeriodUseCase,
     private val imovelQueryRepository: ImovelQueryRepository,
     private val clienteQueryRepository: ClienteQueryRepository,
@@ -285,47 +286,34 @@ class PeriodoOcupadoRegistrationViewModel(
             return
         }
 
-        val command = when (val form = draftFormUiState.value) {
-            is PeriodoOcupadoFormUiState.Loaded.Estadia -> form.toCommandModel()
-            is PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod -> form.toCommandModel()
-            else -> return
-        }
+        val form = (draftFormUiState.value as? PeriodoOcupadoFormUiState.Loaded) ?: return
 
         viewModelScope.launch {
-            val editMessageId = when (command) {
-                is EstadiaCommandModel -> {
-                    writeEstadia(command)
-                        .onError { error ->
-                            when (error) {
-                                is ValidationErrors -> setFieldErrors(error.errors)
-                                is DomainError -> setFieldErrors(listOf(error))
-                                is ApplicationError ->
-                                    _uiEvents.trySend(UiEvent.ShowError(error))
-                            }
+            val saveResult: AppResult<Unit> = when (form) {
+                is PeriodoOcupadoFormUiState.Loaded.Estadia ->
+                    form.toEstadia().fold(
+                        onError = { error -> AppResult.Error(error) },
+                        onSuccess = { estadia -> estadiaWriteDataSource.save(estadia) },
+                    )
 
-                            return@launch
-                        }
+                is PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod ->
+                    writeUnavailablePeriod(form.toCommandModel())
+            }
 
-                    R.string.edit_stay_success_message
+            saveResult.onError { error ->
+                when (error) {
+                    is ValidationErrors -> setFieldErrors(error.errors)
+                    is DomainError -> setFieldErrors(listOf(error))
+                    is ApplicationError -> _uiEvents.trySend(UiEvent.ShowError(error))
                 }
 
-                is UnavailablePeriodCommandModel -> {
-                    writeUnavailablePeriod(command)
-                        .onError { error ->
-                            when (error) {
-                                is ValidationErrors -> setFieldErrors(error.errors)
-                                is DomainError -> setFieldErrors(listOf(error))
-                                is ApplicationError ->
-                                    _uiEvents.trySend(UiEvent.ShowError(error))
-                            }
+                return@launch
+            }
 
-                            return@launch
-                        }
-
+            val editMessageId = when (form) {
+                is PeriodoOcupadoFormUiState.Loaded.Estadia -> R.string.edit_stay_success_message
+                is PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod ->
                     R.string.edit_unavailable_period_success_message
-                }
-
-                else -> return@launch
             }
 
             val saveEvent =

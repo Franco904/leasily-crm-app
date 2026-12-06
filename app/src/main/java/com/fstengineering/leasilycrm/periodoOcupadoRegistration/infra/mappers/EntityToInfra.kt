@@ -8,7 +8,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.entities.
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.entities.EstadiaFile
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.entities.UnavailablePeriod
 
-fun Estadia.toLocalDataModel(now: AppDateTime): EstadiaOrm {
+fun Estadia.toEstadiaOrm(now: AppDateTime): EstadiaOrm {
     return EstadiaOrm(
         id = id,
         createDateTime = createDateTime ?: now,
@@ -32,7 +32,7 @@ fun Estadia.toLocalDataModel(now: AppDateTime): EstadiaOrm {
     )
 }
 
-fun UnavailablePeriod.toLocalDataModel(now: AppDateTime): EstadiaOrm {
+fun UnavailablePeriod.toEstadiaOrm(now: AppDateTime): EstadiaOrm {
     return EstadiaOrm(
         id = id,
         createDateTime = createDateTime ?: now,
@@ -56,7 +56,7 @@ fun UnavailablePeriod.toLocalDataModel(now: AppDateTime): EstadiaOrm {
     )
 }
 
-fun EstadiaFile.toLocalDataModel(estadiaId: Long) = EstadiaFileOrm(
+fun EstadiaFile.toEstadiaFileOrm(estadiaId: Long) = EstadiaFileOrm(
     id = id,
     estadiaFileUri = uriString,
     estadiaFileName = name,
