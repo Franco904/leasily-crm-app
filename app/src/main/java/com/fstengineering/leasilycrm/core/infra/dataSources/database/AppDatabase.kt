@@ -15,10 +15,7 @@ import com.fstengineering.leasilycrm.clientes.infra.dataSources.ClientesReadData
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.AppDateTimeTypeConverter
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.AppDateTypeConverter
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.converters.AppDecimalConverter
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.EstadiaDao
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.EstadiaFileDao
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.ImovelDao
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.MovimentacaoFinanceiraDao
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.daos.UserAnalyticsDao
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoImovelCharacteristicCrossRefOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoImovelEnviadoCrossRefOrm
@@ -143,12 +140,6 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun proprietariosReadDataSource(): ProprietariosReadDataSource
 
     abstract fun imovelRegistrationProprietarioReadDataSource(): ImovelRegistrationProprietarioReadDataSource
-
-    abstract fun estadiaDao(): EstadiaDao
-
-    abstract fun estadiaFileDao(): EstadiaFileDao
-
-    abstract fun movimentacaoFinanceiraDao(): MovimentacaoFinanceiraDao
 
     abstract fun estadiaWriteDataSource(): EstadiaWriteDataSource
 
