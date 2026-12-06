@@ -5,9 +5,10 @@ import com.fstengineering.leasilycrm.core.domain.providers.AppDateTimeProviderIm
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoOcupadoReadModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodRawReadModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.entities.UnavailablePeriod
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodReadModel
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
+import com.fstengineering.leasilycrm.testUtils.fakes.fakePeriodoOcupadoCheckIn
+import com.fstengineering.leasilycrm.testUtils.fakes.insertFakePeriodoOcupado
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeCliente
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeEstadia
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelId
@@ -120,28 +121,48 @@ class PeriodoOcupadoRegistrationReadDataSourceTest : IntegrationTest() {
     // region getUnavailablePeriod
 
     @Test
-    fun deveBuscarPeriodoIndisponivelQuandoPeriodoIndisponivelEhEditado(): Unit =
+    fun deveBuscarPeriodoIndisponivelComImovelEFotoPrincipalQuandoPeriodoIndisponivelEhEditado(): Unit =
         runBlocking(Dispatchers.Default) {
-            val imovelId = db.saveFakeImovelId()
-            val checkIn = AppDateTimeProviderImpl().now()
-            val unavailablePeriodId = 77L
-            val unavailablePeriod = UnavailablePeriod.parse(
-                id = unavailablePeriodId,
-                createDateTime = null,
+            val (imovelId, mainPictureUri) = db.saveFakeImovelWithMainPicture()
+            val unavailablePeriodId = db.insertFakePeriodoOcupado(
                 imovelId = imovelId,
-                checkInDateTime = checkIn,
-                checkOutDateTime = checkIn.plusDays(2),
+                clienteId = null,
                 observations = "Manutenção",
-            ).shouldBeInstanceOf<AppResult.Success<UnavailablePeriod>>().data
-            db.unavailablePeriodWriteDataSource().save(unavailablePeriod)
-                .shouldBeInstanceOf<AppResult.Success<*>>()
+            )
 
             val result = sut.getUnavailablePeriod(unavailablePeriodId)
 
-            val stored =
-                result.shouldBeInstanceOf<AppResult.Success<UnavailablePeriodRawReadModel>>().data
-            stored.imovelId shouldBeEqualTo imovelId
-            stored.observations shouldBeEqualTo "Manutenção"
+            val unavailablePeriod =
+                result.shouldBeInstanceOf<AppResult.Success<UnavailablePeriodReadModel>>().data
+            unavailablePeriod.id shouldBeEqualTo unavailablePeriodId
+            unavailablePeriod.imovel.id shouldBeEqualTo imovelId
+            unavailablePeriod.imovel.mainPictureUriString shouldBeEqualTo mainPictureUri
+
+            unavailablePeriod.checkInDateTime shouldBeEqualTo fakePeriodoOcupadoCheckIn
+            unavailablePeriod.observations shouldBeEqualTo "Manutenção"
+        }
+
+    @Test
+    fun deveFalharAoBuscarPeriodoIndisponivelQuandoPeriodoIndisponivelFoiExcluido(): Unit =
+        runBlocking(Dispatchers.Default) {
+            val unavailablePeriodId =
+                db.insertFakePeriodoOcupado(imovelId = db.saveFakeImovelId(), clienteId = null)
+            db.estadiaSharedWriteDataSource().delete(unavailablePeriodId)
+                .shouldBeInstanceOf<AppResult.Success<*>>()
+
+            sut.getUnavailablePeriod(unavailablePeriodId).shouldBeInstanceOf<AppResult.Error>()
+        }
+
+    @Test
+    fun deveFalharAoBuscarPeriodoIndisponivelQuandoImovelDoPeriodoIndisponivelFoiExcluido(): Unit =
+        runBlocking(Dispatchers.Default) {
+            val imovelId = db.saveFakeImovelId()
+            val unavailablePeriodId =
+                db.insertFakePeriodoOcupado(imovelId = imovelId, clienteId = null)
+            db.imovelSharedWriteDataSource().delete(imovelId)
+                .shouldBeInstanceOf<AppResult.Success<*>>()
+
+            sut.getUnavailablePeriod(unavailablePeriodId).shouldBeInstanceOf<AppResult.Error>()
         }
 
     // endregion

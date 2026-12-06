@@ -38,7 +38,7 @@ fun UnavailablePeriodReadModel.toUnavailablePeriodFormUiState(): PeriodoOcupadoF
     PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod(
         id = id,
         createDateTime = createDateTime,
-        imovel = imovel?.toImovelCardUiState(),
+        imovel = imovel.toImovelCardUiState(),
         checkInDateTime = checkInDateTime,
         checkOutDateTime = checkOutDateTime,
         observations = observations,

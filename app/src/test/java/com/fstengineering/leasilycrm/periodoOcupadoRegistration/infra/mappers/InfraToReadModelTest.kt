@@ -13,6 +13,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelFileProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.UnavailablePeriodRegistrationProjection
 import com.fstengineering.leasilycrm.testUtils.faker
 import kotlinx.collections.immutable.persistentSetOf
 import org.amshove.kluent.invoking
@@ -109,26 +110,46 @@ class InfraToReadModelTest {
                 checkOutDateTime = checkIn.plusDays(3),
             )
         }
-    }
 
-    @Nested
-    @DisplayName("toUnavailablePeriodRawReadModel")
-    inner class ToUnavailablePeriodRawReadModelTests {
         @Test
-        fun `Deve montar o Período indisponível com Imóvel, período e observações quando é lido`() {
+        fun `Deve montar o Período indisponível com Imóvel, foto principal, período e observações quando é lido`() {
+            val mainPictureUri = faker.random.nextUUID()
             val checkIn = AppDateTime(LocalDateTime.of(2030, 1, 5, 12, 0))
-            val orm = createProjection().estadia.copy(
-                imovelId = 7L,
-                checkInDateTime = checkIn,
-                checkOutDateTime = checkIn.plusDays(2),
+            val projection = createUnavailablePeriodProjection(
+                imovel = createImovel(
+                    files = listOf(
+                        ImovelFileProjection(uriString = faker.random.nextUUID(), isMainPicture = false),
+                        ImovelFileProjection(uriString = mainPictureUri, isMainPicture = true),
+                    ),
+                ),
+                checkIn = checkIn,
                 observations = "Manutenção",
             )
 
-            val result = orm.toUnavailablePeriodRawReadModel()
+            val result = projection.toReadModel()
 
-            result.imovelId shouldBeEqualTo 7L
+            result.id shouldBeEqualTo 9L
+            result.imovel.id shouldBeEqualTo 1L
+            result.imovel.mainPictureUriString shouldBeEqualTo mainPictureUri
+
+            result.checkInDateTime shouldBeEqualTo checkIn
             result.checkOutDateTime shouldBeEqualTo checkIn.plusDays(2)
             result.observations shouldBeEqualTo "Manutenção"
+        }
+
+        @Test
+        fun `Deve falhar quando o Período indisponível é lido, dado que o Imóvel foi excluído`() {
+            val projection =
+                createUnavailablePeriodProjection(imovel = createImovel(isDeleted = true))
+
+            invoking { projection.toReadModel() } shouldThrow IllegalArgumentException::class
+        }
+
+        @Test
+        fun `Deve falhar quando o Período indisponível é lido, dado que o Imóvel não existe`() {
+            val projection = createUnavailablePeriodProjection(imovel = null)
+
+            invoking { projection.toReadModel() } shouldThrow IllegalArgumentException::class
         }
     }
 
@@ -143,6 +164,35 @@ class InfraToReadModelTest {
         number = null,
         isDeleted = isDeleted,
         files = files,
+    )
+
+    private fun createUnavailablePeriodProjection(
+        imovel: EstadiaImovelProjection? = createImovel(),
+        checkIn: AppDateTime = AppDateTime(LocalDateTime.of(2030, 1, 5, 12, 0)),
+        observations: String? = null,
+    ) = UnavailablePeriodRegistrationProjection(
+        unavailablePeriod = EstadiaOrm(
+            id = 9L,
+            createDateTime = checkIn,
+            updateDateTime = checkIn,
+            vehicleMake = null,
+            vehicleColor = null,
+            vehicleLicensePlate = null,
+            guests = null,
+            checkInDateTime = checkIn,
+            checkOutDateTime = checkIn.plusDays(2),
+            isAutoCheckIn = null,
+            isAutoCheckOut = null,
+            totalPrice = null,
+            commission = null,
+            observations = observations,
+            isDeleted = false,
+            status = null,
+            imovelId = 1L,
+            clienteId = null,
+            contractVersion = 1,
+        ),
+        imovel = imovel,
     )
 
     private fun createProjection(

@@ -18,10 +18,10 @@ import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadEstadiaUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadSelectableImoveisUseCase
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadUnavailablePeriodUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoOcupadoRegistrationReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.UnavailablePeriodWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toClienteUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadia
@@ -54,8 +54,8 @@ import kotlin.time.Duration.Companion.milliseconds
 class PeriodoOcupadoRegistrationViewModel(
     private val route: Destinations.PeriodoOcupadoRegistration,
     private val readEstadia: ReadEstadiaUseCase,
-    private val readUnavailablePeriod: ReadUnavailablePeriodUseCase,
     private val readSelectableImoveis: ReadSelectableImoveisUseCase,
+    private val periodoOcupadoRegistrationReadDataSource: PeriodoOcupadoRegistrationReadDataSource,
     private val estadiaWriteDataSource: EstadiaWriteDataSource,
     private val unavailablePeriodWriteDataSource: UnavailablePeriodWriteDataSource,
     private val imovelReadDataSource: ImovelReadDataSource,
@@ -114,25 +114,38 @@ class PeriodoOcupadoRegistrationViewModel(
     private suspend fun loadPeriodoOcupado() {
         val periodoOcupadoId = route.periodoOcupadoId
 
-        val draftForm = if (route.isUnavailablePeriod) {
-            readUnavailablePeriod(unavailablePeriodId = periodoOcupadoId)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                .fold(
-                    onError = { null },
-                    onSuccess = { it.toUnavailablePeriodFormUiState() },
-                )
-        } else {
-            readEstadia(estadiaId = periodoOcupadoId)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                .fold(
-                    onError = { null },
-                    onSuccess = { it.toEstadiaFormUiState() },
-                )
+        val draftForm = when {
+            !route.isUnavailablePeriod ->
+                readEstadia(estadiaId = periodoOcupadoId)
+                    .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                    .fold(
+                        onError = { null },
+                        onSuccess = { it.toEstadiaFormUiState() },
+                    )
+
+            periodoOcupadoId == null -> newUnavailablePeriodForm()
+
+            else ->
+                periodoOcupadoRegistrationReadDataSource.getUnavailablePeriod(periodoOcupadoId)
+                    .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                    .fold(
+                        onError = { null },
+                        onSuccess = { it.toUnavailablePeriodFormUiState() },
+                    )
         } ?: return
 
         _draftFormUiState.update { draftForm }
         formToEdit = periodoOcupadoId?.let { draftForm }
     }
+
+    private fun newUnavailablePeriodForm() = PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod(
+        id = null,
+        createDateTime = null,
+        imovel = null,
+        checkInDateTime = null,
+        checkOutDateTime = null,
+        observations = null,
+    )
 
     private fun loadImovelToAutofill(imovelId: Long) {
         viewModelScope.launch {

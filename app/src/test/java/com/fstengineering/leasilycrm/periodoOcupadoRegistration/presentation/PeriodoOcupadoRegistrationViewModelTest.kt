@@ -17,10 +17,10 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mode
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadEstadiaUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadSelectableImoveisUseCase
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadUnavailablePeriodUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoOcupadoRegistrationReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.UnavailablePeriodWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.PeriodoOcupadoRegistrationViewModel.UiEvent
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.EstadiaFileUiState
@@ -51,8 +51,8 @@ import java.time.LocalDateTime
 @ViewModelTest
 class PeriodoOcupadoRegistrationViewModelTest {
     private val readEstadiaMock: ReadEstadiaUseCase = mockk(relaxUnitFun = true)
-    private val readUnavailablePeriodMock: ReadUnavailablePeriodUseCase =
-        mockk(relaxUnitFun = true)
+    private val periodoOcupadoRegistrationReadDataSourceMock:
+        PeriodoOcupadoRegistrationReadDataSource = mockk(relaxUnitFun = true)
     private val readSelectableImoveisMock: ReadSelectableImoveisUseCase =
         mockk(relaxUnitFun = true)
     private val estadiaWriteDataSourceMock: EstadiaWriteDataSource = mockk(relaxUnitFun = true)
@@ -69,8 +69,6 @@ class PeriodoOcupadoRegistrationViewModelTest {
     @BeforeEach
     fun setUp() {
         coEvery { readEstadiaMock(any()) } returns AppResult.Success(createEmptyEstadia())
-        coEvery { readUnavailablePeriodMock(any()) } returns
-            AppResult.Success(createEmptyUnavailablePeriod())
         coEvery { readSelectableImoveisMock(any(), any()) } returns
             AppResult.Success(persistentListOf())
         coEvery { clienteReadDataSourceMock.getClientesWithoutEstadiaAtiva(any(), any()) } returns
@@ -111,15 +109,48 @@ class PeriodoOcupadoRegistrationViewModelTest {
         @Test
         fun `Deve exibir o Período indisponível armazenado quando o Período indisponível é editado`() =
             runTest {
-                coEvery { readUnavailablePeriodMock(estadiaId) } returns
-                    AppResult.Success(createEmptyUnavailablePeriod().copy(id = estadiaId))
+                coEvery {
+                    periodoOcupadoRegistrationReadDataSourceMock.getUnavailablePeriod(estadiaId)
+                } returns AppResult.Success(createStoredUnavailablePeriod(observations = "Reforma"))
                 val sut = createSut(periodoOcupadoId = estadiaId, isUnavailablePeriod = true)
+
+                sut.init()
+
+                val form = sut.loadedForm()
+                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod>()
+                form.id shouldBeEqualTo estadiaId
+                form.imovel?.id shouldBeEqualTo imovelId
+                form.observations shouldBeEqualTo "Reforma"
+            }
+
+        @Test
+        fun `Deve exibir formulário vazio de Período indisponível sem ler o armazenamento quando o Período indisponível é cadastrado`() =
+            runTest {
+                val sut = createSut(isUnavailablePeriod = true)
 
                 sut.init()
 
                 sut.loadedForm()
                     .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod>()
-                    .id shouldBeEqualTo estadiaId
+                    .id.shouldBeNull()
+                coVerify(exactly = 0) {
+                    periodoOcupadoRegistrationReadDataSourceMock.getUnavailablePeriod(any())
+                }
+            }
+
+        @Test
+        fun `Deve informar falha quando o Período indisponível é editado, dado que a leitura falha`() =
+            runTest {
+                coEvery {
+                    periodoOcupadoRegistrationReadDataSourceMock.getUnavailablePeriod(estadiaId)
+                } returns AppResult.Error(ApplicationError.Unknown)
+                val sut = createSut(periodoOcupadoId = estadiaId, isUnavailablePeriod = true)
+
+                sut.uiEvents.test {
+                    sut.init()
+
+                    awaitItem() shouldBeEqualTo UiEvent.ShowErrorBottomSheet(ApplicationError.Unknown)
+                }
             }
 
         @Test
@@ -635,7 +666,7 @@ class PeriodoOcupadoRegistrationViewModelTest {
             isUnavailablePeriod = isUnavailablePeriod,
         ),
         readEstadia = readEstadiaMock,
-        readUnavailablePeriod = readUnavailablePeriodMock,
+        periodoOcupadoRegistrationReadDataSource = periodoOcupadoRegistrationReadDataSourceMock,
         readSelectableImoveis = readSelectableImoveisMock,
         estadiaWriteDataSource = estadiaWriteDataSourceMock,
         unavailablePeriodWriteDataSource = unavailablePeriodWriteDataSourceMock,
@@ -702,12 +733,16 @@ class PeriodoOcupadoRegistrationViewModelTest {
         observations = null,
     )
 
-    private fun createEmptyUnavailablePeriod() = UnavailablePeriodReadModel(
-        id = null,
-        createDateTime = null,
-        imovel = null,
-        checkInDateTime = null,
-        checkOutDateTime = null,
-        observations = null,
-    )
+    private fun createStoredUnavailablePeriod(observations: String? = null): UnavailablePeriodReadModel {
+        val checkIn = AppDateTime(LocalDateTime.of(2030, 1, 5, 12, 0))
+
+        return UnavailablePeriodReadModel(
+            id = estadiaId,
+            createDateTime = checkIn,
+            imovel = createImovelReadModel(),
+            checkInDateTime = checkIn,
+            checkOutDateTime = checkIn.plusDays(2),
+            observations = observations,
+        )
+    }
 }
