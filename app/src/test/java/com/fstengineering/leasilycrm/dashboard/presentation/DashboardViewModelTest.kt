@@ -11,7 +11,9 @@ import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.amshove.kluent.shouldBeEqualTo
@@ -137,6 +139,20 @@ class DashboardViewModelTest {
     @Nested
     @DisplayName("onPause")
     inner class OnPauseTests {
+        @Test
+        fun `Deve parar de atualizar os KPIs quando a tela é pausada`() = runTest {
+            val leadsPerMonth =
+                MutableSharedFlow<AppResult<ImmutableMap<CalendarMonthYear, Int>>>()
+            every { dashboardReadDataSourceMock.watchGeneratedLeadsPerMonth() } returns leadsPerMonth
+            sut.init()
+            leadsPerMonth.emit(AppResult.Success(persistentMapOf(march2026 to 1)))
+
+            sut.onPause()
+            leadsPerMonth.emit(AppResult.Success(persistentMapOf(march2026 to 9)))
+
+            sut.generatedLeadsPerMonth.value[march2026] shouldBeEqualTo 1
+        }
+
         @Test
         fun `Deve carregar os KPIs de novo quando a tela volta, dado que ela foi pausada`() =
             runTest {

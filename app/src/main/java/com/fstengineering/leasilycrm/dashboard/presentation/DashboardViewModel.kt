@@ -11,6 +11,7 @@ import com.fstengineering.leasilycrm.dashboard.infra.dataSources.DashboardReadDa
 import com.fstengineering.leasilycrm.dashboard.presentation.utils.withMonths
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -22,6 +23,7 @@ class DashboardViewModel(
     private val dateProvider: AppDateProvider,
 ) : ViewModel() {
     private var isLoaded = false
+    private var watchJobs: List<Job> = emptyList()
 
     private val _generatedLeadsPerMonth =
         MutableStateFlow<ImmutableMap<CalendarMonthYear, Int>>(persistentMapOf())
@@ -75,32 +77,36 @@ class DashboardViewModel(
     fun init() {
         if (isLoaded) return
 
-        // Leads CRM metrics
-        watchGeneratedLeadsPerMonth()
-        watchGeneratedLeadsPerClienteTagPerMonth()
-        watchOrigemContatoDistribution()
-
-        // Estadia bookings CRM metrics
-        watchNewEstadiaBookingsPerMonth()
-        watchNewEstadiaBookingsPerClienteTagPerMonth()
-        watchNewEstadiaBookingsPerTop3NeighborhoodsPerMonth()
-
-        // Commission invoice CRM metrics
-        watchFaturamentoPerMonth()
-        watchFaturamentoPerClienteTagPerMonth()
-        watchFaturamentoPerTop3NeighborhoodsPerMonth()
-
-        watchTicketMedioPerMonth()
-
         isLoaded = true
+
+        watchJobs = listOf(
+            // Leads
+            watchGeneratedLeadsPerMonth(),
+            watchGeneratedLeadsPerClienteTagPerMonth(),
+            watchOrigemContatoDistribution(),
+
+            // Reservas
+            watchNewEstadiaBookingsPerMonth(),
+            watchNewEstadiaBookingsPerClienteTagPerMonth(),
+            watchNewEstadiaBookingsPerTop3NeighborhoodsPerMonth(),
+
+            // Faturamento
+            watchFaturamentoPerMonth(),
+            watchFaturamentoPerClienteTagPerMonth(),
+            watchFaturamentoPerTop3NeighborhoodsPerMonth(),
+            watchTicketMedioPerMonth(),
+        )
     }
 
     fun onPause() {
+        watchJobs.forEach { it.cancel() }
+        watchJobs = emptyList()
+
         isLoaded = false
     }
 
-    private fun watchGeneratedLeadsPerMonth() {
-        viewModelScope.launch {
+    private fun watchGeneratedLeadsPerMonth(): Job {
+        return viewModelScope.launch {
             dashboardReadDataSource.watchGeneratedLeadsPerMonth().collectLatest { result ->
                 result.onSuccess { leads ->
                     _generatedLeadsPerMonth.update { leads.withMonths(last12Months(), missing = 0) }
@@ -109,8 +115,8 @@ class DashboardViewModel(
         }
     }
 
-    private fun watchGeneratedLeadsPerClienteTagPerMonth() {
-        viewModelScope.launch {
+    private fun watchGeneratedLeadsPerClienteTagPerMonth(): Job {
+        return viewModelScope.launch {
             dashboardReadDataSource.watchGeneratedLeadsPerClienteTagPerMonth()
                 .collectLatest { result ->
                     result.onSuccess { leads ->
@@ -122,8 +128,8 @@ class DashboardViewModel(
         }
     }
 
-    private fun watchOrigemContatoDistribution() {
-        viewModelScope.launch {
+    private fun watchOrigemContatoDistribution(): Job {
+        return viewModelScope.launch {
             dashboardReadDataSource.watchOrigemContatoDistribution().collectLatest { result ->
                 result.onSuccess { distribution ->
                     _origemContatoDistribution.update { distribution }
@@ -132,8 +138,8 @@ class DashboardViewModel(
         }
     }
 
-    private fun watchNewEstadiaBookingsPerMonth() {
-        viewModelScope.launch {
+    private fun watchNewEstadiaBookingsPerMonth(): Job {
+        return viewModelScope.launch {
             dashboardReadDataSource.watchNewEstadiaBookingsPerMonth().collectLatest { result ->
                 result.onSuccess { bookings ->
                     _newEstadiaBookingsPerMonth.update {
@@ -144,8 +150,8 @@ class DashboardViewModel(
         }
     }
 
-    private fun watchNewEstadiaBookingsPerClienteTagPerMonth() {
-        viewModelScope.launch {
+    private fun watchNewEstadiaBookingsPerClienteTagPerMonth(): Job {
+        return viewModelScope.launch {
             dashboardReadDataSource.watchNewEstadiaBookingsPerClienteTagPerMonth()
                 .collectLatest { result ->
                     result.onSuccess { bookings ->
@@ -157,8 +163,8 @@ class DashboardViewModel(
         }
     }
 
-    private fun watchNewEstadiaBookingsPerTop3NeighborhoodsPerMonth() {
-        viewModelScope.launch {
+    private fun watchNewEstadiaBookingsPerTop3NeighborhoodsPerMonth(): Job {
+        return viewModelScope.launch {
             dashboardReadDataSource.watchNewEstadiaBookingsPerTop3NeighborhoodsPerMonth()
                 .collectLatest { result ->
                     result.onSuccess { bookings ->
@@ -170,8 +176,8 @@ class DashboardViewModel(
         }
     }
 
-    private fun watchFaturamentoPerMonth() {
-        viewModelScope.launch {
+    private fun watchFaturamentoPerMonth(): Job {
+        return viewModelScope.launch {
             dashboardReadDataSource.watchFaturamentoPerMonth().collectLatest { result ->
                 result.onSuccess { faturamento ->
                     _faturamentoPerMonth.update {
@@ -182,8 +188,8 @@ class DashboardViewModel(
         }
     }
 
-    private fun watchFaturamentoPerClienteTagPerMonth() {
-        viewModelScope.launch {
+    private fun watchFaturamentoPerClienteTagPerMonth(): Job {
+        return viewModelScope.launch {
             dashboardReadDataSource.watchFaturamentoPerClienteTagPerMonth()
                 .collectLatest { result ->
                     result.onSuccess { faturamento ->
@@ -195,8 +201,8 @@ class DashboardViewModel(
         }
     }
 
-    private fun watchFaturamentoPerTop3NeighborhoodsPerMonth() {
-        viewModelScope.launch {
+    private fun watchFaturamentoPerTop3NeighborhoodsPerMonth(): Job {
+        return viewModelScope.launch {
             dashboardReadDataSource.watchFaturamentoPerTop3NeighborhoodsPerMonth()
                 .collectLatest { result ->
                     result.onSuccess { faturamento ->
@@ -208,8 +214,8 @@ class DashboardViewModel(
         }
     }
 
-    private fun watchTicketMedioPerMonth() {
-        viewModelScope.launch {
+    private fun watchTicketMedioPerMonth(): Job {
+        return viewModelScope.launch {
             dashboardReadDataSource.watchTicketMedioPerMonth().collectLatest { result ->
                 result.onSuccess { ticketMedio ->
                     _ticketMedioPerMonth.update {
