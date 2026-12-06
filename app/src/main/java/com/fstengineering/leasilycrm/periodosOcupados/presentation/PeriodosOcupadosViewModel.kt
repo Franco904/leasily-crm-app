@@ -65,11 +65,11 @@ class PeriodosOcupadosViewModel(
         MutableStateFlow(PeriodoOcupadoFilterType.UpcomingCheckIn)
     val currentPeriodoOcupadoFilterType = _currentPeriodoOcupadoFilterType.asStateFlow()
 
-    private val _staysAbleToCheckInCount = MutableStateFlow(0)
-    val estadiasAbleToCheckInCount = _staysAbleToCheckInCount.asStateFlow()
+    private val _estadiasAbleToCheckInCount = MutableStateFlow(0)
+    val estadiasAbleToCheckInCount = _estadiasAbleToCheckInCount.asStateFlow()
 
-    private val _staysAbleToCheckOutCount = MutableStateFlow(0)
-    val estadiasAbleToCheckOutCount = _staysAbleToCheckOutCount.asStateFlow()
+    private val _estadiasAbleToCheckOutCount = MutableStateFlow(0)
+    val estadiasAbleToCheckOutCount = _estadiasAbleToCheckOutCount.asStateFlow()
 
     fun init() {
         if (isLoaded) return
@@ -111,10 +111,10 @@ class PeriodosOcupadosViewModel(
             .collectLatest { (watchAllResult, newFilter) ->
                 watchAllResult
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                    .onSuccess { estadias ->
+                    .onSuccess { periodosOcupados ->
                         _uiState.update {
                             PeriodosOcupadosUiState.Loaded(
-                                periodosOcupados = estadias.filterAndSortEstadias(filterType = newFilter)
+                                periodosOcupados = periodosOcupados.filterAndSortPeriodosOcupados(filterType = newFilter)
                                     .map { it.toPeriodoOcupadoListItemUiState() }
                                     .toPersistentList(),
                             )
@@ -123,26 +123,26 @@ class PeriodosOcupadosViewModel(
             }
     }
 
-    private fun List<PeriodoOcupadoListReadModel>.filterAndSortEstadias(
+    private fun List<PeriodoOcupadoListReadModel>.filterAndSortPeriodosOcupados(
         filterType: PeriodoOcupadoFilterType,
     ): List<PeriodoOcupadoListReadModel> {
-        val filteredEstadias = filter { estadia ->
+        val filteredPeriodosOcupados = filter { periodoOcupado ->
             when (filterType) {
-                PeriodoOcupadoFilterType.UpcomingCheckIn -> !estadia.isCheckInDone && !estadia.isCheckOutDone && !estadia.isPeriodoIndisponivel
-                PeriodoOcupadoFilterType.UpcomingCheckOut -> estadia.isCheckInDone && !estadia.isCheckOutDone && !estadia.isPeriodoIndisponivel
-                PeriodoOcupadoFilterType.Finished -> estadia.isCheckInDone && estadia.isCheckOutDone && !estadia.isPeriodoIndisponivel
-                PeriodoOcupadoFilterType.PeriodoIndisponivel -> estadia.isPeriodoIndisponivel
+                PeriodoOcupadoFilterType.UpcomingCheckIn -> !periodoOcupado.isCheckInDone && !periodoOcupado.isCheckOutDone && !periodoOcupado.isPeriodoIndisponivel
+                PeriodoOcupadoFilterType.UpcomingCheckOut -> periodoOcupado.isCheckInDone && !periodoOcupado.isCheckOutDone && !periodoOcupado.isPeriodoIndisponivel
+                PeriodoOcupadoFilterType.Finished -> periodoOcupado.isCheckInDone && periodoOcupado.isCheckOutDone && !periodoOcupado.isPeriodoIndisponivel
+                PeriodoOcupadoFilterType.PeriodoIndisponivel -> periodoOcupado.isPeriodoIndisponivel
                 PeriodoOcupadoFilterType.All -> true
             }
         }
 
-        val sortedEstadias = when (filterType) {
-            PeriodoOcupadoFilterType.Finished, PeriodoOcupadoFilterType.All -> filteredEstadias.sortedByDescending { it.checkInDateTime }
-            PeriodoOcupadoFilterType.UpcomingCheckOut -> filteredEstadias.sortedBy { it.checkOutDateTime }
-            else -> filteredEstadias.sortedBy { it.checkInDateTime }
+        val sortedPeriodosOcupados = when (filterType) {
+            PeriodoOcupadoFilterType.Finished, PeriodoOcupadoFilterType.All -> filteredPeriodosOcupados.sortedByDescending { it.checkInDateTime }
+            PeriodoOcupadoFilterType.UpcomingCheckOut -> filteredPeriodosOcupados.sortedBy { it.checkOutDateTime }
+            else -> filteredPeriodosOcupados.sortedBy { it.checkInDateTime }
         }
 
-        return sortedEstadias
+        return sortedPeriodosOcupados
     }
 
     private suspend fun watchTodayCheckInsAndCheckouts() {
@@ -151,8 +151,8 @@ class PeriodosOcupadosViewModel(
                 result
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                     .onSuccess { (estadiasAbleToCheckInCount, estadiasAbleToCheckOutCount) ->
-                        _staysAbleToCheckInCount.update { estadiasAbleToCheckInCount }
-                        _staysAbleToCheckOutCount.update { estadiasAbleToCheckOutCount }
+                        _estadiasAbleToCheckInCount.update { estadiasAbleToCheckInCount }
+                        _estadiasAbleToCheckOutCount.update { estadiasAbleToCheckOutCount }
                     }
             }
     }

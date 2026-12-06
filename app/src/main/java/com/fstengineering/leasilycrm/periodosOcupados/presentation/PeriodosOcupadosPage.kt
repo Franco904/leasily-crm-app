@@ -63,7 +63,6 @@ import com.fstengineering.leasilycrm.periodosOcupados.presentation.composables.P
 import com.fstengineering.leasilycrm.periodosOcupados.presentation.composables.PeriodoOcupadoFilterButtonGroup
 import com.fstengineering.leasilycrm.periodosOcupados.presentation.models.PeriodosOcupadosUiState
 import kotlinx.collections.immutable.PersistentMap
-import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentMap
 import kotlinx.coroutines.launch
 
@@ -104,17 +103,6 @@ fun PeriodosOcupadosPage(
 
     val estadiasAbleToCheckInCount by viewModel.estadiasAbleToCheckInCount.collectAsStateWithLifecycle()
     val estadiasAbleToCheckOutCount by viewModel.estadiasAbleToCheckOutCount.collectAsStateWithLifecycle()
-
-    val periodosOcupados = (uiState as? PeriodosOcupadosUiState.Loaded)?.periodosOcupados
-        ?: persistentListOf()
-
-    val listStatus = remember(uiState) {
-        when (val state = uiState) {
-            PeriodosOcupadosUiState.Loading -> ListState.Loading
-            is PeriodosOcupadosUiState.Loaded if state.periodosOcupados.isEmpty() -> ListState.Empty
-            is PeriodosOcupadosUiState.Loaded -> ListState.Idle
-        }
-    }
 
     var mustShowPeriodoOcupadoTypeDialog by rememberSaveable { mutableStateOf(false) }
     var mustShowConfirmRegisterEstadiaCheckOutDialog by rememberSaveable { mutableStateOf(false) }
@@ -225,20 +213,21 @@ fun PeriodosOcupadosPage(
                     .onGloballyPositioned { coords -> scrollContainerCoords = coords }
             )
             AnimatedContent(
-                targetState = listStatus,
+                targetState = uiState,
+                contentKey = { state -> state.toListState() },
                 modifier = modifier
                     .fillMaxSize()
-            ) { listStatus ->
-                when (listStatus) {
-                    ListState.Loading -> {
+            ) { state ->
+                when (state) {
+                    PeriodosOcupadosUiState.Loading -> {
                         FullScreenLoadingIndicator(innerPadding = PaddingValues())
                     }
 
-                    ListState.Empty -> {
+                    is PeriodosOcupadosUiState.Loaded if state.periodosOcupados.isEmpty() -> {
                         PeriodosOcupadosEmptySection(periodoOcupadoFilterType = currentPeriodoOcupadoFilterType)
                     }
 
-                    ListState.Idle -> {
+                    is PeriodosOcupadosUiState.Loaded -> {
                         LazyColumn(
                             state = lazyListState,
                             modifier = Modifier
@@ -247,7 +236,7 @@ fun PeriodosOcupadosPage(
                         ) {
                             item { Spacer(modifier = Modifier.height(16.dp)) }
                             itemsIndexed(
-                                items = periodosOcupados.groupBy { estadia ->
+                                items = state.periodosOcupados.groupBy { estadia ->
                                     CalendarMonthYear(
                                         month = estadia.checkInDateTime.month,
                                         year = estadia.checkInDateTime.year,
@@ -324,7 +313,7 @@ fun PeriodosOcupadosPage(
                     onRegisterPeriodoOcupado(null, false)
                     mustShowPeriodoOcupadoTypeDialog = false
                 },
-                onPeriodoIndisponivelStayType = {
+                onPeriodoIndisponivelType = {
                     onRegisterPeriodoOcupado(null, true)
                     mustShowPeriodoOcupadoTypeDialog = false
                 },
@@ -343,4 +332,10 @@ fun PeriodosOcupadosPage(
             )
         }
     }
+}
+
+private fun PeriodosOcupadosUiState.toListState() = when (this) {
+    PeriodosOcupadosUiState.Loading -> ListState.Loading
+    is PeriodosOcupadosUiState.Loaded if periodosOcupados.isEmpty() -> ListState.Empty
+    is PeriodosOcupadosUiState.Loaded -> ListState.Idle
 }

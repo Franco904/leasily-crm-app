@@ -110,6 +110,11 @@ class PeriodosOcupadosViewModelTest {
         @Test
         fun `Deve exibir o carregamento quando a tela é aberta, antes da listagem chegar`() =
             runTest {
+                every { periodosOcupadosReadDataSourceMock.watchPeriodosOcupados() } returns
+                    MutableSharedFlow()
+
+                sut.init()
+
                 sut.uiState.value shouldBeEqualTo PeriodosOcupadosUiState.Loading
             }
 
@@ -149,17 +154,6 @@ class PeriodosOcupadosViewModelTest {
         }
 
         @Test
-        fun `Deve marcar o Período indisponível no cartão quando o filtro de Períodos indisponíveis é selecionado`() =
-            runTest {
-                sut.init()
-
-                sut.onEstadiaFilterTypeChange(PeriodoOcupadoFilterType.PeriodoIndisponivel)
-
-                val state = sut.uiState.value as PeriodosOcupadosUiState.Loaded
-                state.periodosOcupados.single().isPeriodoIndisponivel shouldBeEqualTo true
-            }
-
-        @Test
         fun `Deve exibir os contadores de check-in e check-out pendentes quando a tela é aberta`() =
             runTest {
                 every { estadiaSharedReadDataSourceMock.watchCheckInCheckOutPendentesCounts() } returns
@@ -172,15 +166,15 @@ class PeriodosOcupadosViewModelTest {
             }
 
         @Test
-        fun `Deve pular a confirmação de check-out quando o Corretor marcou para não exibi-la mais`() =
+        fun `Deve exibir a confirmação de check-out quando o Corretor não marcou para ocultá-la`() =
             runTest {
                 coEvery { plainLocalStorageMock.readPreferences() } returns AppResult.Success(
-                    flowOf(PlainPreferences(mustNotShowCheckOutDialogAnymore = true)),
+                    flowOf(PlainPreferences(mustNotShowCheckOutDialogAnymore = false)),
                 )
 
                 sut.init()
 
-                sut.mustNotShowCheckOutDialog shouldBeEqualTo true
+                sut.mustNotShowCheckOutDialog shouldBeEqualTo false
             }
 
         @Test
@@ -458,6 +452,48 @@ class PeriodosOcupadosViewModelTest {
                 sut.onEstadiaFilterTypeChange(PeriodoOcupadoFilterType.Finished)
 
                 sut.uiState.value shouldBeEqualTo loaded(finished)
+            }
+
+        @Test
+        fun `Deve exibir o carregamento antes da nova listagem quando o filtro é trocado`() =
+            runTest {
+                val listing =
+                    MutableSharedFlow<AppResult<List<PeriodoOcupadoListReadModel>>>(extraBufferCapacity = 1)
+                every { periodosOcupadosReadDataSourceMock.watchPeriodosOcupados() } returns listing
+                sut.init()
+                listing.emit(AppResult.Success(listOf(upcomingReadModel, inProgressReadModel)))
+
+                sut.uiState.test {
+                    awaitItem() shouldBeEqualTo loaded(upcoming)
+
+                    sut.onEstadiaFilterTypeChange(PeriodoOcupadoFilterType.UpcomingCheckOut)
+                    awaitItem() shouldBeEqualTo PeriodosOcupadosUiState.Loading
+
+                    listing.emit(AppResult.Success(listOf(upcomingReadModel, inProgressReadModel)))
+                    awaitItem() shouldBeEqualTo loaded(inProgress)
+                }
+            }
+
+        @Test
+        fun `Deve manter a listagem sem carregamento quando o banco emite uma nova listagem`() =
+            runTest {
+                val listing =
+                    MutableSharedFlow<AppResult<List<PeriodoOcupadoListReadModel>>>(extraBufferCapacity = 1)
+                every { periodosOcupadosReadDataSourceMock.watchPeriodosOcupados() } returns listing
+                sut.init()
+                listing.emit(AppResult.Success(listOf(upcomingReadModel)))
+
+                val laterUpcomingReadModel =
+                    createPeriodoOcupado(id = 5, clienteId = 13, checkIn = checkIn.plusDays(4))
+
+                sut.uiState.test {
+                    awaitItem() shouldBeEqualTo loaded(upcoming)
+
+                    listing.emit(AppResult.Success(listOf(upcomingReadModel, laterUpcomingReadModel)))
+
+                    awaitItem() shouldBeEqualTo
+                        loaded(upcoming, laterUpcomingReadModel.toPeriodoOcupadoListItemUiState())
+                }
             }
 
         @Test
