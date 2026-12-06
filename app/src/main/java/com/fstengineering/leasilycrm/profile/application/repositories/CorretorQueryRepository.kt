@@ -1,9 +1,9 @@
 package com.fstengineering.leasilycrm.profile.application.repositories
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.profile.application.models.UserReadModel
+import com.fstengineering.leasilycrm.profile.application.models.CorretorReadModel
 import kotlinx.coroutines.flow.Flow
 
-interface UserQueryRepository {
-    fun watch(): Flow<AppResult<UserReadModel>>
+interface CorretorQueryRepository {
+    fun watch(): Flow<AppResult<CorretorReadModel>>
 }

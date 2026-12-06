@@ -62,7 +62,7 @@ fun HomeScreen(
     val startedFromEstadiaCheckInCheckOutNotification =
         viewModel.startedFromEstadiaCheckInCheckOutNotification
 
-    val userProfilePictureUrl by viewModel.userProfilePictureUrl.collectAsStateWithLifecycle()
+    val corretorProfilePictureUrl by viewModel.corretorProfilePictureUrl.collectAsStateWithLifecycle()
     val todayCheckInsAndCheckOutsCount by viewModel.todayCheckInsAndCheckoutsCount.collectAsStateWithLifecycle()
 
     var currentBottomNavDestination: BottomNavBarDestination by rememberSaveable(
@@ -126,7 +126,7 @@ fun HomeScreen(
             Column {
                 HomeTopAppBar(
                     currentBottomNavDestination = currentBottomNavDestination,
-                    userProfilePictureUrl = userProfilePictureUrl,
+                    corretorProfilePictureUrl = corretorProfilePictureUrl,
                     hasSearchButton = currentBottomNavDestination in listOf(
                         BottomNavBarDestination.Leads,
                         BottomNavBarDestination.Tenants,

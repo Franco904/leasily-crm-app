@@ -8,9 +8,9 @@ import com.fstengineering.leasilycrm.core.domain.utils.toDomainErrors
 import com.fstengineering.leasilycrm.profile.domain.valueObjects.Creci
 import kotlinx.collections.immutable.toPersistentList
 
-class User private constructor(val creci: Creci?) {
+class Corretor private constructor(val creci: Creci?) {
     companion object {
-        fun parse(creciNumber: String?): AppResult<User> {
+        fun parse(creciNumber: String?): AppResult<Corretor> {
             val errors = mutableListOf<DomainError>()
 
             val creci = creciNumber?.let { Creci.parse(it) }
@@ -18,7 +18,7 @@ class User private constructor(val creci: Creci?) {
 
             if (errors.isNotEmpty()) return AppResult.Error(ValidationErrors(errors.toPersistentList()))
 
-            val parsed = User(creci = creci)
+            val parsed = Corretor(creci = creci)
 
             return AppResult.Success(data = parsed)
         }

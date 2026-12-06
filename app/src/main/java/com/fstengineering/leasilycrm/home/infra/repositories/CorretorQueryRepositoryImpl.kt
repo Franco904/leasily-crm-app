@@ -1,32 +1,27 @@
-package com.fstengineering.leasilycrm.profile.infra.repositories
+package com.fstengineering.leasilycrm.home.infra.repositories
 
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.infra.localStorage.encrypted.EncryptedPreferences
 import com.fstengineering.leasilycrm.core.infra.localStorage.interfaces.LocalStorage
-import com.fstengineering.leasilycrm.profile.application.models.UserReadModel
-import com.fstengineering.leasilycrm.profile.application.repositories.UserQueryRepository
-import com.fstengineering.leasilycrm.profile.infra.mappers.toReadModel
+import com.fstengineering.leasilycrm.home.application.repositories.CorretorQueryRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.map
 
-class UserQueryRepositoryImpl(
+class CorretorQueryRepositoryImpl(
     private val encryptedLocalStorage: LocalStorage<EncryptedPreferences>,
-) : UserQueryRepository {
-    override fun watch(): Flow<AppResult<UserReadModel>> = flow {
+) : CorretorQueryRepository {
+    override fun watchCorretorProfilePictureUrl(): Flow<AppResult<String?>> = flow {
         encryptedLocalStorage.readPreferences()
             .onError { emit(AppResult.Error(error = it)) }
             .onSuccess { prefsFlow ->
                 emitAll(
                     prefsFlow
-                        .mapNotNull {
-                            val readModel = it.toReadModel() ?: return@mapNotNull null
-                            AppResult.Success<UserReadModel>(data = readModel)
-                        }
+                        .map { AppResult.Success<String?>(data = it.profilePictureUrl) }
                         .distinctUntilChanged()
                 )
             }

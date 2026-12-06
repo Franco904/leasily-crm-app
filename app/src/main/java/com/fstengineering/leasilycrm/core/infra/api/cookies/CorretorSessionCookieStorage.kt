@@ -9,7 +9,7 @@ import io.ktor.http.Cookie
 import io.ktor.http.Url
 import kotlinx.coroutines.flow.firstOrNull
 
-class UserSessionCookieStorage(
+class CorretorSessionCookieStorage(
     private val encryptedPreferencesStorage: LocalStorage<EncryptedPreferences>,
 ) : CookiesStorage {
     override suspend fun addCookie(requestUrl: Url, cookie: Cookie) {

@@ -1,13 +1,13 @@
 package com.fstengineering.leasilycrm.core.di.modules
 
-import com.fstengineering.leasilycrm.core.application.services.UserSessionService
+import com.fstengineering.leasilycrm.core.application.services.CorretorSessionService
 import org.koin.dsl.module
 
 val applicationServiceModule = module {
     single {
-        UserSessionService(
-            userSessionSharedStore = get(),
-            userApi = get(),
+        CorretorSessionService(
+            corretorSessionSharedStore = get(),
+            corretorApi = get(),
         )
     }
 }

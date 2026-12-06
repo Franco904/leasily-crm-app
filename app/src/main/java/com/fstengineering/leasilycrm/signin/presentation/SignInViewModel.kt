@@ -37,11 +37,11 @@ class SignInViewModel(
                     onSuccess = { it },
                 )
 
-            signInUser(idToken)
+            signInCorretor(idToken)
         }
     }
 
-    private suspend fun signInUser(idToken: String) {
+    private suspend fun signInCorretor(idToken: String) {
         signIn(idToken = idToken)
             .onError { error ->
                 _uiEvents.trySend(UiEvent.ShowError(error))

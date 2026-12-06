@@ -26,8 +26,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.work.WorkManager
-import com.fstengineering.leasilycrm.core.application.services.UserSessionService
-import com.fstengineering.leasilycrm.core.application.services.UserSessionService.UserSessionEvent
+import com.fstengineering.leasilycrm.core.application.services.CorretorSessionService
+import com.fstengineering.leasilycrm.core.application.services.CorretorSessionService.CorretorSessionEvent
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateProvider
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppTimeProvider
@@ -48,7 +48,7 @@ import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
 class MainActivity : ComponentActivity() {
-    private val userSessionService: UserSessionService by inject()
+    private val corretorSessionService: CorretorSessionService by inject()
     private val dateProvider: AppDateProvider by inject()
     private val dateTimeProvider: AppDateTimeProvider by inject()
     private val timeProvider: AppTimeProvider by inject()
@@ -118,8 +118,8 @@ class MainActivity : ComponentActivity() {
                     }
 
                     LaunchedEffect(Unit) {
-                        userSessionService.userSessionEvents.collect { event ->
-                            val isSessionExpired = event is UserSessionEvent.SessionExpiredEvent
+                        corretorSessionService.corretorSessionEvents.collect { event ->
+                            val isSessionExpired = event is CorretorSessionEvent.SessionExpiredEvent
 
                             cancelAppWorkers()
                             navController.navigate(Destinations.SignIn(isSessionExpired))

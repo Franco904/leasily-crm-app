@@ -4,20 +4,20 @@ import com.fstengineering.leasilycrm.core.infra.localStorage.encrypted.Encrypted
 import com.fstengineering.leasilycrm.core.infra.localStorage.interfaces.LocalStorage
 import com.fstengineering.leasilycrm.core.infra.projections.SyncState
 import com.fstengineering.leasilycrm.signin.application.models.SignInResultReadModel
-import com.fstengineering.leasilycrm.signin.application.stores.UserSessionStore
+import com.fstengineering.leasilycrm.signin.application.stores.CorretorSessionStore
 
-class UserSessionStoreImpl(
+class CorretorSessionStoreImpl(
     private val encryptedLocalStorage: LocalStorage<EncryptedPreferences>,
-) : UserSessionStore {
-    override suspend fun storeSignedInUser(signInResult: SignInResultReadModel) {
+) : CorretorSessionStore {
+    override suspend fun storeSignedInCorretor(signInResult: SignInResultReadModel) {
         encryptedLocalStorage.savePreferences { prefs ->
             prefs.copy(
                 remoteId = signInResult.remoteId,
                 name = signInResult.name,
                 creciNumber = signInResult.creci,
                 profilePictureUrl = signInResult.profilePictureUrl,
-                userContractVersion = signInResult.contractVersion,
-                userSyncStateId = SyncState.Synced.id,
+                corretorContractVersion = signInResult.contractVersion,
+                corretorSyncStateId = SyncState.Synced.id,
             )
         }
     }

@@ -7,7 +7,7 @@ import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.AppTitleAndMessageDialog
 
 @Composable
-fun ConfirmSignOutUserDialog(
+fun ConfirmSignOutCorretorDialog(
     onConfirmSignOut: () -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,

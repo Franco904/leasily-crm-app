@@ -2,14 +2,14 @@ package com.fstengineering.leasilycrm.root
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fstengineering.leasilycrm.core.application.stores.CorretorSessionSharedStore
 import com.fstengineering.leasilycrm.core.application.stores.SettingsSharedStore
-import com.fstengineering.leasilycrm.core.application.stores.UserSessionSharedStore
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
 class RootViewModel(
-    private val userSessionSharedStore: UserSessionSharedStore,
+    private val corretorSessionSharedStore: CorretorSessionSharedStore,
     private val settingsSharedStore: SettingsSharedStore,
 ) : ViewModel() {
     private var isInitialized = false
@@ -20,14 +20,14 @@ class RootViewModel(
     fun init() {
         if (isInitialized) return
 
-        checkIsUserSignedIn()
+        checkIsCorretorSignedIn()
 
         isInitialized = true
     }
 
-    private fun checkIsUserSignedIn() {
+    private fun checkIsCorretorSignedIn() {
         viewModelScope.launch {
-            val isSessionAlive = userSessionSharedStore.isSessionAlive()
+            val isSessionAlive = corretorSessionSharedStore.isSessionAlive()
 
             _uiEvents.trySend(UiEvent.NavigateToFirstDestination(isSessionAlive))
         }

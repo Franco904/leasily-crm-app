@@ -3,11 +3,11 @@ package com.fstengineering.leasilycrm.core.di.modules
 import android.content.Context
 import android.net.ConnectivityManager
 import com.fstengineering.leasilycrm.BuildConfig
-import com.fstengineering.leasilycrm.core.application.services.UserSessionService
+import com.fstengineering.leasilycrm.core.application.services.CorretorSessionService
 import com.fstengineering.leasilycrm.core.di.qualifiers.encryptedPreferencesQualifier
 import com.fstengineering.leasilycrm.core.infra.adapters.ConnectivityAdapter
-import com.fstengineering.leasilycrm.core.infra.api.UserApi
-import com.fstengineering.leasilycrm.core.infra.api.cookies.UserSessionCookieStorage
+import com.fstengineering.leasilycrm.core.infra.api.CorretorApi
+import com.fstengineering.leasilycrm.core.infra.api.cookies.CorretorSessionCookieStorage
 import com.fstengineering.leasilycrm.core.infra.api.extensions.classifyNetworkFailures
 import com.fstengineering.leasilycrm.core.infra.api.extensions.validateSession
 import io.ktor.client.HttpClient
@@ -49,15 +49,15 @@ val apiModule = module {
             }
 
             install(HttpCookies) {
-                storage = UserSessionCookieStorage(
+                storage = CorretorSessionCookieStorage(
                     encryptedPreferencesStorage = get(encryptedPreferencesQualifier),
                 )
             }
 
             classifyNetworkFailures(connectivityAdapter = get())
 
-            // Resolvido sob demanda: UserSessionService depende do HttpClient (sign-out remoto).
-            validateSession(onSessionExpired = { get<UserSessionService>().onSessionExpired() })
+            // Resolvido sob demanda: CorretorSessionService depende do HttpClient (sign-out remoto).
+            validateSession(onSessionExpired = { get<CorretorSessionService>().onSessionExpired() })
 
             if (BuildConfig.DEBUG) {
                 install(Logging) {
@@ -68,5 +68,5 @@ val apiModule = module {
         }
     }
 
-    single { UserApi(client = get()) }
+    single { CorretorApi(client = get()) }
 }

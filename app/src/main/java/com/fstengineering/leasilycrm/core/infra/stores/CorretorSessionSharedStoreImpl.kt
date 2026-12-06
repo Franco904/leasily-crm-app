@@ -1,14 +1,14 @@
 package com.fstengineering.leasilycrm.core.infra.stores
 
-import com.fstengineering.leasilycrm.core.application.stores.UserSessionSharedStore
+import com.fstengineering.leasilycrm.core.application.stores.CorretorSessionSharedStore
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.infra.localStorage.encrypted.EncryptedPreferences
 import com.fstengineering.leasilycrm.core.infra.localStorage.interfaces.LocalStorage
 import kotlinx.coroutines.flow.firstOrNull
 
-class UserSessionSharedStoreImpl(
+class CorretorSessionSharedStoreImpl(
     private val encryptedLocalStorage: LocalStorage<EncryptedPreferences>,
-) : UserSessionSharedStore {
+) : CorretorSessionSharedStore {
     override suspend fun isSessionAlive(): Boolean {
         return encryptedLocalStorage.readPreferences()
             .fold(

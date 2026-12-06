@@ -10,6 +10,6 @@ data class EncryptedPreferences(
     val name: String? = null,
     val creciNumber: String? = null,
     val profilePictureUrl: String? = null,
-    val userContractVersion: Int? = null,
-    val userSyncStateId: Int? = null,
+    val corretorContractVersion: Int? = null,
+    val corretorSyncStateId: Int? = null,
 )

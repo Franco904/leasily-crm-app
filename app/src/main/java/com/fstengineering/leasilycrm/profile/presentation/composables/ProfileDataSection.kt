@@ -37,7 +37,7 @@ fun ProfileDataSection(
     profileUiState: ProfileUiState.Loaded,
     isSigningOut: Boolean,
     onSignOut: () -> Unit,
-    onEditUser: () -> Unit,
+    onEditCorretor: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     AsyncImage(
@@ -63,7 +63,7 @@ fun ProfileDataSection(
             FilledTonalIconButton(
                 enabled = !isSigningOut,
                 shape = CircleShape,
-                onClick = onEditUser,
+                onClick = onEditCorretor,
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Edit,
