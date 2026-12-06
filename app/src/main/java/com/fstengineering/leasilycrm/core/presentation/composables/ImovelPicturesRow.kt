@@ -26,15 +26,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.fstengineering.leasilycrm.R
-import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
+import com.fstengineering.leasilycrm.core.presentation.models.ImovelPictureUiState
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable
 fun ImovelPicturesRow(
-    pictures: ImmutableList<ImovelFileUiState>,
+    pictures: ImmutableList<ImovelPictureUiState>,
     modifier: Modifier = Modifier,
-    onSelectMainPicture: ((Int, ImovelFileUiState) -> Unit)? = null,
-    onDeletePicture: ((ImovelFileUiState) -> Unit)? = null,
+    onSelectMainPicture: ((Int, ImovelPictureUiState) -> Unit)? = null,
+    onDeletePicture: ((ImovelPictureUiState) -> Unit)? = null,
     isReadOnly: Boolean = false,
 ) {
     LazyRow(
@@ -58,7 +58,7 @@ fun ImovelPicturesRow(
 
 @Composable
 private fun ImovelPictureItem(
-    picture: ImovelFileUiState,
+    picture: ImovelPictureUiState,
     mustShowMainPictureIndicator: Boolean,
     isReadOnly: Boolean,
     onClick: () -> Unit,

@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 
 @Entity(
-    tableName = "property_owners",
+    tableName = "proprietarios",
 )
 data class ProprietarioOrm(
     @PrimaryKey(autoGenerate = true) val id: Long?,

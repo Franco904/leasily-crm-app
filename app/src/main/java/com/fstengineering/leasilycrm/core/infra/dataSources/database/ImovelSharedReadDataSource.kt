@@ -17,7 +17,7 @@ abstract class ImovelSharedReadDataSource {
     @Transaction
     @Query(
         """
-        SELECT * FROM properties
+        SELECT * FROM imoveis
         WHERE is_deleted = 0
         AND (
             :matching IS NULL OR

@@ -15,17 +15,17 @@ import kotlinx.coroutines.flow.map
 private const val SELECT_IMOVEL_CARD = """
     SELECT
         id,
-        property_type_id AS typeId,
+        imovel_type_id AS typeId,
         neighborhood,
         street_address AS streetAddress,
         number,
         (
-            SELECT property_file_uri
-            FROM property_files
-            WHERE property_id = properties.id AND is_main_picture = 1
+            SELECT imovel_picture_uri
+            FROM imovel_pictures
+            WHERE imovel_id = imoveis.id AND is_main_picture = 1
             LIMIT 1
         ) AS mainPictureUriString
-    FROM properties
+    FROM imoveis
     WHERE is_deleted = 0
 """
 

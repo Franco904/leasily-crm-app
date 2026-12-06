@@ -61,7 +61,7 @@ fun ImovelRegistrationStep4Screen(
                     Intent.FLAG_GRANT_READ_URI_PERMISSION,
                 )
 
-                parentViewModel.onImovelFilePick(contentUriString = contentUri.toString())
+                parentViewModel.onImovelPicturePick(contentUriString = contentUri.toString())
             }
         }
     )

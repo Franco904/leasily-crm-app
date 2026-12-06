@@ -23,23 +23,23 @@ abstract class AtendimentoSharedWriteDataSource {
     suspend fun delete(atendimentoId: Long): AppResult<Unit> =
         onDatabase { markAsDeleted(atendimentoId) }
 
-    @Query("UPDATE assistances SET is_deleted = 1, is_finished = 1 WHERE id = :atendimentoId")
+    @Query("UPDATE atendimentos SET is_deleted = 1, is_finished = 1 WHERE id = :atendimentoId")
     protected abstract suspend fun markAsDeleted(atendimentoId: Long)
 
     @Query(
         """
-        UPDATE assistances
+        UPDATE atendimentos
         SET is_finished = 1
-        WHERE lead_tenant_id = :clienteId AND is_finished = 0 AND is_deleted = 0
+        WHERE cliente_id = :clienteId AND is_finished = 0 AND is_deleted = 0
         """
     )
     protected abstract suspend fun markOpenAsFinished(clienteId: Long)
 
     @Query(
         """
-        UPDATE assistances
+        UPDATE atendimentos
         SET is_finished = 0
-        WHERE lead_tenant_id = :clienteId AND is_finished = 1 AND is_deleted = 0
+        WHERE cliente_id = :clienteId AND is_finished = 1 AND is_deleted = 0
         """
     )
     protected abstract suspend fun markFinishedAsOpen(clienteId: Long)

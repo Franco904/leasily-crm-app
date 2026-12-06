@@ -9,7 +9,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mode
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaClienteProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaFileProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaRegistrationProjection
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelFileProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelPictureProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoIndisponivelRegistrationProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoImovelProjection
@@ -35,8 +35,8 @@ class InfraToReadModelTest {
             val projection = createProjection(
                 imovel = createImovel(
                     files = listOf(
-                        ImovelFileProjection(uriString = faker.random.nextUUID(), isMainPicture = false),
-                        ImovelFileProjection(uriString = mainPictureUri, isMainPicture = true),
+                        ImovelPictureProjection(uriString = faker.random.nextUUID(), isMainPicture = false),
+                        ImovelPictureProjection(uriString = mainPictureUri, isMainPicture = true),
                     ),
                 ),
                 files = listOf(
@@ -118,8 +118,8 @@ class InfraToReadModelTest {
             val projection = createPeriodoIndisponivelProjection(
                 imovel = createImovel(
                     files = listOf(
-                        ImovelFileProjection(uriString = faker.random.nextUUID(), isMainPicture = false),
-                        ImovelFileProjection(uriString = mainPictureUri, isMainPicture = true),
+                        ImovelPictureProjection(uriString = faker.random.nextUUID(), isMainPicture = false),
+                        ImovelPictureProjection(uriString = mainPictureUri, isMainPicture = true),
                     ),
                 ),
                 checkIn = checkIn,
@@ -155,7 +155,7 @@ class InfraToReadModelTest {
 
     private fun createImovel(
         isDeleted: Boolean = false,
-        files: List<ImovelFileProjection> = emptyList(),
+        files: List<ImovelPictureProjection> = emptyList(),
     ) = PeriodoOcupadoImovelProjection(
         id = 1L,
         typeId = ImovelType.Apartment.id,

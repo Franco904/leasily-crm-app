@@ -29,13 +29,13 @@ abstract class ClienteReadDataSource {
             .map { it.toReadModel() }
     }
 
-    @Query("SELECT id, name, city FROM lead_tenants WHERE id = :clienteId AND is_deleted = 0")
+    @Query("SELECT id, name, city FROM clientes WHERE id = :clienteId AND is_deleted = 0")
     protected abstract suspend fun selectCliente(clienteId: Long): ClienteProjection
 
     @Query(
         """
         SELECT id, name, city
-        FROM lead_tenants_read_view
+        FROM clientes_read_view
         WHERE (status <> 1 OR (:currentClienteId IS NOT NULL AND id = :currentClienteId))
         AND is_deleted = 0
         AND (

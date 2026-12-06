@@ -8,20 +8,20 @@ import androidx.room.PrimaryKey
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
 
 @Entity(
-    tableName = "assistance_interactions",
+    tableName = "interacoes",
     foreignKeys = [
         ForeignKey(
             entity = AtendimentoOrm::class,
             parentColumns = ["id"],
-            childColumns = ["assistance_id"],
+            childColumns = ["atendimento_id"],
         ),
     ],
-    indices = [Index("assistance_id")],
+    indices = [Index("atendimento_id")],
 )
 data class InteracaoOrm(
     @PrimaryKey(autoGenerate = true) val id: Long?,
     val date: AppDate,
     val title: String,
     val description: String?,
-    @ColumnInfo(name = "assistance_id") val atendimentoId: Long,
+    @ColumnInfo(name = "atendimento_id") val atendimentoId: Long,
 )

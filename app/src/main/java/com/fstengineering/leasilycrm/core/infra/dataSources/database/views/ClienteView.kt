@@ -6,12 +6,12 @@ import androidx.room.PrimaryKey
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 
 @DatabaseView(
-    viewName = "lead_tenants_read_view",
+    viewName = "clientes_read_view",
     value = """
         SELECT
             base.*,
             CASE
-                WHEN base.has_no_stays OR (NOT base.has_upcoming_check_out AND base.has_unfinished_assistance) THEN 0
+                WHEN base.has_no_estadias OR (NOT base.has_upcoming_check_out AND base.has_unfinished_atendimento) THEN 0
                 WHEN base.has_upcoming_check_out THEN 1
                 ELSE 2
             END AS status
@@ -19,20 +19,20 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
             SELECT
             t.*,
             NOT EXISTS (
-                SELECT 1 FROM stays s
-                WHERE (s.tenant_id = t.id AND s.is_deleted = 0)
-            ) AS has_no_stays,
+                SELECT 1 FROM estadias s
+                WHERE (s.cliente_id = t.id AND s.is_deleted = 0)
+            ) AS has_no_estadias,
             EXISTS (
-                SELECT 1 FROM assistances a
-                WHERE (a.lead_tenant_id = t.id AND a.is_deleted = 0)
+                SELECT 1 FROM atendimentos a
+                WHERE (a.cliente_id = t.id AND a.is_deleted = 0)
                 AND a.is_finished = 0
-            ) AS has_unfinished_assistance,
+            ) AS has_unfinished_atendimento,
             EXISTS (
-                SELECT 1 FROM stays s
-                WHERE (s.tenant_id = t.id AND s.is_deleted = 0)
+                SELECT 1 FROM estadias s
+                WHERE (s.cliente_id = t.id AND s.is_deleted = 0)
                 AND (s.status = 0 OR s.status = 1)
             ) AS has_upcoming_check_out
-            FROM lead_tenants t
+            FROM clientes t
         ) AS base
     """
 )
@@ -51,6 +51,6 @@ data class ClienteView(
     @ColumnInfo(name = "is_deleted") val isDeleted: Boolean,
     @ColumnInfo(name = "contract_version") val contractVersion: Int,
     val status: Int,
-    @ColumnInfo(name = "has_unfinished_assistance") val hasUnfinishedAtendimento: Boolean = false,
+    @ColumnInfo(name = "has_unfinished_atendimento") val hasUnfinishedAtendimento: Boolean = false,
     @ColumnInfo(name = "has_upcoming_check_out") val hasUnfinishedEstadia: Boolean = false,
 )

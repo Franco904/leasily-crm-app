@@ -3,7 +3,7 @@ package com.fstengineering.leasilycrm.imovelDashboard.presentation.models
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
-import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
+import com.fstengineering.leasilycrm.core.presentation.models.ImovelPictureUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ProprietarioUiState
 import kotlinx.collections.immutable.ImmutableList
 
@@ -12,7 +12,7 @@ sealed interface ImovelUiState {
 
     data class Loaded(
         val id: Long,
-        val mainPicture: ImovelFileUiState?,
+        val mainPicture: ImovelPictureUiState?,
         val type: ImovelType,
         val address: ImovelAddressUiState,
         val proprietario: ProprietarioUiState?,

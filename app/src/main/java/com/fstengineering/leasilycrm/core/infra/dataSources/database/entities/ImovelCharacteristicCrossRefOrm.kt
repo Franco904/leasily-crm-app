@@ -5,17 +5,17 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 
 @Entity(
-    tableName = "property_characteristics_properties",
-    primaryKeys = ["property_id", "property_characteristic_id"],
+    tableName = "imovel_characteristics",
+    primaryKeys = ["imovel_id", "imovel_characteristic_id"],
     foreignKeys = [
         ForeignKey(
             entity = ImovelOrm::class,
             parentColumns = ["id"],
-            childColumns = ["property_id"],
+            childColumns = ["imovel_id"],
         ),
     ],
 )
 data class ImovelCharacteristicCrossRefOrm(
-    @ColumnInfo(name = "property_id") val imovelId: Long,
-    @ColumnInfo(name = "property_characteristic_id") val imovelCharacteristicId: Long,
+    @ColumnInfo(name = "imovel_id") val imovelId: Long,
+    @ColumnInfo(name = "imovel_characteristic_id") val imovelCharacteristicId: Long,
 )

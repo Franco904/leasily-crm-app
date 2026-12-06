@@ -10,25 +10,25 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
-class ImovelFileTest {
+class ImovelPictureTest {
     @Nested
     @DisplayName("parse")
     inner class ParseTests {
         @Test
         fun `Deve rejeitar foto quando registrada, dado que o endereço está em branco`() {
-            val result = ImovelFile.parse(uriString = " ", isMainPicture = false)
+            val result = ImovelPicture.parse(uriString = " ", isMainPicture = false)
 
             result.shouldBeInstanceOf<AppResult.Error>().error
                 .shouldBeInstanceOf<ValidationErrors>().errors shouldContainSame listOf(
-                DomainError.ImovelFileUri.Required,
+                DomainError.ImovelPictureUri.Required,
             )
         }
 
         @Test
         fun `Deve aceitar foto principal quando registrada, dado que o endereço foi informado`() {
-            val result = ImovelFile.parse(uriString = "content://foto", isMainPicture = true)
+            val result = ImovelPicture.parse(uriString = "content://foto", isMainPicture = true)
 
-            result.shouldBeInstanceOf<AppResult.Success<ImovelFile>>()
+            result.shouldBeInstanceOf<AppResult.Success<ImovelPicture>>()
                 .data.isMainPicture shouldBeEqualTo true
         }
     }

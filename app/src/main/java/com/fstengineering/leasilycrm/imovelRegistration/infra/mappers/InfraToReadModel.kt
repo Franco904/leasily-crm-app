@@ -3,9 +3,9 @@ package com.fstengineering.leasilycrm.imovelRegistration.infra.mappers
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.adapters.ExceptionLogger
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelFileOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPictureOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPriceOrm
-import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelFileReadModel
+import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelPictureReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelPriceReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.application.models.ProprietarioReadModel
@@ -89,8 +89,8 @@ private fun ImovelPriceOrm.toReadModel() = ImovelPriceReadModel(
     amount = amount,
 )
 
-private fun ImovelFileOrm.toReadModel() = ImovelFileReadModel(
+private fun ImovelPictureOrm.toReadModel() = ImovelPictureReadModel(
     id = id,
-    uriString = imovelFileUri,
+    uriString = imovelPictureUri,
     isMainPicture = isMainPicture,
 )

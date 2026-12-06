@@ -12,6 +12,7 @@ object InfraNamingRule {
      * Avalia os nomes dos tipos de infra de todos os source sets:
      *
      * - o `@Dao` deve ser `abstract class` terminada em `ReadDataSource` ou `WriteDataSource`;
+     * - a `@Entity` deve terminar em `Orm`;
      * - só o `@Dao` deve terminar em `DataSource`;
      * - nenhum tipo deve terminar em `Store` ou `Gateway`;
      * - o tipo terminado em `Repository` deve ser `<Agregado>SyncRepository`, classe concreta
@@ -30,6 +31,7 @@ object InfraNamingRule {
             val isDao = declaration.hasAnnotationWithName("Dao")
 
             daoViolations(name, isDao, isAbstractClass = declaration.hasAbstractModifier) +
+                entityViolations(name, isEntity = declaration.hasAnnotationWithName("Entity")) +
                 nameViolations(name, isDao) +
                 repositoryViolations(file, name, isConcreteClass = !declaration.hasAbstractModifier)
         }
@@ -63,6 +65,10 @@ object InfraNamingRule {
                 .takeUnless { dataSourceName.matches(name) },
         )
     }
+
+    private fun entityViolations(name: String, isEntity: Boolean): List<String> = listOfNotNull(
+        "`$name` é `@Entity` e deve terminar em `Orm`".takeIf { isEntity && !name.endsWith("Orm") },
+    )
 
     private fun nameViolations(name: String, isDao: Boolean): List<String> = listOfNotNull(
         "`$name` termina em `DataSource` e deve ser `@Dao`"

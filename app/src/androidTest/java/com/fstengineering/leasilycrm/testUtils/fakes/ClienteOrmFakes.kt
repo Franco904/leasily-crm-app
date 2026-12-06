@@ -10,7 +10,7 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.Cl
  * passado, linha excluída).
  */
 fun AppDatabase.insertClienteOrm(cliente: ClienteOrm): Long = insertRow(
-    table = "lead_tenants",
+    table = "clientes",
     values = ContentValues().apply {
         cliente.id?.let { put("id", it) }
         put("create_date_time", cliente.createDateTime.toEpochMillisUTC())

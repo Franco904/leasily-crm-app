@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "3d1a6744f05115df002c1c1964f29887",
+    "identityHash": "6b30302439477c27432a1c11b6a71321",
     "entities": [
       {
-        "tableName": "assistances",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `searched_start_date` INTEGER, `searched_end_date` INTEGER, `has_flexibility_for_period` INTEGER NOT NULL, `max_accepted_nightly_rate` TEXT, `adults` INTEGER NOT NULL, `kids` INTEGER NOT NULL, `babies` INTEGER NOT NULL, `animals` INTEGER NOT NULL, `bedrooms` INTEGER NOT NULL, `en_suites` INTEGER NOT NULL, `double_beds` INTEGER NOT NULL, `single_beds` INTEGER NOT NULL, `bathrooms` INTEGER NOT NULL, `parking_spots` INTEGER NOT NULL, `distance_to_sea` TEXT, `observations` TEXT, `is_finished` INTEGER NOT NULL, `is_deleted` INTEGER NOT NULL, `property_sea_proximity_type_id` INTEGER, `lead_tenant_id` INTEGER NOT NULL, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`lead_tenant_id`) REFERENCES `lead_tenants`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "atendimentos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `searched_start_date` INTEGER, `searched_end_date` INTEGER, `has_flexibility_for_period` INTEGER NOT NULL, `max_accepted_nightly_rate` TEXT, `adults` INTEGER NOT NULL, `kids` INTEGER NOT NULL, `babies` INTEGER NOT NULL, `animals` INTEGER NOT NULL, `bedrooms` INTEGER NOT NULL, `en_suites` INTEGER NOT NULL, `double_beds` INTEGER NOT NULL, `single_beds` INTEGER NOT NULL, `bathrooms` INTEGER NOT NULL, `parking_spots` INTEGER NOT NULL, `distance_to_sea` TEXT, `observations` TEXT, `is_finished` INTEGER NOT NULL, `is_deleted` INTEGER NOT NULL, `imovel_sea_proximity_type_id` INTEGER, `cliente_id` INTEGER NOT NULL, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`cliente_id`) REFERENCES `clientes`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -129,13 +129,13 @@
             "notNull": true
           },
           {
-            "fieldPath": "propertySeaProximityTypeId",
-            "columnName": "property_sea_proximity_type_id",
+            "fieldPath": "imovelSeaProximityTypeId",
+            "columnName": "imovel_sea_proximity_type_id",
             "affinity": "INTEGER"
           },
           {
-            "fieldPath": "leadTenantId",
-            "columnName": "lead_tenant_id",
+            "fieldPath": "clienteId",
+            "columnName": "cliente_id",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -154,22 +154,22 @@
         },
         "indices": [
           {
-            "name": "index_assistances_lead_tenant_id",
+            "name": "index_atendimentos_cliente_id",
             "unique": false,
             "columnNames": [
-              "lead_tenant_id"
+              "cliente_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_assistances_lead_tenant_id` ON `${TABLE_NAME}` (`lead_tenant_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_atendimentos_cliente_id` ON `${TABLE_NAME}` (`cliente_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "lead_tenants",
+            "table": "clientes",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "lead_tenant_id"
+              "cliente_id"
             ],
             "referencedColumns": [
               "id"
@@ -178,18 +178,18 @@
         ]
       },
       {
-        "tableName": "assistance_property_characteristics",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`assistance_id` INTEGER NOT NULL, `property_characteristic_id` INTEGER NOT NULL, PRIMARY KEY(`assistance_id`, `property_characteristic_id`), FOREIGN KEY(`assistance_id`) REFERENCES `assistances`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "atendimento_imovel_characteristics",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`atendimento_id` INTEGER NOT NULL, `imovel_characteristic_id` INTEGER NOT NULL, PRIMARY KEY(`atendimento_id`, `imovel_characteristic_id`), FOREIGN KEY(`atendimento_id`) REFERENCES `atendimentos`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
-            "fieldPath": "assistanceId",
-            "columnName": "assistance_id",
+            "fieldPath": "atendimentoId",
+            "columnName": "atendimento_id",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "propertyCharacteristicId",
-            "columnName": "property_characteristic_id",
+            "fieldPath": "imovelCharacteristicId",
+            "columnName": "imovel_characteristic_id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -197,17 +197,17 @@
         "primaryKey": {
           "autoGenerate": false,
           "columnNames": [
-            "assistance_id",
-            "property_characteristic_id"
+            "atendimento_id",
+            "imovel_characteristic_id"
           ]
         },
         "foreignKeys": [
           {
-            "table": "assistances",
+            "table": "atendimentos",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "assistance_id"
+              "atendimento_id"
             ],
             "referencedColumns": [
               "id"
@@ -216,8 +216,8 @@
         ]
       },
       {
-        "tableName": "assistance_interactions",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `date` INTEGER NOT NULL, `title` TEXT NOT NULL, `description` TEXT, `assistance_id` INTEGER NOT NULL, FOREIGN KEY(`assistance_id`) REFERENCES `assistances`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "interacoes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `date` INTEGER NOT NULL, `title` TEXT NOT NULL, `description` TEXT, `atendimento_id` INTEGER NOT NULL, FOREIGN KEY(`atendimento_id`) REFERENCES `atendimentos`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -242,8 +242,8 @@
             "affinity": "TEXT"
           },
           {
-            "fieldPath": "assistanceId",
-            "columnName": "assistance_id",
+            "fieldPath": "atendimentoId",
+            "columnName": "atendimento_id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -256,22 +256,22 @@
         },
         "indices": [
           {
-            "name": "index_assistance_interactions_assistance_id",
+            "name": "index_interacoes_atendimento_id",
             "unique": false,
             "columnNames": [
-              "assistance_id"
+              "atendimento_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_assistance_interactions_assistance_id` ON `${TABLE_NAME}` (`assistance_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_interacoes_atendimento_id` ON `${TABLE_NAME}` (`atendimento_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "assistances",
+            "table": "atendimentos",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "assistance_id"
+              "atendimento_id"
             ],
             "referencedColumns": [
               "id"
@@ -280,8 +280,8 @@
         ]
       },
       {
-        "tableName": "assistance_preferred_neighborhoods",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`neighborhood` TEXT NOT NULL, `assistance_id` INTEGER NOT NULL, PRIMARY KEY(`neighborhood`), FOREIGN KEY(`assistance_id`) REFERENCES `assistances`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "atendimento_preferred_neighborhoods",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`neighborhood` TEXT NOT NULL, `atendimento_id` INTEGER NOT NULL, PRIMARY KEY(`neighborhood`), FOREIGN KEY(`atendimento_id`) REFERENCES `atendimentos`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "neighborhood",
@@ -290,8 +290,8 @@
             "notNull": true
           },
           {
-            "fieldPath": "assistanceId",
-            "columnName": "assistance_id",
+            "fieldPath": "atendimentoId",
+            "columnName": "atendimento_id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -304,22 +304,22 @@
         },
         "indices": [
           {
-            "name": "index_assistance_preferred_neighborhoods_assistance_id",
+            "name": "index_atendimento_preferred_neighborhoods_atendimento_id",
             "unique": false,
             "columnNames": [
-              "assistance_id"
+              "atendimento_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_assistance_preferred_neighborhoods_assistance_id` ON `${TABLE_NAME}` (`assistance_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_atendimento_preferred_neighborhoods_atendimento_id` ON `${TABLE_NAME}` (`atendimento_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "assistances",
+            "table": "atendimentos",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "assistance_id"
+              "atendimento_id"
             ],
             "referencedColumns": [
               "id"
@@ -328,18 +328,18 @@
         ]
       },
       {
-        "tableName": "assistance_sent_properties",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`assistance_id` INTEGER NOT NULL, `property_id` INTEGER NOT NULL, PRIMARY KEY(`assistance_id`, `property_id`), FOREIGN KEY(`assistance_id`) REFERENCES `assistances`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`property_id`) REFERENCES `properties`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "atendimento_imoveis_enviados",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`atendimento_id` INTEGER NOT NULL, `imovel_id` INTEGER NOT NULL, PRIMARY KEY(`atendimento_id`, `imovel_id`), FOREIGN KEY(`atendimento_id`) REFERENCES `atendimentos`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`imovel_id`) REFERENCES `imoveis`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
-            "fieldPath": "assistanceId",
-            "columnName": "assistance_id",
+            "fieldPath": "atendimentoId",
+            "columnName": "atendimento_id",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "propertyId",
-            "columnName": "property_id",
+            "fieldPath": "imovelId",
+            "columnName": "imovel_id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -347,39 +347,39 @@
         "primaryKey": {
           "autoGenerate": false,
           "columnNames": [
-            "assistance_id",
-            "property_id"
+            "atendimento_id",
+            "imovel_id"
           ]
         },
         "indices": [
           {
-            "name": "index_assistance_sent_properties_property_id",
+            "name": "index_atendimento_imoveis_enviados_imovel_id",
             "unique": false,
             "columnNames": [
-              "property_id"
+              "imovel_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_assistance_sent_properties_property_id` ON `${TABLE_NAME}` (`property_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_atendimento_imoveis_enviados_imovel_id` ON `${TABLE_NAME}` (`imovel_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "assistances",
+            "table": "atendimentos",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "assistance_id"
+              "atendimento_id"
             ],
             "referencedColumns": [
               "id"
             ]
           },
           {
-            "table": "properties",
+            "table": "imoveis",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "property_id"
+              "imovel_id"
             ],
             "referencedColumns": [
               "id"
@@ -388,7 +388,7 @@
         ]
       },
       {
-        "tableName": "lead_tenants",
+        "tableName": "clientes",
         "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `tag` TEXT, `name` TEXT NOT NULL, `city` TEXT, `identity_document` TEXT, `phone` TEXT, `email` TEXT, `contact_origin` TEXT, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `contract_version` INTEGER NOT NULL)",
         "fields": [
           {
@@ -470,8 +470,8 @@
         }
       },
       {
-        "tableName": "properties",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `neighborhood` TEXT NOT NULL, `street_address` TEXT NOT NULL, `cep_postal_code` TEXT, `number` INTEGER, `address_line_2` TEXT, `parking_spot_number` TEXT, `parking_basement_level_number` TEXT, `hobby_box_number` TEXT, `bedrooms` INTEGER NOT NULL, `en_suites` INTEGER NOT NULL, `double_beds` INTEGER NOT NULL, `single_beds` INTEGER NOT NULL, `bathrooms` INTEGER NOT NULL, `parking_spots` INTEGER NOT NULL, `air_conditioners` INTEGER NOT NULL, `max_guests` INTEGER NOT NULL, `distance_to_sea` TEXT, `included_items` TEXT, `has_included_items` INTEGER NOT NULL, `cleaning_service_tax` TEXT, `has_cleaning_service_included` INTEGER NOT NULL, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `property_owner_id` INTEGER NOT NULL, `property_type_id` INTEGER NOT NULL, `property_sea_proximity_type_id` INTEGER, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`property_owner_id`) REFERENCES `property_owners`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "imoveis",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `neighborhood` TEXT NOT NULL, `street_address` TEXT NOT NULL, `cep_postal_code` TEXT, `number` INTEGER, `address_line_2` TEXT, `parking_spot_number` TEXT, `parking_basement_level_number` TEXT, `hobby_box_number` TEXT, `bedrooms` INTEGER NOT NULL, `en_suites` INTEGER NOT NULL, `double_beds` INTEGER NOT NULL, `single_beds` INTEGER NOT NULL, `bathrooms` INTEGER NOT NULL, `parking_spots` INTEGER NOT NULL, `air_conditioners` INTEGER NOT NULL, `max_guests` INTEGER NOT NULL, `distance_to_sea` TEXT, `included_items` TEXT, `has_included_items` INTEGER NOT NULL, `cleaning_service_tax` TEXT, `has_cleaning_service_included` INTEGER NOT NULL, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `proprietario_id` INTEGER NOT NULL, `imovel_type_id` INTEGER NOT NULL, `imovel_sea_proximity_type_id` INTEGER, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`proprietario_id`) REFERENCES `proprietarios`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -575,7 +575,7 @@
             "notNull": true
           },
           {
-            "fieldPath": "maxGuests",
+            "fieldPath": "maxHospedes",
             "columnName": "max_guests",
             "affinity": "INTEGER",
             "notNull": true
@@ -619,20 +619,20 @@
             "notNull": true
           },
           {
-            "fieldPath": "ownerId",
-            "columnName": "property_owner_id",
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
             "fieldPath": "typeId",
-            "columnName": "property_type_id",
+            "columnName": "imovel_type_id",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
             "fieldPath": "seaProximityTypeId",
-            "columnName": "property_sea_proximity_type_id",
+            "columnName": "imovel_sea_proximity_type_id",
             "affinity": "INTEGER"
           },
           {
@@ -650,22 +650,22 @@
         },
         "indices": [
           {
-            "name": "index_properties_property_owner_id",
+            "name": "index_imoveis_proprietario_id",
             "unique": false,
             "columnNames": [
-              "property_owner_id"
+              "proprietario_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_properties_property_owner_id` ON `${TABLE_NAME}` (`property_owner_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_imoveis_proprietario_id` ON `${TABLE_NAME}` (`proprietario_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "property_owners",
+            "table": "proprietarios",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "property_owner_id"
+              "proprietario_id"
             ],
             "referencedColumns": [
               "id"
@@ -674,18 +674,18 @@
         ]
       },
       {
-        "tableName": "property_characteristics_properties",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`property_id` INTEGER NOT NULL, `property_characteristic_id` INTEGER NOT NULL, PRIMARY KEY(`property_id`, `property_characteristic_id`), FOREIGN KEY(`property_id`) REFERENCES `properties`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "imovel_characteristics",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`imovel_id` INTEGER NOT NULL, `imovel_characteristic_id` INTEGER NOT NULL, PRIMARY KEY(`imovel_id`, `imovel_characteristic_id`), FOREIGN KEY(`imovel_id`) REFERENCES `imoveis`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
-            "fieldPath": "propertyId",
-            "columnName": "property_id",
+            "fieldPath": "imovelId",
+            "columnName": "imovel_id",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "propertyCharacteristicId",
-            "columnName": "property_characteristic_id",
+            "fieldPath": "imovelCharacteristicId",
+            "columnName": "imovel_characteristic_id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -693,17 +693,17 @@
         "primaryKey": {
           "autoGenerate": false,
           "columnNames": [
-            "property_id",
-            "property_characteristic_id"
+            "imovel_id",
+            "imovel_characteristic_id"
           ]
         },
         "foreignKeys": [
           {
-            "table": "properties",
+            "table": "imoveis",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "property_id"
+              "imovel_id"
             ],
             "referencedColumns": [
               "id"
@@ -712,8 +712,8 @@
         ]
       },
       {
-        "tableName": "property_files",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `property_file_uri` TEXT NOT NULL, `is_main_picture` INTEGER NOT NULL, `property_id` INTEGER NOT NULL, FOREIGN KEY(`property_id`) REFERENCES `properties`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "imovel_pictures",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `imovel_picture_uri` TEXT NOT NULL, `is_main_picture` INTEGER NOT NULL, `imovel_id` INTEGER NOT NULL, FOREIGN KEY(`imovel_id`) REFERENCES `imoveis`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -721,8 +721,8 @@
             "affinity": "INTEGER"
           },
           {
-            "fieldPath": "propertyFileUri",
-            "columnName": "property_file_uri",
+            "fieldPath": "imovelPictureUri",
+            "columnName": "imovel_picture_uri",
             "affinity": "TEXT",
             "notNull": true
           },
@@ -733,8 +733,8 @@
             "notNull": true
           },
           {
-            "fieldPath": "propertyId",
-            "columnName": "property_id",
+            "fieldPath": "imovelId",
+            "columnName": "imovel_id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -747,22 +747,22 @@
         },
         "indices": [
           {
-            "name": "index_property_files_property_id",
+            "name": "index_imovel_pictures_imovel_id",
             "unique": false,
             "columnNames": [
-              "property_id"
+              "imovel_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_property_files_property_id` ON `${TABLE_NAME}` (`property_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_imovel_pictures_imovel_id` ON `${TABLE_NAME}` (`imovel_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "properties",
+            "table": "imoveis",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "property_id"
+              "imovel_id"
             ],
             "referencedColumns": [
               "id"
@@ -771,7 +771,7 @@
         ]
       },
       {
-        "tableName": "property_owners",
+        "tableName": "proprietarios",
         "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `name` TEXT NOT NULL, `phone` TEXT, `email` TEXT, `payment_key` TEXT, `is_deleted` INTEGER NOT NULL, `contract_version` INTEGER NOT NULL)",
         "fields": [
           {
@@ -833,8 +833,8 @@
         }
       },
       {
-        "tableName": "property_owner_files",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `property_owner_file_uri` TEXT NOT NULL, `property_owner_file_name` TEXT NOT NULL, `property_owner_id` INTEGER NOT NULL, FOREIGN KEY(`property_owner_id`) REFERENCES `property_owners`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "proprietario_files",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `proprietario_file_uri` TEXT NOT NULL, `proprietario_file_name` TEXT NOT NULL, `proprietario_id` INTEGER NOT NULL, FOREIGN KEY(`proprietario_id`) REFERENCES `proprietarios`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -842,20 +842,20 @@
             "affinity": "INTEGER"
           },
           {
-            "fieldPath": "propertyOwnerFileUri",
-            "columnName": "property_owner_file_uri",
+            "fieldPath": "proprietarioFileUri",
+            "columnName": "proprietario_file_uri",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "propertyOwnerFileName",
-            "columnName": "property_owner_file_name",
+            "fieldPath": "proprietarioFileName",
+            "columnName": "proprietario_file_name",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "propertyOwnerId",
-            "columnName": "property_owner_id",
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -868,22 +868,22 @@
         },
         "indices": [
           {
-            "name": "index_property_owner_files_property_owner_id",
+            "name": "index_proprietario_files_proprietario_id",
             "unique": false,
             "columnNames": [
-              "property_owner_id"
+              "proprietario_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_property_owner_files_property_owner_id` ON `${TABLE_NAME}` (`property_owner_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_proprietario_files_proprietario_id` ON `${TABLE_NAME}` (`proprietario_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "property_owners",
+            "table": "proprietarios",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "property_owner_id"
+              "proprietario_id"
             ],
             "referencedColumns": [
               "id"
@@ -892,8 +892,8 @@
         ]
       },
       {
-        "tableName": "property_prices",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `start_date` INTEGER NOT NULL, `end_date` INTEGER NOT NULL, `amount` TEXT NOT NULL, `property_id` INTEGER NOT NULL, FOREIGN KEY(`property_id`) REFERENCES `properties`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "imovel_prices",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `start_date` INTEGER NOT NULL, `end_date` INTEGER NOT NULL, `amount` TEXT NOT NULL, `imovel_id` INTEGER NOT NULL, FOREIGN KEY(`imovel_id`) REFERENCES `imoveis`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -919,8 +919,8 @@
             "notNull": true
           },
           {
-            "fieldPath": "propertyId",
-            "columnName": "property_id",
+            "fieldPath": "imovelId",
+            "columnName": "imovel_id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -933,22 +933,22 @@
         },
         "indices": [
           {
-            "name": "index_property_prices_property_id",
+            "name": "index_imovel_prices_imovel_id",
             "unique": false,
             "columnNames": [
-              "property_id"
+              "imovel_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_property_prices_property_id` ON `${TABLE_NAME}` (`property_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_imovel_prices_imovel_id` ON `${TABLE_NAME}` (`imovel_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "properties",
+            "table": "imoveis",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "property_id"
+              "imovel_id"
             ],
             "referencedColumns": [
               "id"
@@ -957,8 +957,8 @@
         ]
       },
       {
-        "tableName": "stays",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `vehicle_make` TEXT, `vehicle_color` TEXT, `vehicle_license_plate` TEXT, `guests` INTEGER, `check_in_date_time` INTEGER NOT NULL, `check_out_date_time` INTEGER NOT NULL, `is_auto_check_in` INTEGER, `is_auto_check_out` INTEGER, `total_price` TEXT, `commission` TEXT, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `status` INTEGER, `property_id` INTEGER NOT NULL, `tenant_id` INTEGER, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`property_id`) REFERENCES `properties`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`tenant_id`) REFERENCES `lead_tenants`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "estadias",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `vehicle_make` TEXT, `vehicle_color` TEXT, `vehicle_license_plate` TEXT, `guests` INTEGER, `check_in_date_time` INTEGER NOT NULL, `check_out_date_time` INTEGER NOT NULL, `is_auto_check_in` INTEGER, `is_auto_check_out` INTEGER, `total_price` TEXT, `commission` TEXT, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `status` INTEGER, `imovel_id` INTEGER NOT NULL, `cliente_id` INTEGER, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`imovel_id`) REFERENCES `imoveis`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`cliente_id`) REFERENCES `clientes`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -1046,14 +1046,14 @@
             "affinity": "INTEGER"
           },
           {
-            "fieldPath": "propertyId",
-            "columnName": "property_id",
+            "fieldPath": "imovelId",
+            "columnName": "imovel_id",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "tenantId",
-            "columnName": "tenant_id",
+            "fieldPath": "clienteId",
+            "columnName": "cliente_id",
             "affinity": "INTEGER"
           },
           {
@@ -1071,42 +1071,42 @@
         },
         "indices": [
           {
-            "name": "index_stays_property_id",
+            "name": "index_estadias_imovel_id",
             "unique": false,
             "columnNames": [
-              "property_id"
+              "imovel_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_stays_property_id` ON `${TABLE_NAME}` (`property_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_estadias_imovel_id` ON `${TABLE_NAME}` (`imovel_id`)"
           },
           {
-            "name": "index_stays_tenant_id",
+            "name": "index_estadias_cliente_id",
             "unique": false,
             "columnNames": [
-              "tenant_id"
+              "cliente_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_stays_tenant_id` ON `${TABLE_NAME}` (`tenant_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_estadias_cliente_id` ON `${TABLE_NAME}` (`cliente_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "properties",
+            "table": "imoveis",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "property_id"
+              "imovel_id"
             ],
             "referencedColumns": [
               "id"
             ]
           },
           {
-            "table": "lead_tenants",
+            "table": "clientes",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "tenant_id"
+              "cliente_id"
             ],
             "referencedColumns": [
               "id"
@@ -1115,8 +1115,8 @@
         ]
       },
       {
-        "tableName": "stay_files",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `stay_file_uri` TEXT NOT NULL, `stay_file_name` TEXT NOT NULL, `stay_id` INTEGER NOT NULL, FOREIGN KEY(`stay_id`) REFERENCES `stays`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "estadia_files",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `estadia_file_uri` TEXT NOT NULL, `estadia_file_name` TEXT NOT NULL, `estadia_id` INTEGER NOT NULL, FOREIGN KEY(`estadia_id`) REFERENCES `estadias`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -1124,20 +1124,20 @@
             "affinity": "INTEGER"
           },
           {
-            "fieldPath": "stayFileUri",
-            "columnName": "stay_file_uri",
+            "fieldPath": "estadiaFileUri",
+            "columnName": "estadia_file_uri",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "stayFileName",
-            "columnName": "stay_file_name",
+            "fieldPath": "estadiaFileName",
+            "columnName": "estadia_file_name",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "stayId",
-            "columnName": "stay_id",
+            "fieldPath": "estadiaId",
+            "columnName": "estadia_id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -1150,22 +1150,22 @@
         },
         "indices": [
           {
-            "name": "index_stay_files_stay_id",
+            "name": "index_estadia_files_estadia_id",
             "unique": false,
             "columnNames": [
-              "stay_id"
+              "estadia_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_stay_files_stay_id` ON `${TABLE_NAME}` (`stay_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_estadia_files_estadia_id` ON `${TABLE_NAME}` (`estadia_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "stays",
+            "table": "estadias",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "stay_id"
+              "estadia_id"
             ],
             "referencedColumns": [
               "id"
@@ -1174,8 +1174,8 @@
         ]
       },
       {
-        "tableName": "stay_transfers",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `transfer_date` INTEGER NOT NULL, `amount` TEXT NOT NULL, `description` TEXT, `stay_id` INTEGER NOT NULL, FOREIGN KEY(`stay_id`) REFERENCES `stays`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "tableName": "movimentacoes_financeiras",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `transfer_date` INTEGER NOT NULL, `amount` TEXT NOT NULL, `description` TEXT, `estadia_id` INTEGER NOT NULL, FOREIGN KEY(`estadia_id`) REFERENCES `estadias`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -1200,8 +1200,8 @@
             "affinity": "TEXT"
           },
           {
-            "fieldPath": "stayId",
-            "columnName": "stay_id",
+            "fieldPath": "estadiaId",
+            "columnName": "estadia_id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -1214,22 +1214,22 @@
         },
         "indices": [
           {
-            "name": "index_stay_transfers_stay_id",
+            "name": "index_movimentacoes_financeiras_estadia_id",
             "unique": false,
             "columnNames": [
-              "stay_id"
+              "estadia_id"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_stay_transfers_stay_id` ON `${TABLE_NAME}` (`stay_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_movimentacoes_financeiras_estadia_id` ON `${TABLE_NAME}` (`estadia_id`)"
           }
         ],
         "foreignKeys": [
           {
-            "table": "stays",
+            "table": "estadias",
             "onDelete": "NO ACTION",
             "onUpdate": "NO ACTION",
             "columns": [
-              "stay_id"
+              "estadia_id"
             ],
             "referencedColumns": [
               "id"
@@ -1240,13 +1240,13 @@
     ],
     "views": [
       {
-        "viewName": "lead_tenants_read_view",
-        "createSql": "CREATE VIEW `${VIEW_NAME}` AS SELECT\n            base.*,\n            CASE\n                WHEN base.has_no_stays OR (NOT base.has_upcoming_check_out AND base.has_unfinished_assistance) THEN 0\n                WHEN base.has_upcoming_check_out THEN 1\n                ELSE 2\n            END AS status\n        FROM (\n            SELECT\n            t.*,\n            NOT EXISTS (\n                SELECT 1 FROM stays s\n                WHERE (s.tenant_id = t.id AND s.is_deleted = 0)\n            ) AS has_no_stays,\n            EXISTS (\n                SELECT 1 FROM assistances a\n                WHERE (a.lead_tenant_id = t.id AND a.is_deleted = 0)\n                AND a.is_finished = 0\n            ) AS has_unfinished_assistance,\n            EXISTS (\n                SELECT 1 FROM stays s\n                WHERE (s.tenant_id = t.id AND s.is_deleted = 0)\n                AND (s.status = 0 OR s.status = 1)\n            ) AS has_upcoming_check_out\n            FROM lead_tenants t\n        ) AS base"
+        "viewName": "clientes_read_view",
+        "createSql": "CREATE VIEW `${VIEW_NAME}` AS SELECT\n            base.*,\n            CASE\n                WHEN base.has_no_estadias OR (NOT base.has_upcoming_check_out AND base.has_unfinished_atendimento) THEN 0\n                WHEN base.has_upcoming_check_out THEN 1\n                ELSE 2\n            END AS status\n        FROM (\n            SELECT\n            t.*,\n            NOT EXISTS (\n                SELECT 1 FROM estadias s\n                WHERE (s.cliente_id = t.id AND s.is_deleted = 0)\n            ) AS has_no_estadias,\n            EXISTS (\n                SELECT 1 FROM atendimentos a\n                WHERE (a.cliente_id = t.id AND a.is_deleted = 0)\n                AND a.is_finished = 0\n            ) AS has_unfinished_atendimento,\n            EXISTS (\n                SELECT 1 FROM estadias s\n                WHERE (s.cliente_id = t.id AND s.is_deleted = 0)\n                AND (s.status = 0 OR s.status = 1)\n            ) AS has_upcoming_check_out\n            FROM clientes t\n        ) AS base"
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '3d1a6744f05115df002c1c1964f29887')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6b30302439477c27432a1c11b6a71321')"
     ]
   }
 }

@@ -43,7 +43,7 @@ fun DomainError.toInlineMessage() = when (this) {
     DomainError.ImovelSeaProximityDistanceToSea.Required -> INLINE_REQUIRED
 
     DomainError.ImovelOtherFields.MoreThanOneMainPictureFile -> INLINE_GENERIC_INVALID_DATA
-    DomainError.ImovelFileUri.Required -> INLINE_GENERIC_INVALID_DATA
+    DomainError.ImovelPictureUri.Required -> INLINE_GENERIC_INVALID_DATA
     DomainError.EstadiaFileUri.Required -> INLINE_GENERIC_INVALID_DATA
     DomainError.EstadiaFileName.Required -> INLINE_GENERIC_INVALID_DATA
     DomainError.ProprietarioFileUri.Required -> INLINE_GENERIC_INVALID_DATA

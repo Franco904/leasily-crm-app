@@ -19,14 +19,14 @@ import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.ImovelPicturesEmptySection
 import com.fstengineering.leasilycrm.core.presentation.composables.ImovelPicturesRow
-import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
+import com.fstengineering.leasilycrm.core.presentation.models.ImovelPictureUiState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toPersistentList
 
 @Composable
 fun ImovelPicturesDetailsItems(
-    pictures: ImmutableList<ImovelFileUiState>,
-    onViewImovelPicture: (ImovelFileUiState) -> Unit,
+    pictures: ImmutableList<ImovelPictureUiState>,
+    onViewImovelPicture: (ImovelPictureUiState) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(

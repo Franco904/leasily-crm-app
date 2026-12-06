@@ -36,6 +36,6 @@ data class ImovelReadModel(
     val cleaningServiceTax: AppDecimal?,
     val hasCleaningServiceIncluded: Boolean,
     val prices: ImmutableList<ImovelPriceReadModel>,
-    val files: ImmutableList<ImovelFileReadModel>,
+    val files: ImmutableList<ImovelPictureReadModel>,
     val observations: String?,
 )

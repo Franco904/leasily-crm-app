@@ -7,7 +7,7 @@ import com.fstengineering.leasilycrm.core.domain.providers.SystemAppDateTimeProv
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
-import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
+import com.fstengineering.leasilycrm.core.presentation.models.ImovelPictureUiState
 import com.fstengineering.leasilycrm.imovelRegistration.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.application.models.ProprietarioReadModel
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelRegistrationReadDataSource
@@ -228,8 +228,8 @@ class ImovelRegistrationViewModelTest {
     }
 
     @Nested
-    @DisplayName("onImovelFilePick")
-    inner class OnImovelFilePickTests {
+    @DisplayName("onImovelPicturePick")
+    inner class OnImovelPicturePickTests {
         @Test
         fun `Deve anexar o arquivo sem torná-lo a foto principal quando ele é escolhido`() =
             runTest {
@@ -237,11 +237,11 @@ class ImovelRegistrationViewModelTest {
                 val sut = createSutWithNewForm(form)
                 val contentUriString = faker.random.nextUUID()
 
-                sut.onImovelFilePick(contentUriString)
+                sut.onImovelPicturePick(contentUriString)
 
                 sut.draftFormUiState.value shouldBeEqualTo form.copy(
                     files = persistentListOf(
-                        ImovelFileUiState(uriString = contentUriString, isMainPicture = false),
+                        ImovelPictureUiState(uriString = contentUriString, isMainPicture = false),
                     ),
                 )
             }
@@ -251,7 +251,7 @@ class ImovelRegistrationViewModelTest {
             runTest {
                 val sut = createSut()
 
-                sut.onImovelFilePick(faker.random.nextUUID())
+                sut.onImovelPicturePick(faker.random.nextUUID())
 
                 sut.draftFormUiState.value shouldBeEqualTo ImovelDraftFormUiState.Loading
             }

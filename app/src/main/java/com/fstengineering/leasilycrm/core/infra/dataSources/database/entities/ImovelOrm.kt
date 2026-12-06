@@ -9,16 +9,16 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 
 @Entity(
-    tableName = "properties",
+    tableName = "imoveis",
     foreignKeys = [
         ForeignKey(
             entity = ProprietarioOrm::class,
             parentColumns = ["id"],
-            childColumns = ["property_owner_id"],
+            childColumns = ["proprietario_id"],
         ),
     ],
     indices = [
-        Index("property_owner_id"),
+        Index("proprietario_id"),
     ],
 )
 data class ImovelOrm(
@@ -48,8 +48,8 @@ data class ImovelOrm(
     @ColumnInfo(name = "has_cleaning_service_included") val hasCleaningServiceIncluded: Boolean,
     val observations: String?,
     @ColumnInfo(name = "is_deleted") val isDeleted: Boolean,
-    @ColumnInfo(name = "property_owner_id") val proprietarioId: Long,
-    @ColumnInfo(name = "property_type_id") val typeId: Long,
-    @ColumnInfo(name = "property_sea_proximity_type_id") val seaProximityTypeId: Long?,
+    @ColumnInfo(name = "proprietario_id") val proprietarioId: Long,
+    @ColumnInfo(name = "imovel_type_id") val typeId: Long,
+    @ColumnInfo(name = "imovel_sea_proximity_type_id") val seaProximityTypeId: Long?,
     @ColumnInfo(name = "contract_version") val contractVersion: Int,
 )

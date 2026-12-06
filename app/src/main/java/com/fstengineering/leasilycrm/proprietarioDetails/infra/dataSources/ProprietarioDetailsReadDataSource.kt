@@ -26,7 +26,7 @@ abstract class ProprietarioDetailsReadDataSource {
     @Query(
         """
         SELECT id, name, phone, email, payment_key
-        FROM property_owners
+        FROM proprietarios
         WHERE id = :proprietarioId AND is_deleted = 0
         """
     )

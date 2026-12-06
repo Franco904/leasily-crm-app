@@ -97,7 +97,7 @@ abstract class DashboardReadDataSource {
         SELECT
             strftime('%m-%Y', datetime(create_date_time / 1000, 'unixepoch')) AS month_year,
             COUNT(*) AS total
-        FROM lead_tenants
+        FROM clientes
         WHERE is_deleted = 0
             AND datetime(create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
         GROUP BY month_year
@@ -111,7 +111,7 @@ abstract class DashboardReadDataSource {
             strftime('%m-%Y', datetime(t.create_date_time / 1000, 'unixepoch')) AS month_year,
             t.tag AS cliente_tag,
             COUNT(*) AS total
-        FROM lead_tenants_read_view t
+        FROM clientes_read_view t
         WHERE t.is_deleted = 0
             AND datetime(t.create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
             AND t.tag IS NOT NULL
@@ -126,7 +126,7 @@ abstract class DashboardReadDataSource {
         SELECT
             t.contact_origin AS origem_contato,
             COUNT(*) AS lead_count
-        FROM lead_tenants_read_view t
+        FROM clientes_read_view t
         WHERE status = 0
             AND is_deleted = 0
         GROUP BY t.contact_origin
@@ -139,9 +139,9 @@ abstract class DashboardReadDataSource {
         SELECT
             strftime('%m-%Y', datetime(create_date_time / 1000, 'unixepoch')) AS month_year,
             COUNT(*) AS total
-        FROM stays
+        FROM estadias
         WHERE is_deleted = 0
-            AND tenant_id IS NOT NULL
+            AND cliente_id IS NOT NULL
             AND datetime(create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
         GROUP BY month_year
         """
@@ -154,9 +154,9 @@ abstract class DashboardReadDataSource {
             strftime('%m-%Y', datetime(s.create_date_time / 1000, 'unixepoch')) AS month_year,
             t.tag AS cliente_tag,
             COUNT(*) AS total
-        FROM stays s
-        INNER JOIN lead_tenants t
-            ON s.tenant_id = t.id
+        FROM estadias s
+        INNER JOIN clientes t
+            ON s.cliente_id = t.id
             AND t.is_deleted = 0
         WHERE s.is_deleted = 0
             AND datetime(s.create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
@@ -173,12 +173,12 @@ abstract class DashboardReadDataSource {
             strftime('%m-%Y', datetime(s.create_date_time / 1000, 'unixepoch')) AS month_year,
             p.neighborhood AS neighborhood,
             COUNT(*) AS total
-        FROM stays s
-        INNER JOIN properties p
-            ON s.property_id = p.id
+        FROM estadias s
+        INNER JOIN imoveis p
+            ON s.imovel_id = p.id
             AND p.is_deleted = 0
         WHERE s.is_deleted = 0
-            AND s.tenant_id IS NOT NULL
+            AND s.cliente_id IS NOT NULL
             AND datetime(s.create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
         GROUP BY month_year, p.neighborhood
         ORDER BY total DESC
@@ -192,9 +192,9 @@ abstract class DashboardReadDataSource {
         SELECT
             strftime('%m-%Y', datetime(create_date_time / 1000, 'unixepoch')) AS month_year,
             SUM(commission) AS amount
-        FROM stays
+        FROM estadias
         WHERE is_deleted = 0
-            AND tenant_id IS NOT NULL
+            AND cliente_id IS NOT NULL
             AND datetime(create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
             AND commission IS NOT NULL
         GROUP BY month_year
@@ -208,9 +208,9 @@ abstract class DashboardReadDataSource {
             strftime('%m-%Y', datetime(s.create_date_time / 1000, 'unixepoch')) AS month_year,
             t.tag AS cliente_tag,
             SUM(commission) AS amount
-        FROM stays s
-        INNER JOIN lead_tenants t
-            ON s.tenant_id = t.id
+        FROM estadias s
+        INNER JOIN clientes t
+            ON s.cliente_id = t.id
             AND t.is_deleted = 0
         WHERE s.is_deleted = 0
             AND datetime(s.create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
@@ -228,12 +228,12 @@ abstract class DashboardReadDataSource {
             strftime('%m-%Y', datetime(s.create_date_time / 1000, 'unixepoch')) AS month_year,
             p.neighborhood AS neighborhood,
             SUM(commission) AS amount
-        FROM stays s
-        INNER JOIN properties p
-            ON s.property_id = p.id
+        FROM estadias s
+        INNER JOIN imoveis p
+            ON s.imovel_id = p.id
             AND p.is_deleted = 0
         WHERE s.is_deleted = 0
-            AND s.tenant_id IS NOT NULL
+            AND s.cliente_id IS NOT NULL
             AND datetime(s.create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
             AND commission IS NOT NULL
         GROUP BY month_year, p.neighborhood
@@ -248,9 +248,9 @@ abstract class DashboardReadDataSource {
         SELECT
             strftime('%m-%Y', datetime(create_date_time / 1000, 'unixepoch')) AS month_year,
             ROUND(SUM(commission) * 1.0 / COUNT(*), 2) AS amount
-        FROM stays
+        FROM estadias
         WHERE is_deleted = 0
-            AND tenant_id IS NOT NULL
+            AND cliente_id IS NOT NULL
             AND datetime(create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
             AND commission IS NOT NULL
         GROUP BY month_year

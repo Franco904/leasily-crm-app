@@ -5,17 +5,17 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 
 @Entity(
-    tableName = "assistance_property_characteristics",
-    primaryKeys = ["assistance_id", "property_characteristic_id"],
+    tableName = "atendimento_imovel_characteristics",
+    primaryKeys = ["atendimento_id", "imovel_characteristic_id"],
     foreignKeys = [
         ForeignKey(
             entity = AtendimentoOrm::class,
             parentColumns = ["id"],
-            childColumns = ["assistance_id"],
+            childColumns = ["atendimento_id"],
         ),
     ],
 )
 data class AtendimentoImovelCharacteristicCrossRefOrm(
-    @ColumnInfo(name = "assistance_id") val atendimentoId: Long,
-    @ColumnInfo(name = "property_characteristic_id") val imovelCharacteristicId: Long,
+    @ColumnInfo(name = "atendimento_id") val atendimentoId: Long,
+    @ColumnInfo(name = "imovel_characteristic_id") val imovelCharacteristicId: Long,
 )

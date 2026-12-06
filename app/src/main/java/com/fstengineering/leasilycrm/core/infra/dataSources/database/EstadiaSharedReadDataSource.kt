@@ -52,9 +52,9 @@ abstract class EstadiaSharedReadDataSource : KoinComponent {
     @Query(
         """
         SELECT
-            t.name AS tenant_name,
-            p.property_type_id AS property_type_id,
-            po.name AS property_owner_name,
+            t.name AS hospede_name,
+            p.imovel_type_id AS imovel_type_id,
+            po.name AS proprietario_name,
             s.check_in_date_time,
             s.check_out_date_time,
             s.status,
@@ -69,14 +69,14 @@ abstract class EstadiaSharedReadDataSource : KoinComponent {
                 THEN 1 ELSE 0
             END AS is_check_out_today
 
-        FROM stays s
-        LEFT JOIN lead_tenants_read_view t ON s.tenant_id = t.id AND t.is_deleted = 0
-        LEFT JOIN properties p ON s.property_id = p.id AND p.is_deleted = 0
-        LEFT JOIN property_owners po ON p.property_owner_id = po.id AND po.is_deleted = 0
+        FROM estadias s
+        LEFT JOIN clientes_read_view t ON s.cliente_id = t.id AND t.is_deleted = 0
+        LEFT JOIN imoveis p ON s.imovel_id = p.id AND p.is_deleted = 0
+        LEFT JOIN proprietarios po ON p.proprietario_id = po.id AND po.is_deleted = 0
         WHERE (s.status = 0 OR s.status = 1)
-        AND s.tenant_id IS NOT NULL
+        AND s.cliente_id IS NOT NULL
         AND t.name IS NOT NULL
-        AND p.property_type_id IS NOT NULL
+        AND p.imovel_type_id IS NOT NULL
         AND po.name IS NOT NULL
         AND (
             date(s.check_in_date_time / 1000, 'unixepoch', 'localtime') = date(:nowTimestamp / 1000, 'unixepoch', 'localtime')
@@ -97,14 +97,14 @@ abstract class EstadiaSharedReadDataSource : KoinComponent {
                 WHEN s.status = 0 AND :nowStartOfDay >= s.check_in_date_time 
                 THEN 1
             END
-        ) AS stays_able_to_check_in_count,
+        ) AS estadias_able_to_check_in_count,
         COUNT(
             CASE 
                 WHEN s.status < 2 AND :nowStartOfDay >= s.check_out_date_time 
                 THEN 1
             END
-        ) AS stays_able_to_check_out_count
-        FROM stays s
+        ) AS estadias_able_to_check_out_count
+        FROM estadias s
         WHERE is_deleted = 0
         """
     )

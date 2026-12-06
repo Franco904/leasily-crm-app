@@ -20,7 +20,7 @@ abstract class ProprietarioRegistrationReadDataSource {
     @Query(
         """
         SELECT id, create_date_time, update_date_time, name, phone, email, payment_key
-        FROM property_owners
+        FROM proprietarios
         WHERE id = :proprietarioId AND is_deleted = 0
         """
     )

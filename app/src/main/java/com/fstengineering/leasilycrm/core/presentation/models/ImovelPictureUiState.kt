@@ -1,6 +1,6 @@
 package com.fstengineering.leasilycrm.core.presentation.models
 
-data class ImovelFileUiState(
+data class ImovelPictureUiState(
     val id: Long? = null,
     val uriString: String,
     val isMainPicture: Boolean,

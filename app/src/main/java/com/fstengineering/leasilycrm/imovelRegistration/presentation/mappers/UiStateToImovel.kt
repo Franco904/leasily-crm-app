@@ -5,10 +5,10 @@ import com.fstengineering.leasilycrm.core.domain.utils.DomainError
 import com.fstengineering.leasilycrm.core.domain.utils.ValidationErrors
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.domain.utils.toDomainErrors
-import com.fstengineering.leasilycrm.core.presentation.models.ImovelFileUiState
+import com.fstengineering.leasilycrm.core.presentation.models.ImovelPictureUiState
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelPriceUiState
 import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.Imovel
-import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelFile
+import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelPicture
 import com.fstengineering.leasilycrm.imovelRegistration.domain.entities.ImovelPrice
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.ImovelDraftFormUiState
 import kotlinx.collections.immutable.toPersistentList
@@ -26,7 +26,7 @@ fun ImovelDraftFormUiState.Loaded.toImovel(): AppResult<Imovel> {
 
     val files = files
         .mapNotNull { file ->
-            file.toImovelFile()
+            file.toImovelPicture()
                 .fold(onError = { errors.addAll(it.toDomainErrors()); null }, onSuccess = { it })
         }
         .toPersistentList()
@@ -79,7 +79,7 @@ private fun ImovelPriceUiState.toImovelPrice() = ImovelPrice.parse(
     amount = amount,
 )
 
-private fun ImovelFileUiState.toImovelFile() = ImovelFile.parse(
+private fun ImovelPictureUiState.toImovelPicture() = ImovelPicture.parse(
     id = id,
     uriString = uriString,
     isMainPicture = isMainPicture,

@@ -25,13 +25,13 @@ abstract class ImovelRegistrationReadDataSource {
         onDatabase { selectNeighborhoodNames() }
 
     @Transaction
-    @Query("SELECT * FROM properties WHERE id = :imovelId AND is_deleted = 0")
+    @Query("SELECT * FROM imoveis WHERE id = :imovelId AND is_deleted = 0")
     protected abstract suspend fun selectImovel(imovelId: Long): ImovelRegistrationProjection?
 
     @Query(
         """
         SELECT DISTINCT neighborhood
-        FROM properties
+        FROM imoveis
         WHERE is_deleted = 0
         ORDER BY neighborhood
         """

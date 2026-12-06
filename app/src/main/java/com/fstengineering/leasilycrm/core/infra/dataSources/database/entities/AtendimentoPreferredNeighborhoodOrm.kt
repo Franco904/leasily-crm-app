@@ -7,17 +7,17 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(
-    tableName = "assistance_preferred_neighborhoods",
+    tableName = "atendimento_preferred_neighborhoods",
     foreignKeys = [
         ForeignKey(
             entity = AtendimentoOrm::class,
             parentColumns = ["id"],
-            childColumns = ["assistance_id"],
+            childColumns = ["atendimento_id"],
         )
     ],
-    indices = [Index("assistance_id")],
+    indices = [Index("atendimento_id")],
 )
 data class AtendimentoPreferredNeighborhoodOrm(
     @PrimaryKey val neighborhood: String,
-    @ColumnInfo(name = "assistance_id") val atendimentoId: Long,
+    @ColumnInfo(name = "atendimento_id") val atendimentoId: Long,
 )

@@ -28,10 +28,10 @@ abstract class PeriodoOcupadoDetailsReadDataSource {
     @Query(
         """
         SELECT
-            id, property_id, tenant_id, vehicle_make, vehicle_color, vehicle_license_plate, guests,
+            id, imovel_id, cliente_id, vehicle_make, vehicle_color, vehicle_license_plate, guests,
             check_in_date_time, check_out_date_time, is_auto_check_in, is_auto_check_out,
             total_price, commission, observations, status
-        FROM stays
+        FROM estadias
         WHERE id = :periodoOcupadoId AND is_deleted = 0
         """
     )

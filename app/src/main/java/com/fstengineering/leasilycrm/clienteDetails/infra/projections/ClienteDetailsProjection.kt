@@ -10,8 +10,8 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.At
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.AtendimentoPreferredNeighborhoodOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelFileOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelOrm
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ImovelPictureOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.InteracaoOrm
 
 /**
@@ -32,13 +32,13 @@ data class ClienteDetailsProjection(
     val status: Int,
     @Relation(
         parentColumn = "id",
-        entityColumn = "lead_tenant_id",
+        entityColumn = "cliente_id",
         entity = AtendimentoOrm::class,
     )
     val atendimentos: List<AtendimentoProjection>,
     @Relation(
         parentColumn = "id",
-        entityColumn = "tenant_id",
+        entityColumn = "cliente_id",
         entity = EstadiaOrm::class,
         projection = ["id", "check_in_date_time", "status", "is_deleted"],
     )
@@ -49,19 +49,19 @@ data class AtendimentoProjection(
     @Embedded val atendimento: AtendimentoOrm,
     @Relation(
         parentColumn = "id",
-        entityColumn = "assistance_id",
+        entityColumn = "atendimento_id",
         entity = AtendimentoPreferredNeighborhoodOrm::class,
     )
     val preferredNeighborhoods: List<AtendimentoPreferredNeighborhoodOrm>,
     @Relation(
         parentColumn = "id",
-        entityColumn = "assistance_id",
+        entityColumn = "atendimento_id",
         entity = AtendimentoImovelCharacteristicCrossRefOrm::class,
     )
     val preferredImovelCharacteristics: List<AtendimentoImovelCharacteristicCrossRefOrm>,
     @Relation(
         parentColumn = "id",
-        entityColumn = "assistance_id",
+        entityColumn = "atendimento_id",
         entity = InteracaoOrm::class,
     )
     val interacoes: List<InteracaoOrm>,
@@ -71,32 +71,32 @@ data class AtendimentoProjection(
         entity = ImovelOrm::class,
         associateBy = Junction(
             value = AtendimentoImovelEnviadoCrossRefOrm::class,
-            parentColumn = "assistance_id",
-            entityColumn = "property_id",
+            parentColumn = "atendimento_id",
+            entityColumn = "imovel_id",
         ),
-        projection = ["id", "property_type_id", "neighborhood", "street_address", "number", "is_deleted"],
+        projection = ["id", "imovel_type_id", "neighborhood", "street_address", "number", "is_deleted"],
     )
     val imoveisEnviados: List<ImovelEnviadoProjection>,
 )
 
 data class ImovelEnviadoProjection(
     val id: Long,
-    @ColumnInfo(name = "property_type_id") val typeId: Long,
+    @ColumnInfo(name = "imovel_type_id") val typeId: Long,
     val neighborhood: String,
     @ColumnInfo(name = "street_address") val streetAddress: String,
     val number: Int?,
     @ColumnInfo(name = "is_deleted") val isDeleted: Boolean,
     @Relation(
         parentColumn = "id",
-        entityColumn = "property_id",
-        entity = ImovelFileOrm::class,
-        projection = ["property_file_uri", "is_main_picture"],
+        entityColumn = "imovel_id",
+        entity = ImovelPictureOrm::class,
+        projection = ["imovel_picture_uri", "is_main_picture"],
     )
-    val files: List<ImovelFileProjection>,
+    val files: List<ImovelPictureProjection>,
 )
 
-data class ImovelFileProjection(
-    @ColumnInfo(name = "property_file_uri") val uriString: String,
+data class ImovelPictureProjection(
+    @ColumnInfo(name = "imovel_picture_uri") val uriString: String,
     @ColumnInfo(name = "is_main_picture") val isMainPicture: Boolean,
 )
 

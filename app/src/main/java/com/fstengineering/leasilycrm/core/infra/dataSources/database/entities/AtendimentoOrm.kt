@@ -10,16 +10,16 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 
 @Entity(
-    tableName = "assistances",
+    tableName = "atendimentos",
     foreignKeys = [
         ForeignKey(
             entity = ClienteOrm::class,
             parentColumns = ["id"],
-            childColumns = ["lead_tenant_id"],
+            childColumns = ["cliente_id"],
         ),
     ],
     indices = [
-        Index("lead_tenant_id"),
+        Index("cliente_id"),
     ],
 )
 data class AtendimentoOrm(
@@ -44,7 +44,7 @@ data class AtendimentoOrm(
     val observations: String?,
     @ColumnInfo(name = "is_finished") val isFinished: Boolean,
     @ColumnInfo(name = "is_deleted") val isDeleted: Boolean,
-    @ColumnInfo(name = "property_sea_proximity_type_id") val imovelSeaProximityTypeId: Long?,
-    @ColumnInfo(name = "lead_tenant_id") val clienteId: Long,
+    @ColumnInfo(name = "imovel_sea_proximity_type_id") val imovelSeaProximityTypeId: Long?,
+    @ColumnInfo(name = "cliente_id") val clienteId: Long,
     @ColumnInfo(name = "contract_version") val contractVersion: Int,
 )
