@@ -4,6 +4,6 @@ import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTim
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import java.time.LocalDateTime
 
-class AppDateTimeProviderImpl : AppDateTimeProvider {
+class SystemAppDateTimeProvider : AppDateTimeProvider {
     override fun now(): AppDateTime = AppDateTime(dateTime = LocalDateTime.now())
 }

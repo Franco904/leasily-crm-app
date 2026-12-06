@@ -34,8 +34,8 @@ import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.compos
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.InteracaoTitleFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.InteracaoDraftFormUiState
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.fields.InteracaoField
+import com.fstengineering.leasilycrm.core.di.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.presentation.composables.dialogs.DatePickerDialog
-import com.fstengineering.leasilycrm.core.presentation.utils.LocalAppDateProvider
 import com.fstengineering.leasilycrm.core.presentation.utils.getMonthTimestamp
 import com.fstengineering.leasilycrm.core.presentation.utils.getSelectableDates
 import kotlinx.collections.immutable.ImmutableMap

@@ -2,7 +2,7 @@ package com.fstengineering.leasilycrm.imovelOcupacao.presentation
 
 import app.cash.turbine.test
 import com.fstengineering.leasilycrm.Destinations
-import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateProvider
+import com.fstengineering.leasilycrm.core.domain.providers.AppDateProvider
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
