@@ -7,8 +7,8 @@ import org.koin.dsl.module
 val rootViewModelModule = module {
     viewModel {
         RootViewModel(
-            corretorSessionSharedStore = get(),
-            settingsSharedStore = get(),
+            corretorLocalStorage = get(),
+            settingsLocalStorage = get(),
         )
     }
 }

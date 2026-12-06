@@ -12,8 +12,8 @@ import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.domain.utils.toDomainErrors
 import com.fstengineering.leasilycrm.core.infra.adapters.CredentialManagerAdapter
+import com.fstengineering.leasilycrm.core.infra.localStorage.CorretorLocalStorage
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
-import com.fstengineering.leasilycrm.profile.application.repositories.CorretorQueryRepository
 import com.fstengineering.leasilycrm.profile.application.useCases.WriteCorretorUseCase
 import com.fstengineering.leasilycrm.profile.domain.valueObjects.Creci
 import com.fstengineering.leasilycrm.profile.presentation.mappers.toProfileUiState
@@ -31,7 +31,7 @@ class ProfileViewModel(
     private val writeCorretor: WriteCorretorUseCase,
     private val credentialManager: CredentialManagerAdapter,
     private val corretorSessionService: CorretorSessionService,
-    private val corretorQueryRepository: CorretorQueryRepository,
+    private val corretorLocalStorage: CorretorLocalStorage,
 ) : ViewModel() {
     private var isInitialized = false
 
@@ -54,7 +54,7 @@ class ProfileViewModel(
 
     private fun watchCorretor() {
         viewModelScope.launch {
-            corretorQueryRepository.watch().collectLatest { result ->
+            corretorLocalStorage.watchProfile().collectLatest { result ->
                 result
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
                     .onSuccess { corretor -> _uiState.update { corretor.toProfileUiState() } }

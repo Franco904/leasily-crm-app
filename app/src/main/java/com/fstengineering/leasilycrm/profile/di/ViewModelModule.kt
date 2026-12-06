@@ -10,7 +10,7 @@ val profileViewModelModule = module {
             writeCorretor = get(),
             credentialManager = get(),
             corretorSessionService = get(),
-            corretorQueryRepository = get(),
+            corretorLocalStorage = get(),
         )
     }
 }

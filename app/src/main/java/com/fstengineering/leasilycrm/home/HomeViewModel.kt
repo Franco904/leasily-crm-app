@@ -7,7 +7,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaSharedReadDataSource
-import com.fstengineering.leasilycrm.home.application.repositories.CorretorQueryRepository
+import com.fstengineering.leasilycrm.core.infra.localStorage.CorretorLocalStorage
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 class HomeViewModel(
     route: Destinations.Home,
     private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource,
-    private val corretorQueryRepository: CorretorQueryRepository,
+    private val corretorLocalStorage: CorretorLocalStorage,
 ) : ViewModel() {
     val startedFromEstadiaCheckInCheckOutNotification = route.startedFromEstadiaNotificationPopUp
 
@@ -28,8 +28,8 @@ class HomeViewModel(
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents = _uiEvents.receiveAsFlow()
 
-    private val _userProfilePictureUrl = MutableStateFlow<String?>(null)
-    val corretorProfilePictureUrl = _userProfilePictureUrl.asStateFlow()
+    private val _corretorProfilePictureUrl = MutableStateFlow<String?>(null)
+    val corretorProfilePictureUrl = _corretorProfilePictureUrl.asStateFlow()
 
     private val _todayCheckInsAndCheckoutsCount = MutableStateFlow(0)
     val todayCheckInsAndCheckoutsCount = _todayCheckInsAndCheckoutsCount.asStateFlow()
@@ -45,10 +45,10 @@ class HomeViewModel(
 
     private fun watchCorretorProfilePictureUrl() {
         viewModelScope.launch {
-            corretorQueryRepository.watchCorretorProfilePictureUrl().collectLatest { result ->
+            corretorLocalStorage.watchProfilePictureUrl().collectLatest { result ->
                 result
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                    .onSuccess { picUrl -> _userProfilePictureUrl.update { picUrl } }
+                    .onSuccess { picUrl -> _corretorProfilePictureUrl.update { picUrl } }
             }
         }
     }

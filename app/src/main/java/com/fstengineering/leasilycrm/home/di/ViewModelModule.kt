@@ -11,7 +11,7 @@ val homeViewModelModule = module {
         HomeViewModel(
             route = get<SavedStateHandle>().toRoute(),
             estadiaSharedReadDataSource = get(),
-            corretorQueryRepository = get(),
+            corretorLocalStorage = get(),
         )
     }
 }

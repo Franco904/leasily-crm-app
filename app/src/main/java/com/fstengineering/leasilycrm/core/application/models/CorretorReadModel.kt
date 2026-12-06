@@ -1,4 +1,4 @@
-package com.fstengineering.leasilycrm.profile.application.models
+package com.fstengineering.leasilycrm.core.application.models
 
 data class CorretorReadModel(
     val name: String,

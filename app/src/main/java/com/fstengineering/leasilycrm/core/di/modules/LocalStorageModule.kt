@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import com.fstengineering.leasilycrm.core.di.qualifiers.encryptedPreferencesQualifier
 import com.fstengineering.leasilycrm.core.di.qualifiers.plainPreferencesQualifier
+import com.fstengineering.leasilycrm.core.infra.localStorage.CorretorLocalStorage
+import com.fstengineering.leasilycrm.core.infra.localStorage.SettingsLocalStorage
 import com.fstengineering.leasilycrm.core.infra.localStorage.encrypted.EncryptedLocalStorage
 import com.fstengineering.leasilycrm.core.infra.localStorage.encrypted.EncryptedLocalStorage.Companion.encryptedDataStore
 import com.fstengineering.leasilycrm.core.infra.localStorage.encrypted.EncryptedPreferences
@@ -29,4 +31,8 @@ val localStorageModule = module {
     single<LocalStorage<PlainPreferences>>(plainPreferencesQualifier) {
         PlainLocalStorage(dataStore = get(plainPreferencesQualifier))
     }
+
+    single { CorretorLocalStorage(encryptedLocalStorage = get(encryptedPreferencesQualifier)) }
+
+    single { SettingsLocalStorage(plainLocalStorage = get(plainPreferencesQualifier)) }
 }

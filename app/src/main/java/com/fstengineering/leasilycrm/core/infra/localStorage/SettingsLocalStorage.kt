@@ -1,7 +1,6 @@
-package com.fstengineering.leasilycrm.core.infra.stores
+package com.fstengineering.leasilycrm.core.infra.localStorage
 
 import com.fstengineering.leasilycrm.core.application.models.SettingsSharedReadModel
-import com.fstengineering.leasilycrm.core.application.stores.SettingsSharedStore
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.infra.localStorage.interfaces.LocalStorage
 import com.fstengineering.leasilycrm.core.infra.localStorage.plain.PlainPreferences
@@ -10,10 +9,10 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 
-class SettingsSharedStoreImpl(
+class SettingsLocalStorage(
     private val plainLocalStorage: LocalStorage<PlainPreferences>,
-) : SettingsSharedStore {
-    override suspend fun setIsTodayCheckInCheckOutNotificationEnabled(
+) {
+    suspend fun setIsTodayCheckInCheckOutNotificationEnabled(
         isEnabled: Boolean,
     ) {
         plainLocalStorage.savePreferences { prefs ->
@@ -21,7 +20,7 @@ class SettingsSharedStoreImpl(
         }
     }
 
-    override fun watch(): Flow<SettingsSharedReadModel> = flow {
+    fun watchSettings(): Flow<SettingsSharedReadModel> = flow {
         val defaultSettings = SettingsSharedReadModel(
             isTodayCheckInCheckOutNotificationEnabled = false
         )

@@ -5,11 +5,11 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationManagerCompat
-import com.fstengineering.leasilycrm.core.application.stores.CorretorSessionSharedStore
-import com.fstengineering.leasilycrm.core.application.stores.SettingsSharedStore
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaSharedReadDataSource
+import com.fstengineering.leasilycrm.core.infra.localStorage.CorretorLocalStorage
+import com.fstengineering.leasilycrm.core.infra.localStorage.SettingsLocalStorage
 import com.fstengineering.leasilycrm.core.infra.notifications.TodayCheckInCheckOutNotification
 import com.fstengineering.leasilycrm.core.infra.utils.hasNotificationPermission
 import kotlinx.coroutines.CoroutineScope
@@ -20,8 +20,8 @@ import org.koin.core.component.inject
 
 class TodayCheckInCheckOutNotificationBroadcastReceiver : BroadcastReceiver(),
     KoinComponent {
-    private val settingsSharedStore: SettingsSharedStore by inject()
-    private val corretorSessionSharedStore: CorretorSessionSharedStore by inject()
+    private val settingsLocalStorage: SettingsLocalStorage by inject()
+    private val corretorLocalStorage: CorretorLocalStorage by inject()
     private val dateTimeProvider: AppDateTimeProvider by inject()
     private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource by inject()
 
@@ -33,10 +33,11 @@ class TodayCheckInCheckOutNotificationBroadcastReceiver : BroadcastReceiver(),
 
         applicationScope.launch {
             val isTodayCheckInCheckOutNotificationEnabled =
-                settingsSharedStore.watch().firstOrNull()?.isTodayCheckInCheckOutNotificationEnabled
+                settingsLocalStorage.watchSettings()
+                    .firstOrNull()?.isTodayCheckInCheckOutNotificationEnabled
                     ?: false
 
-            val isSessionAlive = corretorSessionSharedStore.isSessionAlive()
+            val isSessionAlive = corretorLocalStorage.getIsSessionAlive()
 
             if (
                 dateTimeProvider.now().hour > 9 ||

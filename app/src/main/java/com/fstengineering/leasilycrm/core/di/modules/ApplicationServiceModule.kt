@@ -6,7 +6,7 @@ import org.koin.dsl.module
 val applicationServiceModule = module {
     single {
         CorretorSessionService(
-            corretorSessionSharedStore = get(),
+            corretorLocalStorage = get(),
             corretorApi = get(),
         )
     }
