@@ -106,10 +106,10 @@ em `scripts/`, na raiz. Os hooks de git ficam em `scripts/githooks/`.
 Os passos que usam o Gradle rodam com o `ci/gradle.properties` fictício.
 
 **Workflow** `.github/workflows/guardrails.yml`, job `Guardrails`: reprova o PR que altera um
-guardrail (ver [Governança](#hooks-do-claude-code-governança)). Só o dev deve liberar, aplicando
-a label `guardrails-ok`. O job só passa na execução disparada pela própria label: depois de push,
-reabertura, edição do PR ou outra label, ela deve ser reaplicada. Ele roda o workflow e o script da
-branch default (`pull_request_target`), sem executar código do PR.
+guardrail da lista do CI (ver [Governança](#hooks-do-claude-code-governança)). Só o dev deve
+liberar, aplicando a label `guardrails-ok` no PR. O job só passa na execução disparada pela própria
+label: depois de push, reabertura, edição do PR ou outra label, ela deve ser reaplicada. Ele roda a
+versão do workflow e do script da branch `main` (a default), sem executar código do PR.
 
 ### Testes
 
@@ -128,17 +128,28 @@ rodam no `make test` (sozinhos: `./gradlew :codeLayout:test`).
 
 ### Hooks do Claude Code (Governança)
 
-Os hooks de `scripts/hooks/` barram comando destrutivo do agente e adulteração dos guardrails (hook
-`PreToolUse`), e avisam, sem bloquear, sobre termo que o `GLOSSARY.md` manda evitar (hook
-`PostToolUse`). Bloqueios dizem o motivo e como proceder; o detalhe de cada regra, se interessar,
-está nos testes em `scripts/hooks/tests/`.
+Os hooks de `scripts/hooks/` barram comando destrutivo do agente de IA e adulteração dos
+guardrails (hook `PreToolUse`), e avisam, sem bloquear, sobre termo que o `GLOSSARY.md` manda evitar
+(hook `PostToolUse`). Bloqueios dizem o motivo e como proceder; o detalhe de cada regra, se
+interessar, está nos testes em `scripts/hooks/tests/`.
 
-**Guardrails** são os arquivos que sustentam as regras: hooks, testes de arquitetura, layout de
-código, diretrizes, workflows, formatador e alvos de build. A lista é a de
-`scripts/hooks/guardrail_paths.py`, compartilhada pelo hook e pelo CI. O agente de IA não deve
-alterá-los, nem pular os hooks do git, sem o interruptor `.claude/guardrails-unlocked`, que só o dev
-deve criar e apagar ao terminar. O interruptor não libera comando destrutivo, escrita nas
-configurações e hooks do Claude Code nem o que passaria por cima do job `Guardrails`.
+**Guardrails** são os arquivos que sustentam as regras. Há duas listas, ambas em
+`scripts/hooks/guardrail_paths.py`:
+
+- **Lista do hook:** os arquivos que, alterados, desligam ou adulteram o próprio controle:
+  `.github/workflows/**`, `scripts/githooks/**`, `scripts/hooks/**`, `ci/**` e
+  `.claude/settings*.json`. O agente não deve alterá-los, nem pular os hooks do git, sem o
+  arquivo interruptor `.claude/guardrails-unlocked` existir.
+- **Lista do CI:** a do hook + testes de arquitetura (`architecture/**`), layout de código
+  (`codeLayout/**`), diretrizes (`docs/guidelines/**`), formatador (`scripts/format/**`,
+  `.editorconfig` em qualquer pasta) e alvos de build (`Makefile`, `build.gradle.kts` da raiz e
+  `settings.gradle.kts`). O agente pode alterar o que só esta lista cobre.
+
+**Interruptor:** só o dev deve alterná-lo, com `! make guardrails-toggle` (cria o
+`.claude/guardrails-unlocked` se não existe e o apaga se existe), e deve desligá-lo ao terminar. O
+interruptor libera só `.github/workflows/**`, `scripts/githooks/**` e `ci/**`: não libera
+`scripts/hooks/**`, as configurações do Claude Code, comando destrutivo nem o que passaria por cima
+do job `Guardrails`.
 
 Para testar: `make test-hooks` (Python 3, sem venv).
 

@@ -1,3 +1,6 @@
+# Garante que esses alvos SEMPRE rodem (não são arquivos reais).
+.PHONY: ci guardrails-toggle
+
 # ========================================================
 # QA — variáveis
 # ========================================================
@@ -57,8 +60,6 @@ format:
 
 # Espelha o CI de PR: formata, verifica o ktlint (spotlessCheck) e roda os testes unitários e de
 # arquitetura
-# .PHONY porque existe o diretório ci/ (template do gradle.properties do CI) e o make o tomaria por alvo pronto
-.PHONY: ci
 ci:
 	$(MAKE) format
 	./gradlew spotlessCheck
@@ -67,6 +68,13 @@ ci:
 # Ativa os hooks versionados (pre-commit que formata os arquivos staged)
 hooks:
 	git config core.hooksPath scripts/githooks
+
+# Alterna o interruptor que libera o agente de IA a alterar .github/workflows, scripts/githooks e ci:
+# cria .claude/guardrails-unlocked se não existe e o apaga se existe.
+guardrails-toggle:
+	@set -e; switch=.claude/guardrails-unlocked; \
+	if [ -e $$switch ]; then rm $$switch; echo bloqueado; \
+	else touch $$switch; echo liberado; fi
 
 test: test-hooks
 	./gradlew :app:testDevDebugUnitTest :architecture:test :codeLayout:test

@@ -3,7 +3,24 @@ import os
 from tests.test_guardrails import GuardrailCase
 
 SWITCH = ".claude/guardrails-unlocked"
-RELEASABLE_COMMANDS = ("rm Makefile", "echo x > ci/gradle.properties", "git commit --no-verify -m x")
+RELEASABLE_COMMANDS = (
+    "rm ci/gradle.properties",
+    "echo x > .github/workflows/pr.yml",
+    "echo x > scripts/githooks/pre-commit",
+    "git commit --no-verify -m x",
+)
+# O que o interruptor não libera: o agente não edita o próprio hook nem as configurações do Claude Code.
+UNRELEASABLE_WRITES = ("scripts/hooks/hook_process.py", ".claude/settings.json")
+TOGGLE_COMMANDS = (
+    "make guardrails-toggle",
+    "make -s guardrails-toggle",
+    'make guardrails-"toggle"',
+    "make 'guardrails-toggle'",
+    "echo guardrails-toggle",
+    "env make guardrails-toggle",
+    "bash -c 'make guardrails-toggle'",
+    "make GUARDRAILS-TOGGLE",
+)
 UNRELEASABLE_COMMANDS = (
     "gh pr edit 1 --add-label guardrails-ok",
     "gh pr edit 1 --add-label=guardrails-ok",
@@ -40,24 +57,40 @@ class GuardrailSwitchTest(GuardrailCase):
     def reason(self, response):
         return response["hookSpecificOutput"]["permissionDecisionReason"]
 
-    def test_deve_explicar_como_criar_o_interruptor_quando_nega_o_que_ele_libera(self):
-        responses = [self.write_response(self.in_project("Makefile"))]
+    def test_deve_explicar_como_alternar_o_interruptor_quando_nega_o_que_ele_libera(self):
+        responses = [self.write_response(self.in_project("ci/gradle.properties"))]
         responses += [self.respond_bash(command) for command in RELEASABLE_COMMANDS]
 
         for response in responses:
             with self.subTest(response=response):
-                self.assertIn(f"! touch {SWITCH}", self.reason(response))
+                self.assertIn("! make guardrails-toggle", self.reason(response))
 
     def test_deve_permitir_mudanca_no_guardrail_quando_o_interruptor_existe(self):
         self.unlock()
 
-        self.assertIsNone(self.write_response(self.in_project("Makefile")))
+        self.assertIsNone(self.write_response(self.in_project("ci/gradle.properties")))
         self.assert_allowed(*RELEASABLE_COMMANDS)
+
+    def test_deve_negar_escrita_quando_o_interruptor_nao_libera_o_arquivo(self):
+        self.unlock()
+
+        for path in UNRELEASABLE_WRITES:
+            with self.subTest(path=path):
+                self.assertIsNotNone(self.write_response(self.in_project(path)))
+
+        self.assert_denied("echo x > scripts/hooks/hook_process.py")
 
     def test_deve_negar_comando_quando_o_agente_se_liberaria_no_github_mesmo_com_o_interruptor(self):
         self.unlock()
 
         self.assert_denied(*UNRELEASABLE_COMMANDS)
+
+    def test_deve_negar_comando_quando_o_agente_alternaria_o_interruptor_com_ou_sem_ele(self):
+        self.assert_denied(*TOGGLE_COMMANDS)
+
+        self.unlock()
+
+        self.assert_denied(*TOGGLE_COMMANDS)
 
     def test_deve_negar_comando_quando_destroi_ou_toca_o_registro_mesmo_com_o_interruptor(self):
         self.unlock()

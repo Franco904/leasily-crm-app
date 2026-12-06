@@ -9,6 +9,7 @@ import guardrail_job
 
 SCRIPT = guardrail_job.__file__
 
+# A lista do CI: a do hook mais o que o dev revisa no fim.
 GUARDRAILS = (
     "architecture/build.gradle.kts",
     "codeLayout/src/main/kotlin/Main.kt",
@@ -18,6 +19,7 @@ GUARDRAILS = (
     "scripts/githooks/pre-commit",
     "scripts/hooks/hook_process.py",
     ".claude/settings.json",
+    ".claude/settings.local.json",
     ".editorconfig",
     "app/.editorconfig",
     "Makefile",
@@ -33,8 +35,10 @@ OTHERS = (
     "GLOSSARY.md",
     "AGENTS.md",
     "docs/adr/0001-core-shared-kernel.md",
+    ".claude/notas.md",
     "app/src/main/Makefile.kt",
     "app/architecture/Foo.kt",
+    "architecture/build/classes/Foo.class",
     "architectureNotes.md",
 )
 
@@ -118,6 +122,12 @@ class GuardrailJobProcessTest(unittest.TestCase):
 
         self.assertEqual(1, result.returncode, result.stderr)
         self.assertIn("::error::o PR altera guardrails: Makefile", result.stdout)
+
+    def test_deve_falhar_quando_o_pr_toca_o_que_o_hook_libera_ao_agente(self):
+        result = self.run_job("docs/guidelines/0012-comments.md")
+
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertIn("docs/guidelines/0012-comments.md", result.stdout)
 
     def test_deve_terminar_com_sucesso_quando_o_pr_nao_toca_guardrail(self):
         result = self.run_job("README.md")

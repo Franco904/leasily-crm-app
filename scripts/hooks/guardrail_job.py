@@ -19,8 +19,8 @@ def failure(event: dict, files: list) -> Optional[str]:
     Motivo para reprovar o PR do [event], o payload do GitHub, que altera [files], itens da API de
     arquivos do PR; `None` quando ele passa.
 
-    O PR que toca um guardrail só passa na execução disparada pela aplicação da label de
-    liberação: push, reabertura e troca de base posteriores voltam a reprovar.
+    O PR que toca um guardrail da lista do CI só passa na execução disparada pela aplicação da
+    label de liberação: push, reabertura e troca de base posteriores voltam a reprovar.
     """
     if event["action"] == "labeled" and event["label"]["name"] == RELEASE_LABEL:
         return None
@@ -30,7 +30,7 @@ def failure(event: dict, files: list) -> Optional[str]:
         return f"a lista de arquivos do PR veio incompleta. {_HOW_TO_RELEASE}"
 
     names = [file.get(key) for file in files for key in ("filename", "previous_filename")]
-    touched = sorted({name for name in names if name and guardrail_paths.is_guardrail(name)})
+    touched = sorted({name for name in names if name and guardrail_paths.is_ci_guardrail(name)})
 
     if not touched:
         return None

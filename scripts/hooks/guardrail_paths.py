@@ -1,48 +1,73 @@
-"""Caminhos que sustentam as regras do projeto: a lista que o hook e o CI compartilham."""
+"""
+Caminhos que sustentam as regras do projeto, em duas listas:
 
+- a do hook, os que o agente não deve escrever sem o interruptor: os que, alterados, desligam ou
+  adulteram o próprio controle (workflows, hooks, `ci` e configurações do Claude Code);
+- a do CI, a do hook mais os que o dev revisa no fim, pela label de liberação do job `Guardrails`.
+"""
+
+import fnmatch
 import posixpath
 
-_FOLDERS = (
-    "architecture",
-    "codeLayout",
-    "docs/guidelines",
-    ".github/workflows",
-    "scripts/format",
-    "scripts/githooks",
-    "scripts/hooks",
-    "ci",
-)
-_FILES = ("Makefile", "build.gradle.kts", "settings.gradle.kts", ".claude/settings.json")
-# Saída de build, que o git ignora, dentro de pasta guardada.
+_HOOK_FOLDERS = (".github/workflows", "scripts/githooks", "scripts/hooks", "ci")
+_SETTINGS_FOLDER = ".claude"
+_SETTINGS_NAME = "settings*.json"
+
+_REVIEWED_FOLDERS = ("architecture", "codeLayout", "docs/guidelines", "scripts/format")
+_REVIEWED_FILES = ("Makefile", "build.gradle.kts", "settings.gradle.kts")
+# Saída de build, que o git ignora, dentro de pasta revisada.
 _BUILD_OUTPUTS = ("architecture/build", "codeLayout/build")
 # Um destes em qualquer pasta altera as regras do formatador abaixo dela.
-_FILES_AT_ANY_DEPTH = (".editorconfig",)
+_REVIEWED_FILES_AT_ANY_DEPTH = (".editorconfig",)
 
 
-def is_guardrail(path: str) -> bool:
+def is_hook_guardrail(path: str) -> bool:
     """
-    Se [path], relativo à raiz do repositório e separado por `/`, é um guardrail ou está dentro de
-    um. A caixa é ignorada, porque o sistema de arquivos do macOS a ignora.
+    Se [path], relativo à raiz do repositório e separado por `/`, está na lista do hook ou dentro
+    de um item dela. A caixa é ignorada, porque o sistema de arquivos do macOS a ignora.
+    """
+    return _is_hook_guardrail(path.casefold())
+
+
+def holds_hook_guardrail(path: str) -> bool:
+    """
+    Se há item da lista do hook, de lugar fixo, dentro de [path], relativo à raiz do repositório;
+    vazio é a própria raiz.
+    """
+    path = path.casefold()
+    prefix = path + "/" if path else ""
+
+    return path in ("", _SETTINGS_FOLDER) or any(
+        folder.startswith(prefix) for folder in _folded(_HOOK_FOLDERS)
+    )
+
+
+def is_ci_guardrail(path: str) -> bool:
+    """
+    Se [path], relativo à raiz do repositório e separado por `/`, está na lista do CI ou dentro de
+    um item dela. A caixa é ignorada.
     """
     path = path.casefold()
 
     if _is_within(path, _BUILD_OUTPUTS):
         return False
 
-    if posixpath.basename(path) in _folded(_FILES_AT_ANY_DEPTH) or path in _folded(_FILES):
+    if posixpath.basename(path) in _folded(_REVIEWED_FILES_AT_ANY_DEPTH):
         return True
 
-    return _is_within(path, _FOLDERS)
+    return (
+        path in _folded(_REVIEWED_FILES)
+        or _is_within(path, _REVIEWED_FOLDERS)
+        or _is_hook_guardrail(path)
+    )
 
 
-def holds_guardrail(path: str) -> bool:
-    """
-    Se há guardrail de lugar fixo dentro de [path], relativo à raiz do repositório; vazio é a
-    própria raiz.
-    """
-    prefix = path.casefold() + "/" if path else ""
+def _is_hook_guardrail(path: str) -> bool:
+    is_settings = posixpath.dirname(path) == _SETTINGS_FOLDER and fnmatch.fnmatchcase(
+        posixpath.basename(path), _SETTINGS_NAME
+    )
 
-    return any(entry.startswith(prefix) for entry in _folded(_FOLDERS + _FILES))
+    return is_settings or _is_within(path, _HOOK_FOLDERS)
 
 
 def _is_within(path: str, folders: tuple) -> bool:

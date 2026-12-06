@@ -1,4 +1,4 @@
-"""Mudança nos guardrails, que só passa com o interruptor que o dev cria."""
+"""Mudança nos guardrails da lista do hook, que só passa com o interruptor que o dev alterna."""
 
 import os
 import re
@@ -15,8 +15,8 @@ _HOOKS_PATH_VARIABLE = re.compile(r"GIT_CONFIG_\w*=.*core\.hookspath", re.IGNORE
 
 def how_to_release(project_dir: str) -> str:
     return (
-        f"Só o dev deve liberar, criando o interruptor com `! touch {_SWITCH}` na raiz do "
-        f"projeto (`{project_dir}`) e apagando-o ao terminar"
+        "Só o dev deve liberar, rodando `! make guardrails-toggle` na raiz do projeto "
+        f"(`{project_dir}`), e rodando-o de novo ao terminar"
     )
 
 
@@ -71,13 +71,14 @@ def _is_unlocked(project_dir: str) -> bool:
 def _is_guarded(path: str, project_dir: str) -> bool:
     """Se [path], absoluto ou relativo ao projeto, é guardrail do projeto ou de uma worktree dele."""
     return any(
-        guardrail_paths.is_guardrail(inside) for inside in _inside_project(path, project_dir)
+        guardrail_paths.is_hook_guardrail(inside) for inside in _inside_project(path, project_dir)
     )
 
 
 def _holds_guardrail(path: str, project_dir: str) -> bool:
     return any(
-        guardrail_paths.holds_guardrail(inside) for inside in _inside_project(path, project_dir)
+        guardrail_paths.holds_hook_guardrail(inside)
+        for inside in _inside_project(path, project_dir)
     )
 
 

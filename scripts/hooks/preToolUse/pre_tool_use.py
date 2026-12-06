@@ -4,7 +4,7 @@ from typing import Optional
 
 import hook_process
 from preToolUse import destructive_commands, gh_bypass, guardrails, invocations, protected_paths
-from preToolUse import shell_reader
+from preToolUse import shell_reader, switch_toggle
 from preToolUse.removal_roots import RemovalRoots
 
 _WRITE_TOOLS = {"Write": "file_path", "Edit": "file_path", "NotebookEdit": "notebook_path"}
@@ -70,7 +70,11 @@ def _unreleasable_reason(
 
     found = invocations.resolve(commands, cwd)
 
-    return gh_bypass.deny_reason(source, found) or destructive_commands.deny_reason(found, roots)
+    return (
+        switch_toggle.deny_reason(source, found)
+        or gh_bypass.deny_reason(source, found)
+        or destructive_commands.deny_reason(found, roots)
+    )
 
 
 if __name__ == "__main__":
