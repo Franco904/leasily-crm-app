@@ -9,10 +9,10 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mode
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoOcupadoReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ClienteProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaFileProjection
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaRegistrationProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoIndisponivelRegistrationProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoProjection
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentList
@@ -76,7 +76,7 @@ fun PeriodoOcupadoProjection.toReadModel() = PeriodoOcupadoReadModel(
     checkOutDateTime = checkOutDateTime,
 )
 
-private fun EstadiaImovelProjection.toReadModel() = ImovelReadModel(
+private fun PeriodoOcupadoImovelProjection.toReadModel() = ImovelReadModel(
     id = id,
     type = requireNotNull(ImovelType.fromId(typeId)),
     neighborhood = neighborhood,
