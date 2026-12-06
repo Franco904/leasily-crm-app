@@ -38,7 +38,7 @@ import com.fstengineering.leasilycrm.imovelOcupacao.di.imovelOcupacaoUseCaseModu
 import com.fstengineering.leasilycrm.imovelOcupacao.di.imovelOcupacaoViewModelModule
 import com.fstengineering.leasilycrm.imovelRegistration.di.imovelRegistrationDataSourceModule
 import com.fstengineering.leasilycrm.imovelRegistration.di.imovelRegistrationViewModelModule
-import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsRepositoryModule
+import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsDataSourceModule
 import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsViewModelModule
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsDataSourceModule
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsViewModelModule
@@ -161,7 +161,7 @@ fun Application.configureDependencyInjection() {
             atendimentoRegistrationViewModelModule,
 
             // Feature: occupiedPeriods
-            occupiedPeriodsRepositoryModule,
+            occupiedPeriodsDataSourceModule,
             occupiedPeriodsViewModelModule,
 
             // Feature: periodoOcupadoRegistration

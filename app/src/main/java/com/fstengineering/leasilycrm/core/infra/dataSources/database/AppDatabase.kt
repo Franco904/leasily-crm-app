@@ -42,6 +42,7 @@ import com.fstengineering.leasilycrm.imovelDetails.infra.dataSources.ImovelDetai
 import com.fstengineering.leasilycrm.imovelOcupacao.infra.dataSources.ImovelOcupacaoReadDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelRegistrationReadDataSource
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
+import com.fstengineering.leasilycrm.occupiedPeriods.infra.dataSources.OccupiedPeriodsReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.infra.dataSources.PeriodoOcupadoDetailsReadDataSource
 import com.fstengineering.leasilycrm.proprietarioDetails.infra.dataSources.ProprietarioDetailsReadDataSource
 import com.fstengineering.leasilycrm.proprietarioRegistration.infra.dataSources.ProprietarioRegistrationReadDataSource
@@ -110,6 +111,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun periodoOcupadoRegistrationClienteReadDataSource(): PeriodoOcupadoRegistrationClienteReadDataSource
 
     abstract fun periodoOcupadoDetailsReadDataSource(): PeriodoOcupadoDetailsReadDataSource
+
+    abstract fun occupiedPeriodsReadDataSource(): OccupiedPeriodsReadDataSource
 
     abstract fun imovelDao(): ImovelDao
 

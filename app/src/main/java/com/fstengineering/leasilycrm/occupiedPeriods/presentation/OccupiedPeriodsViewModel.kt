@@ -13,7 +13,7 @@ import com.fstengineering.leasilycrm.core.infra.localStorage.interfaces.LocalSto
 import com.fstengineering.leasilycrm.core.infra.localStorage.plain.PlainPreferences
 import com.fstengineering.leasilycrm.core.presentation.models.PeriodoOcupadoFilterType
 import com.fstengineering.leasilycrm.occupiedPeriods.application.models.PeriodoOcupadoListReadModel
-import com.fstengineering.leasilycrm.occupiedPeriods.application.repositories.PeriodoOcupadoQueryRepository
+import com.fstengineering.leasilycrm.occupiedPeriods.infra.dataSources.OccupiedPeriodsReadDataSource
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
@@ -36,7 +36,7 @@ class OccupiedPeriodsViewModel(
     private val undoRegisterEstadiaCheckOutUseCase: UndoRegisterEstadiaCheckOutUseCase,
     private val estadiaSharedWriteDataSource: EstadiaSharedWriteDataSource,
     private val plainLocalStorage: LocalStorage<PlainPreferences>,
-    private val periodoOcupadoQueryRepository: PeriodoOcupadoQueryRepository,
+    private val occupiedPeriodsReadDataSource: OccupiedPeriodsReadDataSource,
     private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource,
 ) : ViewModel() {
     private var isInitialized = false
@@ -87,13 +87,13 @@ class OccupiedPeriodsViewModel(
 
     private fun watchMustNotShowCheckOutDialogAnymore() {
         viewModelScope.launch {
-            periodoOcupadoQueryRepository.watchMustNotShowCheckOutDialogAnymore()
-                .collectLatest { result ->
-                    result
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                        .onSuccess { mustNotShowCheckOutDialogAnymore ->
-                            mustNotShowCheckOutDialog = mustNotShowCheckOutDialogAnymore
-                        }
+            plainLocalStorage.readPreferences()
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                .onSuccess { preferencesFlow ->
+                    preferencesFlow.collectLatest { preferences ->
+                        mustNotShowCheckOutDialog =
+                            preferences.mustNotShowCheckOutDialogAnymore ?: false
+                    }
                 }
         }
     }
@@ -105,14 +105,16 @@ class OccupiedPeriodsViewModel(
                 .flatMapLatest { newFilter ->
                     _isLoading.update { true }
 
-                    periodoOcupadoQueryRepository.watchAll()
+                    occupiedPeriodsReadDataSource.watchPeriodosOcupados()
                         .map { it to newFilter }
                 }
                 .collectLatest { (watchAllResult, newFilter) ->
                     watchAllResult
                         .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
                         .onSuccess { estadias ->
-                            _occupiedPeriods.update { estadias.filterAndSortEstadias(filterType = newFilter) }
+                            _occupiedPeriods.update {
+                                estadias.filterAndSortEstadias(filterType = newFilter)
+                            }
                         }
 
                     _isLoading.update { false }
@@ -120,7 +122,7 @@ class OccupiedPeriodsViewModel(
         }
     }
 
-    private fun ImmutableList<PeriodoOcupadoListReadModel>.filterAndSortEstadias(
+    private fun List<PeriodoOcupadoListReadModel>.filterAndSortEstadias(
         filterType: PeriodoOcupadoFilterType,
     ): ImmutableList<PeriodoOcupadoListReadModel> {
         val filteredEstadias = filter { estadia ->
