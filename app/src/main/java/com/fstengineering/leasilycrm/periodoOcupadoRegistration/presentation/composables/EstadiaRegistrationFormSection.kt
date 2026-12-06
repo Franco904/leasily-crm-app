@@ -29,6 +29,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
+import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
 import com.fstengineering.leasilycrm.core.domain.valueObjects.toDateTime
 import com.fstengineering.leasilycrm.core.presentation.composables.AppCheckbox
 import com.fstengineering.leasilycrm.core.presentation.composables.CountAnswerCounter
@@ -122,7 +123,7 @@ fun EstadiaRegistrationFormSection(
                 modifier = Modifier
                     .bringIntoViewRequester(bringIntoViewRequesters.getValue(PeriodoOcupadoField.Imovel))
             ) {
-                val isEnabled = form.checkInDateTime?.toDate()?.isBefore(dateProvider.now()) ?: true
+                val isEnabled = !form.isCheckInPast(dateProvider.now())
 
                 EstadiaImovelFormField(
                     estadiaImovel = form.imovel,
@@ -140,7 +141,7 @@ fun EstadiaRegistrationFormSection(
                 modifier = Modifier
                     .bringIntoViewRequester(bringIntoViewRequesters.getValue(PeriodoOcupadoField.Cliente))
             ) {
-                val isEnabled = form.checkInDateTime?.toDate()?.isBefore(dateProvider.now()) ?: true
+                val isEnabled = !form.isCheckInPast(dateProvider.now())
 
                 EstadiaClienteFormField(
                     estadiaCliente = form.cliente,
@@ -206,8 +207,7 @@ fun EstadiaRegistrationFormSection(
                 modifier = Modifier
                     .bringIntoViewRequester(bringIntoViewRequesters.getValue(PeriodoOcupadoField.Period))
             ) {
-                val isPastCheckIn =
-                    form.checkInDateTime?.toDate()?.isBefore(dateProvider.now()) ?: true
+                val isPastCheckIn = form.isCheckInPast(dateProvider.now())
                 val isEnabled = form.imovel != null && !isPastCheckIn
 
                 EstadiaPeriodFormField(
@@ -397,3 +397,6 @@ fun EstadiaRegistrationFormSection(
         )
     }
 }
+
+private fun PeriodoOcupadoFormUiState.Loaded.Estadia.isCheckInPast(today: AppDate): Boolean =
+    checkInDateTime?.toDate()?.isBefore(today) ?: false
