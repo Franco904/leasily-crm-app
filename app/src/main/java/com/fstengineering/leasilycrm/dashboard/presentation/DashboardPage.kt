@@ -25,16 +25,16 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.cards.HomeNavCard
-import com.fstengineering.leasilycrm.dashboard.presentation.composables.LeadContactChannelsDistributionPieChartCard
-import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyAverageTicketAnalyticsCard
-import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyCommissionInvoiceAnalyticsCard
-import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyCommissionInvoicePerTenantTagAnalyticsCard
-import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyCommissionInvoicePerTop3NeighborhoodsAnalyticsCard
+import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyFaturamentoAnalyticsCard
+import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyFaturamentoPerClienteTagAnalyticsCard
+import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyFaturamentoPerTop3NeighborhoodsAnalyticsCard
 import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyLeadGenerationAnalyticsCard
-import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyLeadGenerationPerTenantTagAnalyticsCard
-import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyNewStayBookingsAnalyticsCard
-import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyNewStayBookingsPerTenantSegmentAnalyticsCard
-import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyNewStayBookingsPerTop3NeighborhoodsAnalyticsCard
+import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyLeadGenerationPerClienteTagAnalyticsCard
+import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyNewEstadiaBookingsAnalyticsCard
+import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyNewEstadiaBookingsPerClienteTagAnalyticsCard
+import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyNewEstadiaBookingsPerTop3NeighborhoodsAnalyticsCard
+import com.fstengineering.leasilycrm.dashboard.presentation.composables.MonthlyTicketMedioAnalyticsCard
+import com.fstengineering.leasilycrm.dashboard.presentation.composables.OrigemContatoDistributionPieChartCard
 
 @Composable
 fun DashboardPage(
@@ -47,20 +47,20 @@ fun DashboardPage(
 
     // Leads CRM metrics
     val generatedLeadsPerMonth by viewModel.generatedLeadsPerMonth.collectAsStateWithLifecycle()
-    val generatedLeadsPerTenantTagPerMonth by viewModel.generatedLeadsPerTenantTagPerMonth.collectAsStateWithLifecycle()
-    val leadContactChannelDistribution by viewModel.leadContactChannelDistribution.collectAsStateWithLifecycle()
+    val generatedLeadsPerClienteTagPerMonth by viewModel.generatedLeadsPerClienteTagPerMonth.collectAsStateWithLifecycle()
+    val origemContatoDistribution by viewModel.origemContatoDistribution.collectAsStateWithLifecycle()
 
     // Estadia bookings CRM metrics
     val newEstadiaBookingsPerMonth by viewModel.newEstadiaBookingsPerMonth.collectAsStateWithLifecycle()
-    val newEstadiaBookingsPerTenantTagPerMonth by viewModel.newEstadiaBookingsPerTenantTagPerMonth.collectAsStateWithLifecycle()
+    val newEstadiaBookingsPerClienteTagPerMonth by viewModel.newEstadiaBookingsPerClienteTagPerMonth.collectAsStateWithLifecycle()
     val newEstadiaBookingsPerTop3NeighborhoodsPerMonth by viewModel.newEstadiaBookingsPerTop3NeighborhoodsPerMonth.collectAsStateWithLifecycle()
 
     // Commission invoice CRM metrics
-    val commissionInvoicePerMonth by viewModel.commissionInvoicePerMonth.collectAsStateWithLifecycle()
-    val commissionInvoicePerTenantTagPerMonth by viewModel.commissionInvoicePerTenantTagPerMonth.collectAsStateWithLifecycle()
-    val commissionInvoicePerTop3NeighborhoodsPerMonth by viewModel.commissionInvoicePerTop3NeighborhoodsPerMonth.collectAsStateWithLifecycle()
+    val faturamentoPerMonth by viewModel.faturamentoPerMonth.collectAsStateWithLifecycle()
+    val faturamentoPerClienteTagPerMonth by viewModel.faturamentoPerClienteTagPerMonth.collectAsStateWithLifecycle()
+    val faturamentoPerTop3NeighborhoodsPerMonth by viewModel.faturamentoPerTop3NeighborhoodsPerMonth.collectAsStateWithLifecycle()
 
-    val averageTicketPerMonth by viewModel.averageTicketPerMonth.collectAsStateWithLifecycle()
+    val ticketMedioPerMonth by viewModel.ticketMedioPerMonth.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
         viewModel.init()
@@ -127,12 +127,12 @@ fun DashboardPage(
         item { MonthlyLeadGenerationAnalyticsCard(generatedLeadsPerMonth) }
         item { Spacer(modifier = Modifier.height(8.dp)) }
         item {
-            MonthlyLeadGenerationPerTenantTagAnalyticsCard(
-                generatedLeadsPerTenantTagPerMonth
+            MonthlyLeadGenerationPerClienteTagAnalyticsCard(
+                generatedLeadsPerClienteTagPerMonth
             )
         }
         item { Spacer(modifier = Modifier.height(8.dp)) }
-        item { LeadContactChannelsDistributionPieChartCard(leadContactChannelDistribution) }
+        item { OrigemContatoDistributionPieChartCard(origemContatoDistribution) }
 
         item { Spacer(modifier = Modifier.height(32.dp)) }
         item { HorizontalDivider() }
@@ -148,16 +148,16 @@ fun DashboardPage(
         }
 
         item { Spacer(modifier = Modifier.height(16.dp)) }
-        item { MonthlyNewStayBookingsAnalyticsCard(newEstadiaBookingsPerMonth) }
+        item { MonthlyNewEstadiaBookingsAnalyticsCard(newEstadiaBookingsPerMonth) }
         item { Spacer(modifier = Modifier.height(8.dp)) }
         item {
-            MonthlyNewStayBookingsPerTenantSegmentAnalyticsCard(
-                newEstadiaBookingsPerTenantTagPerMonth
+            MonthlyNewEstadiaBookingsPerClienteTagAnalyticsCard(
+                newEstadiaBookingsPerClienteTagPerMonth
             )
         }
         item { Spacer(modifier = Modifier.height(8.dp)) }
         item {
-            MonthlyNewStayBookingsPerTop3NeighborhoodsAnalyticsCard(
+            MonthlyNewEstadiaBookingsPerTop3NeighborhoodsAnalyticsCard(
                 newEstadiaBookingsPerTop3NeighborhoodsPerMonth
             )
         }
@@ -176,21 +176,21 @@ fun DashboardPage(
         }
 
         item { Spacer(modifier = Modifier.height(16.dp)) }
-        item { MonthlyCommissionInvoiceAnalyticsCard(commissionInvoicePerMonth) }
+        item { MonthlyFaturamentoAnalyticsCard(faturamentoPerMonth) }
         item { Spacer(modifier = Modifier.height(16.dp)) }
         item {
-            MonthlyCommissionInvoicePerTenantTagAnalyticsCard(
-                commissionInvoicePerTenantTagPerMonth
+            MonthlyFaturamentoPerClienteTagAnalyticsCard(
+                faturamentoPerClienteTagPerMonth
             )
         }
         item { Spacer(modifier = Modifier.height(16.dp)) }
         item {
-            MonthlyCommissionInvoicePerTop3NeighborhoodsAnalyticsCard(
-                commissionInvoicePerTop3NeighborhoodsPerMonth
+            MonthlyFaturamentoPerTop3NeighborhoodsAnalyticsCard(
+                faturamentoPerTop3NeighborhoodsPerMonth
             )
         }
         item { Spacer(modifier = Modifier.height(16.dp)) }
-        item { MonthlyAverageTicketAnalyticsCard(averageTicketPerMonth) }
+        item { MonthlyTicketMedioAnalyticsCard(ticketMedioPerMonth) }
 
         item { Spacer(modifier = Modifier.height(8.dp)) }
     }

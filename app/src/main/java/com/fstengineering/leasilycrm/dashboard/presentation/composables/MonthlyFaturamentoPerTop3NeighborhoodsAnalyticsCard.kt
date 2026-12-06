@@ -36,15 +36,15 @@ import kotlinx.collections.immutable.toPersistentSet
 import kotlin.math.roundToInt
 
 @Composable
-fun MonthlyCommissionInvoicePerTop3NeighborhoodsAnalyticsCard(
-    commissionInvoicePerTop3NeighborhoodsPerMonth: ImmutableMap<CalendarMonthYear, ImmutableMap<String, AppDecimal>>,
+fun MonthlyFaturamentoPerTop3NeighborhoodsAnalyticsCard(
+    faturamentoPerTop3NeighborhoodsPerMonth: ImmutableMap<CalendarMonthYear, ImmutableMap<String, AppDecimal>>,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val rowColors = customColorsV4
 
-    val neighborhoods = remember(commissionInvoicePerTop3NeighborhoodsPerMonth) {
-        commissionInvoicePerTop3NeighborhoodsPerMonth.entries
+    val neighborhoods = remember(faturamentoPerTop3NeighborhoodsPerMonth) {
+        faturamentoPerTop3NeighborhoodsPerMonth.entries
             .flatMap { it.value.entries.map { neighborhoodToCount -> neighborhoodToCount.key } }
             .toPersistentSet()
     }
@@ -56,16 +56,16 @@ fun MonthlyCommissionInvoicePerTop3NeighborhoodsAnalyticsCard(
         }
         .toPersistentMap()
 
-    val rows = remember(commissionInvoicePerTop3NeighborhoodsPerMonth) {
-        val rows = commissionInvoicePerTop3NeighborhoodsPerMonth.entries
-            .map { (monthYear, neighborhoodToCommissionInvoice) ->
+    val rows = remember(faturamentoPerTop3NeighborhoodsPerMonth) {
+        val rows = faturamentoPerTop3NeighborhoodsPerMonth.entries
+            .map { (monthYear, neighborhoodToFaturamento) ->
                 Bars(
                     label = context
                         .getMonthLabelAbbreviationByNumber(monthNumber = monthYear.month)
                         .lowercase()
                         .capitalizeFirst(),
-                    values = neighborhoodToCommissionInvoice.entries
-                        .mapIndexed { i, (neighborhoodName, commissionInvoice) ->
+                    values = neighborhoodToFaturamento.entries
+                        .mapIndexed { i, (neighborhoodName, faturamento) ->
                             val rowColor = neighborhoodsToColors.entries
                                 .find { it.key == neighborhoodName }
                                 ?.value
@@ -73,7 +73,7 @@ fun MonthlyCommissionInvoicePerTop3NeighborhoodsAnalyticsCard(
 
                             Bars.Data(
                                 label = neighborhoodName,
-                                value = commissionInvoice.doubleValue,
+                                value = faturamento.doubleValue,
                                 color = Brush.linearGradient(
                                     0.0f to rowColor,
                                     1.0f to rowColor,
@@ -129,7 +129,7 @@ fun MonthlyCommissionInvoicePerTop3NeighborhoodsAnalyticsCard(
             )
             Spacer(modifier = Modifier.height(24.dp))
             if (rows.isEmpty()) {
-                UserAnalyticsChartEmptySection(
+                DashboardChartEmptySection(
                     icon = Icons.Outlined.BarChart,
                     labelId = R.string.dashboard_crm_metric_chart_last_12_months_empty_text,
                     modifier = Modifier

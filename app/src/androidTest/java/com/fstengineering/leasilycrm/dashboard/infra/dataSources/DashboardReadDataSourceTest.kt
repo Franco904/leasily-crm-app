@@ -1,13 +1,10 @@
-package com.fstengineering.leasilycrm.dashboard.infra.repositories
+package com.fstengineering.leasilycrm.dashboard.infra.dataSources
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateProvider
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
-import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 import com.fstengineering.leasilycrm.core.domain.valueObjects.CalendarMonthYear
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.UserAnalyticsDatabaseDataSourceImpl
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.ClienteOrm
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
@@ -20,6 +17,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.amshove.kluent.shouldBeEqualTo
 import org.amshove.kluent.shouldBeInstanceOf
+import org.amshove.kluent.shouldContainSame
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,19 +27,14 @@ import java.time.LocalDateTime
 import java.time.ZoneOffset
 
 @RunWith(AndroidJUnit4::class)
-class UserAnalyticsRepositoryImplTest : IntegrationTest() {
-    private lateinit var sut: UserAnalyticsRepositoryImpl
+class DashboardReadDataSourceTest : IntegrationTest() {
+    private lateinit var sut: DashboardReadDataSource
 
     private val today = LocalDate.now(ZoneOffset.UTC)
 
     @Before
     fun setUp() {
-        sut = UserAnalyticsRepositoryImpl(
-            databaseDataSource = UserAnalyticsDatabaseDataSourceImpl(db.userAnalyticsDao()),
-            dateProvider = object : AppDateProvider {
-                override fun now() = AppDate(today)
-            },
-        )
+        sut = db.dashboardReadDataSource()
 
         runBlocking(Dispatchers.Default) { seedScenario() }
     }
@@ -53,30 +46,28 @@ class UserAnalyticsRepositoryImplTest : IntegrationTest() {
         runBlocking(Dispatchers.Default) {
             val result = sut.watchGeneratedLeadsPerMonth().first().dataOrFail()
 
-            result shouldBeEqualTo last12Months(
-                0 to 2,
-                1 to 2,
-                2 to 1,
-                default = 0,
+            result shouldHaveSameEntriesAs mapOf(
+                monthsAgo(0) to 2,
+                monthsAgo(1) to 2,
+                monthsAgo(2) to 1,
             )
         }
 
     @Test
     fun deveContarLeadsGeradosPorTagPorMesQuandoClienteSemTagExiste(): Unit =
         runBlocking(Dispatchers.Default) {
-            val result = sut.watchGeneratedLeadsPerTenantTagPerMonth().first().dataOrFail()
+            val result = sut.watchGeneratedLeadsPerClienteTagPerMonth().first().dataOrFail()
 
-            result shouldBeEqualTo last12Months(
-                0 to mapOf("VIP" to 2),
-                1 to mapOf("VIP" to 1, "Indicação" to 1),
-                default = emptyMap(),
+            result shouldHaveSameEntriesAs mapOf(
+                monthsAgo(0) to mapOf("VIP" to 2),
+                monthsAgo(1) to mapOf("VIP" to 1, "Indicação" to 1),
             )
         }
 
     @Test
     fun deveDistribuirOrigemDoContatoEmPercentualQuandoHaClientesQueNaoSaoLead(): Unit =
         runBlocking(Dispatchers.Default) {
-            val result = sut.watchLeadContactChannelDistribution().first().dataOrFail()
+            val result = sut.watchOrigemContatoDistribution().first().dataOrFail()
 
             result shouldBeEqualTo mapOf(
                 null to 25.0,
@@ -92,36 +83,34 @@ class UserAnalyticsRepositoryImplTest : IntegrationTest() {
     @Test
     fun deveContarNovasReservasPorMesQuandoPeriodoIndisponivelEEstadiaExcluidaExistem(): Unit =
         runBlocking(Dispatchers.Default) {
-            val result = sut.watchNewStayBookingsPerMonth().first().dataOrFail()
+            val result = sut.watchNewEstadiaBookingsPerMonth().first().dataOrFail()
 
-            result shouldBeEqualTo last12Months(
-                0 to 3,
-                1 to 10,
-                default = 0,
+            result shouldHaveSameEntriesAs mapOf(
+                monthsAgo(0) to 3,
+                monthsAgo(1) to 10,
             )
         }
 
     @Test
     fun deveContarNovasReservasPorTagPorMesQuandoClientesTemTag(): Unit =
         runBlocking(Dispatchers.Default) {
-            val result = sut.watchNewStayBookingsPerTenantTagPerMonth().first().dataOrFail()
+            val result = sut.watchNewEstadiaBookingsPerClienteTagPerMonth().first().dataOrFail()
 
-            result shouldBeEqualTo last12Months(
-                0 to mapOf("VIP" to 3),
-                1 to mapOf("VIP" to 10),
-                default = emptyMap(),
+            result shouldHaveSameEntriesAs mapOf(
+                monthsAgo(0) to mapOf("VIP" to 3),
+                monthsAgo(1) to mapOf("VIP" to 10),
             )
         }
 
     @Test
     fun deveContarNovasReservasDosTop3BairrosPorMesQuandoHaQuatroBairros(): Unit =
         runBlocking(Dispatchers.Default) {
-            val result = sut.watchNewStayBookingsPerTop3NeighborhoodsPerMonth().first().dataOrFail()
+            val result =
+                sut.watchNewEstadiaBookingsPerTop3NeighborhoodsPerMonth().first().dataOrFail()
 
-            result shouldBeEqualTo last12Months(
-                0 to mapOf("Centro" to 2, "Praia" to 1),
-                1 to mapOf("Praia" to 4, "Norte" to 3, "Sul" to 2),
-                default = emptyMap(),
+            result shouldHaveSameEntriesAs mapOf(
+                monthsAgo(0) to mapOf("Centro" to 2, "Praia" to 1),
+                monthsAgo(1) to mapOf("Praia" to 4, "Norte" to 3, "Sul" to 2),
             )
         }
 
@@ -132,25 +121,23 @@ class UserAnalyticsRepositoryImplTest : IntegrationTest() {
     @Test
     fun deveSomarFaturamentoPorMesQuandoEstadiaSemComissaoExiste(): Unit =
         runBlocking(Dispatchers.Default) {
-            val result = sut.watchCommissionInvoicePerMonth().first().dataOrFail()
+            val result = sut.watchFaturamentoPerMonth().first().dataOrFail()
 
-            result.mapValues { it.value.doubleValue } shouldBeEqualTo last12Months(
-                0 to 400.0,
-                1 to 1000.0,
-                default = 0.0,
+            result.mapValues { it.value.doubleValue } shouldHaveSameEntriesAs mapOf(
+                monthsAgo(0) to 400.0,
+                monthsAgo(1) to 1000.0,
             )
         }
 
     @Test
     fun deveSomarFaturamentoPorTagPorMesQuandoClientesTemTag(): Unit =
         runBlocking(Dispatchers.Default) {
-            val result = sut.watchCommissionInvoicePerTenantTagPerMonth().first().dataOrFail()
+            val result = sut.watchFaturamentoPerClienteTagPerMonth().first().dataOrFail()
 
-            result.mapValues { (_, perTag) -> perTag.mapValues { it.value.doubleValue } } shouldBeEqualTo
-                last12Months(
-                    0 to mapOf("VIP" to 400.0),
-                    1 to mapOf("VIP" to 1000.0),
-                    default = emptyMap(),
+            result.mapValues { (_, perTag) -> perTag.mapValues { it.value.doubleValue } } shouldHaveSameEntriesAs
+                mapOf(
+                    monthsAgo(0) to mapOf("VIP" to 400.0),
+                    monthsAgo(1) to mapOf("VIP" to 1000.0),
                 )
         }
 
@@ -158,14 +145,13 @@ class UserAnalyticsRepositoryImplTest : IntegrationTest() {
     fun deveSomarFaturamentoDosTop3BairrosPorMesQuandoHaQuatroBairros(): Unit =
         runBlocking(Dispatchers.Default) {
             val result =
-                sut.watchCommissionInvoicePerTop3NeighborhoodsPerMonth().first().dataOrFail()
+                sut.watchFaturamentoPerTop3NeighborhoodsPerMonth().first().dataOrFail()
 
             result.mapValues { (_, perNeighborhood) ->
                 perNeighborhood.mapValues { it.value.doubleValue }
-            } shouldBeEqualTo last12Months(
-                0 to mapOf("Centro" to 400.0),
-                1 to mapOf("Praia" to 400.0, "Norte" to 300.0, "Sul" to 200.0),
-                default = emptyMap(),
+            } shouldHaveSameEntriesAs mapOf(
+                monthsAgo(0) to mapOf("Centro" to 400.0),
+                monthsAgo(1) to mapOf("Praia" to 400.0, "Norte" to 300.0, "Sul" to 200.0),
             )
         }
 
@@ -176,12 +162,11 @@ class UserAnalyticsRepositoryImplTest : IntegrationTest() {
     @Test
     fun deveCalcularTicketMedioPorMesQuandoEstadiaSemComissaoExiste(): Unit =
         runBlocking(Dispatchers.Default) {
-            val result = sut.watchAverageTicketPerMonth().first().dataOrFail()
+            val result = sut.watchTicketMedioPerMonth().first().dataOrFail()
 
-            result.mapValues { it.value.doubleValue } shouldBeEqualTo last12Months(
-                0 to 200.0,
-                1 to 100.0,
-                default = 0.0,
+            result.mapValues { it.value.doubleValue } shouldHaveSameEntriesAs mapOf(
+                monthsAgo(0) to 200.0,
+                monthsAgo(1) to 100.0,
             )
         }
 
@@ -307,13 +292,8 @@ class UserAnalyticsRepositoryImplTest : IntegrationTest() {
         return CalendarMonthYear(month = date.monthValue, year = date.year)
     }
 
-    private fun <T> last12Months(
-        vararg values: Pair<Int, T>,
-        default: T
-    ): Map<CalendarMonthYear, T> {
-        val byMonth = values.toMap()
-
-        return (0..11).associate { monthsAgo(it.toLong()) to (byMonth[it] ?: default) }
+    private infix fun <K, V> Map<K, V>.shouldHaveSameEntriesAs(expected: Map<K, V>) {
+        entries shouldContainSame expected.entries
     }
 
     private fun <T> AppResult<T>.dataOrFail(): T =
