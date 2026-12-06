@@ -19,6 +19,7 @@ class PeriodoOcupadoCommandRepositoryImpl(
     override suspend fun insertOrUpdate(estadia: Estadia): AppResult<Unit> {
         return databaseAdapter.transaction {
             saveDataInDatabase(estadia)
+            AppResult.Success(data = Unit)
         }
     }
 
@@ -37,6 +38,7 @@ class PeriodoOcupadoCommandRepositoryImpl(
     override suspend fun insertOrUpdate(unavailablePeriod: UnavailablePeriod): AppResult<Unit> {
         return databaseAdapter.transaction {
             estadiaDatabaseDataSource.insertOrUpdate(unavailablePeriod.toLocalDataModel(now = dateTimeProvider.now()))
+            AppResult.Success(data = Unit)
         }
     }
 }

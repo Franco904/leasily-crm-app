@@ -1,11 +1,11 @@
 package com.fstengineering.leasilycrm.core.infra.dataSources.database
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.fstengineering.leasilycrm.core.application.models.EstadiaCheckInCheckOutCountsReadModel
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.StatusEstadia
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.compounds.EstadiaCheckInCheckOutCountsProjection
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovel
@@ -21,19 +21,18 @@ import org.junit.runner.RunWith
 import java.time.LocalDateTime
 
 @RunWith(AndroidJUnit4::class)
-class EstadiaDatabaseDataSourceImplTest : IntegrationTest() {
-    private lateinit var sut: EstadiaDatabaseDataSourceImpl
+class EstadiaSharedReadDataSourceTest : IntegrationTest() {
+    private lateinit var sut: EstadiaSharedReadDataSource
 
     private val today = AppDateTime(LocalDateTime.of(2026, 3, 10, 10, 0))
 
     @Before
     fun setUp() {
         appDateTimeProvider.currentDateTime = today
-        sut =
-            EstadiaDatabaseDataSourceImpl(dao = db.estadiaDao(), dateTimeProvider = appDateTimeProvider)
+        sut = db.estadiaSharedReadDataSource()
     }
 
-    // region watchAllPastCheckInCheckOutNotDoneCounts
+    // region watchCheckInCheckOutPendentesCounts
 
     @Test
     fun deveContarEstadiasAguardandoCheckInQuandoCheckInEHojeOuJaPassou(): Unit =
@@ -44,10 +43,10 @@ class EstadiaDatabaseDataSourceImplTest : IntegrationTest() {
             insertEstadia(imovelId, StatusEstadia.Upcoming, checkIn = today.withHourMinute(22, 0))
             insertEstadia(imovelId, StatusEstadia.Upcoming, checkIn = today.plusDays(1))
 
-            val result = sut.watchAllPastCheckInCheckOutNotDoneCounts().first()
+            val result = sut.watchCheckInCheckOutPendentesCounts().first()
 
             result.shouldBeInstanceOf<AppResult.Success<*>>().data shouldBeEqualTo
-                EstadiaCheckInCheckOutCountsProjection(
+                EstadiaCheckInCheckOutCountsReadModel(
                     estadiasAbleToCheckInCount = 2,
                     estadiasAbleToCheckOutCount = 0,
                 )
@@ -76,10 +75,10 @@ class EstadiaDatabaseDataSourceImplTest : IntegrationTest() {
                 checkOut = today.minusDays(1),
             )
 
-            val result = sut.watchAllPastCheckInCheckOutNotDoneCounts().first()
+            val result = sut.watchCheckInCheckOutPendentesCounts().first()
 
             result.shouldBeInstanceOf<AppResult.Success<*>>().data shouldBeEqualTo
-                EstadiaCheckInCheckOutCountsProjection(
+                EstadiaCheckInCheckOutCountsReadModel(
                     estadiasAbleToCheckInCount = 0,
                     estadiasAbleToCheckOutCount = 1,
                 )
@@ -101,7 +100,7 @@ class EstadiaDatabaseDataSourceImplTest : IntegrationTest() {
         checkIn: AppDateTime,
         checkOut: AppDateTime = checkIn.plusDays(3),
     ) {
-        sut.insertOrUpdate(
+        db.estadiaDao().insertOrUpdate(
             EstadiaOrm(
                 id = null,
                 createDateTime = today,

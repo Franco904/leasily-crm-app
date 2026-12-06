@@ -7,14 +7,16 @@ import org.koin.dsl.module
 val useCaseModule = module {
     factory {
         RegisterEstadiaCheckOutUseCase(
-            periodoOcupadoSharedCommandRepository = get(),
+            databaseAdapter = get(),
+            estadiaSharedWriteDataSource = get(),
             atendimentoSharedWriteDataSource = get(),
         )
     }
 
     factory {
         UndoRegisterEstadiaCheckOutUseCase(
-            periodoOcupadoSharedCommandRepository = get(),
+            databaseAdapter = get(),
+            estadiaSharedWriteDataSource = get(),
             atendimentoSharedWriteDataSource = get(),
         )
     }

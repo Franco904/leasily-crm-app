@@ -2,10 +2,10 @@ package com.fstengineering.leasilycrm.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fstengineering.leasilycrm.core.application.repositories.PeriodoOcupadoSharedQueryRepository
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaSharedReadDataSource
 import com.fstengineering.leasilycrm.home.application.repositories.UserQueryRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-    private val periodoOcupadoSharedQueryRepository: PeriodoOcupadoSharedQueryRepository,
+    private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource,
     private val userQueryRepository: UserQueryRepository,
 ) : ViewModel() {
     private var isInitialized = false
@@ -51,7 +51,7 @@ class HomeViewModel(
 
     private fun watchTodayCheckInsAndCheckouts() {
         viewModelScope.launch {
-            periodoOcupadoSharedQueryRepository.watchAllPastCheckInCheckOutNotDoneCounts()
+            estadiaSharedReadDataSource.watchCheckInCheckOutPendentesCounts()
                 .collectLatest { result ->
                     result
                         .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }

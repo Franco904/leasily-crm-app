@@ -188,7 +188,7 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
                 db.insertFakeEstadia(clienteId, imovelId, StatusEstadia.CheckOutDone)
             val deletedEstadiaId =
                 db.insertFakeEstadia(clienteId, imovelId, StatusEstadia.CheckOutDone)
-            db.estadiaDao().delete(deletedEstadiaId)
+            db.estadiaSharedWriteDataSource().delete(deletedEstadiaId)
 
             val cliente = watchCliente(clienteId)
 

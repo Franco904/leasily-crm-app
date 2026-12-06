@@ -2,13 +2,15 @@ package com.fstengineering.leasilycrm.occupiedPeriods.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fstengineering.leasilycrm.core.application.repositories.PeriodoOcupadoSharedCommandRepository
-import com.fstengineering.leasilycrm.core.application.repositories.PeriodoOcupadoSharedQueryRepository
 import com.fstengineering.leasilycrm.core.application.useCases.RegisterEstadiaCheckOutUseCase
 import com.fstengineering.leasilycrm.core.application.useCases.UndoRegisterEstadiaCheckOutUseCase
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaSharedReadDataSource
+import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaSharedWriteDataSource
+import com.fstengineering.leasilycrm.core.infra.localStorage.interfaces.LocalStorage
+import com.fstengineering.leasilycrm.core.infra.localStorage.plain.PlainPreferences
 import com.fstengineering.leasilycrm.core.presentation.models.PeriodoOcupadoFilterType
 import com.fstengineering.leasilycrm.occupiedPeriods.application.models.PeriodoOcupadoListReadModel
 import com.fstengineering.leasilycrm.occupiedPeriods.application.repositories.PeriodoOcupadoQueryRepository
@@ -32,9 +34,10 @@ import kotlin.time.Duration.Companion.milliseconds
 class OccupiedPeriodsViewModel(
     private val registerEstadiaCheckOutUseCase: RegisterEstadiaCheckOutUseCase,
     private val undoRegisterEstadiaCheckOutUseCase: UndoRegisterEstadiaCheckOutUseCase,
-    private val periodoOcupadoSharedCommandRepository: PeriodoOcupadoSharedCommandRepository,
+    private val estadiaSharedWriteDataSource: EstadiaSharedWriteDataSource,
+    private val plainLocalStorage: LocalStorage<PlainPreferences>,
     private val periodoOcupadoQueryRepository: PeriodoOcupadoQueryRepository,
-    private val periodoOcupadoSharedQueryRepository: PeriodoOcupadoSharedQueryRepository,
+    private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource,
 ) : ViewModel() {
     private var isInitialized = false
 
@@ -141,7 +144,7 @@ class OccupiedPeriodsViewModel(
 
     private fun watchTodayCheckInsAndCheckouts() {
         viewModelScope.launch {
-            periodoOcupadoSharedQueryRepository.watchAllPastCheckInCheckOutNotDoneCounts()
+            estadiaSharedReadDataSource.watchCheckInCheckOutPendentesCounts()
                 .collectLatest { result ->
                     result
                         .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
@@ -166,7 +169,7 @@ class OccupiedPeriodsViewModel(
             val estadiaToDelete =
                 this@OccupiedPeriodsViewModel.periodoOcupadoToDelete.value ?: return@launch
 
-            periodoOcupadoSharedCommandRepository.delete(id = estadiaToDelete.id)
+            estadiaSharedWriteDataSource.delete(estadiaId = estadiaToDelete.id)
                 .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
 
             _uiEvents.trySend(UiEvent.FinishPeriodoOcupadoDelete)
@@ -177,7 +180,7 @@ class OccupiedPeriodsViewModel(
         viewModelScope.launch {
             estadiaIdToRegisterCheckIn = estadia.id
 
-            periodoOcupadoSharedCommandRepository.registerCheckIn(id = estadia.id)
+            estadiaSharedWriteDataSource.registerCheckIn(estadiaId = estadia.id)
                 .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
                 .onSuccess {
                     _uiEvents.trySend(UiEvent.RegisterCheckInSuccess)
@@ -192,7 +195,7 @@ class OccupiedPeriodsViewModel(
         val id = estadiaIdToRegisterCheckIn ?: return
 
         viewModelScope.launch {
-            periodoOcupadoSharedCommandRepository.undoRegisterCheckIn(id = id)
+            estadiaSharedWriteDataSource.undoRegisterCheckIn(estadiaId = id)
                 .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
         }
     }
@@ -223,9 +226,9 @@ class OccupiedPeriodsViewModel(
         }
 
         viewModelScope.launch {
-            periodoOcupadoSharedCommandRepository.setMustNotShowCheckOutDialogAnymore(
-                mustNotShowCheckOutDialogAnymore = mustNotShowCheckOutDialogAnymore,
-            )
+            plainLocalStorage.savePreferences { prefs ->
+                prefs.copy(mustNotShowCheckOutDialogAnymore = mustNotShowCheckOutDialogAnymore)
+            }
                 .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
         }
     }

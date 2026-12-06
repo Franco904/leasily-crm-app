@@ -1,5 +1,6 @@
 package com.fstengineering.leasilycrm.periodoOcupadoDetails.di
 
+import com.fstengineering.leasilycrm.core.di.qualifiers.plainPreferencesQualifier
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.application.repositories.PeriodoOcupadoQueryRepository
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.PeriodoOcupadoDetailsViewModel
 import org.koin.core.module.dsl.viewModel
@@ -11,7 +12,8 @@ val periodoOcupadoDetailsViewModelModule = module {
             watchPeriodoOcupado = get(),
             registerEstadiaCheckOut = get(),
             undoRegisterEstadiaCheckOut = get(),
-            periodoOcupadoSharedCommandRepository = get(),
+            estadiaSharedWriteDataSource = get(),
+            plainLocalStorage = get(plainPreferencesQualifier),
             periodoOcupadoQueryRepository = get<PeriodoOcupadoQueryRepository>(),
         )
     }

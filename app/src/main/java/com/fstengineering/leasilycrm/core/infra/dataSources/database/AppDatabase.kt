@@ -99,6 +99,10 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun atendimentoSharedWriteDataSource(): AtendimentoSharedWriteDataSource
 
+    abstract fun estadiaSharedWriteDataSource(): EstadiaSharedWriteDataSource
+
+    abstract fun estadiaSharedReadDataSource(): EstadiaSharedReadDataSource
+
     abstract fun atendimentoRegistrationReadDataSource(): AtendimentoRegistrationReadDataSource
 
     abstract fun atendimentoRegistrationImovelReadDataSource(): AtendimentoRegistrationImovelReadDataSource

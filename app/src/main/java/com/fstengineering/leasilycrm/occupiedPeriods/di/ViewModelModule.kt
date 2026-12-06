@@ -1,6 +1,6 @@
 package com.fstengineering.leasilycrm.occupiedPeriods.di
 
-import com.fstengineering.leasilycrm.core.application.repositories.PeriodoOcupadoSharedQueryRepository
+import com.fstengineering.leasilycrm.core.di.qualifiers.plainPreferencesQualifier
 import com.fstengineering.leasilycrm.occupiedPeriods.application.repositories.PeriodoOcupadoQueryRepository
 import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsViewModel
 import org.koin.core.module.dsl.viewModel
@@ -11,9 +11,10 @@ val occupiedPeriodsViewModelModule = module {
         OccupiedPeriodsViewModel(
             registerEstadiaCheckOutUseCase = get(),
             undoRegisterEstadiaCheckOutUseCase = get(),
-            periodoOcupadoSharedCommandRepository = get(),
+            estadiaSharedWriteDataSource = get(),
+            plainLocalStorage = get(plainPreferencesQualifier),
             periodoOcupadoQueryRepository = get<PeriodoOcupadoQueryRepository>(),
-            periodoOcupadoSharedQueryRepository = get<PeriodoOcupadoSharedQueryRepository>(),
+            estadiaSharedReadDataSource = get(),
         )
     }
 }
