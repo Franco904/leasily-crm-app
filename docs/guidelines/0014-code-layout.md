@@ -4,6 +4,13 @@ O leitor deve entender o trecho sem abrir a declaração do que ele chama.
 
 As regras deste documento valem para o `.kt`.
 
+## Formatador ligado
+
+Arquivos `.kt` não devem desligar o formatador: nem pelo comentário `@formatter:off`, nem por
+`@Suppress` ou `@SuppressWarnings` com argumento iniciado por `ktlint` ou com um nome de inspeção
+da IDE que o ktlint aceita (`UnusedImport`, `RemoveCurlyBracesFromTemplate`). Em `main`, as demais
+supressões são permitidas; no teste, nenhuma ([0002](0002-all-tests.md#22-framework)).
+
 ## Argumentos nomeados
 
 O chamador deve nomear o argumento. Só a variável com o mesmo nome do parâmetro dispensa o nome:

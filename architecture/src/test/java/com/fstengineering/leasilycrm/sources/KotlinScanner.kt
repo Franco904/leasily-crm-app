@@ -1,9 +1,12 @@
 package com.fstengineering.leasilycrm.sources
 
-/** Leitura única de um fonte Kotlin que separa o [code] dos [comments]. */
+/**
+ * Leitura única de um fonte Kotlin que separa o [code] dos [comments] e dos [literals].
+ */
 class KotlinScanner(private val text: String) {
     private val executed = StringBuilder()
     private val commentRanges = mutableListOf<IntRange>()
+    private val literalRanges = mutableListOf<IntRange>()
     private val frames = ArrayDeque<Frame>(listOf(Frame.Code()))
     private var index = 0
 
@@ -22,12 +25,17 @@ class KotlinScanner(private val text: String) {
     /** Posição de cada comentário no fonte, na ordem em que aparece. */
     val comments: List<IntRange> get() = commentRanges
 
+    /** Posição de cada texto fechado, com as aspas. */
+    val literals: List<IntRange> get() = literalRanges
+
     private fun readCode(frame: Frame.Code) {
         when {
             startsWith("//") -> skipLineComment()
             startsWith("/*") -> skipBlockComment()
-            startsWith(RAW_QUOTES) -> open(Frame.Text(isRaw = true), RAW_QUOTES.length)
-            startsWith("\"") -> open(Frame.Text(isRaw = false), 1)
+            startsWith(RAW_QUOTES) ->
+                open(frame = Frame.Text(isRaw = true, start = index), length = RAW_QUOTES.length)
+
+            startsWith("\"") -> open(frame = Frame.Text(isRaw = false, start = index), length = 1)
             startsWith("'") -> skipCharacter()
             startsWith("`") -> skipPast("`", from = index + 1)
             startsWith("}") && frame.openBraces == 0 && frames.size > 1 -> close(1)
@@ -59,8 +67,10 @@ class KotlinScanner(private val text: String) {
     }
 
     private fun close(length: Int) {
-        frames.removeLast()
+        val closed = frames.removeLast()
         skip(length)
+
+        if (closed is Frame.Text) literalRanges += closed.start until index
     }
 
     private fun skip(length: Int) {
@@ -109,7 +119,7 @@ class KotlinScanner(private val text: String) {
     private sealed interface Frame {
         class Code(var openBraces: Int = 0) : Frame
 
-        class Text(val isRaw: Boolean) : Frame
+        class Text(val isRaw: Boolean, val start: Int) : Frame
     }
 
     private companion object {

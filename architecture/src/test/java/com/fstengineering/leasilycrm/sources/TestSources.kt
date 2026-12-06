@@ -21,6 +21,10 @@ object TestSources {
 
     fun isTest(file: KoFileDeclaration) = isUnit(file) || isInstrumented(file)
 
+    /** [path], relativo à raiz do repositório, é de um fonte Kotlin de teste. */
+    fun isTestPath(path: String) =
+        path.endsWith(".kt") && ("/src/test/" in "/$path" || "/src/androidTest/" in "/$path")
+
     fun isTestFunction(function: KoFunctionDeclaration) =
         testAnnotations.any { function.hasAnnotationWithName(it) }
 
