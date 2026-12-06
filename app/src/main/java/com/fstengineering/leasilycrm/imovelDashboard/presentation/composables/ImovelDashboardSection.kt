@@ -19,7 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
-import com.fstengineering.leasilycrm.core.domain.constants.UNAVAILABLE_PERIOD_INDEX
+import com.fstengineering.leasilycrm.core.domain.constants.PERIODO_INDISPONIVEL_INDEX
 import com.fstengineering.leasilycrm.core.presentation.composables.ColoredLabel
 import com.fstengineering.leasilycrm.core.presentation.composables.PeriodosOcupadosCalendar
 import com.fstengineering.leasilycrm.core.presentation.composables.cards.ImovelCard
@@ -53,9 +53,9 @@ fun ImovelDashboardSection(
         occupiedPeriods
             .groupBy { it.periodId }
             .filter { (_, dates) ->
-                val isUnavailablePeriod =
-                    dates.first().secondHalfPeriodIndex == UNAVAILABLE_PERIOD_INDEX
-                !isUnavailablePeriod
+                val isPeriodoIndisponivel =
+                    dates.first().secondHalfPeriodIndex == PERIODO_INDISPONIVEL_INDEX
+                !isPeriodoIndisponivel
             }
             .map { (periodId, dates) ->
                 val firstDate = dates.first()
@@ -187,7 +187,7 @@ fun ImovelDashboardSection(
                 }
             }
 
-            if (occupiedPeriods.any { it.isUnavailablePeriod }) {
+            if (occupiedPeriods.any { it.isPeriodoIndisponivel }) {
                 ColoredLabel(label = stringResource(R.string.stay_type_unavailable_period_title))
             }
         }

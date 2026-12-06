@@ -5,7 +5,6 @@ import com.fstengineering.leasilycrm.Destinations
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
-import com.fstengineering.leasilycrm.core.domain.utils.DomainError
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
@@ -15,14 +14,14 @@ import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ClienteReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ImovelReadModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoIndisponivelReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadEstadiaUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadSelectableImoveisUseCase
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadUnavailablePeriodUseCase
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.WriteUnavailablePeriodUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoIndisponivelWriteDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoOcupadoRegistrationReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.PeriodoOcupadoRegistrationViewModel.UiEvent
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.EstadiaFileUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoField
@@ -52,12 +51,12 @@ import java.time.LocalDateTime
 @ViewModelTest
 class PeriodoOcupadoRegistrationViewModelTest {
     private val readEstadiaMock: ReadEstadiaUseCase = mockk(relaxUnitFun = true)
-    private val readUnavailablePeriodMock: ReadUnavailablePeriodUseCase =
-        mockk(relaxUnitFun = true)
+    private val periodoOcupadoRegistrationReadDataSourceMock:
+        PeriodoOcupadoRegistrationReadDataSource = mockk(relaxUnitFun = true)
     private val readSelectableImoveisMock: ReadSelectableImoveisUseCase =
         mockk(relaxUnitFun = true)
     private val estadiaWriteDataSourceMock: EstadiaWriteDataSource = mockk(relaxUnitFun = true)
-    private val writeUnavailablePeriodMock: WriteUnavailablePeriodUseCase =
+    private val periodoIndisponivelWriteDataSourceMock: PeriodoIndisponivelWriteDataSource =
         mockk(relaxUnitFun = true)
     private val imovelReadDataSourceMock: ImovelReadDataSource = mockk(relaxUnitFun = true)
     private val clienteReadDataSourceMock: ClienteReadDataSource = mockk(relaxUnitFun = true)
@@ -70,8 +69,6 @@ class PeriodoOcupadoRegistrationViewModelTest {
     @BeforeEach
     fun setUp() {
         coEvery { readEstadiaMock(any()) } returns AppResult.Success(createEmptyEstadia())
-        coEvery { readUnavailablePeriodMock(any()) } returns
-            AppResult.Success(createEmptyUnavailablePeriod())
         coEvery { readSelectableImoveisMock(any(), any()) } returns
             AppResult.Success(persistentListOf())
         coEvery { clienteReadDataSourceMock.getClientesWithoutEstadiaAtiva(any(), any()) } returns
@@ -112,15 +109,48 @@ class PeriodoOcupadoRegistrationViewModelTest {
         @Test
         fun `Deve exibir o Período indisponível armazenado quando o Período indisponível é editado`() =
             runTest {
-                coEvery { readUnavailablePeriodMock(estadiaId) } returns
-                    AppResult.Success(createEmptyUnavailablePeriod().copy(id = estadiaId))
-                val sut = createSut(periodoOcupadoId = estadiaId, isUnavailablePeriod = true)
+                coEvery {
+                    periodoOcupadoRegistrationReadDataSourceMock.getPeriodoIndisponivel(estadiaId)
+                } returns AppResult.Success(createStoredPeriodoIndisponivel(observations = "Reforma"))
+                val sut = createSut(periodoOcupadoId = estadiaId, isPeriodoIndisponivel = true)
+
+                sut.init()
+
+                val form = sut.loadedForm()
+                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel>()
+                form.id shouldBeEqualTo estadiaId
+                form.imovel?.id shouldBeEqualTo imovelId
+                form.observations shouldBeEqualTo "Reforma"
+            }
+
+        @Test
+        fun `Deve exibir formulário vazio de Período indisponível sem ler o armazenamento quando o Período indisponível é cadastrado`() =
+            runTest {
+                val sut = createSut(isPeriodoIndisponivel = true)
 
                 sut.init()
 
                 sut.loadedForm()
-                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod>()
-                    .id shouldBeEqualTo estadiaId
+                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel>()
+                    .id.shouldBeNull()
+                coVerify(exactly = 0) {
+                    periodoOcupadoRegistrationReadDataSourceMock.getPeriodoIndisponivel(any())
+                }
+            }
+
+        @Test
+        fun `Deve informar falha quando o Período indisponível é editado, dado que a leitura falha`() =
+            runTest {
+                coEvery {
+                    periodoOcupadoRegistrationReadDataSourceMock.getPeriodoIndisponivel(estadiaId)
+                } returns AppResult.Error(ApplicationError.Unknown)
+                val sut = createSut(periodoOcupadoId = estadiaId, isPeriodoIndisponivel = true)
+
+                sut.uiEvents.test {
+                    sut.init()
+
+                    awaitItem() shouldBeEqualTo UiEvent.ShowErrorBottomSheet(ApplicationError.Unknown)
+                }
             }
 
         @Test
@@ -301,18 +331,18 @@ class PeriodoOcupadoRegistrationViewModelTest {
     }
 
     @Nested
-    @DisplayName("onUnavailablePeriodFormChange")
-    inner class OnUnavailablePeriodFormChangeTests {
+    @DisplayName("onPeriodoIndisponivelFormChange")
+    inner class OnPeriodoIndisponivelFormChangeTests {
         @Test
         fun `Deve exibir os dados informados quando o formulário do Período indisponível é alterado`() =
             runTest {
-                val sut = createSut(isUnavailablePeriod = true)
+                val sut = createSut(isPeriodoIndisponivel = true)
                 sut.init()
                 val form = sut.loadedForm()
-                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod>()
+                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel>()
                     .copy(observations = "Manutenção")
 
-                sut.onUnavailablePeriodFormChange(form)
+                sut.onPeriodoIndisponivelFormChange(form)
 
                 sut.draftFormUiState.value shouldBeEqualTo form
             }
@@ -320,15 +350,15 @@ class PeriodoOcupadoRegistrationViewModelTest {
         @Test
         fun `Deve guardar observações em branco como ausentes quando o formulário do Período indisponível é alterado`() =
             runTest {
-                val sut = createSut(isUnavailablePeriod = true)
+                val sut = createSut(isPeriodoIndisponivel = true)
                 sut.init()
                 val form = sut.loadedForm()
-                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod>()
+                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel>()
 
-                sut.onUnavailablePeriodFormChange(form.copy(observations = "  "))
+                sut.onPeriodoIndisponivelFormChange(form.copy(observations = "  "))
 
                 sut.loadedForm()
-                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod>()
+                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel>()
                     .observations.shouldBeNull()
             }
     }
@@ -475,12 +505,10 @@ class PeriodoOcupadoRegistrationViewModelTest {
         @Test
         fun `Deve persistir o Período indisponível quando cadastrado, dado que os dados são válidos`() =
             runTest {
-                coEvery { writeUnavailablePeriodMock(any()) } returns AppResult.Success(Unit)
-                val sut = createSut(isUnavailablePeriod = true)
-                sut.init()
-                val form = sut.loadedForm()
-                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod>()
-                sut.onUnavailablePeriodFormChange(form.copy(observations = "Manutenção"))
+                coEvery { periodoIndisponivelWriteDataSourceMock.save(any()) } returns
+                    AppResult.Success(Unit)
+                val sut = createSut(isPeriodoIndisponivel = true)
+                sut.fillValidPeriodoIndisponivelForm(observations = "Manutenção")
 
                 sut.uiEvents.test {
                     sut.saveEstadia()
@@ -488,16 +516,16 @@ class PeriodoOcupadoRegistrationViewModelTest {
                     awaitItem() shouldBeEqualTo UiEvent.FinishEstadiaCreate
                 }
                 coVerify(exactly = 1) {
-                    writeUnavailablePeriodMock(match { it.observations == "Manutenção" })
+                    periodoIndisponivelWriteDataSourceMock.save(
+                        match { it.imovelId == imovelId && it.observations == "Manutenção" },
+                    )
                 }
             }
 
         @Test
-        fun `Deve rolar até o Imóvel quando o Período indisponível é cadastrado, dado que o Imóvel não foi informado`() =
+        fun `Deve rolar até o Imóvel sem persistir quando o Período indisponível é cadastrado, dado que o Imóvel não foi informado`() =
             runTest {
-                coEvery { writeUnavailablePeriodMock(any()) } returns
-                    AppResult.Error(DomainError.EstadiaImovel.Required)
-                val sut = createSut(isUnavailablePeriod = true)
+                val sut = createSut(isPeriodoIndisponivel = true)
                 sut.init()
 
                 sut.uiEvents.test {
@@ -505,6 +533,22 @@ class PeriodoOcupadoRegistrationViewModelTest {
                     advanceTimeBy(200)
 
                     awaitItem() shouldBeEqualTo UiEvent.ScrollToField(PeriodoOcupadoField.Imovel)
+                }
+                coVerify(exactly = 0) { periodoIndisponivelWriteDataSourceMock.save(any()) }
+            }
+
+        @Test
+        fun `Deve informar falha quando o Período indisponível é cadastrado, dado que o armazenamento local falha`() =
+            runTest {
+                coEvery { periodoIndisponivelWriteDataSourceMock.save(any()) } returns
+                    AppResult.Error(ApplicationError.Unknown)
+                val sut = createSut(isPeriodoIndisponivel = true)
+                sut.fillValidPeriodoIndisponivelForm()
+
+                sut.uiEvents.test {
+                    sut.saveEstadia()
+
+                    awaitItem() shouldBeEqualTo UiEvent.ShowErrorBottomSheet(ApplicationError.Unknown)
                 }
             }
     }
@@ -587,6 +631,22 @@ class PeriodoOcupadoRegistrationViewModelTest {
         )
     }
 
+    private suspend fun PeriodoOcupadoRegistrationViewModel.fillValidPeriodoIndisponivelForm(
+        observations: String? = null,
+    ) {
+        init()
+        onPeriodoIndisponivelFormChange(
+            loadedForm()
+                .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel>()
+                .copy(
+                    imovel = createImovelCardUiState(),
+                    checkInDateTime = AppDateTime(LocalDateTime.of(2030, 1, 5, 0, 0)),
+                    checkOutDateTime = AppDateTime(LocalDateTime.of(2030, 1, 10, 0, 0)),
+                    observations = observations,
+                ),
+        )
+    }
+
     private suspend fun PeriodoOcupadoRegistrationViewModel.loadedForm() =
         draftFormUiState.filterIsInstance<PeriodoOcupadoFormUiState.Loaded>().first()
 
@@ -597,19 +657,19 @@ class PeriodoOcupadoRegistrationViewModelTest {
         periodoOcupadoId: Long? = null,
         imovelId: Long? = null,
         clienteId: Long? = null,
-        isUnavailablePeriod: Boolean = false,
+        isPeriodoIndisponivel: Boolean = false,
     ) = PeriodoOcupadoRegistrationViewModel(
         route = Destinations.PeriodoOcupadoRegistration(
             periodoOcupadoId = periodoOcupadoId,
             imovelId = imovelId,
             clienteId = clienteId,
-            isUnavailablePeriod = isUnavailablePeriod,
+            isPeriodoIndisponivel = isPeriodoIndisponivel,
         ),
         readEstadia = readEstadiaMock,
-        readUnavailablePeriod = readUnavailablePeriodMock,
+        periodoOcupadoRegistrationReadDataSource = periodoOcupadoRegistrationReadDataSourceMock,
         readSelectableImoveis = readSelectableImoveisMock,
         estadiaWriteDataSource = estadiaWriteDataSourceMock,
-        writeUnavailablePeriod = writeUnavailablePeriodMock,
+        periodoIndisponivelWriteDataSource = periodoIndisponivelWriteDataSourceMock,
         imovelReadDataSource = imovelReadDataSourceMock,
         clienteReadDataSource = clienteReadDataSourceMock,
         sharedStorage = sharedStorageMock,
@@ -673,12 +733,16 @@ class PeriodoOcupadoRegistrationViewModelTest {
         observations = null,
     )
 
-    private fun createEmptyUnavailablePeriod() = UnavailablePeriodReadModel(
-        id = null,
-        createDateTime = null,
-        imovel = null,
-        checkInDateTime = null,
-        checkOutDateTime = null,
-        observations = null,
-    )
+    private fun createStoredPeriodoIndisponivel(observations: String? = null): PeriodoIndisponivelReadModel {
+        val checkIn = AppDateTime(LocalDateTime.of(2030, 1, 5, 12, 0))
+
+        return PeriodoIndisponivelReadModel(
+            id = estadiaId,
+            createDateTime = checkIn,
+            imovel = createImovelReadModel(),
+            checkInDateTime = checkIn,
+            checkOutDateTime = checkIn.plusDays(2),
+            observations = observations,
+        )
+    }
 }

@@ -51,7 +51,7 @@ fun HomeScreen(
     dashboardPage: @Composable () -> Unit,
     leadsPage: @Composable (isSearching: Boolean, searchInput: String?) -> Unit,
     hospedesPage: @Composable (isSearching: Boolean, searchInput: String?) -> Unit,
-    occupiedPeriodsPage: @Composable () -> Unit,
+    periodosOcupadosPage: @Composable () -> Unit,
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -180,14 +180,14 @@ fun HomeScreen(
         ) {
             navigation<Destinations.Home>(
                 startDestination = if (startedFromEstadiaCheckInCheckOutNotification) {
-                    Destinations.Home.OccupiedPeriods
+                    Destinations.Home.PeriodosOcupados
                 } else Destinations.Home.Dashboard,
             ) {
                 composable<Destinations.Home.Dashboard> { dashboardPage() }
 
                 composable<Destinations.Home.Leads> { leadsPage(isSearching, searchInput) }
                 composable<Destinations.Home.Tenants> { hospedesPage(isSearching, searchInput) }
-                composable<Destinations.Home.OccupiedPeriods> { occupiedPeriodsPage() }
+                composable<Destinations.Home.PeriodosOcupados> { periodosOcupadosPage() }
             }
         }
     }

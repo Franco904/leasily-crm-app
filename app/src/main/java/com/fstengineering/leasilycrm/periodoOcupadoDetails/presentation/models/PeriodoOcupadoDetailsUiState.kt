@@ -39,6 +39,6 @@ sealed interface PeriodoOcupadoDetailsUiState {
         val cameFromImovel: Boolean,
         val cameFromCliente: Boolean,
     ) : PeriodoOcupadoDetailsUiState {
-        val isUnavailablePeriod get() = clienteId == null
+        val isPeriodoIndisponivel get() = clienteId == null
     }
 }

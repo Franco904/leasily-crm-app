@@ -43,10 +43,8 @@ ubíqua e o mapa dos contextos delimitados do domínio.
 
 ## Estrutura do Projeto
 
-Módulos são packages dentro de `app/src/main/java/com/fstengineering/leasilycrm/`. Os nomes em
-inglês são legado: a migração para os termos do [`GLOSSARY.md`](GLOSSARY.md) em português está
-planejada (ex.: `occupiedPeriods` → `periodosOcupados`). Os módulos da tabela
-são exatamente os pacotes de primeiro nível.
+Módulos são packages dentro de `app/src/main/java/com/fstengineering/leasilycrm/`. Os módulos da
+tabela são exatamente os pacotes de primeiro nível.
 
 **Fronteira de contexto** (produção, `test/` e `androidTest/` do `:app`): o módulo deve importar só
 o próprio módulo, os módulos do mesmo contexto (coluna "Contexto delimitado" da tabela), o `core`
@@ -85,7 +83,7 @@ a fronteira de contexto.
 | `clienteDetails`             | Clientes              | SCV: visão centralizada do Cliente; exclusão de Atendimento e Cliente                                                                                   |
 | `atendimentoRegistration`    | Atendimento           | Cadastro e gestão de Atendimentos                                                                                                                       |
 | `periodoOcupadoRegistration` | Períodos Ocupados     | Cadastro de Estadias e Períodos indisponíveis                                                                                                           |
-| `occupiedPeriods`            | Períodos Ocupados     | Listagem de Períodos Ocupados com filtros (status e subtipo)                                                                                            |
+| `periodosOcupados`           | Períodos Ocupados     | Listagem de Períodos Ocupados com filtros (status e subtipo)                                                                                            |
 | `periodoOcupadoDetails`      | Períodos Ocupados     | Detalhes de Período Ocupado; check-in e check-out                                                                                                       |
 | `dashboard`                  | Relatórios Analíticos | KPIs e relatórios de desempenho do Usuário                                                                                                              |
 

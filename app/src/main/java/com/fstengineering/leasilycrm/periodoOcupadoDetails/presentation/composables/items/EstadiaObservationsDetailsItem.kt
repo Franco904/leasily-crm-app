@@ -11,14 +11,14 @@ import com.fstengineering.leasilycrm.core.presentation.composables.details.IconL
 @Composable
 fun EstadiaObservationsDetailsItem(
     observations: String?,
-    isUnavailablePeriod: Boolean,
+    isPeriodoIndisponivel: Boolean,
     modifier: Modifier = Modifier,
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.AutoMirrored.Outlined.Notes,
         label = stringResource(
             when {
-                isUnavailablePeriod -> R.string.stay_registration_unavailable_period_observations_label
+                isPeriodoIndisponivel -> R.string.stay_registration_unavailable_period_observations_label
                 else -> R.string.stay_registration_observations_label
             },
         ),

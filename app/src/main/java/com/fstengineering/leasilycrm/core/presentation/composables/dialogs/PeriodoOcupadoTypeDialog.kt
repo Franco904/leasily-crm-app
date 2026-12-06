@@ -27,7 +27,7 @@ import com.fstengineering.leasilycrm.R
 @Composable
 fun PeriodoOcupadoTypeDialog(
     onClienteEstadiaType: () -> Unit,
-    onUnavailablePeriodStayType: () -> Unit,
+    onPeriodoIndisponivelType: () -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -83,7 +83,7 @@ fun PeriodoOcupadoTypeDialog(
                 Spacer(modifier = Modifier.height(8.dp))
                 Surface(
                     shape = MaterialTheme.shapes.medium,
-                    onClick = onUnavailablePeriodStayType,
+                    onClick = onPeriodoIndisponivelType,
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,

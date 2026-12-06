@@ -63,7 +63,7 @@ sealed interface PeriodoOcupadoFormUiState {
             )
         }
 
-        data class UnavailablePeriod(
+        data class PeriodoIndisponivel(
             override val id: Long?,
             override val createDateTime: AppDateTime?,
             override val imovel: ImovelCardUiState?,
@@ -75,6 +75,17 @@ sealed interface PeriodoOcupadoFormUiState {
                 checkInDateTime != null ||
                 checkOutDateTime != null ||
                 observations != null
+
+            companion object {
+                fun empty(): PeriodoIndisponivel = PeriodoIndisponivel(
+                    id = null,
+                    createDateTime = null,
+                    imovel = null,
+                    checkInDateTime = null,
+                    checkOutDateTime = null,
+                    observations = null,
+                )
+            }
         }
     }
 }

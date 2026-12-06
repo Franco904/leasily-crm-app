@@ -1,18 +1,18 @@
 package com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.mappers
 
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
-import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ClienteReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaFileReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ImovelReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoIndisponivelReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoOcupadoReadModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodRawReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ClienteProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaFileProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaRegistrationProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoIndisponivelRegistrationProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoProjection
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentList
@@ -46,6 +46,20 @@ fun EstadiaRegistrationProjection.toReadModel(): EstadiaReadModel {
     )
 }
 
+/** Falha quando o Imóvel do Período indisponível não existe ou foi excluído. */
+fun PeriodoIndisponivelRegistrationProjection.toReadModel(): PeriodoIndisponivelReadModel {
+    val storedImovel = requireNotNull(imovel?.takeUnless { it.isDeleted })
+
+    return PeriodoIndisponivelReadModel(
+        id = requireNotNull(periodoIndisponivel.id),
+        createDateTime = periodoIndisponivel.createDateTime,
+        imovel = storedImovel.toReadModel(),
+        checkInDateTime = periodoIndisponivel.checkInDateTime,
+        checkOutDateTime = periodoIndisponivel.checkOutDateTime,
+        observations = periodoIndisponivel.observations,
+    )
+}
+
 fun ImovelProjection.toReadModel() = ImovelReadModel(
     id = id,
     type = requireNotNull(ImovelType.fromId(typeId)),
@@ -60,15 +74,6 @@ fun PeriodoOcupadoProjection.toReadModel() = PeriodoOcupadoReadModel(
     estadiaId = estadiaId,
     checkInDateTime = checkInDateTime,
     checkOutDateTime = checkOutDateTime,
-)
-
-fun EstadiaOrm.toUnavailablePeriodRawReadModel() = UnavailablePeriodRawReadModel(
-    id = id,
-    createDateTime = createDateTime,
-    imovelId = imovelId,
-    checkInDateTime = checkInDateTime,
-    checkOutDateTime = checkOutDateTime,
-    observations = observations,
 )
 
 private fun EstadiaImovelProjection.toReadModel() = ImovelReadModel(

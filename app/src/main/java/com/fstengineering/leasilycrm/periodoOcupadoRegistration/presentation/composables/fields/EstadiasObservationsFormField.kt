@@ -13,11 +13,11 @@ fun EstadiasObservationsFormField(
     value: String?,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    isUnavailablePeriod: Boolean = false,
+    isPeriodoIndisponivel: Boolean = false,
 ) {
     FormTextField(
         label = stringResource(
-            if (isUnavailablePeriod) R.string.stay_registration_unavailable_period_observations_label
+            if (isPeriodoIndisponivel) R.string.stay_registration_unavailable_period_observations_label
             else R.string.stay_registration_observations_label
         ),
         value = value ?: "",

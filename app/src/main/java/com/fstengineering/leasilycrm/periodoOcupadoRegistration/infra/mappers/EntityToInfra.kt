@@ -6,7 +6,7 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.Es
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.EstadiaOrm
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.entities.Estadia
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.entities.EstadiaFile
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.entities.UnavailablePeriod
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.entities.PeriodoIndisponivel
 
 fun Estadia.toEstadiaOrm(now: AppDateTime): EstadiaOrm {
     return EstadiaOrm(
@@ -32,7 +32,7 @@ fun Estadia.toEstadiaOrm(now: AppDateTime): EstadiaOrm {
     )
 }
 
-fun UnavailablePeriod.toEstadiaOrm(now: AppDateTime): EstadiaOrm {
+fun PeriodoIndisponivel.toEstadiaOrm(now: AppDateTime): EstadiaOrm {
     return EstadiaOrm(
         id = id,
         createDateTime = createDateTime ?: now,

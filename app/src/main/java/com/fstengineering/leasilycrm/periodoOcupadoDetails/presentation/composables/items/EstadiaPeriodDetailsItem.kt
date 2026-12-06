@@ -26,7 +26,7 @@ import kotlinx.collections.immutable.ImmutableMap
 @Composable
 fun EstadiaPeriodDetailsItem(
     occupiedDatesGrouped: ImmutableMap<AppYearMonth, ImmutableList<ImovelCalendarOccupiedDateUiState>>,
-    isUnavailablePeriod: Boolean,
+    isPeriodoIndisponivel: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val defaultPeriodColor = MaterialTheme.colorScheme.secondaryContainer
@@ -58,7 +58,7 @@ fun EstadiaPeriodDetailsItem(
                 PeriodosOcupadosCalendar(
                     month = monthYear.month,
                     year = monthYear.year,
-                    periodDailiesCount = if (isUnavailablePeriod) null else periodDailiesCount,
+                    periodDailiesCount = if (isPeriodoIndisponivel) null else periodDailiesCount,
                     occupiedPeriods = estadiaDates,
                     singlePeriodColor = defaultPeriodColor,
                 )

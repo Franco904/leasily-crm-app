@@ -17,7 +17,7 @@ import com.fstengineering.leasilycrm.R
 @Composable
 fun CheckInCheckOutChipLabel(
     isCheckIn: Boolean,
-    isUnavailablePeriod: Boolean,
+    isPeriodoIndisponivel: Boolean,
     isActive: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -35,12 +35,12 @@ fun CheckInCheckOutChipLabel(
             text = stringResource(
                 when {
                     isCheckIn -> {
-                        if (isUnavailablePeriod) R.string.stay_card_start_chip_label_text
+                        if (isPeriodoIndisponivel) R.string.stay_card_start_chip_label_text
                         else R.string.stay_card_check_in_chip_label_text
                     }
 
                     else -> {
-                        if (isUnavailablePeriod) R.string.stay_card_end_chip_label_text
+                        if (isPeriodoIndisponivel) R.string.stay_card_end_chip_label_text
                         else R.string.stay_card_check_out_chip_label_text
                     }
                 }

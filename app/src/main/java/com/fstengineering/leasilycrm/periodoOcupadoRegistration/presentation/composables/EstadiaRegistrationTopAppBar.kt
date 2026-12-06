@@ -35,7 +35,7 @@ fun EstadiaRegistrationTopAppBar(
     isEditing: Boolean,
     onBack: () -> Unit,
     onSaveEstadia: () -> Unit,
-    isUnavailablePeriod: Boolean,
+    isPeriodoIndisponivel: Boolean,
     isSelectingImovel: Boolean,
     isSelectingCliente: Boolean,
     mustShowSearchAction: Boolean,
@@ -117,12 +117,12 @@ fun EstadiaRegistrationTopAppBar(
                         text = stringResource(
                             when {
                                 isEditing -> {
-                                    if (isUnavailablePeriod) R.string.stay_registration_unavailable_period_top_app_bar_title_edit
+                                    if (isPeriodoIndisponivel) R.string.stay_registration_unavailable_period_top_app_bar_title_edit
                                     else R.string.stay_registration_top_app_bar_title_edit
                                 }
 
                                 else -> {
-                                    if (isUnavailablePeriod) R.string.stay_registration_unavailable_period_top_app_bar_title_create
+                                    if (isPeriodoIndisponivel) R.string.stay_registration_unavailable_period_top_app_bar_title_create
                                     else R.string.stay_registration_top_app_bar_title_create
                                 }
                             },

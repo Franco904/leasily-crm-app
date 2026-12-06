@@ -14,11 +14,11 @@ fun EstadiaCheckOutTimeFormField(
     error: Int?,
     onTap: () -> Unit,
     modifier: Modifier = Modifier,
-    isUnavailablePeriod: Boolean = false,
+    isPeriodoIndisponivel: Boolean = false,
 ) {
     FormTextField(
         label = stringResource(
-            if (isUnavailablePeriod) R.string.stay_registration_unavailable_period_end_time_label
+            if (isPeriodoIndisponivel) R.string.stay_registration_unavailable_period_end_time_label
             else R.string.stay_registration_check_out_time_label
         ),
         value = when {
@@ -32,8 +32,8 @@ fun EstadiaCheckOutTimeFormField(
 
             else -> ""
         },
-        isInvalid = !isUnavailablePeriod && error != null,
-        supportingText = if (!isUnavailablePeriod) {
+        isInvalid = !isPeriodoIndisponivel && error != null,
+        supportingText = if (!isPeriodoIndisponivel) {
             stringResource(error ?: R.string.inline_required)
         } else null,
         onTap = onTap,

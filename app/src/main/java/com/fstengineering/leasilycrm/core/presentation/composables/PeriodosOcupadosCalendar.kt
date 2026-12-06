@@ -55,7 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.fstengineering.leasilycrm.R
-import com.fstengineering.leasilycrm.core.domain.constants.UNAVAILABLE_PERIOD_INDEX
+import com.fstengineering.leasilycrm.core.domain.constants.PERIODO_INDISPONIVEL_INDEX
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCalendarOccupiedDateUiState
 import com.fstengineering.leasilycrm.core.presentation.models.MoreOptionsMenuOptionUiState
@@ -380,7 +380,7 @@ fun SelectedCalendarDate(
                         iconDrawable = R.drawable.calendar_view,
                         text = stringResource(
                             when {
-                                selectedDate?.firstHalfPeriodIndex == UNAVAILABLE_PERIOD_INDEX -> {
+                                selectedDate?.firstHalfPeriodIndex == PERIODO_INDISPONIVEL_INDEX -> {
                                     R.string.view_unavailable_period_action_button_text
                                 }
 
@@ -427,13 +427,14 @@ fun CalendarDate(
             ) {}
         }
         if (selectedDate != null) {
-            val isAllUnavailableDate = selectedDate.firstHalfPeriodIndex == UNAVAILABLE_PERIOD_INDEX
-                && selectedDate.secondHalfPeriodIndex == UNAVAILABLE_PERIOD_INDEX
+            val isAllUnavailableDate =
+                selectedDate.firstHalfPeriodIndex == PERIODO_INDISPONIVEL_INDEX
+                    && selectedDate.secondHalfPeriodIndex == PERIODO_INDISPONIVEL_INDEX
 
             Box(
                 contentAlignment = Alignment.Center,
             ) {
-                if (isAllUnavailableDate) UnavailablePeriodDateCircle(sizeDp = 28.dp)
+                if (isAllUnavailableDate) PeriodoIndisponivelDateCircle(sizeDp = 28.dp)
                 else {
                     OccupiedDateCircle(
                         firstHalfPeriodIndex = selectedDate.firstHalfPeriodIndex,
@@ -461,13 +462,13 @@ fun OccupiedDateCircle(
     modifier: Modifier = Modifier,
 ) {
     val firstHalfPeriodColor = firstHalfPeriodIndex?.let {
-        if (it == UNAVAILABLE_PERIOD_INDEX) return@let MaterialTheme.colorScheme.outlineVariant
+        if (it == PERIODO_INDISPONIVEL_INDEX) return@let MaterialTheme.colorScheme.outlineVariant
 
         singlePeriodColor ?: customColors[it % customColors.size]
     }
 
     val secondHalfPeriodColor = secondHalfPeriodIndex?.let {
-        if (it == UNAVAILABLE_PERIOD_INDEX) return@let MaterialTheme.colorScheme.outlineVariant
+        if (it == PERIODO_INDISPONIVEL_INDEX) return@let MaterialTheme.colorScheme.outlineVariant
 
         singlePeriodColor ?: customColors[it % customColors.size]
     }
@@ -479,15 +480,15 @@ fun OccupiedDateCircle(
         Box(modifier = modifier.size(28.dp)) {
             Canvas(modifier = Modifier.fillMaxSize()) {
                 firstHalfPeriodColor?.let { color ->
-                    if (firstHalfPeriodIndex == UNAVAILABLE_PERIOD_INDEX) {
-                        unavailablePeriodDateSemiCircleFirstHalf(outlineVariantColor = color)
+                    if (firstHalfPeriodIndex == PERIODO_INDISPONIVEL_INDEX) {
+                        periodoIndisponivelDateSemiCircleFirstHalf(outlineVariantColor = color)
                     } else {
                         occupiedDateSemiCircleFirstHalf(firstHalfColor = color)
                     }
                 }
                 secondHalfPeriodColor?.let { color ->
-                    if (secondHalfPeriodIndex == UNAVAILABLE_PERIOD_INDEX) {
-                        unavailablePeriodDateSemiCircleSecondHalf(outlineVariantColor = color)
+                    if (secondHalfPeriodIndex == PERIODO_INDISPONIVEL_INDEX) {
+                        periodoIndisponivelDateSemiCircleSecondHalf(outlineVariantColor = color)
                     } else {
                         occupiedDateSemiCircleSecondHalf(secondHalfColor = color)
                     }
@@ -498,7 +499,7 @@ fun OccupiedDateCircle(
 }
 
 @Composable
-fun UnavailablePeriodDateCircle(
+fun PeriodoIndisponivelDateCircle(
     sizeDp: Dp,
     modifier: Modifier = Modifier,
 ) {
@@ -735,7 +736,7 @@ private fun DrawScope.occupiedDateSemiCircleSecondHalf(
     )
 }
 
-private fun DrawScope.unavailablePeriodDateSemiCircleFirstHalf(
+private fun DrawScope.periodoIndisponivelDateSemiCircleFirstHalf(
     outlineVariantColor: Color,
 ) {
     val radius = size.minDimension / 2f
@@ -762,7 +763,7 @@ private fun DrawScope.unavailablePeriodDateSemiCircleFirstHalf(
     )
 }
 
-private fun DrawScope.unavailablePeriodDateSemiCircleSecondHalf(
+private fun DrawScope.periodoIndisponivelDateSemiCircleSecondHalf(
     outlineVariantColor: Color,
 ) {
     val radius = size.minDimension / 2f

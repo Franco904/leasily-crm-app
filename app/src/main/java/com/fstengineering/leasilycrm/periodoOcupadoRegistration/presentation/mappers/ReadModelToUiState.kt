@@ -6,7 +6,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mode
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaFileReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ImovelReadModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoIndisponivelReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.EstadiaFileUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoFormUiState
 import kotlinx.collections.immutable.persistentListOf
@@ -34,11 +34,11 @@ fun EstadiaReadModel.toEstadiaFormUiState(): PeriodoOcupadoFormUiState.Loaded.Es
         observations = observations,
     )
 
-fun UnavailablePeriodReadModel.toUnavailablePeriodFormUiState(): PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod =
-    PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod(
+fun PeriodoIndisponivelReadModel.toPeriodoIndisponivelFormUiState(): PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel =
+    PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel(
         id = id,
         createDateTime = createDateTime,
-        imovel = imovel?.toImovelCardUiState(),
+        imovel = imovel.toImovelCardUiState(),
         checkInDateTime = checkInDateTime,
         checkOutDateTime = checkOutDateTime,
         observations = observations,

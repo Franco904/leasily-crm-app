@@ -21,4 +21,25 @@ data class EstadiaReadModel(
     val commission: AppDecimal?,
     val files: ImmutableList<EstadiaFileReadModel>?,
     val observations: String?,
-)
+) {
+    companion object {
+        fun empty(): EstadiaReadModel = EstadiaReadModel(
+            id = null,
+            createDateTime = null,
+            imovel = null,
+            cliente = null,
+            vehicleMake = null,
+            vehicleColor = null,
+            vehicleLicensePlate = null,
+            guests = null,
+            checkInDateTime = null,
+            checkOutDateTime = null,
+            isAutoCheckIn = null,
+            isAutoCheckOut = null,
+            totalPrice = null,
+            commission = null,
+            files = null,
+            observations = null,
+        )
+    }
+}

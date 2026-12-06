@@ -41,6 +41,6 @@ enum class BottomNavBarDestination(
         textId = R.string.home_occupation_label,
         icon = Icons.Outlined.DateRange,
         selectedIcon = Icons.Default.DateRange,
-        navDestination = Destinations.Home.OccupiedPeriods,
+        navDestination = Destinations.Home.PeriodosOcupados,
     ),
 }

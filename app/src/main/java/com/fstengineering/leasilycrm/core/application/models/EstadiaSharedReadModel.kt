@@ -10,5 +10,5 @@ data class EstadiaSharedReadModel(
     val isCheckInDone: Boolean,
     val isCheckOutDone: Boolean,
 ) {
-    val isUnavailablePeriod: Boolean get() = clienteId == null
+    val isPeriodoIndisponivel: Boolean get() = clienteId == null
 }

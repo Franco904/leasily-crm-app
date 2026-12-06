@@ -25,7 +25,7 @@ import kotlin.math.roundToInt
 fun OccupiedDatesCalendarsSection(
     occupiedPeriods: ImovelPeriodosOcupadosUiState.Loaded,
     estadiaColorToTenantsNames: ImmutableList<Triple<Long, @Composable () -> Color, String>>,
-    hasUnavailablePeriod: Boolean,
+    hasPeriodoIndisponivel: Boolean,
     onViewPeriod: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -89,7 +89,7 @@ fun OccupiedDatesCalendarsSection(
                 }
             }
         }
-        if (hasUnavailablePeriod) {
+        if (hasPeriodoIndisponivel) {
             ColoredLabel(label = stringResource(R.string.stay_type_unavailable_period_title))
         }
     }

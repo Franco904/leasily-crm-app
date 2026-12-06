@@ -1,3 +1,3 @@
 package com.fstengineering.leasilycrm.core.domain.constants
 
-const val UNAVAILABLE_PERIOD_INDEX = -1
+const val PERIODO_INDISPONIVEL_INDEX = -1

@@ -18,17 +18,17 @@ import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadEstadiaUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadSelectableImoveisUseCase
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadUnavailablePeriodUseCase
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.WriteUnavailablePeriodUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoIndisponivelWriteDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.PeriodoOcupadoRegistrationReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toClienteUiState
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toCommandModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadia
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadiaFormUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toImovelCardUiState
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toUnavailablePeriodFormUiState
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toPeriodoIndisponivel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toPeriodoIndisponivelFormUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.EstadiaFileUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoErrorUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoField
@@ -54,10 +54,10 @@ import kotlin.time.Duration.Companion.milliseconds
 class PeriodoOcupadoRegistrationViewModel(
     private val route: Destinations.PeriodoOcupadoRegistration,
     private val readEstadia: ReadEstadiaUseCase,
-    private val readUnavailablePeriod: ReadUnavailablePeriodUseCase,
     private val readSelectableImoveis: ReadSelectableImoveisUseCase,
+    private val periodoOcupadoRegistrationReadDataSource: PeriodoOcupadoRegistrationReadDataSource,
     private val estadiaWriteDataSource: EstadiaWriteDataSource,
-    private val writeUnavailablePeriod: WriteUnavailablePeriodUseCase,
+    private val periodoIndisponivelWriteDataSource: PeriodoIndisponivelWriteDataSource,
     private val imovelReadDataSource: ImovelReadDataSource,
     private val clienteReadDataSource: ClienteReadDataSource,
     private val sharedStorage: SharedStorage,
@@ -66,7 +66,7 @@ class PeriodoOcupadoRegistrationViewModel(
 
     val isEditing: Boolean = route.periodoOcupadoId != null
 
-    val isUnavailablePeriod: Boolean = route.isUnavailablePeriod
+    val isPeriodoIndisponivel: Boolean = route.isPeriodoIndisponivel
 
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents: Flow<UiEvent> = _uiEvents.receiveAsFlow()
@@ -114,20 +114,25 @@ class PeriodoOcupadoRegistrationViewModel(
     private suspend fun loadPeriodoOcupado() {
         val periodoOcupadoId = route.periodoOcupadoId
 
-        val draftForm = if (route.isUnavailablePeriod) {
-            readUnavailablePeriod(unavailablePeriodId = periodoOcupadoId)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                .fold(
-                    onError = { null },
-                    onSuccess = { it.toUnavailablePeriodFormUiState() },
-                )
-        } else {
-            readEstadia(estadiaId = periodoOcupadoId)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                .fold(
-                    onError = { null },
-                    onSuccess = { it.toEstadiaFormUiState() },
-                )
+        val draftForm = when {
+            route.isPeriodoIndisponivel && periodoOcupadoId == null ->
+                PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel.empty()
+
+            route.isPeriodoIndisponivel && periodoOcupadoId != null ->
+                periodoOcupadoRegistrationReadDataSource.getPeriodoIndisponivel(periodoOcupadoId)
+                    .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                    .fold(
+                        onError = { null },
+                        onSuccess = { it.toPeriodoIndisponivelFormUiState() },
+                    )
+
+            else ->
+                readEstadia(estadiaId = periodoOcupadoId)
+                    .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                    .fold(
+                        onError = { null },
+                        onSuccess = { it.toEstadiaFormUiState() },
+                    )
         } ?: return
 
         _draftFormUiState.update { draftForm }
@@ -144,7 +149,7 @@ class PeriodoOcupadoRegistrationViewModel(
                             is PeriodoOcupadoFormUiState.Loaded.Estadia ->
                                 it.copy(imovel = storedImovel.toImovelCardUiState())
 
-                            is PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod ->
+                            is PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel ->
                                 it.copy(imovel = storedImovel.toImovelCardUiState())
 
                             else -> it
@@ -255,11 +260,11 @@ class PeriodoOcupadoRegistrationViewModel(
         _draftFormUiState.update { newForm }
     }
 
-    fun onUnavailablePeriodFormChange(
-        editedForm: PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod,
+    fun onPeriodoIndisponivelFormChange(
+        editedForm: PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel,
     ) {
         val form =
-            (draftFormUiState.value as? PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod)
+            (draftFormUiState.value as? PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel)
                 ?: return
         val newForm = editedForm.copy(observations = editedForm.observations?.ifBlank { null })
 
@@ -318,8 +323,13 @@ class PeriodoOcupadoRegistrationViewModel(
                         onSuccess = { estadia -> estadiaWriteDataSource.save(estadia) },
                     )
 
-                is PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod ->
-                    writeUnavailablePeriod(form.toCommandModel())
+                is PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel ->
+                    form.toPeriodoIndisponivel().fold(
+                        onError = { error -> AppResult.Error(error) },
+                        onSuccess = { periodoIndisponivel ->
+                            periodoIndisponivelWriteDataSource.save(periodoIndisponivel)
+                        },
+                    )
             }
 
             saveResult.onError { error ->
@@ -334,7 +344,7 @@ class PeriodoOcupadoRegistrationViewModel(
 
             val editMessageId = when (form) {
                 is PeriodoOcupadoFormUiState.Loaded.Estadia -> R.string.edit_stay_success_message
-                is PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod ->
+                is PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel ->
                     R.string.edit_unavailable_period_success_message
             }
 

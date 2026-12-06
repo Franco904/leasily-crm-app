@@ -76,7 +76,7 @@ class PeriodoOcupadoDetailsReadDataSourceTest : IntegrationTest() {
 
             val periodoOcupado = watchPeriodoOcupado(estadiaId)
 
-            periodoOcupado.isUnavailablePeriod shouldBeEqualTo false
+            periodoOcupado.isPeriodoIndisponivel shouldBeEqualTo false
 
             val cliente = periodoOcupado.cliente.shouldNotBeNull()
 
@@ -95,7 +95,7 @@ class PeriodoOcupadoDetailsReadDataSourceTest : IntegrationTest() {
 
             val periodoOcupado = watchPeriodoOcupado(estadiaId)
 
-            periodoOcupado.isUnavailablePeriod shouldBeEqualTo true
+            periodoOcupado.isPeriodoIndisponivel shouldBeEqualTo true
             periodoOcupado.cliente.shouldBeNull()
         }
 

@@ -27,5 +27,5 @@ data class PeriodoOcupadoReadModel(
     val files: ImmutableList<EstadiaFileReadModel>,
     val movimentacoesFinanceiras: ImmutableList<MovimentacaoFinanceiraReadModel>,
 ) {
-    val isUnavailablePeriod: Boolean get() = clienteId == null
+    val isPeriodoIndisponivel: Boolean get() = clienteId == null
 }
