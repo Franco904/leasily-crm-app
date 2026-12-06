@@ -230,7 +230,7 @@ Não faz CommandModel → Agregado (é `application/`,
 ### Nomes
 
 - Em `mappers/`, o que não é `private` é extension function top-level (sem `class`/`object`
-  visível); nome `to<TipoDoRetorno>`: `fun ImovelOrm.toImovelResumoReadModel()`,
+  visível); nome começa por `to` seguido de maiúscula (por convenção, o tipo devolvido): `fun ImovelOrm.toImovelResumoReadModel()`,
   `fun Estadia.toEstadiaOrm()`. Regra de sufixo completa em
   `0007-application-use-cases.md` ("Sufixo de tipo no nome do model").
 - **Orm** = `@Entity` (Room) que espelha a tabela. É o

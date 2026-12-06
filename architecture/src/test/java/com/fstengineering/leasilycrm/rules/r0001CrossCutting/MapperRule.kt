@@ -9,10 +9,7 @@ import com.lemonappdev.konsist.api.provider.KoNameProvider
 import com.lemonappdev.konsist.api.provider.modifier.KoVisibilityModifierProvider
 
 object MapperRule {
-    private val collections = setOf(
-        "List", "ImmutableList", "PersistentList", "Set", "ImmutableSet", "PersistentSet", "Map",
-        "ImmutableMap", "PersistentMap", "Flow", "AppResult",
-    )
+    private val conversionName = Regex("""to[A-Z]\w*""")
     private val modelMapperName =
         Regex("""to\w*(?:ReadModel|CommandModel|QueryModel|Orm|UiState)s?(?:List|Set|Map)?""")
 
@@ -20,10 +17,8 @@ object MapperRule {
      * Avalia as declarações de topo da produção:
      *
      * - em `mappers/`, a declaração não privada deve ser extension function;
-     * - em `mappers/`, a extension function não privada deve se chamar `to<TipoDoRetorno>`, com o
-     *   tipo do elemento quando o retorno é coleção, `Flow` ou `AppResult`, e `s`, `List`, `Set`
-     *   ou `Map` no plural; o nome de model (`to*ReadModel`, `to*CommandModel`, `to*QueryModel`,
-     *   `to*Orm` e `to*UiState`) também vale;
+     * - em `mappers/`, a extension function não privada deve se chamar `to*`: `to` seguido de
+     *   maiúscula;
      * - a extension function `to*ReadModel`, `to*CommandModel`, `to*QueryModel`, `to*Orm` ou
      *   `to*UiState`, também no plural ou seguida de `List`, `Set` ou `Map`, deve ficar em
      *   `mappers/`.
@@ -63,19 +58,9 @@ object MapperRule {
         return shape + names
     }
 
-    private fun nameViolation(file: KoFileDeclaration, function: KoFunctionDeclaration): String? {
-        val returned = function.returnType?.text?.trim()?.removeSuffix("?") ?: return null
-        val outer = returned.substringBefore('<').substringAfterLast('.')
-        val inner = returned.substringAfter('<', "").substringBeforeLast('>')
-            .substringBefore(',').trim().removeSuffix("?").substringBefore('<')
-            .substringAfterLast('.')
-        val type = if (outer in collections && inner.isNotEmpty()) inner else outer
-        val allowed = listOf("", "s", "List", "Set", "Map").map { "to$type$it" }
-
-        if (function.name in allowed || modelMapperName.matches(function.name)) return null
-
-        return "${file.nameWithExtension}: `${function.name}` deve se chamar `to$type`"
-    }
+    private fun nameViolation(file: KoFileDeclaration, function: KoFunctionDeclaration) =
+        "${file.nameWithExtension}: `${function.name}` deve começar por `to` seguido de maiúscula"
+            .takeUnless { conversionName.matches(function.name) }
 
     private fun locationViolations(file: KoFileDeclaration) = topLevelFunctions(file)
         .filter { isExtension(it) && modelMapperName.matches(it.name) }

@@ -104,7 +104,7 @@ class MapperRuleTest {
         }
 
         @Test
-        fun `Deve reportar o nome quando o mapper não se chama pelo tipo do retorno`(
+        fun `Deve reportar o nome quando o mapper não começa por to`(
             @TempDir dir: File,
         ) {
             plant(
@@ -112,22 +112,23 @@ class MapperRuleTest {
                 "main",
                 "foo/infra/mappers/Foo",
                 """
-                |fun Foo.toLocalDataModel(): FooOrm = FooOrm()
+                |fun Foo.asFooOrm(): FooOrm = FooOrm()
                 |
-                |fun List<Foo>.toIntervals(): ImmutableList<FooInterval> = persistentListOf()
+                |fun Foo.toorm(): FooOrm = FooOrm()
+                |
+                |fun Foo.convert(): FooOrm = FooOrm()
                 """.trimMargin(),
             )
 
             val result = MapperRule.violations(scopeOf(dir))
 
-            result shouldBeEqualTo listOf(
-                violation("Foo", "`toIntervals` deve se chamar `toFooInterval`"),
-                violation("Foo", "`toLocalDataModel` deve se chamar `toFooOrm`"),
-            )
+            result shouldBeEqualTo listOf("asFooOrm", "convert", "toorm").map {
+                violation("Foo", "`$it` deve começar por `to` seguido de maiúscula")
+            }
         }
 
         @Test
-        fun `Deve aceitar o nome quando o mapper segue o tipo do retorno ou o sufixo do model`(
+        fun `Deve aceitar o nome quando o mapper começa por to e é público ou privado`(
             @TempDir dir: File,
         ) {
             plant(
@@ -139,13 +140,9 @@ class MapperRuleTest {
                 |
                 |fun List<Foo>.toBars(): List<Bar> = emptyList()
                 |
-                |fun Foo.toLoaded(): FooUiState.Loaded = FooUiState.Loaded()
-                |
-                |fun Foo.toAtendimento(): AppResult<Atendimento> = AppResult.Success(Atendimento())
-                |
                 |fun Foo.toReadModel(): FooReadModel = FooReadModel()
                 |
-                |private fun Foo.toAnything(): Bar = Bar()
+                |private fun Foo.anything(): Bar = Bar()
                 """.trimMargin(),
             )
 
