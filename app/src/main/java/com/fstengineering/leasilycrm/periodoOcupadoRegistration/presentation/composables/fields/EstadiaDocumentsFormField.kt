@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -64,10 +64,10 @@ fun LazyListScope.estadiaDocumentsFormField(
         )
     }
     item { Spacer(modifier = Modifier.height(16.dp)) }
-    items(
+    itemsIndexed(
         items = estadiaFiles,
-        key = { file -> file.id ?: file.name },
-    ) { file ->
+        key = { i, file -> file.id ?: "${file.uriString}#$i" },
+    ) { _, file ->
         DocumentFileCard(
             fileName = file.name,
             actionIcon = Icons.Filled.Close,
