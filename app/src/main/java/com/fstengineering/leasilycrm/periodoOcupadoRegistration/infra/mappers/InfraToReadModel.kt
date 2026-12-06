@@ -8,6 +8,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mode
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ImovelReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoOcupadoReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodRawReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ClienteProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaFileProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaRegistrationProjection
@@ -85,3 +86,5 @@ private fun EstadiaFileProjection.toReadModel() = EstadiaFileReadModel(
     uriString = uriString,
     name = name,
 )
+
+fun ClienteProjection.toReadModel() = ClienteReadModel(id = id, name = name, city = city)

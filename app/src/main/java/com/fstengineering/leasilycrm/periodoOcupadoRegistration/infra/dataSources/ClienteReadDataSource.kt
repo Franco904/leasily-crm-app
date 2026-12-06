@@ -6,6 +6,7 @@ import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.infra.utils.escapeLike
 import com.fstengineering.leasilycrm.core.infra.utils.onDatabase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ClienteReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.mappers.toReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ClienteProjection
 
 /** Leitura dos Clientes selecionáveis como Hóspede no cadastro de Estadia. */
@@ -13,7 +14,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projection
 abstract class ClienteReadDataSource {
     /** Busca o Cliente não excluído. */
     suspend fun getCliente(clienteId: Long): AppResult<ClienteReadModel> =
-        onDatabase { selectCliente(clienteId).toClienteReadModel() }
+        onDatabase { selectCliente(clienteId).toReadModel() }
 
     /**
      * Lista, em ordem alfabética, os Clientes não excluídos sem Estadia ativa cujo nome ou cidade
@@ -25,7 +26,7 @@ abstract class ClienteReadDataSource {
         currentClienteId: Long?,
     ): AppResult<List<ClienteReadModel>> = onDatabase {
         selectClientesWithoutEstadiaAtiva(matching?.escapeLike(), currentClienteId)
-            .map { it.toClienteReadModel() }
+            .map { it.toReadModel() }
     }
 
     @Query("SELECT id, name, city FROM lead_tenants WHERE id = :clienteId AND is_deleted = 0")
@@ -49,7 +50,4 @@ abstract class ClienteReadDataSource {
         matching: String?,
         currentClienteId: Long?,
     ): List<ClienteProjection>
-
-    private fun ClienteProjection.toClienteReadModel() =
-        ClienteReadModel(id = id, name = name, city = city)
 }
