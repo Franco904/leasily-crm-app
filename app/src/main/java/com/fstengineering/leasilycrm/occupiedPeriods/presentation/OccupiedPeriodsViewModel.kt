@@ -14,14 +14,17 @@ import com.fstengineering.leasilycrm.core.infra.localStorage.plain.PlainPreferen
 import com.fstengineering.leasilycrm.core.presentation.models.PeriodoOcupadoFilterType
 import com.fstengineering.leasilycrm.occupiedPeriods.application.models.PeriodoOcupadoListReadModel
 import com.fstengineering.leasilycrm.occupiedPeriods.infra.dataSources.OccupiedPeriodsReadDataSource
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
+import com.fstengineering.leasilycrm.occupiedPeriods.presentation.mappers.toPeriodoOcupadoListItemUiState
+import com.fstengineering.leasilycrm.occupiedPeriods.presentation.models.OccupiedPeriodsUiState
+import com.fstengineering.leasilycrm.occupiedPeriods.presentation.models.PeriodoOcupadoListItemUiState
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.flatMapLatest
@@ -40,19 +43,20 @@ class OccupiedPeriodsViewModel(
     private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource,
 ) : ViewModel() {
     private var isLoaded = false
+    private var watchJob: Job? = null
 
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents = _uiEvents.receiveAsFlow()
 
-    private val _occupiedPeriods =
-        MutableStateFlow<ImmutableList<PeriodoOcupadoListReadModel>>(persistentListOf())
-    val occupiedPeriods = _occupiedPeriods.asStateFlow()
+    private val _uiState =
+        MutableStateFlow<OccupiedPeriodsUiState>(OccupiedPeriodsUiState.Loading)
+    val uiState: StateFlow<OccupiedPeriodsUiState> = _uiState.asStateFlow()
 
-    private val _occupiedPeriodToDelete = MutableStateFlow<PeriodoOcupadoListReadModel?>(null)
-    val periodoOcupadoToDelete = _occupiedPeriodToDelete.asStateFlow()
+    private val _periodoOcupadoToDelete = MutableStateFlow<PeriodoOcupadoListItemUiState?>(null)
+    val periodoOcupadoToDelete = _periodoOcupadoToDelete.asStateFlow()
 
     private var estadiaIdToRegisterCheckIn: Long? = null
-    private var estadiaToRegisterCheckOut: PeriodoOcupadoListReadModel? = null
+    private var estadiaToRegisterCheckOut: PeriodoOcupadoListItemUiState? = null
 
     var mustNotShowCheckOutDialog: Boolean = true
         private set
@@ -67,64 +71,61 @@ class OccupiedPeriodsViewModel(
     private val _staysAbleToCheckOutCount = MutableStateFlow(0)
     val estadiasAbleToCheckOutCount = _staysAbleToCheckOutCount.asStateFlow()
 
-    private val _isLoading = MutableStateFlow(false)
-    val isLoading = _isLoading.asStateFlow()
-
     fun init() {
         if (isLoaded) return
 
         isLoaded = true
 
-        watchMustNotShowCheckOutDialogAnymore()
-
-        watchPeriodosOcupados()
-        watchTodayCheckInsAndCheckouts()
+        watchJob?.cancel()
+        watchJob = viewModelScope.launch {
+            launch { watchMustNotShowCheckOutDialogAnymore() }
+            launch { watchPeriodosOcupados() }
+            launch { watchTodayCheckInsAndCheckouts() }
+        }
     }
 
     fun onPause() {
         isLoaded = false
     }
 
-    private fun watchMustNotShowCheckOutDialogAnymore() {
-        viewModelScope.launch {
-            plainLocalStorage.readPreferences()
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                .onSuccess { preferencesFlow ->
-                    preferencesFlow.collectLatest { preferences ->
-                        mustNotShowCheckOutDialog =
-                            preferences.mustNotShowCheckOutDialogAnymore ?: false
-                    }
+    private suspend fun watchMustNotShowCheckOutDialogAnymore() {
+        plainLocalStorage.readPreferences()
+            .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+            .onSuccess { preferencesFlow ->
+                preferencesFlow.collectLatest { preferences ->
+                    mustNotShowCheckOutDialog =
+                        preferences.mustNotShowCheckOutDialogAnymore ?: false
                 }
-        }
+            }
     }
 
     @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
-    private fun watchPeriodosOcupados() {
-        viewModelScope.launch {
-            currentPeriodoOcupadoFilterType
-                .flatMapLatest { newFilter ->
-                    _isLoading.update { true }
+    private suspend fun watchPeriodosOcupados() {
+        currentPeriodoOcupadoFilterType
+            .flatMapLatest { newFilter ->
+                _uiState.update { OccupiedPeriodsUiState.Loading }
 
-                    occupiedPeriodsReadDataSource.watchPeriodosOcupados()
-                        .map { it to newFilter }
-                }
-                .collectLatest { (watchAllResult, newFilter) ->
-                    watchAllResult
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                        .onSuccess { estadias ->
-                            _occupiedPeriods.update {
-                                estadias.filterAndSortEstadias(filterType = newFilter)
-                            }
+                occupiedPeriodsReadDataSource.watchPeriodosOcupados()
+                    .map { it to newFilter }
+            }
+            .collectLatest { (watchAllResult, newFilter) ->
+                watchAllResult
+                    .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                    .onSuccess { estadias ->
+                        _uiState.update {
+                            OccupiedPeriodsUiState.Loaded(
+                                periodosOcupados = estadias.filterAndSortEstadias(filterType = newFilter)
+                                    .map { it.toPeriodoOcupadoListItemUiState() }
+                                    .toPersistentList(),
+                            )
                         }
-
-                    _isLoading.update { false }
-                }
-        }
+                    }
+            }
     }
 
     private fun List<PeriodoOcupadoListReadModel>.filterAndSortEstadias(
         filterType: PeriodoOcupadoFilterType,
-    ): ImmutableList<PeriodoOcupadoListReadModel> {
+    ): List<PeriodoOcupadoListReadModel> {
         val filteredEstadias = filter { estadia ->
             when (filterType) {
                 PeriodoOcupadoFilterType.UpcomingCheckIn -> !estadia.isCheckInDone && !estadia.isCheckOutDone && !estadia.isUnavailablePeriod
@@ -141,29 +142,27 @@ class OccupiedPeriodsViewModel(
             else -> filteredEstadias.sortedBy { it.checkInDateTime }
         }
 
-        return sortedEstadias.toPersistentList()
+        return sortedEstadias
     }
 
-    private fun watchTodayCheckInsAndCheckouts() {
-        viewModelScope.launch {
-            estadiaSharedReadDataSource.watchCheckInCheckOutPendentesCounts()
-                .collectLatest { result ->
-                    result
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                        .onSuccess { (estadiasAbleToCheckInCount, estadiasAbleToCheckOutCount) ->
-                            _staysAbleToCheckInCount.update { estadiasAbleToCheckInCount }
-                            _staysAbleToCheckOutCount.update { estadiasAbleToCheckOutCount }
-                        }
-                }
-        }
+    private suspend fun watchTodayCheckInsAndCheckouts() {
+        estadiaSharedReadDataSource.watchCheckInCheckOutPendentesCounts()
+            .collectLatest { result ->
+                result
+                    .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                    .onSuccess { (estadiasAbleToCheckInCount, estadiasAbleToCheckOutCount) ->
+                        _staysAbleToCheckInCount.update { estadiasAbleToCheckInCount }
+                        _staysAbleToCheckOutCount.update { estadiasAbleToCheckOutCount }
+                    }
+            }
     }
 
     fun onEstadiaFilterTypeChange(periodoOcupadoFilterType: PeriodoOcupadoFilterType) {
         _currentPeriodoOcupadoFilterType.update { periodoOcupadoFilterType }
     }
 
-    fun onDeleteEstadia(estadia: PeriodoOcupadoListReadModel?) {
-        _occupiedPeriodToDelete.update { estadia }
+    fun onDeleteEstadia(estadia: PeriodoOcupadoListItemUiState?) {
+        _periodoOcupadoToDelete.update { estadia }
     }
 
     fun deleteEstadia() {
@@ -173,12 +172,11 @@ class OccupiedPeriodsViewModel(
 
             estadiaSharedWriteDataSource.delete(estadiaId = estadiaToDelete.id)
                 .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-
-            _uiEvents.trySend(UiEvent.FinishPeriodoOcupadoDelete)
+                .onSuccess { _uiEvents.trySend(UiEvent.FinishPeriodoOcupadoDelete) }
         }
     }
 
-    fun registerEstadiaCheckIn(estadia: PeriodoOcupadoListReadModel) {
+    fun registerEstadiaCheckIn(estadia: PeriodoOcupadoListItemUiState) {
         viewModelScope.launch {
             estadiaIdToRegisterCheckIn = estadia.id
 
@@ -202,7 +200,7 @@ class OccupiedPeriodsViewModel(
         }
     }
 
-    fun onRegisterEstadiaCheckOut(estadia: PeriodoOcupadoListReadModel) {
+    fun onRegisterEstadiaCheckOut(estadia: PeriodoOcupadoListItemUiState) {
         estadiaToRegisterCheckOut = estadia
     }
 

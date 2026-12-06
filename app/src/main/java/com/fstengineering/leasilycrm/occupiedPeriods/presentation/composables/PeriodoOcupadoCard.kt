@@ -42,12 +42,12 @@ import com.fstengineering.leasilycrm.core.presentation.composables.AppMoreOption
 import com.fstengineering.leasilycrm.core.presentation.composables.CheckInCheckOutChipLabel
 import com.fstengineering.leasilycrm.core.presentation.models.MoreOptionsMenuOptionUiState
 import com.fstengineering.leasilycrm.core.presentation.utils.rememberNow
-import com.fstengineering.leasilycrm.occupiedPeriods.application.models.PeriodoOcupadoListReadModel
+import com.fstengineering.leasilycrm.occupiedPeriods.presentation.models.PeriodoOcupadoListItemUiState
 import kotlinx.collections.immutable.toPersistentList
 
 @Composable
 fun PeriodoOcupadoCard(
-    periodoOcupado: PeriodoOcupadoListReadModel,
+    periodoOcupado: PeriodoOcupadoListItemUiState,
     onCardClick: () -> Unit,
     onEditPeriod: () -> Unit,
     onDeletePeriod: () -> Unit,
