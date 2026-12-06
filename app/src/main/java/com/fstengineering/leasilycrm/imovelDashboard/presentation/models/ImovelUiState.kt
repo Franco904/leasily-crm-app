@@ -16,7 +16,7 @@ sealed interface ImovelUiState {
         val type: ImovelType,
         val address: ImovelAddressUiState,
         val proprietario: ProprietarioUiState?,
-        val currentMonthOccupiedPeriods: Pair<AppYearMonth, ImmutableList<ImovelOccupiedDateUiState>>,
+        val currentMonthPeriodosOcupados: Pair<AppYearMonth, ImmutableList<ImovelOccupiedDateUiState>>,
     ) : ImovelUiState {
         fun toCardDetails(): ImovelCardUiState {
             val numberText = if (address.number != null) ", ${address.number}" else ""

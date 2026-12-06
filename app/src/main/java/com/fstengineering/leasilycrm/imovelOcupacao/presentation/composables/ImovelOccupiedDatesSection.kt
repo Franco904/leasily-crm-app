@@ -23,7 +23,7 @@ import kotlinx.collections.immutable.toPersistentList
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ImovelOccupiedDatesSection(
-    occupiedPeriods: ImovelPeriodosOcupadosUiState.Loaded,
+    periodosOcupados: ImovelPeriodosOcupadosUiState.Loaded,
     selectedYear: Int,
     onYearChange: (Int) -> Unit,
     onViewPeriod: (Long) -> Unit,
@@ -33,11 +33,11 @@ fun ImovelOccupiedDatesSection(
 
     val scrollState = rememberScrollState()
 
-    val occupiedDates = remember(occupiedPeriods.selected) {
-        occupiedPeriods.selected.values.flatten()
+    val occupiedDates = remember(periodosOcupados.selected) {
+        periodosOcupados.selected.values.flatten()
     }
 
-    val estadiaColorToTenantsNames = remember(occupiedPeriods.selected) {
+    val estadiaColorToTenantsNames = remember(periodosOcupados.selected) {
         val idsGroup = occupiedDates.groupBy { it.periodId }
 
         idsGroup
@@ -69,7 +69,7 @@ fun ImovelOccupiedDatesSection(
                 PeriodosOcupadosEmptySection(periodoOcupadoFilterType = PeriodoOcupadoFilterType.All)
             } else {
                 OccupiedDatesCalendarsSection(
-                    occupiedPeriods = occupiedPeriods,
+                    periodosOcupados = periodosOcupados,
                     estadiaColorToTenantsNames = estadiaColorToTenantsNames,
                     hasPeriodoIndisponivel = occupiedDates.any { it.isPeriodoIndisponivel },
                     onViewPeriod = onViewPeriod,

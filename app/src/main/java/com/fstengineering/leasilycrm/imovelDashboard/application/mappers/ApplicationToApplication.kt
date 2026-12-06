@@ -7,7 +7,7 @@ import com.fstengineering.leasilycrm.imovelDashboard.application.models.ImovelSu
 import kotlinx.collections.immutable.ImmutableList
 
 fun ImovelSummaryReadModel.toReadModel(
-    currentMonthOccupiedPeriods: Pair<AppYearMonth, ImmutableList<ImovelOccupiedDateReadModel>>,
+    currentMonthPeriodosOcupados: Pair<AppYearMonth, ImmutableList<ImovelOccupiedDateReadModel>>,
 ) = ImovelReadModel(
     id = id,
     mainPictureUriString = mainPictureUriString,
@@ -16,5 +16,5 @@ fun ImovelSummaryReadModel.toReadModel(
     streetAddress = streetAddress,
     number = number,
     proprietario = proprietario,
-    currentMonthOccupiedPeriods = currentMonthOccupiedPeriods,
+    currentMonthPeriodosOcupados = currentMonthPeriodosOcupados,
 )

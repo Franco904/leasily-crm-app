@@ -5,5 +5,5 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 
 data class ImovelPeriodosOcupadosReadModel(
-    val occupiedPeriods: ImmutableMap<AppYearMonth, ImmutableList<ImovelOccupiedDateReadModel>>,
+    val periodosOcupados: ImmutableMap<AppYearMonth, ImmutableList<ImovelOccupiedDateReadModel>>,
 )

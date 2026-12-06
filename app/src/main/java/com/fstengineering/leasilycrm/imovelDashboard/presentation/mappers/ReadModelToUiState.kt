@@ -11,7 +11,7 @@ import com.fstengineering.leasilycrm.imovelDashboard.presentation.models.ImovelU
 import kotlinx.collections.immutable.toPersistentList
 
 fun ImovelReadModel.toUiState(): ImovelUiState.Loaded {
-    val (currentYearMonth, occupiedPeriods) = currentMonthOccupiedPeriods
+    val (currentYearMonth, periodosOcupados) = currentMonthPeriodosOcupados
 
     return ImovelUiState.Loaded(
         id = id,
@@ -25,7 +25,7 @@ fun ImovelReadModel.toUiState(): ImovelUiState.Loaded {
             number = number,
         ),
         proprietario = proprietario?.toUiState(),
-        currentMonthOccupiedPeriods = currentYearMonth to occupiedPeriods
+        currentMonthPeriodosOcupados = currentYearMonth to periodosOcupados
             .map { it.toUiState() }
             .toPersistentList(),
     )

@@ -46,7 +46,7 @@ fun ImovelOcupacaoScreen(
 ) {
     val focusManager = LocalFocusManager.current
 
-    val occupiedPeriods by viewModel.occupiedPeriods.collectAsStateWithLifecycle()
+    val periodosOcupados by viewModel.periodosOcupados.collectAsStateWithLifecycle()
     val selectedYear by viewModel.selectedYear.collectAsStateWithLifecycle()
 
     var mustShowEstadiaTypeDialog by rememberSaveable { mutableStateOf(false) }
@@ -103,14 +103,14 @@ fun ImovelOcupacaoScreen(
                 detectTapGestures { focusManager.clearFocus() }
             }
     ) { innerPadding ->
-        when (occupiedPeriods) {
+        when (periodosOcupados) {
             is ImovelPeriodosOcupadosUiState.Loading -> {
                 FullScreenLoadingIndicator(innerPadding)
             }
 
             is ImovelPeriodosOcupadosUiState.Loaded -> {
                 ImovelOccupiedDatesSection(
-                    occupiedPeriods = occupiedPeriods as ImovelPeriodosOcupadosUiState.Loaded,
+                    periodosOcupados = periodosOcupados as ImovelPeriodosOcupadosUiState.Loaded,
                     selectedYear = selectedYear,
                     onYearChange = viewModel::onYearChange,
                     onViewPeriod = onViewEstadia,

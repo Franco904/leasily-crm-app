@@ -90,7 +90,7 @@ class ImovelOcupacaoViewModelTest {
             coEvery { watchImovelOcupacaoMock(imovelId) } returns flowOf(
                 AppResult.Success(
                     ImovelPeriodosOcupadosReadModel(
-                        occupiedPeriods = persistentMapOf(
+                        periodosOcupados = persistentMapOf(
                             currentYearMonth to persistentListOf(
                                 createOccupiedDate(LocalDate.of(2026, 3, 12)),
                             ),
@@ -105,7 +105,7 @@ class ImovelOcupacaoViewModelTest {
             sut.onYearChange(2027)
 
             sut.selectedYear.value shouldBeEqualTo 2027
-            val loaded = sut.occupiedPeriods.value
+            val loaded = sut.periodosOcupados.value
                 .shouldBeInstanceOf<ImovelPeriodosOcupadosUiState.Loaded>()
             loaded.selected[chosenYearMonth] shouldBeEqualTo
                 persistentListOf(chosenDate.toUiState())

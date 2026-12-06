@@ -9,12 +9,12 @@ import kotlinx.collections.immutable.toPersistentList
 import kotlinx.collections.immutable.toPersistentMap
 
 fun ImovelPeriodosOcupadosReadModel.toUiState(): ImovelPeriodosOcupadosUiState.Loaded {
-    val allOccupiedPeriods = occupiedPeriods
+    val allPeriodosOcupados = periodosOcupados
         .mapValues { (_, dates) -> dates.map { it.toUiState() }.toPersistentList() }
         .toPersistentMap()
 
     return ImovelPeriodosOcupadosUiState.Loaded(
-        all = allOccupiedPeriods,
+        all = allPeriodosOcupados,
         selected = persistentMapOf(),
     )
 }
