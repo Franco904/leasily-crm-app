@@ -69,7 +69,7 @@ fun HomeBottomNavigationBar(
                                 )
                             }
                         }
-                        if (navItem == BottomNavBarDestination.Occupation && todayCheckInsAndCheckOutsCount > 0) {
+                        if (navItem == BottomNavBarDestination.Ocupacao && todayCheckInsAndCheckOutsCount > 0) {
                             NumberRedBadge(
                                 number = todayCheckInsAndCheckOutsCount,
                                 modifier = Modifier
