@@ -226,8 +226,14 @@ class PeriodoOcupadoRegistrationViewModel(
         _clienteSearchInput.update { searchInput?.ifBlank { null } }
     }
 
-    fun onOwnedEstadiaFormChange(newForm: PeriodoOcupadoFormUiState.Loaded.Estadia) {
+    fun onOwnedEstadiaFormChange(editedForm: PeriodoOcupadoFormUiState.Loaded.Estadia) {
         val form = (draftFormUiState.value as? PeriodoOcupadoFormUiState.Loaded.Estadia) ?: return
+        val newForm = editedForm.copy(
+            vehicleMake = editedForm.vehicleMake?.ifBlank { null },
+            vehicleColor = editedForm.vehicleColor?.ifBlank { null },
+            vehicleLicensePlate = editedForm.vehicleLicensePlate?.ifBlank { null },
+            observations = editedForm.observations?.ifBlank { null },
+        )
 
         _formErrors.update {
             val newErrors = it.errors.mutate { map ->
@@ -249,10 +255,13 @@ class PeriodoOcupadoRegistrationViewModel(
         _draftFormUiState.update { newForm }
     }
 
-    fun onUnavailablePeriodFormChange(newForm: PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod) {
+    fun onUnavailablePeriodFormChange(
+        editedForm: PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod,
+    ) {
         val form =
             (draftFormUiState.value as? PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod)
                 ?: return
+        val newForm = editedForm.copy(observations = editedForm.observations?.ifBlank { null })
 
         _formErrors.update {
             val newErrors = it.errors.mutate { map ->
@@ -288,7 +297,7 @@ class PeriodoOcupadoRegistrationViewModel(
                 name = fileName ?: defaultFileName,
             )
 
-            onOwnedEstadiaFormChange(newForm = form.addFile(fileDraft))
+            onOwnedEstadiaFormChange(editedForm = form.addFile(fileDraft))
         }
     }
 

@@ -259,6 +259,30 @@ class PeriodoOcupadoRegistrationViewModelTest {
             }
 
         @Test
+        fun `Deve guardar texto opcional em branco como ausente quando o formulário da Estadia é alterado`() =
+            runTest {
+                val sut = createSut()
+                sut.init()
+
+                sut.onOwnedEstadiaFormChange(
+                    sut.loadedEstadiaForm().copy(
+                        vehicleMake = "  ",
+                        vehicleColor = "",
+                        vehicleLicensePlate = " ",
+                        observations = "",
+                    ),
+                )
+
+                val form = sut.loadedEstadiaForm()
+
+                form.vehicleMake.shouldBeNull()
+                form.vehicleColor.shouldBeNull()
+                form.vehicleLicensePlate.shouldBeNull()
+
+                form.observations.shouldBeNull()
+            }
+
+        @Test
         fun `Deve limpar o erro do campo alterado quando o formulário da Estadia é alterado, dado que o campo estava inválido`() =
             runTest {
                 val sut = createSut()
@@ -291,6 +315,21 @@ class PeriodoOcupadoRegistrationViewModelTest {
                 sut.onUnavailablePeriodFormChange(form)
 
                 sut.draftFormUiState.value shouldBeEqualTo form
+            }
+
+        @Test
+        fun `Deve guardar observações em branco como ausentes quando o formulário do Período indisponível é alterado`() =
+            runTest {
+                val sut = createSut(isUnavailablePeriod = true)
+                sut.init()
+                val form = sut.loadedForm()
+                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod>()
+
+                sut.onUnavailablePeriodFormChange(form.copy(observations = "  "))
+
+                sut.loadedForm()
+                    .shouldBeInstanceOf<PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod>()
+                    .observations.shouldBeNull()
             }
     }
 
