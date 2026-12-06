@@ -31,7 +31,7 @@ private const val SELECT_CLIENTES = """
                     FROM stays s
                     WHERE s.tenant_id = c.id AND s.is_deleted = 0 AND (s.status = 0 OR s.status = 1)
                     LIMIT 1
-                ) AS currentStayId
+                ) AS currentEstadiaId
             FROM lead_tenants_read_view c
             WHERE c.is_deleted = 0
             AND (:statusId IS NULL OR c.status = :statusId)
