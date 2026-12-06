@@ -32,6 +32,18 @@ class InfraNamingRuleTest {
         }
 
         @Test
+        fun `Deve reportar a entidade quando o nome não termina em Orm`(
+            @TempDir dir: File,
+        ) {
+            plant(dir, "main", "foo/infra/FooEntity", "@Entity\ndata class FooEntity(val id: Long)")
+            plant(dir, "main", "foo/infra/BarOrm", "@Entity\ndata class BarOrm(val id: Long)")
+
+            val result = InfraNamingRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf("`FooEntity` é `@Entity` e deve terminar em `Orm`")
+        }
+
+        @Test
         fun `Deve reportar o nome quando o tipo de fonte de dados não é do banco`(
             @TempDir dir: File,
         ) {
