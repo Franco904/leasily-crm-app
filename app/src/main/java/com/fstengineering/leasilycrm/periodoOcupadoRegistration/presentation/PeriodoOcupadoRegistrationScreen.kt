@@ -40,8 +40,8 @@ import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toBottomS
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.EstadiaClienteSelectionList
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.EstadiaRegistrationFormSection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.EstadiaRegistrationTopAppBar
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.PeriodoIndisponivelRegistrationFormSection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.PeriodoOcupadoImovelSelectionList
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.UnavailablePeriodRegistrationFormSection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoFormUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoRegistrationListState
@@ -60,11 +60,12 @@ fun PeriodoOcupadoRegistrationScreen(
     val focusManager = LocalFocusManager.current
 
     val isEditing = viewModel.isEditing
-    val isUnavailablePeriod = viewModel.isUnavailablePeriod
+    val isPeriodoIndisponivel = viewModel.isPeriodoIndisponivel
 
     val draftForm by viewModel.draftFormUiState.collectAsStateWithLifecycle()
     val estadiaForm = (draftForm as? PeriodoOcupadoFormUiState.Loaded.Estadia)
-    val unavailablePeriodForm = (draftForm as? PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod)
+    val periodoIndisponivelForm =
+        (draftForm as? PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel)
 
     val formErrors by viewModel.formErrors.collectAsStateWithLifecycle()
 
@@ -129,7 +130,7 @@ fun PeriodoOcupadoRegistrationScreen(
                     onBack(true)
 
                     val messageId =
-                        if (isUnavailablePeriod) R.string.create_unavailable_period_success_message
+                        if (isPeriodoIndisponivel) R.string.create_unavailable_period_success_message
                         else R.string.create_stay_success_message
                     onUiEvent(UiEvent.ShowSnackBar(messageId))
                 }
@@ -195,11 +196,11 @@ fun PeriodoOcupadoRegistrationScreen(
                             )
                         }
 
-                        if (estadiaForm != null || unavailablePeriodForm != null) {
+                        if (estadiaForm != null || periodoIndisponivelForm != null) {
                             viewModel.saveEstadia()
                         }
                     },
-                    isUnavailablePeriod = isUnavailablePeriod,
+                    isPeriodoIndisponivel = isPeriodoIndisponivel,
                     isSelectingImovel = isSelectingImovel,
                     isSelectingCliente = isSelectingCliente,
                     mustShowSearchAction = when {
@@ -259,12 +260,12 @@ fun PeriodoOcupadoRegistrationScreen(
                 ) { status ->
                     when (status) {
                         PeriodoOcupadoRegistrationListState.ShowingMainForm -> {
-                            if (isUnavailablePeriod) {
-                                val form = unavailablePeriodForm ?: return@AnimatedContent
+                            if (isPeriodoIndisponivel) {
+                                val form = periodoIndisponivelForm ?: return@AnimatedContent
 
-                                UnavailablePeriodRegistrationFormSection(
+                                PeriodoIndisponivelRegistrationFormSection(
                                     form = form,
-                                    onFormChange = viewModel::onUnavailablePeriodFormChange,
+                                    onFormChange = viewModel::onPeriodoIndisponivelFormChange,
                                     estadiaFormErrors = formErrors.errors,
                                     onSelectImovel = {
                                         listStatus =
@@ -343,9 +344,9 @@ fun PeriodoOcupadoRegistrationScreen(
                                                 )
                                             )
 
-                                            unavailablePeriodForm != null ->
-                                                viewModel.onUnavailablePeriodFormChange(
-                                                    unavailablePeriodForm.copy(
+                                            periodoIndisponivelForm != null ->
+                                                viewModel.onPeriodoIndisponivelFormChange(
+                                                    periodoIndisponivelForm.copy(
                                                         imovel = imovel,
                                                         checkInDateTime = null,
                                                         checkOutDateTime = null,

@@ -12,8 +12,8 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaRegistrationProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelFileProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoIndisponivelRegistrationProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoProjection
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.UnavailablePeriodRegistrationProjection
 import com.fstengineering.leasilycrm.testUtils.faker
 import kotlinx.collections.immutable.persistentSetOf
 import org.amshove.kluent.invoking
@@ -115,7 +115,7 @@ class InfraToReadModelTest {
         fun `Deve montar o Período indisponível com Imóvel, foto principal, período e observações quando é lido`() {
             val mainPictureUri = faker.random.nextUUID()
             val checkIn = AppDateTime(LocalDateTime.of(2030, 1, 5, 12, 0))
-            val projection = createUnavailablePeriodProjection(
+            val projection = createPeriodoIndisponivelProjection(
                 imovel = createImovel(
                     files = listOf(
                         ImovelFileProjection(uriString = faker.random.nextUUID(), isMainPicture = false),
@@ -140,14 +140,14 @@ class InfraToReadModelTest {
         @Test
         fun `Deve falhar quando o Período indisponível é lido, dado que o Imóvel foi excluído`() {
             val projection =
-                createUnavailablePeriodProjection(imovel = createImovel(isDeleted = true))
+                createPeriodoIndisponivelProjection(imovel = createImovel(isDeleted = true))
 
             invoking { projection.toReadModel() } shouldThrow IllegalArgumentException::class
         }
 
         @Test
         fun `Deve falhar quando o Período indisponível é lido, dado que o Imóvel não existe`() {
-            val projection = createUnavailablePeriodProjection(imovel = null)
+            val projection = createPeriodoIndisponivelProjection(imovel = null)
 
             invoking { projection.toReadModel() } shouldThrow IllegalArgumentException::class
         }
@@ -166,12 +166,12 @@ class InfraToReadModelTest {
         files = files,
     )
 
-    private fun createUnavailablePeriodProjection(
+    private fun createPeriodoIndisponivelProjection(
         imovel: EstadiaImovelProjection? = createImovel(),
         checkIn: AppDateTime = AppDateTime(LocalDateTime.of(2030, 1, 5, 12, 0)),
         observations: String? = null,
-    ) = UnavailablePeriodRegistrationProjection(
-        unavailablePeriod = EstadiaOrm(
+    ) = PeriodoIndisponivelRegistrationProjection(
+        periodoIndisponivel = EstadiaOrm(
             id = 9L,
             createDateTime = checkIn,
             updateDateTime = checkIn,

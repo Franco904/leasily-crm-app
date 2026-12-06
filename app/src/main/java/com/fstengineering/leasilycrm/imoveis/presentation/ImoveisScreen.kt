@@ -235,7 +235,7 @@ fun ImoveisScreen(
                     onNewEstadia(imovelId, false)
                     imovelIdToRegisterPeriodoOcupado = null
                 },
-                onUnavailablePeriodStayType = {
+                onPeriodoIndisponivelStayType = {
                     onNewEstadia(imovelId, true)
                     imovelIdToRegisterPeriodoOcupado = null
                 },

@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
-import com.fstengineering.leasilycrm.core.presentation.composables.OccupiedPeriodsEmptySection
+import com.fstengineering.leasilycrm.core.presentation.composables.PeriodosOcupadosEmptySection
 import com.fstengineering.leasilycrm.core.presentation.models.PeriodoOcupadoFilterType
 import com.fstengineering.leasilycrm.core.presentation.theme.customColors
 import com.fstengineering.leasilycrm.imovelOcupacao.presentation.models.ImovelPeriodosOcupadosUiState
@@ -41,7 +41,7 @@ fun ImovelOccupiedDatesSection(
         val idsGroup = occupiedDates.groupBy { it.periodId }
 
         idsGroup
-            .filter { (_, dates) -> !dates.first().isUnavailablePeriod }
+            .filter { (_, dates) -> !dates.first().isPeriodoIndisponivel }
             .map { (periodId, dates) ->
                 val firstDate = dates.first()
 
@@ -66,12 +66,12 @@ fun ImovelOccupiedDatesSection(
         Column {
             Spacer(modifier = Modifier.height(16.dp))
             if (occupiedDates.isEmpty()) {
-                OccupiedPeriodsEmptySection(periodoOcupadoFilterType = PeriodoOcupadoFilterType.All)
+                PeriodosOcupadosEmptySection(periodoOcupadoFilterType = PeriodoOcupadoFilterType.All)
             } else {
                 OccupiedDatesCalendarsSection(
                     occupiedPeriods = occupiedPeriods,
                     estadiaColorToTenantsNames = estadiaColorToTenantsNames,
-                    hasUnavailablePeriod = occupiedDates.any { it.isUnavailablePeriod },
+                    hasPeriodoIndisponivel = occupiedDates.any { it.isPeriodoIndisponivel },
                     onViewPeriod = onViewPeriod,
                 )
                 Spacer(modifier = Modifier.height(120.dp))

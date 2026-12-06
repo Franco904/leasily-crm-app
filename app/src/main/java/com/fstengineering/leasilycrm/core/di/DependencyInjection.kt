@@ -38,13 +38,13 @@ import com.fstengineering.leasilycrm.imovelOcupacao.di.imovelOcupacaoUseCaseModu
 import com.fstengineering.leasilycrm.imovelOcupacao.di.imovelOcupacaoViewModelModule
 import com.fstengineering.leasilycrm.imovelRegistration.di.imovelRegistrationDataSourceModule
 import com.fstengineering.leasilycrm.imovelRegistration.di.imovelRegistrationViewModelModule
-import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsDataSourceModule
-import com.fstengineering.leasilycrm.occupiedPeriods.di.occupiedPeriodsViewModelModule
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsDataSourceModule
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.di.periodoOcupadoDetailsViewModelModule
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationDataSourceModule
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationUseCaseModule
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationViewModelModule
+import com.fstengineering.leasilycrm.periodosOcupados.di.periodosOcupadosDataSourceModule
+import com.fstengineering.leasilycrm.periodosOcupados.di.periodosOcupadosViewModelModule
 import com.fstengineering.leasilycrm.profile.di.profileRepositoryModule
 import com.fstengineering.leasilycrm.profile.di.profileUseCaseModule
 import com.fstengineering.leasilycrm.profile.di.profileViewModelModule
@@ -160,9 +160,9 @@ fun Application.configureDependencyInjection() {
             atendimentoRegistrationDataSourceModule,
             atendimentoRegistrationViewModelModule,
 
-            // Feature: occupiedPeriods
-            occupiedPeriodsDataSourceModule,
-            occupiedPeriodsViewModelModule,
+            // Feature: periodosOcupados
+            periodosOcupadosDataSourceModule,
+            periodosOcupadosViewModelModule,
 
             // Feature: periodoOcupadoRegistration
             periodoOcupadoRegistrationDataSourceModule,

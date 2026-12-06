@@ -87,7 +87,7 @@ class PeriodoOcupadoDetailsViewModelTest {
 
             loaded.id shouldBeEqualTo periodoOcupadoId
             loaded.clienteId shouldBeEqualTo clienteId
-            loaded.isUnavailablePeriod shouldBeEqualTo false
+            loaded.isPeriodoIndisponivel shouldBeEqualTo false
         }
 
         @Test
@@ -98,7 +98,7 @@ class PeriodoOcupadoDetailsViewModelTest {
                 val loaded =
                     sut.uiState.value.shouldBeInstanceOf<PeriodoOcupadoDetailsUiState.Loaded>()
 
-                loaded.isUnavailablePeriod shouldBeEqualTo true
+                loaded.isPeriodoIndisponivel shouldBeEqualTo true
             }
 
         @Test

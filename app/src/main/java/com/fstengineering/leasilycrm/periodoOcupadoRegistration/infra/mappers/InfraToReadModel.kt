@@ -5,15 +5,15 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.mode
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaFileReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.ImovelReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoIndisponivelReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoOcupadoReadModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ClienteProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaFileProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaImovelProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaRegistrationProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.ImovelProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoIndisponivelRegistrationProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoProjection
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.UnavailablePeriodRegistrationProjection
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentList
 
@@ -47,16 +47,16 @@ fun EstadiaRegistrationProjection.toReadModel(): EstadiaReadModel {
 }
 
 /** Falha quando o Imóvel do Período indisponível não existe ou foi excluído. */
-fun UnavailablePeriodRegistrationProjection.toReadModel(): UnavailablePeriodReadModel {
+fun PeriodoIndisponivelRegistrationProjection.toReadModel(): PeriodoIndisponivelReadModel {
     val storedImovel = requireNotNull(imovel?.takeUnless { it.isDeleted })
 
-    return UnavailablePeriodReadModel(
-        id = requireNotNull(unavailablePeriod.id),
-        createDateTime = unavailablePeriod.createDateTime,
+    return PeriodoIndisponivelReadModel(
+        id = requireNotNull(periodoIndisponivel.id),
+        createDateTime = periodoIndisponivel.createDateTime,
         imovel = storedImovel.toReadModel(),
-        checkInDateTime = unavailablePeriod.checkInDateTime,
-        checkOutDateTime = unavailablePeriod.checkOutDateTime,
-        observations = unavailablePeriod.observations,
+        checkInDateTime = periodoIndisponivel.checkInDateTime,
+        checkOutDateTime = periodoIndisponivel.checkOutDateTime,
+        observations = periodoIndisponivel.observations,
     )
 }
 

@@ -136,7 +136,7 @@ fun ImovelDashboardScreen(
                     mustShowEstadiaTypeDialog = false
                     onNewEstadia(false)
                 },
-                onUnavailablePeriodStayType = {
+                onPeriodoIndisponivelStayType = {
                     mustShowEstadiaTypeDialog = false
                     onNewEstadia(true)
                 },

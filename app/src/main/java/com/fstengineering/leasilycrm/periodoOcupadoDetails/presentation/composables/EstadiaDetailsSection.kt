@@ -84,7 +84,7 @@ fun EstadiaDetailsSection(
         item {
             EstadiaPeriodDetailsItem(
                 occupiedDatesGrouped = estadia.occupiedDatesGrouped,
-                isUnavailablePeriod = estadia.isUnavailablePeriod,
+                isPeriodoIndisponivel = estadia.isPeriodoIndisponivel,
             )
         }
         item { Spacer(modifier = Modifier.height(24.dp)) }
@@ -98,7 +98,7 @@ fun EstadiaDetailsSection(
                 isAutoCheckOut = estadia.isAutoCheckOut,
                 isCheckInDone = estadia.isCheckInDone,
                 isCheckOutDone = estadia.isCheckOutDone,
-                isUnavailablePeriod = estadia.isUnavailablePeriod,
+                isPeriodoIndisponivel = estadia.isPeriodoIndisponivel,
             )
         }
         item { Spacer(modifier = Modifier.height(24.dp)) }
@@ -126,7 +126,7 @@ fun EstadiaDetailsSection(
         item {
             EstadiaObservationsDetailsItem(
                 observations = estadia.observations,
-                isUnavailablePeriod = estadia.isUnavailablePeriod,
+                isPeriodoIndisponivel = estadia.isPeriodoIndisponivel,
             )
         }
         item { Spacer(modifier = Modifier.height(120.dp)) }

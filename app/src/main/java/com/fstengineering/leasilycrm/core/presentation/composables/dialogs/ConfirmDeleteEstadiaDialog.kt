@@ -7,17 +7,17 @@ import com.fstengineering.leasilycrm.R
 
 @Composable
 fun ConfirmDeleteEstadiaDialog(
-    isUnavailablePeriod: Boolean,
+    isPeriodoIndisponivel: Boolean,
     onConfirmDelete: () -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val titleId =
-        if (isUnavailablePeriod) R.string.stay_unavailable_period_delete_dialog_headline
+        if (isPeriodoIndisponivel) R.string.stay_unavailable_period_delete_dialog_headline
         else R.string.stay_delete_dialog_headline
 
     val messageId =
-        if (isUnavailablePeriod) R.string.stay_unavailable_period_delete_dialog_supporting_text
+        if (isPeriodoIndisponivel) R.string.stay_unavailable_period_delete_dialog_supporting_text
         else R.string.stay_delete_dialog_supporting_text
 
     AppTitleAndMessageDialog(

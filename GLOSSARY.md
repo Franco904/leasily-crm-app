@@ -109,7 +109,6 @@ _Alias de código_: `contactOrigin`, `ContactChannel`
 ### Períodos Ocupados
 
 **Período Ocupado**: Registro de um intervalo de tempo em que um Imóvel está indisponível para novas reservas. Possui dois subtipos: Estadia e Período indisponível.
-_Alias de código_: `OccupiedPeriod`
 
 **Estadia**: Período Ocupado com Hóspede associado. Representa uma locação por temporada. Possui período contratado, configuração financeira, número de hóspedes e status de progresso.
 _Alias de código_: `Stay`
@@ -120,7 +119,6 @@ _Alias de código_: `Stay`
 - **Finalizada** — check-in e check-out realizados.
 
 **Período indisponível**: Período Ocupado sem Hóspede associado. Intervalo em que um Imóvel não está disponível para Estadia por razão não relacionada a uma locação (ex: uso pelo Proprietário, manutenção). Considerado no controle de overbooking.
-_Alias de código_: `UnavailablePeriod`
 
 **Check-in**: Evento de entrada do Hóspede no Imóvel. Registrado pelo Corretor na Estadia; transiciona o status de "Aguardando check-in" para "Em andamento".
 

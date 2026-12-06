@@ -25,7 +25,7 @@ import kotlinx.collections.immutable.toPersistentList
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EstadiaDetailsTopAppBar(
-    isUnavailablePeriod: Boolean,
+    isPeriodoIndisponivel: Boolean,
     isCheckOutDone: Boolean,
     onBack: () -> Unit,
     onEdit: () -> Unit,
@@ -46,7 +46,7 @@ fun EstadiaDetailsTopAppBar(
             Text(
                 text = stringResource(
                     when {
-                        isUnavailablePeriod -> R.string.stay_unavailable_period_details_top_app_bar_title
+                        isPeriodoIndisponivel -> R.string.stay_unavailable_period_details_top_app_bar_title
                         else -> R.string.stay_details_top_app_bar_title
                     },
                 ),

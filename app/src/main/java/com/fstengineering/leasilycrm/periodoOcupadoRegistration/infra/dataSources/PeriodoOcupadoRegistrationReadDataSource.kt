@@ -6,12 +6,12 @@ import androidx.room.Transaction
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.infra.utils.onDatabase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.EstadiaReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoIndisponivelReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoOcupadoReadModel
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.mappers.toReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.EstadiaRegistrationProjection
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoIndisponivelRegistrationProjection
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.PeriodoOcupadoProjection
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.projections.UnavailablePeriodRegistrationProjection
 
 /**
  * Leitura do cadastro de Período Ocupado: a Estadia ou o Período indisponível a editar e os
@@ -39,10 +39,10 @@ abstract class PeriodoOcupadoRegistrationReadDataSource {
      * transação; falha quando o Período indisponível não existe ou quando o Imóvel dele foi
      * excluído.
      */
-    suspend fun getUnavailablePeriod(
-        unavailablePeriodId: Long,
-    ): AppResult<UnavailablePeriodReadModel> =
-        onDatabase { requireNotNull(selectUnavailablePeriod(unavailablePeriodId)).toReadModel() }
+    suspend fun getPeriodoIndisponivel(
+        periodoIndisponivelId: Long,
+    ): AppResult<PeriodoIndisponivelReadModel> =
+        onDatabase { requireNotNull(selectPeriodoIndisponivel(periodoIndisponivelId)).toReadModel() }
 
     @Transaction
     @Query("SELECT * FROM stays WHERE id = :estadiaId AND is_deleted = 0")
@@ -64,8 +64,8 @@ abstract class PeriodoOcupadoRegistrationReadDataSource {
     ): List<PeriodoOcupadoProjection>
 
     @Transaction
-    @Query("SELECT * FROM stays WHERE id = :unavailablePeriodId AND is_deleted = 0")
-    protected abstract suspend fun selectUnavailablePeriod(
-        unavailablePeriodId: Long,
-    ): UnavailablePeriodRegistrationProjection?
+    @Query("SELECT * FROM stays WHERE id = :periodoIndisponivelId AND is_deleted = 0")
+    protected abstract suspend fun selectPeriodoIndisponivel(
+        periodoIndisponivelId: Long,
+    ): PeriodoIndisponivelRegistrationProjection?
 }

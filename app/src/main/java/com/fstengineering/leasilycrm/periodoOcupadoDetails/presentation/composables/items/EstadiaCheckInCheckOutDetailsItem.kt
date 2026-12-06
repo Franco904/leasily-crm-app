@@ -40,7 +40,7 @@ fun EstadiaCheckInCheckOutDetailsItem(
     isAutoCheckOut: Boolean,
     isCheckInDone: Boolean,
     isCheckOutDone: Boolean,
-    isUnavailablePeriod: Boolean,
+    isPeriodoIndisponivel: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current
@@ -77,13 +77,13 @@ fun EstadiaCheckInCheckOutDetailsItem(
         ) {
             CheckInCheckOutChipLabel(
                 isCheckIn = true,
-                isUnavailablePeriod = isUnavailablePeriod,
+                isPeriodoIndisponivel = isPeriodoIndisponivel,
                 isActive = when {
-                    isUnavailablePeriod -> now.isBefore(checkInDateTimeStartOfDay)
+                    isPeriodoIndisponivel -> now.isBefore(checkInDateTimeStartOfDay)
                     else -> !isCheckInDone
                 },
                 modifier = Modifier
-                    .width(if (isUnavailablePeriod) checkInChipWidthDp else checkOutChipWidthDp)
+                    .width(if (isPeriodoIndisponivel) checkInChipWidthDp else checkOutChipWidthDp)
                     .onSizeChanged { size ->
                         checkInChipWidthDp = with(density) { size.width.toDp() }
                     }
@@ -111,9 +111,9 @@ fun EstadiaCheckInCheckOutDetailsItem(
         ) {
             CheckInCheckOutChipLabel(
                 isCheckIn = false,
-                isUnavailablePeriod = isUnavailablePeriod,
+                isPeriodoIndisponivel = isPeriodoIndisponivel,
                 isActive = when {
-                    isUnavailablePeriod -> {
+                    isPeriodoIndisponivel -> {
                         now.isAfter(checkInDateTimeStartOfDay)
                             && now.isBefore(checkOutDateTimeStartOfDay)
                     }
@@ -121,7 +121,7 @@ fun EstadiaCheckInCheckOutDetailsItem(
                     else -> isCheckInDone && !isCheckOutDone
                 },
                 modifier = Modifier
-                    .width(if (isUnavailablePeriod) checkInChipWidthDp else checkOutChipWidthDp)
+                    .width(if (isPeriodoIndisponivel) checkInChipWidthDp else checkOutChipWidthDp)
                     .onSizeChanged { size ->
                         checkOutChipWidthDp = with(density) { size.width.toDp() }
                     }

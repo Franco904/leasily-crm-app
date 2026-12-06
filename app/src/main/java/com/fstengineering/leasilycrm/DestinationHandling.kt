@@ -28,9 +28,9 @@ import com.fstengineering.leasilycrm.imovelRegistration.presentation.ImovelRegis
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.ImovelRegistrationStep2Screen
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.ImovelRegistrationStep3Screen
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.ImovelRegistrationStep4Screen
-import com.fstengineering.leasilycrm.occupiedPeriods.presentation.OccupiedPeriodsPage
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.PeriodoOcupadoDetailsScreen
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.PeriodoOcupadoRegistrationScreen
+import com.fstengineering.leasilycrm.periodosOcupados.presentation.PeriodosOcupadosPage
 import com.fstengineering.leasilycrm.profile.presentation.ProfileScreen
 import com.fstengineering.leasilycrm.proprietarioDetails.presentation.ProprietarioDetailsScreen
 import com.fstengineering.leasilycrm.proprietarioRegistration.presentation.ProprietarioRegistrationScreen
@@ -49,7 +49,7 @@ private fun newEstadiaOf(clienteId: Long) = Destinations.PeriodoOcupadoRegistrat
     periodoOcupadoId = null,
     imovelId = null,
     clienteId = clienteId,
-    isUnavailablePeriod = false,
+    isPeriodoIndisponivel = false,
 )
 
 private fun viewEstadiaOf(estadiaId: Long, cameFromCliente: Boolean) =
@@ -192,15 +192,15 @@ fun NavGraphBuilder.destinations(
                     onUiEvent = onUiEvent,
                 )
             },
-            occupiedPeriodsPage = {
-                OccupiedPeriodsPage(
+            periodosOcupadosPage = {
+                PeriodosOcupadosPage(
                     viewModel = koinViewModel(),
-                    onRegisterPeriodoOcupado = { estadiaId, isUnavailablePeriod ->
+                    onRegisterPeriodoOcupado = { estadiaId, isPeriodoIndisponivel ->
                         val destination = Destinations.PeriodoOcupadoRegistration(
                             periodoOcupadoId = estadiaId,
                             imovelId = null,
                             clienteId = null,
-                            isUnavailablePeriod = isUnavailablePeriod,
+                            isPeriodoIndisponivel = isPeriodoIndisponivel,
                         )
 
                         navController.navigate(destination)
@@ -244,12 +244,12 @@ fun NavGraphBuilder.destinations(
             onViewImovelDetails = { imovelId ->
                 navController.navigate(Destinations.ImovelDetails(imovelId))
             },
-            onNewEstadia = { imovelId, isUnavailablePeriod ->
+            onNewEstadia = { imovelId, isPeriodoIndisponivel ->
                 val destination = Destinations.PeriodoOcupadoRegistration(
                     periodoOcupadoId = null,
                     imovelId = imovelId,
                     clienteId = null,
-                    isUnavailablePeriod = isUnavailablePeriod,
+                    isPeriodoIndisponivel = isPeriodoIndisponivel,
                 )
 
                 navController.navigate(destination)
@@ -361,12 +361,12 @@ fun NavGraphBuilder.destinations(
             onViewAllImovelEstadias = {
                 navController.navigate(Destinations.ImovelOcupacao(args.imovelId))
             },
-            onNewEstadia = { isUnavailablePeriod ->
+            onNewEstadia = { isPeriodoIndisponivel ->
                 val destination = Destinations.PeriodoOcupadoRegistration(
                     periodoOcupadoId = null,
                     imovelId = args.imovelId,
                     clienteId = null,
-                    isUnavailablePeriod = isUnavailablePeriod,
+                    isPeriodoIndisponivel = isPeriodoIndisponivel,
                 )
 
                 navController.navigate(destination)
@@ -395,12 +395,12 @@ fun NavGraphBuilder.destinations(
                     Destinations.ImovelRegistration(args.imovelId),
                 )
             },
-            onNewEstadia = { isUnavailablePeriod ->
+            onNewEstadia = { isPeriodoIndisponivel ->
                 val destination = Destinations.PeriodoOcupadoRegistration(
                     periodoOcupadoId = null,
                     imovelId = args.imovelId,
                     clienteId = null,
-                    isUnavailablePeriod = isUnavailablePeriod,
+                    isPeriodoIndisponivel = isPeriodoIndisponivel,
                 )
 
                 navController.navigate(destination)
@@ -415,12 +415,12 @@ fun NavGraphBuilder.destinations(
         ImovelOcupacaoScreen(
             viewModel = koinViewModel(),
             onBack = { navController.navigateUp() },
-            onNewEstadia = { isUnavailablePeriod ->
+            onNewEstadia = { isPeriodoIndisponivel ->
                 val destination = Destinations.PeriodoOcupadoRegistration(
                     periodoOcupadoId = null,
                     imovelId = args.imovelId,
                     clienteId = null,
-                    isUnavailablePeriod = isUnavailablePeriod,
+                    isPeriodoIndisponivel = isPeriodoIndisponivel,
                 )
 
                 navController.navigate(destination)
@@ -503,7 +503,7 @@ fun NavGraphBuilder.destinations(
                     periodoOcupadoId = null,
                     imovelId = null,
                     clienteId = args.clienteId,
-                    isUnavailablePeriod = false,
+                    isPeriodoIndisponivel = false,
                 )
 
                 navController.navigate(destination)
@@ -608,12 +608,12 @@ fun NavGraphBuilder.destinations(
     composable<Destinations.PeriodoOcupadoDetails> {
         PeriodoOcupadoDetailsScreen(
             viewModel = koinViewModel(),
-            onEdit = { estadiaId, imovelId, clienteId, isUnavailablePeriod ->
+            onEdit = { estadiaId, imovelId, clienteId, isPeriodoIndisponivel ->
                 val destination = Destinations.PeriodoOcupadoRegistration(
                     periodoOcupadoId = estadiaId,
                     imovelId = imovelId,
                     clienteId = clienteId,
-                    isUnavailablePeriod = isUnavailablePeriod,
+                    isPeriodoIndisponivel = isPeriodoIndisponivel,
                 )
 
                 navController.navigate(destination)

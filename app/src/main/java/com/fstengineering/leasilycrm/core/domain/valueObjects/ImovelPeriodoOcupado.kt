@@ -6,5 +6,5 @@ data class ImovelPeriodoOcupado(
     val checkInDateTime: AppDateTime,
     val checkOutDateTime: AppDateTime,
 ) {
-    val isUnavailablePeriod get() = clienteId == null
+    val isPeriodoIndisponivel get() = clienteId == null
 }

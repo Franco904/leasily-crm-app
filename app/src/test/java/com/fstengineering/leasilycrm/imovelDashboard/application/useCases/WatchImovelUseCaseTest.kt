@@ -161,13 +161,13 @@ class WatchImovelUseCaseTest {
         @Test
         fun `Deve compor a data ocupada sem nome de Hóspede quando o Período Ocupado é Indisponível no mês corrente`() =
             runTest {
-                val unavailablePeriod = periodoOcupado(
+                val periodoIndisponivel = periodoOcupado(
                     id = estadiaId, clienteId = null, checkIn = 5, checkOut = 7,
                 )
                 every { imovelDashboardReadDataSourceMock.watchImovel(imovel.id) } returns
                     flowOf(AppResult.Success(imovel))
                 every { imovelDashboardReadDataSourceMock.watchPeriodosOcupados(imovel.id) } returns
-                    flowOf(AppResult.Success(listOf(unavailablePeriod)))
+                    flowOf(AppResult.Success(listOf(periodoIndisponivel)))
 
                 val result = sut(imovel.id).first()
 

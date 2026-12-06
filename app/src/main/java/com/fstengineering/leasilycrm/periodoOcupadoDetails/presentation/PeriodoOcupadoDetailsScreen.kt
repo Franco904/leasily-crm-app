@@ -39,7 +39,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.PeriodoO
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.EstadiaDetailsFloatingActionButton
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.EstadiaDetailsSection
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.EstadiaDetailsTopAppBar
-import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.UnavailablePeriodDetailsSection
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.PeriodoIndisponivelDetailsSection
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.models.PeriodoOcupadoDetailsUiState
 
 @Composable
@@ -62,12 +62,12 @@ fun PeriodoOcupadoDetailsScreen(
     val canRegisterCheckIn = loaded != null
         && !loaded.isCheckInDone
         && now.isAfter(loaded.checkInDateTime.toStartOfDay())
-        && !loaded.isUnavailablePeriod
+        && !loaded.isPeriodoIndisponivel
 
     val canRegisterCheckOut = loaded != null
         && !loaded.isCheckOutDone
         && now.isAfter(loaded.checkOutDateTime.toStartOfDay())
-        && !loaded.isUnavailablePeriod
+        && !loaded.isPeriodoIndisponivel
 
     var mustShowConfirmDeleteDialog by remember { mutableStateOf(false) }
     var mustShowConfirmRegisterEstadiaCheckOutDialog by rememberSaveable { mutableStateOf(false) }
@@ -91,7 +91,7 @@ fun PeriodoOcupadoDetailsScreen(
 
                 is FinishPeriodoOcupadoDelete -> {
                     val messageId =
-                        if (loaded?.isUnavailablePeriod == true) R.string.delete_unavailable_period_success_message
+                        if (loaded?.isPeriodoIndisponivel == true) R.string.delete_unavailable_period_success_message
                         else R.string.delete_stay_success_message
 
                     onUiEvent(UiEvent.ShowSnackBar(messageId))
@@ -133,7 +133,7 @@ fun PeriodoOcupadoDetailsScreen(
         topBar = {
             Column {
                 EstadiaDetailsTopAppBar(
-                    isUnavailablePeriod = loaded?.isUnavailablePeriod ?: false,
+                    isPeriodoIndisponivel = loaded?.isPeriodoIndisponivel ?: false,
                     isCheckOutDone = loaded?.isCheckOutDone ?: false,
                     onBack = onBack,
                     onEdit = {
@@ -142,7 +142,7 @@ fun PeriodoOcupadoDetailsScreen(
                                 loaded.id,
                                 loaded.imovel.id,
                                 loaded.clienteId,
-                                loaded.isUnavailablePeriod,
+                                loaded.isPeriodoIndisponivel,
                             )
                         }
                     },
@@ -175,9 +175,9 @@ fun PeriodoOcupadoDetailsScreen(
             is PeriodoOcupadoDetailsUiState.Loaded -> {
                 val loaded = uiState as PeriodoOcupadoDetailsUiState.Loaded
 
-                if (loaded.isUnavailablePeriod) {
-                    UnavailablePeriodDetailsSection(
-                        unavailablePeriod = loaded,
+                if (loaded.isPeriodoIndisponivel) {
+                    PeriodoIndisponivelDetailsSection(
+                        periodoIndisponivel = loaded,
                         onViewImovelDashboard = { onViewImovelDashboard(loaded.imovel.id) },
                         modifier = Modifier
                             .fillMaxSize()
@@ -206,7 +206,7 @@ fun PeriodoOcupadoDetailsScreen(
 
         if (mustShowConfirmDeleteDialog) {
             ConfirmDeleteEstadiaDialog(
-                isUnavailablePeriod = loaded?.isUnavailablePeriod ?: false,
+                isPeriodoIndisponivel = loaded?.isPeriodoIndisponivel ?: false,
                 onConfirmDelete = {
                     viewModel.deletePeriodoOcupado()
                     mustShowConfirmDeleteDialog = false

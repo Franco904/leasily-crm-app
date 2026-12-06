@@ -19,7 +19,7 @@ class ReadmeModulesTest {
                 | Módulo                       | Contexto delimitado | Responsabilidade |
                 |------------------------------|---------------------|------------------|
                 | `core`                       | Compartilhado       | Shared kernel    |
-                | `occupiedPeriodRegistration` | Períodos Ocupados   | Cadastro         |
+                | `periodoOcupadoRegistration` | Períodos Ocupados   | Cadastro         |
 
                 ---
 
@@ -30,7 +30,7 @@ class ReadmeModulesTest {
 
             result shouldBeEqualTo mapOf(
                 "core" to "Compartilhado",
-                "occupiedPeriodRegistration" to "Períodos Ocupados",
+                "periodoOcupadoRegistration" to "Períodos Ocupados",
             )
         }
 

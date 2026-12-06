@@ -222,7 +222,7 @@ fun ImovelDetailsScreen(
                     mustShowEstadiaTypeDialog = false
                     onNewEstadia(false)
                 },
-                onUnavailablePeriodStayType = {
+                onPeriodoIndisponivelStayType = {
                     mustShowEstadiaTypeDialog = false
                     onNewEstadia(true)
                 },

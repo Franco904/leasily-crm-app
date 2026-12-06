@@ -1,6 +1,6 @@
 package com.fstengineering.leasilycrm.core.domain.services
 
-import com.fstengineering.leasilycrm.core.domain.constants.UNAVAILABLE_PERIOD_INDEX
+import com.fstengineering.leasilycrm.core.domain.constants.PERIODO_INDISPONIVEL_INDEX
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDate
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppYearMonth
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelOccupiedDate
@@ -27,7 +27,7 @@ object ImovelOccupiedDatesService {
 
         occupiedPeriods.forEachIndexed { i, periodoOcupado ->
             val currentIndex =
-                if (periodoOcupado.isUnavailablePeriod) UNAVAILABLE_PERIOD_INDEX else periodIndex
+                if (periodoOcupado.isPeriodoIndisponivel) PERIODO_INDISPONIVEL_INDEX else periodIndex
 
             val isLast = occupiedPeriods.last() == periodoOcupado
             val next = occupiedPeriods.getOrNull(i + 1)
@@ -36,8 +36,8 @@ object ImovelOccupiedDatesService {
 
             val nextIndex = when {
                 isLast || !isNextAdjacentToCurrentOne -> null
-                next.isUnavailablePeriod -> UNAVAILABLE_PERIOD_INDEX
-                periodoOcupado.isUnavailablePeriod -> periodIndex
+                next.isPeriodoIndisponivel -> PERIODO_INDISPONIVEL_INDEX
+                periodoOcupado.isPeriodoIndisponivel -> periodIndex
                 else -> periodIndex + 1
             }
 
@@ -65,7 +65,7 @@ object ImovelOccupiedDatesService {
             }
 
             previousIndex = if (isNextAdjacentToCurrentOne) currentIndex else null
-            if (!periodoOcupado.isUnavailablePeriod) periodIndex++
+            if (!periodoOcupado.isPeriodoIndisponivel) periodIndex++
         }
 
         return occupiedDatesGrouped.toPersistentMap()

@@ -10,7 +10,7 @@ data class ImovelOccupiedDateUiState(
     val periodId: Long,
     val clienteName: String?,
 ) {
-    val isUnavailablePeriod = clienteName == null
+    val isPeriodoIndisponivel = clienteName == null
 
     fun toCalendarState() = ImovelCalendarOccupiedDateUiState(
         dayOfMonth = dayOfMonth,

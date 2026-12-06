@@ -21,7 +21,7 @@ sealed interface Destinations {
         data object Tenants
 
         @Serializable
-        data object OccupiedPeriods
+        data object PeriodosOcupados
     }
 
     @Serializable
@@ -92,7 +92,7 @@ sealed interface Destinations {
         val periodoOcupadoId: Long?,
         val imovelId: Long?,
         val clienteId: Long?,
-        val isUnavailablePeriod: Boolean,
+        val isPeriodoIndisponivel: Boolean,
     )
 
     @Serializable

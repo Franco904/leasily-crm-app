@@ -73,7 +73,7 @@ fun ColoredLabel(
                     .background(color)
             )
         } else {
-            UnavailablePeriodDateCircle(sizeDp = 20.dp)
+            PeriodoIndisponivelDateCircle(sizeDp = 20.dp)
         }
         Spacer(modifier = Modifier.width(if (color != null) 8.dp else 10.dp))
         Text(
