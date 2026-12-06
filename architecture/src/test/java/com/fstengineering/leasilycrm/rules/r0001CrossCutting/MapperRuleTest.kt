@@ -104,6 +104,57 @@ class MapperRuleTest {
         }
 
         @Test
+        fun `Deve reportar o nome quando o mapper não se chama pelo tipo do retorno`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/infra/mappers/Foo",
+                """
+                |fun Foo.toLocalDataModel(): FooOrm = FooOrm()
+                |
+                |fun List<Foo>.toIntervals(): ImmutableList<FooInterval> = persistentListOf()
+                """.trimMargin(),
+            )
+
+            val result = MapperRule.violations(scopeOf(dir))
+
+            result shouldBeEqualTo listOf(
+                violation("Foo", "`toIntervals` deve se chamar `toFooInterval`"),
+                violation("Foo", "`toLocalDataModel` deve se chamar `toFooOrm`"),
+            )
+        }
+
+        @Test
+        fun `Deve aceitar o nome quando o mapper segue o tipo do retorno ou o sufixo do model`(
+            @TempDir dir: File,
+        ) {
+            plant(
+                dir,
+                "main",
+                "foo/infra/mappers/Foo",
+                """
+                |fun Foo.toBar(): Bar = Bar()
+                |
+                |fun List<Foo>.toBars(): List<Bar> = emptyList()
+                |
+                |fun Foo.toLoaded(): FooUiState.Loaded = FooUiState.Loaded()
+                |
+                |fun Foo.toAtendimento(): AppResult<Atendimento> = AppResult.Success(Atendimento())
+                |
+                |fun Foo.toReadModel(): FooReadModel = FooReadModel()
+                |
+                |private fun Foo.toAnything(): Bar = Bar()
+                """.trimMargin(),
+            )
+
+            val result = MapperRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
         fun `Deve aceitar o mapper quando é extension function em mappers`(
             @TempDir dir: File,
         ) {
