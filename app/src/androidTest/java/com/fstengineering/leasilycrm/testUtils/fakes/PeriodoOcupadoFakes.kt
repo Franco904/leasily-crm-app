@@ -26,7 +26,7 @@ suspend fun AppDatabase.insertFakePeriodoOcupado(
     vehicleLicensePlate: String? = null,
     totalPrice: Int? = null,
     commission: Int? = null,
-): Long = estadiaDao().insertOrUpdate(
+): Long = insertEstadiaOrm(
     EstadiaOrm(
         id = null,
         createDateTime = checkIn,

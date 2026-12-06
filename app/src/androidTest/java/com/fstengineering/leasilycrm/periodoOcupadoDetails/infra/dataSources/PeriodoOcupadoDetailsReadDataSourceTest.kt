@@ -12,7 +12,9 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.Mo
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.application.models.PeriodoOcupadoReadModel
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.fakePeriodoOcupadoCheckIn
+import com.fstengineering.leasilycrm.testUtils.fakes.insertEstadiaFileOrm
 import com.fstengineering.leasilycrm.testUtils.fakes.insertFakePeriodoOcupado
+import com.fstengineering.leasilycrm.testUtils.fakes.insertMovimentacaoFinanceiraOrm
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeCliente
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelId
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelWithMainPicture
@@ -321,7 +323,7 @@ class PeriodoOcupadoDetailsReadDataSourceTest : IntegrationTest() {
             .data.shouldNotBeNull().shouldBeInstanceOf<PeriodoOcupadoReadModel>()
 
     private suspend fun insertEstadiaFile(estadiaId: Long, uri: String, name: String) {
-        db.estadiaFileDao().insertOrUpdate(
+        db.insertEstadiaFileOrm(
             EstadiaFileOrm(
                 id = null,
                 estadiaFileUri = uri,
@@ -336,7 +338,7 @@ class PeriodoOcupadoDetailsReadDataSourceTest : IntegrationTest() {
         amount: Int,
         description: String?,
     ) {
-        db.movimentacaoFinanceiraDao().insertOrUpdate(
+        db.insertMovimentacaoFinanceiraOrm(
             MovimentacaoFinanceiraOrm(
                 id = null,
                 transferDate = AppDate(LocalDate.of(2030, 1, 10)),

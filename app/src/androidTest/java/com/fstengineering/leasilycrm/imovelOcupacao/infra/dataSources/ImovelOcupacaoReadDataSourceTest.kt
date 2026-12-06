@@ -8,6 +8,7 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.Es
 import com.fstengineering.leasilycrm.imovelRegistration.infra.dataSources.ImovelWriteDataSource
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.createFakeImovel
+import com.fstengineering.leasilycrm.testUtils.fakes.insertEstadiaOrm
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeProprietario
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -62,7 +63,7 @@ class ImovelOcupacaoReadDataSourceTest : IntegrationTest() {
         isDeleted: Boolean = false,
     ): ImovelPeriodoOcupado {
         val checkOut = checkIn.plusDays(3)
-        val id = db.estadiaDao().insertOrUpdate(
+        val id = db.insertEstadiaOrm(
             EstadiaOrm(
                 id = null,
                 createDateTime = now,

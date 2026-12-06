@@ -4,11 +4,12 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.StatusEstadia
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
+import com.fstengineering.leasilycrm.testUtils.fakes.existsEstadiaNotDeleted
 import com.fstengineering.leasilycrm.testUtils.fakes.insertFakeEstadia
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeCliente
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelId
+import com.fstengineering.leasilycrm.testUtils.fakes.selectEstadiaStatus
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.amshove.kluent.shouldBeEqualTo
 import org.amshove.kluent.shouldBeInstanceOf
@@ -72,7 +73,7 @@ class EstadiaSharedWriteDataSourceTest : IntegrationTest() {
 
             sut.delete(estadiaId).shouldBeInstanceOf<AppResult.Success<*>>()
 
-            db.estadiaDao().watchById(estadiaId).first() shouldBeEqualTo null
+            db.existsEstadiaNotDeleted(estadiaId) shouldBeEqualTo false
         }
 
     private suspend fun insertEstadia(status: StatusEstadia): Long =
@@ -83,5 +84,5 @@ class EstadiaSharedWriteDataSourceTest : IntegrationTest() {
         )
 
     private suspend fun statusOf(estadiaId: Long): Int? =
-        db.estadiaDao().getById(estadiaId).estadia.status
+        db.selectEstadiaStatus(estadiaId)
 }

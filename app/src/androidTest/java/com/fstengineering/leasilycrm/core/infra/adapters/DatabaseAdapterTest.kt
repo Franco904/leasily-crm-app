@@ -8,6 +8,7 @@ import com.fstengineering.leasilycrm.testUtils.IntegrationTest
 import com.fstengineering.leasilycrm.testUtils.fakes.insertFakeEstadia
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeCliente
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelId
+import com.fstengineering.leasilycrm.testUtils.fakes.selectEstadiaStatus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.amshove.kluent.shouldBeEqualTo
@@ -61,5 +62,5 @@ class DatabaseAdapterTest : IntegrationTest() {
         )
 
     private suspend fun statusOf(estadiaId: Long): Int? =
-        db.estadiaDao().getById(estadiaId).estadia.status
+        db.selectEstadiaStatus(estadiaId)
 }
