@@ -11,7 +11,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.mappers.to
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-/** Escrita provisória de Período indisponível, até a issue própria do Período indisponível. */
+/** Escrita de Período indisponível. */
 @Dao
 abstract class UnavailablePeriodWriteDataSource : KoinComponent {
     private val dateTimeProvider: AppDateTimeProvider by inject()

@@ -19,15 +19,15 @@ import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineM
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadEstadiaUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadSelectableImoveisUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.ReadUnavailablePeriodUseCase
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.useCases.WriteUnavailablePeriodUseCase
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ClienteReadDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.EstadiaWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.ImovelReadDataSource
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.infra.dataSources.UnavailablePeriodWriteDataSource
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toClienteUiState
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toCommandModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadia
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toEstadiaFormUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toImovelCardUiState
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toUnavailablePeriod
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.mappers.toUnavailablePeriodFormUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.EstadiaFileUiState
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.models.PeriodoOcupadoErrorUiState
@@ -57,7 +57,7 @@ class PeriodoOcupadoRegistrationViewModel(
     private val readUnavailablePeriod: ReadUnavailablePeriodUseCase,
     private val readSelectableImoveis: ReadSelectableImoveisUseCase,
     private val estadiaWriteDataSource: EstadiaWriteDataSource,
-    private val writeUnavailablePeriod: WriteUnavailablePeriodUseCase,
+    private val unavailablePeriodWriteDataSource: UnavailablePeriodWriteDataSource,
     private val imovelReadDataSource: ImovelReadDataSource,
     private val clienteReadDataSource: ClienteReadDataSource,
     private val sharedStorage: SharedStorage,
@@ -319,7 +319,12 @@ class PeriodoOcupadoRegistrationViewModel(
                     )
 
                 is PeriodoOcupadoFormUiState.Loaded.UnavailablePeriod ->
-                    writeUnavailablePeriod(form.toCommandModel())
+                    form.toUnavailablePeriod().fold(
+                        onError = { error -> AppResult.Error(error) },
+                        onSuccess = { unavailablePeriod ->
+                            unavailablePeriodWriteDataSource.save(unavailablePeriod)
+                        },
+                    )
             }
 
             saveResult.onError { error ->
