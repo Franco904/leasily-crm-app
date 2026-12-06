@@ -14,6 +14,7 @@ object LayerImportRule {
         setOf("entities", "valueObjects", "services", "providers", "utils", "constants")
     private val domainLibraries =
         listOf("kotlin.", "kotlinx.collections.immutable.", "java.time.", "java.math.")
+    private val applicationPackages = setOf("models", "useCases", "services", "mappers")
     private val storageType = Regex("""\w(?:Orm|Projection)$""")
 
     /**
@@ -23,7 +24,9 @@ object LayerImportRule {
      * - `domain/` deve importar só o domínio, `kotlin`, coleções imutáveis e APIs de primitivos,
      *   data e hora, matemática e aleatoriedade;
      * - `domain/` só deve ter os subpacotes do conjunto fechado;
+     * - `application/` só deve ter os subpacotes `models`, `useCases`, `services` e `mappers`;
      * - `application/` e `infra/` não devem importar `presentation/`;
+     * - `infra/` só deve importar de `application/` o pacote `models`;
      * - `presentation/` não deve importar `infra.api`;
      * - `domain/`, `application/` e `presentation/` não devem importar tipo `*Orm` nem
      *   `*Projection`.
@@ -56,22 +59,29 @@ object LayerImportRule {
         return when (layer) {
             DOMAIN -> target == DOMAIN || domainLibraries.any { imported.startsWith(it) }
             PRESENTATION -> target != INFRA || segments.getOrNull(segments.indexOf(INFRA) + 1) != "api"
+            INFRA -> target != PRESENTATION && (target != APPLICATION || isApplicationModels(segments))
             else -> target != PRESENTATION
         }
     }
+
+    private fun isApplicationModels(segments: List<String>) =
+        segments.getOrNull(segments.indexOf(APPLICATION) + 1) == "models"
 
     private fun packageViolation(
         file: KoFileDeclaration,
         segments: List<String>,
         layer: String,
     ): String? {
-        if (layer != DOMAIN) return null
+        val allowed = when (layer) {
+            DOMAIN -> domainPackages
+            APPLICATION -> applicationPackages
+            else -> return null
+        }
+        val subpackage = segments.getOrNull(segments.indexOf(layer) + 1)
 
-        val subpackage = segments.getOrNull(segments.indexOf(DOMAIN) + 1)
+        if (subpackage in allowed) return null
 
-        if (subpackage in domainPackages) return null
-
-        return "${file.nameWithExtension}: o arquivo de `domain/` deve ficar em " +
-            "${domainPackages.joinToString { "`$it`" }}"
+        return "${file.nameWithExtension}: o arquivo de `$layer/` deve ficar em " +
+            "${allowed.joinToString { "`$it`" }}"
     }
 }

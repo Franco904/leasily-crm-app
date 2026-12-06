@@ -175,7 +175,7 @@ As convenções de cada camada — responsabilidades, dependências permitidas, 
 |-----------------|-------------------------------------------------------------------------------------|
 | `domain/`       | só `domain/`, `kotlin`, `kotlinx.collections.immutable`, `java.time` e `java.math`  |
 | `application/`  | tudo, menos `presentation/` e os tipos `*Orm` e `*Projection`                       |
-| `infra/`        | tudo, menos `presentation/`                                                         |
+| `infra/`        | tudo, menos `presentation/`; de `application/`, só `application.models`             |
 | `presentation/` | tudo, menos `infra.api` e os tipos `*Orm` e `*Projection`                           |
 
 Em módulo sem pasta de camada (`settings`, `root`, a raiz de `home`), o que não é `di` vale como
@@ -183,6 +183,9 @@ Em módulo sem pasta de camada (`settings`, `root`, a raiz de `home`), o que nã
 
 Os subpacotes de `domain/` formam um conjunto fechado: `entities`, `valueObjects`, `services`,
 `providers`, `utils` e `constants`.
+
+Os subpacotes de `application/` formam um conjunto fechado: `models`, `useCases`, `services` e
+`mappers`.
 
 Quais camadas um módulo precisa depende da classificação do seu subdomínio
 ([`0001-subdomains.md`](docs/guidelines/0001-subdomains.md)).
