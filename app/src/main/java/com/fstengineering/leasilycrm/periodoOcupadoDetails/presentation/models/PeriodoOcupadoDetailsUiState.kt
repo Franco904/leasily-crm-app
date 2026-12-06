@@ -36,6 +36,8 @@ sealed interface PeriodoOcupadoDetailsUiState {
         val files: ImmutableList<EstadiaFileUiState>,
         val transfers: ImmutableList<MovimentacaoFinanceiraUiState>,
         val occupiedDatesGrouped: ImmutableMap<AppYearMonth, ImmutableList<ImovelCalendarOccupiedDateUiState>>,
+        val cameFromImovel: Boolean,
+        val cameFromCliente: Boolean,
     ) : PeriodoOcupadoDetailsUiState {
         val isUnavailablePeriod get() = clienteId == null
     }

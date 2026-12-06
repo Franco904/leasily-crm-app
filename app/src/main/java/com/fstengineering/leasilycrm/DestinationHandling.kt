@@ -610,13 +610,8 @@ fun NavGraphBuilder.destinations(
         )
     }
 
-    composable<Destinations.PeriodoOcupadoDetails> { backStackEntry ->
-        val args = backStackEntry.toRoute<Destinations.PeriodoOcupadoDetails>()
-
+    composable<Destinations.PeriodoOcupadoDetails> {
         PeriodoOcupadoDetailsScreen(
-            periodoOcupadoId = args.periodoOcupadoId,
-            cameFromImovel = args.cameFromImovel,
-            cameFromCliente = args.cameFromCliente,
             viewModel = koinViewModel(),
             onEdit = { estadiaId, imovelId, clienteId, isUnavailablePeriod ->
                 val destination = Destinations.PeriodoOcupadoRegistration(

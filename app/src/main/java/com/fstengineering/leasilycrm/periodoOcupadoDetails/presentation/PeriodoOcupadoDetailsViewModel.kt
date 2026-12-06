@@ -2,6 +2,7 @@ package com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fstengineering.leasilycrm.Destinations
 import com.fstengineering.leasilycrm.core.application.useCases.RegisterEstadiaCheckOutUseCase
 import com.fstengineering.leasilycrm.core.application.useCases.UndoRegisterEstadiaCheckOutUseCase
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
@@ -11,7 +12,7 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaShar
 import com.fstengineering.leasilycrm.core.infra.localStorage.interfaces.LocalStorage
 import com.fstengineering.leasilycrm.core.infra.localStorage.plain.PlainPreferences
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.infra.dataSources.PeriodoOcupadoDetailsReadDataSource
-import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.mappers.toUiState
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.mappers.toPeriodoOcupadoDetailsUiState
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.models.PeriodoOcupadoDetailsUiState
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,13 +24,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class PeriodoOcupadoDetailsViewModel(
+    private val route: Destinations.PeriodoOcupadoDetails,
     private val periodoOcupadoDetailsReadDataSource: PeriodoOcupadoDetailsReadDataSource,
     private val registerEstadiaCheckOut: RegisterEstadiaCheckOutUseCase,
     private val undoRegisterEstadiaCheckOut: UndoRegisterEstadiaCheckOutUseCase,
     private val estadiaSharedWriteDataSource: EstadiaSharedWriteDataSource,
     private val plainLocalStorage: LocalStorage<PlainPreferences>,
 ) : ViewModel() {
-    private var isInitialized = false
+    private var isLoaded = false
 
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -41,29 +43,38 @@ class PeriodoOcupadoDetailsViewModel(
     var mustNotShowCheckOutDialog: Boolean = false
         private set
 
-    fun init(estadiaId: Long) {
-        if (isInitialized) return
+    private val loaded: PeriodoOcupadoDetailsUiState.Loaded?
+        get() = _uiState.value as? PeriodoOcupadoDetailsUiState.Loaded
 
-        watchPeriodoOcupado(estadiaId)
+    fun init() {
+        if (isLoaded) return
+
+        isLoaded = true
+
+        watchPeriodoOcupado()
         watchCheckOutDialogPreference()
-
-        isInitialized = true
     }
 
-    private fun watchPeriodoOcupado(estadiaId: Long) {
+    private fun watchPeriodoOcupado() {
         viewModelScope.launch {
-            periodoOcupadoDetailsReadDataSource.watchPeriodoOcupado(estadiaId)
+            periodoOcupadoDetailsReadDataSource
+                .watchPeriodoOcupado(route.periodoOcupadoId)
                 .collectLatest { result ->
                     result
-                        .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
-                        .onSuccess { storedPeriod ->
-                            if (storedPeriod == null) {
+                        .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                        .onSuccess { periodoOcupado ->
+                            if (periodoOcupado == null) {
                                 _uiEvents.trySend(UiEvent.NavigateUp)
 
                                 return@onSuccess
                             }
 
-                            _uiState.update { storedPeriod.toUiState() }
+                            _uiState.update {
+                                periodoOcupado.toPeriodoOcupadoDetailsUiState(
+                                    cameFromImovel = route.cameFromImovel,
+                                    cameFromCliente = route.cameFromCliente,
+                                )
+                            }
                         }
                 }
         }
@@ -80,73 +91,69 @@ class PeriodoOcupadoDetailsViewModel(
         }
     }
 
-    fun deletePeriod() {
-        val periodId = (_uiState.value as? PeriodoOcupadoDetailsUiState.Loaded)?.id ?: return
+    fun deletePeriodoOcupado() {
+        val periodoOcupadoId = loaded?.id ?: return
 
         viewModelScope.launch {
-            estadiaSharedWriteDataSource.delete(periodId)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+            estadiaSharedWriteDataSource.delete(periodoOcupadoId)
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                 .onSuccess { _uiEvents.trySend(UiEvent.FinishPeriodoOcupadoDelete) }
         }
     }
 
     fun registerEstadiaCheckIn() {
-        val periodId = (_uiState.value as? PeriodoOcupadoDetailsUiState.Loaded)?.id ?: return
+        val estadiaId = loaded?.id ?: return
 
         viewModelScope.launch {
-            estadiaSharedWriteDataSource.registerCheckIn(periodId)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+            estadiaSharedWriteDataSource.registerCheckIn(estadiaId)
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                 .onSuccess { _uiEvents.trySend(UiEvent.RegisterCheckInSuccess) }
         }
     }
 
     fun undoRegisterEstadiaCheckIn() {
-        val periodId = (_uiState.value as? PeriodoOcupadoDetailsUiState.Loaded)?.id ?: return
+        val estadiaId = loaded?.id ?: return
 
         viewModelScope.launch {
-            estadiaSharedWriteDataSource.undoRegisterCheckIn(periodId)
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+            estadiaSharedWriteDataSource.undoRegisterCheckIn(estadiaId)
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
         }
     }
 
     fun registerEstadiaCheckOut(mustNotShowCheckOutDialogAnymore: Boolean = true) {
-        val loaded = _uiState.value as? PeriodoOcupadoDetailsUiState.Loaded ?: return
+        val periodoOcupado = loaded ?: return
 
         viewModelScope.launch {
             registerEstadiaCheckOut(
-                estadiaId = loaded.id,
-                clienteId = loaded.clienteId,
+                estadiaId = periodoOcupado.id,
+                clienteId = periodoOcupado.clienteId,
             )
-                .onError { error ->
-                    _uiEvents.trySend(UiEvent.ShowError(error))
-                }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                 .onSuccess { _uiEvents.trySend(UiEvent.RegisterCheckOutSuccess) }
         }
 
         viewModelScope.launch {
-            plainLocalStorage.savePreferences { prefs ->
-                prefs.copy(mustNotShowCheckOutDialogAnymore = mustNotShowCheckOutDialogAnymore)
+            plainLocalStorage.savePreferences { preferences ->
+                preferences.copy(mustNotShowCheckOutDialogAnymore = mustNotShowCheckOutDialogAnymore)
             }
-                .onError { e -> _uiEvents.trySend(UiEvent.ShowError(e)) }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
         }
     }
 
     fun undoRegisterEstadiaCheckOut() {
-        val loaded = _uiState.value as? PeriodoOcupadoDetailsUiState.Loaded ?: return
+        val periodoOcupado = loaded ?: return
 
         viewModelScope.launch {
             undoRegisterEstadiaCheckOut(
-                estadiaId = loaded.id,
-                clienteId = loaded.clienteId,
+                estadiaId = periodoOcupado.id,
+                clienteId = periodoOcupado.clienteId,
             )
-                .onError { error ->
-                    _uiEvents.trySend(UiEvent.ShowError(error))
-                }
+                .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
         }
     }
 
     sealed interface UiEvent {
-        data class ShowError(val error: BaseError) : UiEvent
+        data class ShowErrorBottomSheet(val error: BaseError) : UiEvent
         data object NavigateUp : UiEvent
         data object FinishPeriodoOcupadoDelete : UiEvent
         data object RegisterCheckInSuccess : UiEvent

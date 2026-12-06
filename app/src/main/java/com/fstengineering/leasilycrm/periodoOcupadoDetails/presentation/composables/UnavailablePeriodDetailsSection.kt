@@ -20,7 +20,6 @@ import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.models.P
 @Composable
 fun UnavailablePeriodDetailsSection(
     unavailablePeriod: PeriodoOcupadoDetailsUiState.Loaded,
-    cameFromImovel: Boolean,
     onViewImovelDashboard: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -31,7 +30,7 @@ fun UnavailablePeriodDetailsSection(
         item {
             EstadiaImovelDetailsItem(
                 imovel = unavailablePeriod.imovel,
-                cameFromImovel = cameFromImovel,
+                cameFromImovel = unavailablePeriod.cameFromImovel,
                 onViewImovelDashboard = onViewImovelDashboard,
             )
         }

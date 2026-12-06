@@ -35,7 +35,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.PeriodoO
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.PeriodoOcupadoDetailsViewModel.UiEvent.NavigateUp
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.PeriodoOcupadoDetailsViewModel.UiEvent.RegisterCheckInSuccess
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.PeriodoOcupadoDetailsViewModel.UiEvent.RegisterCheckOutSuccess
-import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.PeriodoOcupadoDetailsViewModel.UiEvent.ShowError
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.PeriodoOcupadoDetailsViewModel.UiEvent.ShowErrorBottomSheet
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.EstadiaDetailsFloatingActionButton
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.EstadiaDetailsSection
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.EstadiaDetailsTopAppBar
@@ -44,9 +44,6 @@ import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.models.P
 
 @Composable
 fun PeriodoOcupadoDetailsScreen(
-    periodoOcupadoId: Long,
-    cameFromImovel: Boolean,
-    cameFromCliente: Boolean,
     viewModel: PeriodoOcupadoDetailsViewModel,
     onEdit: (Long, Long?, Long?, Boolean) -> Unit,
     onViewImovelDashboard: (Long) -> Unit,
@@ -79,13 +76,13 @@ fun PeriodoOcupadoDetailsScreen(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     LaunchedEffect(Unit) {
-        viewModel.init(estadiaId = periodoOcupadoId)
+        viewModel.init()
     }
 
     LaunchedEffect(viewModel, lifecycle) {
         viewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
             when (uiEvent) {
-                is ShowError -> {
+                is ShowErrorBottomSheet -> {
                     val errorData = uiEvent.error.toBottomSheetData(
                         DefaultErrorBottomSheetDataPropertiesStrategy,
                     )
@@ -181,7 +178,6 @@ fun PeriodoOcupadoDetailsScreen(
                 if (loaded.isUnavailablePeriod) {
                     UnavailablePeriodDetailsSection(
                         unavailablePeriod = loaded,
-                        cameFromImovel = cameFromImovel,
                         onViewImovelDashboard = { onViewImovelDashboard(loaded.imovel.id) },
                         modifier = Modifier
                             .fillMaxSize()
@@ -197,8 +193,6 @@ fun PeriodoOcupadoDetailsScreen(
                                 onActivityNotFound = { mustShowNoAppToShowFileContentDialog = true }
                             )
                         },
-                        cameFromImovel = cameFromImovel,
-                        cameFromCliente = cameFromCliente,
                         onViewImovelDashboard = { onViewImovelDashboard(loaded.imovel.id) },
                         onViewClienteDetails = { loaded.clienteId?.let(onViewClienteDetails) },
                         modifier = Modifier
@@ -214,7 +208,7 @@ fun PeriodoOcupadoDetailsScreen(
             ConfirmDeleteEstadiaDialog(
                 isUnavailablePeriod = loaded?.isUnavailablePeriod ?: false,
                 onConfirmDelete = {
-                    viewModel.deletePeriod()
+                    viewModel.deletePeriodoOcupado()
                     mustShowConfirmDeleteDialog = false
                 },
                 onCancel = { mustShowConfirmDeleteDialog = false },

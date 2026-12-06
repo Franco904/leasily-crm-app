@@ -17,12 +17,15 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.collections.immutable.toPersistentMap
 
-fun PeriodoOcupadoReadModel.toUiState(): PeriodoOcupadoDetailsUiState.Loaded =
+fun PeriodoOcupadoReadModel.toPeriodoOcupadoDetailsUiState(
+    cameFromImovel: Boolean,
+    cameFromCliente: Boolean,
+): PeriodoOcupadoDetailsUiState.Loaded =
     PeriodoOcupadoDetailsUiState.Loaded(
         id = id,
         clienteId = clienteId,
-        imovel = imovel.toUiState(),
-        cliente = cliente?.toUiState(),
+        imovel = imovel.toImovelCardUiState(),
+        cliente = cliente?.toClienteUiState(),
         vehicleMake = vehicleMake,
         vehicleColor = vehicleColor,
         vehicleLicensePlate = vehicleLicensePlate,
@@ -38,8 +41,10 @@ fun PeriodoOcupadoReadModel.toUiState(): PeriodoOcupadoDetailsUiState.Loaded =
         observations = observations,
         isCheckInDone = isCheckInDone,
         isCheckOutDone = isCheckOutDone,
-        files = files.map { it.toUiState() }.toPersistentList(),
-        transfers = movimentacoesFinanceiras.map { it.toUiState() }.toPersistentList(),
+        files = files.map { it.toEstadiaFileUiState() }.toPersistentList(),
+        transfers = movimentacoesFinanceiras
+            .map { it.toMovimentacaoFinanceiraUiState() }
+            .toPersistentList(),
         occupiedDatesGrouped = toOccupiedDatesGrouped()
             .mapValues { (_, dates) ->
                 dates.map { date ->
@@ -52,9 +57,11 @@ fun PeriodoOcupadoReadModel.toUiState(): PeriodoOcupadoDetailsUiState.Loaded =
                 }.toPersistentList()
             }
             .toPersistentMap(),
+        cameFromImovel = cameFromImovel,
+        cameFromCliente = cameFromCliente,
     )
 
-fun ImovelReadModel.toUiState(): ImovelCardUiState {
+fun ImovelReadModel.toImovelCardUiState(): ImovelCardUiState {
     val numberText = if (number != null) ", $number" else ""
 
     return ImovelCardUiState(
@@ -66,18 +73,18 @@ fun ImovelReadModel.toUiState(): ImovelCardUiState {
     )
 }
 
-fun ClienteReadModel.toUiState(): ClienteUiState = ClienteUiState(
+fun ClienteReadModel.toClienteUiState(): ClienteUiState = ClienteUiState(
     id = id,
     name = name,
     city = city,
 )
 
-fun EstadiaFileReadModel.toUiState(): EstadiaFileUiState = EstadiaFileUiState(
+fun EstadiaFileReadModel.toEstadiaFileUiState(): EstadiaFileUiState = EstadiaFileUiState(
     uriString = uriString,
     name = name,
 )
 
-fun MovimentacaoFinanceiraReadModel.toUiState(): MovimentacaoFinanceiraUiState =
+fun MovimentacaoFinanceiraReadModel.toMovimentacaoFinanceiraUiState(): MovimentacaoFinanceiraUiState =
     MovimentacaoFinanceiraUiState(
         id = id,
         date = date,

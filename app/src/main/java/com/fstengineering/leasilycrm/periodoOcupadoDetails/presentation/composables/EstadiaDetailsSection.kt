@@ -29,8 +29,6 @@ import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.models.P
 fun EstadiaDetailsSection(
     estadia: PeriodoOcupadoDetailsUiState.Loaded,
     onOpenEstadiaFile: (EstadiaFileUiState) -> Unit,
-    cameFromImovel: Boolean,
-    cameFromCliente: Boolean,
     onViewImovelDashboard: () -> Unit,
     onViewClienteDetails: () -> Unit,
     modifier: Modifier = Modifier,
@@ -46,7 +44,7 @@ fun EstadiaDetailsSection(
         item {
             EstadiaImovelDetailsItem(
                 imovel = estadia.imovel,
-                cameFromImovel = cameFromImovel,
+                cameFromImovel = estadia.cameFromImovel,
                 onViewImovelDashboard = onViewImovelDashboard,
             )
         }
@@ -56,7 +54,7 @@ fun EstadiaDetailsSection(
         item {
             EstadiaClienteDetailsItem(
                 cliente = estadia.cliente,
-                cameFromCliente = cameFromCliente,
+                cameFromCliente = estadia.cameFromCliente,
                 onViewClienteDetails = onViewClienteDetails,
             )
         }
