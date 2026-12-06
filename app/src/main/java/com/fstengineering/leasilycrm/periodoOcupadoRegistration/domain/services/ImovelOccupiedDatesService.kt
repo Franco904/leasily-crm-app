@@ -10,13 +10,13 @@ import kotlinx.collections.immutable.toPersistentSet
 object ImovelOccupiedDatesService {
     fun getOccupiedDates(
         periodosOcupados: ImmutableList<PeriodoOcupadoInterval>,
-        estadiaToEditId: Long?,
+        periodoOcupadoToEditId: Long?,
     ): ImmutableSet<AppDate> {
         if (periodosOcupados.isEmpty()) return persistentSetOf()
 
         val relevantPeriods = periodosOcupados
             .sortedBy { it.checkInDateTime }
-            .filter { (estadiaId, _, _) -> estadiaToEditId == null || estadiaId != estadiaToEditId }
+            .filter { (estadiaId, _, _) -> periodoOcupadoToEditId == null || estadiaId != periodoOcupadoToEditId }
 
         return relevantPeriods
             .flatMap { (_, imovelCheckInDateTime, imovelCheckOutDateTime) ->
