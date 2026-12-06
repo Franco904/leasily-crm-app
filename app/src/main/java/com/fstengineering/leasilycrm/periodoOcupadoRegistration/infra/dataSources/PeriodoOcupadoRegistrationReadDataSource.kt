@@ -64,7 +64,7 @@ abstract class PeriodoOcupadoRegistrationReadDataSource {
     ): List<PeriodoOcupadoProjection>
 
     @Transaction
-    @Query("SELECT * FROM stays WHERE id = :periodoIndisponivelId AND is_deleted = 0")
+    @Query("SELECT * FROM stays WHERE id = :periodoIndisponivelId AND tenant_id IS NULL AND is_deleted = 0")
     protected abstract suspend fun selectPeriodoIndisponivel(
         periodoIndisponivelId: Long,
     ): PeriodoIndisponivelRegistrationProjection?
