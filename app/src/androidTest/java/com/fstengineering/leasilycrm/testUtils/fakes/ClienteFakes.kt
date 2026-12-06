@@ -49,9 +49,13 @@ suspend fun AppDatabase.saveFakeCliente(
 }
 
 /** Salva um Imóvel aleatório (exigido pela FK da Estadia) e devolve o seu id. */
-suspend fun AppDatabase.saveFakeImovelId(): Long {
+suspend fun AppDatabase.saveFakeImovelId(neighborhood: String = faker.random.nextUUID()): Long {
     val imovelId = faker.random.nextInt(bound = 9999).toLong() + 1
-    val imovel = createFakeImovel(proprietarioId = saveFakeProprietario(), id = imovelId)
+    val imovel = createFakeImovel(
+        proprietarioId = saveFakeProprietario(),
+        id = imovelId,
+        neighborhood = neighborhood,
+    )
     imovelWriteDataSource().save(imovel).shouldBeInstanceOf<AppResult.Success<*>>()
 
     return imovelId

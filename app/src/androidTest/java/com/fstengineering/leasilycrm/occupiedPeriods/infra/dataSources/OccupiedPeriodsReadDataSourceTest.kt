@@ -55,11 +55,10 @@ class OccupiedPeriodsReadDataSourceTest : IntegrationTest() {
 
     @Test
     fun deveExibirBairroDoImovelQuandoEstadiaEListada(): Unit = runBlocking(Dispatchers.Default) {
-        val imovelId = db.saveFakeImovelId()
+        val imovelId = db.saveFakeImovelId(neighborhood = "Centro")
         db.insertFakePeriodoOcupado(imovelId, db.saveFakeCliente())
 
-        watchPeriodosOcupados().single().imovelNeighborhood shouldBeEqualTo
-            db.imovelDao().getById(imovelId).imovel.neighborhood
+        watchPeriodosOcupados().single().imovelNeighborhood shouldBeEqualTo "Centro"
     }
 
     @Test
