@@ -85,7 +85,7 @@ suspend fun AppDatabase.existsEstadiaNotDeleted(estadiaId: Long): Boolean =
     periodoOcupadoDetailsReadDataSource().watchPeriodoOcupado(estadiaId).first()
         .shouldBeInstanceOf<AppResult.Success<PeriodoOcupadoReadModel?>>().data != null
 
-private fun AppDatabase.insertRow(table: String, values: ContentValues): Long {
+fun AppDatabase.insertRow(table: String, values: ContentValues): Long {
     val id = openHelper.writableDatabase.insert(table, SQLITE_CONFLICT_REPLACE, values)
 
     // A escrita crua não passa pelo Room: sem o refresh, os Flows observados não re-emitem.
