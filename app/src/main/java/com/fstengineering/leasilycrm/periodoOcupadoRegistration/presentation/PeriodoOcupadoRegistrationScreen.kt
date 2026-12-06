@@ -184,16 +184,20 @@ fun PeriodoOcupadoRegistrationScreen(
                 EstadiaRegistrationTopAppBar(
                     isEditing = isEditing,
                     onSaveEstadia = {
-                        val form = estadiaForm ?: return@EstadiaRegistrationTopAppBar
-
-                        viewModel.onOwnedEstadiaFormChange(
-                            form.copy(
-                                totalPrice = totalPriceInput.replace(',', '.').toDecimalOrNull(),
-                                commission = commissionInput.replace(',', '.').toDecimalOrNull(),
+                        if (estadiaForm != null) {
+                            viewModel.onOwnedEstadiaFormChange(
+                                estadiaForm.copy(
+                                    totalPrice = totalPriceInput.replace(',', '.')
+                                        .toDecimalOrNull(),
+                                    commission = commissionInput.replace(',', '.')
+                                        .toDecimalOrNull(),
+                                )
                             )
-                        )
+                        }
 
-                        viewModel.saveEstadia()
+                        if (estadiaForm != null || unavailablePeriodForm != null) {
+                            viewModel.saveEstadia()
+                        }
                     },
                     isUnavailablePeriod = isUnavailablePeriod,
                     isSelectingImovel = isSelectingImovel,
@@ -330,15 +334,26 @@ fun PeriodoOcupadoRegistrationScreen(
                                 PeriodoOcupadoImovelSelectionList(
                                     imoveis = imoveis,
                                     onImovelSelect = { imovel ->
-                                        val form =
-                                            estadiaForm ?: return@PeriodoOcupadoImovelSelectionList
-                                        viewModel.onOwnedEstadiaFormChange(
-                                            form.copy(
-                                                imovel = imovel,
-                                                checkInDateTime = null,
-                                                checkOutDateTime = null,
+                                        when {
+                                            estadiaForm != null -> viewModel.onOwnedEstadiaFormChange(
+                                                estadiaForm.copy(
+                                                    imovel = imovel,
+                                                    checkInDateTime = null,
+                                                    checkOutDateTime = null,
+                                                )
                                             )
-                                        )
+
+                                            unavailablePeriodForm != null ->
+                                                viewModel.onUnavailablePeriodFormChange(
+                                                    unavailablePeriodForm.copy(
+                                                        imovel = imovel,
+                                                        checkInDateTime = null,
+                                                        checkOutDateTime = null,
+                                                    )
+                                                )
+
+                                            else -> return@PeriodoOcupadoImovelSelectionList
+                                        }
 
                                         listStatus =
                                             PeriodoOcupadoRegistrationListState.ShowingMainForm
