@@ -1,5 +1,7 @@
 name: PR checks
 
+# `pull_request` roda o workflow como está no PR, sobre o código dele: o job que julga os
+# guardrails fica à parte, em `guardrails.yml` (`pull_request_target`), para o PR não o reescrever.
 on:
   pull_request:
 

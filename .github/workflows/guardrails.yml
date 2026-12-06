@@ -1,12 +1,12 @@
 name: Guardrails
 
-# `pull_request_target` roda o workflow e o script da branch default, qualquer que seja a base do
-# PR: o PR não reescreve o job que o julga.
-# O job não deve fazer checkout do código do PR nem executar nada que venha dele.
+# `pull_request_target` roda o workflow e o script da branch default (`main`), qualquer que seja a
+# base do PR. Assim, o PR não reescreve o job que o julga.
+# O job não deve fazer checkout do código do PR nem executar nada que venha dele, pois pode estar adulterado.
 on:
   pull_request_target:
     # `edited` cobre a troca de base, que muda os arquivos do PR sem novo push
-    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+    types: [ opened, synchronize, reopened, edited, labeled, unlabeled ]
 
 permissions:
   contents: read
