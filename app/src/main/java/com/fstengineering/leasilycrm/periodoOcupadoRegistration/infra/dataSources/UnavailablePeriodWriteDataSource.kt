@@ -16,7 +16,6 @@ import org.koin.core.component.inject
 abstract class UnavailablePeriodWriteDataSource : KoinComponent {
     private val dateTimeProvider: AppDateTimeProvider by inject()
 
-    /** Salva o Período indisponível. */
     suspend fun save(unavailablePeriod: UnavailablePeriod): AppResult<Unit> =
         onDatabase { upsert(unavailablePeriod.toEstadiaOrm(now = dateTimeProvider.now())) }
 

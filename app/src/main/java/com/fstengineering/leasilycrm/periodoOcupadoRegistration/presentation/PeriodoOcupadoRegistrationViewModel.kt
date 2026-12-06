@@ -115,22 +115,22 @@ class PeriodoOcupadoRegistrationViewModel(
         val periodoOcupadoId = route.periodoOcupadoId
 
         val draftForm = when {
-            !route.isUnavailablePeriod ->
-                readEstadia(estadiaId = periodoOcupadoId)
-                    .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                    .fold(
-                        onError = { null },
-                        onSuccess = { it.toEstadiaFormUiState() },
-                    )
+            route.isUnavailablePeriod && periodoOcupadoId == null -> newUnavailablePeriodForm()
 
-            periodoOcupadoId == null -> newUnavailablePeriodForm()
-
-            else ->
+            route.isUnavailablePeriod && periodoOcupadoId != null ->
                 periodoOcupadoRegistrationReadDataSource.getUnavailablePeriod(periodoOcupadoId)
                     .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                     .fold(
                         onError = { null },
                         onSuccess = { it.toUnavailablePeriodFormUiState() },
+                    )
+
+            else ->
+                readEstadia(estadiaId = periodoOcupadoId)
+                    .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
+                    .fold(
+                        onError = { null },
+                        onSuccess = { it.toEstadiaFormUiState() },
                     )
         } ?: return
 

@@ -4,8 +4,10 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDateTime
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.PeriodoOcupadoReadModel
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.application.models.UnavailablePeriodReadModel
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.domain.entities.UnavailablePeriod
 import com.fstengineering.leasilycrm.testUtils.IntegrationTest
+import com.fstengineering.leasilycrm.testUtils.faker
 import com.fstengineering.leasilycrm.testUtils.fakes.fakePeriodoOcupadoCheckIn
 import com.fstengineering.leasilycrm.testUtils.fakes.saveFakeImovelId
 import kotlinx.coroutines.Dispatchers
@@ -28,14 +30,22 @@ class UnavailablePeriodWriteDataSourceTest : IntegrationTest() {
     // region save
 
     @Test
-    fun deveSalvarPeriodoIndisponivelQuandoPeriodoIndisponivelEhCadastrado(): Unit =
+    fun deveSalvarPeriodoIndisponivelComImovelEObservacoesQuandoPeriodoIndisponivelEhCadastrado(): Unit =
         runBlocking(Dispatchers.Default) {
             val imovelId = db.saveFakeImovelId()
-            val unavailablePeriod = createUnavailablePeriod(imovelId = imovelId, id = 7L)
+            val id = faker.random.nextInt(bound = 9999).toLong() + 1
+            val observations = faker.random.nextUUID()
+            val unavailablePeriod =
+                createUnavailablePeriod(imovelId = imovelId, id = id, observations = observations)
 
             sut.save(unavailablePeriod).shouldBeInstanceOf<AppResult.Success<*>>()
 
-            getPeriodosOcupados(imovelId).map { it.estadiaId } shouldBeEqualTo listOf(7L)
+            val stored = getUnavailablePeriod(id)
+            stored.imovel.id shouldBeEqualTo imovelId
+            stored.observations shouldBeEqualTo observations
+
+            stored.checkInDateTime shouldBeEqualTo unavailablePeriod.period.checkInDateTime
+            stored.checkOutDateTime shouldBeEqualTo unavailablePeriod.period.checkOutDateTime
         }
 
     @Test
@@ -53,22 +63,29 @@ class UnavailablePeriodWriteDataSourceTest : IntegrationTest() {
     fun deveAtualizarPeriodoIndisponivelQuandoSalvoComMesmoId(): Unit =
         runBlocking(Dispatchers.Default) {
             val imovelId = db.saveFakeImovelId()
-            val laterCheckIn = fakePeriodoOcupadoCheckIn.plusDays(10)
-            sut.save(createUnavailablePeriod(imovelId = imovelId, id = 7L))
+            val id = faker.random.nextInt(bound = 9999).toLong() + 1
+            sut.save(createUnavailablePeriod(imovelId = imovelId, id = id))
                 .shouldBeInstanceOf<AppResult.Success<*>>()
+            val updated = createUnavailablePeriod(
+                imovelId = imovelId,
+                id = id,
+                checkIn = fakePeriodoOcupadoCheckIn.plusDays(10),
+                observations = "Depois",
+            )
 
-            sut.save(createUnavailablePeriod(imovelId = imovelId, id = 7L, checkIn = laterCheckIn))
-                .shouldBeInstanceOf<AppResult.Success<*>>()
+            sut.save(updated).shouldBeInstanceOf<AppResult.Success<*>>()
 
-            val stored = getPeriodosOcupados(imovelId).single()
-            stored.estadiaId shouldBeEqualTo 7L
-            stored.checkInDateTime shouldBeEqualTo laterCheckIn.withHourMinute(12, 0)
+            val stored = getUnavailablePeriod(id)
+            stored.observations shouldBeEqualTo "Depois"
+            stored.checkInDateTime shouldBeEqualTo updated.period.checkInDateTime
+
+            getPeriodosOcupados(imovelId).size shouldBeEqualTo 1
         }
 
     @Test
     fun deveFalharQuandoPeriodoIndisponivelEhSalvoComImovelInexistente(): Unit =
         runBlocking(Dispatchers.Default) {
-            val unavailablePeriod = createUnavailablePeriod(imovelId = 987_654L, id = 7L)
+            val unavailablePeriod = createUnavailablePeriod(imovelId = 987_654L, id = null)
 
             sut.save(unavailablePeriod).shouldBeInstanceOf<AppResult.Error>()
         }
@@ -79,14 +96,19 @@ class UnavailablePeriodWriteDataSourceTest : IntegrationTest() {
         imovelId: Long,
         id: Long?,
         checkIn: AppDateTime = fakePeriodoOcupadoCheckIn,
+        observations: String? = faker.random.nextUUID(),
     ): UnavailablePeriod = UnavailablePeriod.parse(
         id = id,
         createDateTime = null,
         imovelId = imovelId,
         checkInDateTime = checkIn,
         checkOutDateTime = checkIn.plusDays(3),
-        observations = "Manutenção",
+        observations = observations,
     ).shouldBeInstanceOf<AppResult.Success<UnavailablePeriod>>().data
+
+    private suspend fun getUnavailablePeriod(id: Long): UnavailablePeriodReadModel =
+        db.periodoOcupadoRegistrationReadDataSource().getUnavailablePeriod(id)
+            .shouldBeInstanceOf<AppResult.Success<UnavailablePeriodReadModel>>().data
 
     private suspend fun getPeriodosOcupados(imovelId: Long): List<PeriodoOcupadoReadModel> =
         db.periodoOcupadoRegistrationReadDataSource().getPeriodosOcupados(imovelId)
