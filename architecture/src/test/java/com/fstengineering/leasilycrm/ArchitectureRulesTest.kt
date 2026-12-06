@@ -24,6 +24,7 @@ import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestFileRule
 import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestImportsRule
 import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestMocksRule
 import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestNamesRule
+import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestSuppressionRule
 import com.fstengineering.leasilycrm.rules.r0003UnitTestGuideline.UnitTestApisRule
 import com.fstengineering.leasilycrm.rules.r0003UnitTestGuideline.UnitTestDaoRule
 import com.fstengineering.leasilycrm.rules.r0003UnitTestGuideline.UnitTestGroupsRule
@@ -67,6 +68,7 @@ import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.ExtraWordRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.PrepositionRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.QualifiedNameRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.SingleLetterNameRule
+import com.fstengineering.leasilycrm.rules.r0014CodeLayoutGuideline.FormatterSuppressionRule
 import com.fstengineering.leasilycrm.sources.VersionedFiles
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
@@ -265,6 +267,16 @@ class ArchitectureRulesTest {
         fun `Deve manter as declarações dos testes na ordem da diretriz quando o código de teste evolui`() {
             val ruleViolations = TestDeclarationsRule.violations(Konsist.scopeFromProject())
 
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os testes ligados e sem supressão quando o código de teste evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = TestSuppressionRule.violations(files)
+
+            files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
         }
     }
@@ -645,6 +657,20 @@ class ArchitectureRulesTest {
             val files = versionedFiles()
 
             val ruleViolations = QualifiedNameRule.violations(files)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    @DisplayName("Layout de código (0014)")
+    inner class CodeLayoutGuidelineTests {
+        @Test
+        fun `Deve manter o formatador ligado em todo o código quando ele evolui`() {
+            val files = versionedFiles()
+
+            val ruleViolations = FormatterSuppressionRule.violations(files)
 
             files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()

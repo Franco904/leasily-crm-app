@@ -62,6 +62,8 @@ class Command:
     # Tem redirecionamento que não seja para `/dev/null` nem entre descritores; heredoc conta.
     redirects_files: bool = False
     redirect_targets: list = field(default_factory=list)
+    # Destinos de redirecionamento que escrevem em arquivo.
+    write_targets: list = field(default_factory=list)
     # O stdin vem de um arquivo (`<`).
     reads_file: bool = False
     # O stdin vem do comando anterior (`|`).
@@ -255,6 +257,9 @@ class _Reader:
             target = self._read_target()
             command.redirect_targets.append(target)
             command.redirects_files = command.redirects_files or not _discards(operator, target)
+
+            if ">" in operator and not _discards(operator, target):
+                command.write_targets.append(target)
 
     def _read_target(self):
         while self.position < len(self.source) and self.source[self.position] in _BLANKS:

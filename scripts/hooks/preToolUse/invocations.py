@@ -236,6 +236,17 @@ def _resolve_shell(command, shell: Invocation) -> list:
     return [found for script in scripts for found in resolve(shell_reader.parse(script), shell.cwd)]
 
 
+def nested_scripts(command, words: list) -> list:
+    """
+    Os textos que [command], tomado como [words], entrega a um shell e o hook consegue ler; vazio
+    quando ele não é um shell ou lê o script de fora.
+    """
+    if not words or os.path.basename(words[0].text) not in _SHELLS:
+        return []
+
+    return _shell_scripts(command, words[1:]) or []
+
+
 def _shell_scripts(command, args: list) -> Optional[list]:
     """Textos que o shell executa e o hook consegue ler; `None` quando há um que ele não lê."""
     runs_string = False

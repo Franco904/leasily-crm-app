@@ -83,6 +83,10 @@ teste. A fonte de aleatoriedade (`kotlin.random`, `java.util.Random`, `ThreadLoc
 ## 2.2 Framework
 
 - Cada nível tem um JUnit: `test/` só JUnit 5, `androidTest/` só JUnit 4.
+- **Teste ligado:** o fonte de teste não deve suprimir aviso (`@Suppress`, `@SuppressWarnings`,
+  `@SuppressLint`) nem desligar ou pular teste (`@Ignore`, `@Disabled*`, `@Enabled*`,
+  `@SdkSuppress`, `@RequiresDevice`, `Assume` e `Assumptions`). O teste que falha deve ser
+  corrigido ou removido.
 - **Asserções:** só `kluent`.
 - **Flow:** leitura pontual vale (`.value`, `first()` e demais operadores que o próprio teste
   aguarda); para acompanhar emissões, use Turbine (`test { awaitItem() }`). Coletor lançado

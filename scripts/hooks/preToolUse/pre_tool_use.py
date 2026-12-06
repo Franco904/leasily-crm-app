@@ -1,9 +1,10 @@
-"""Hook `PreToolUse`: nega comando destrutivo e escrita nos arquivos dos guardrails."""
+"""Hook `PreToolUse`: nega comando destrutivo, mudança nos guardrails e desvio deles."""
 
 from typing import Optional
 
 import hook_process
-from preToolUse import destructive_commands, invocations, protected_paths, shell_reader
+from preToolUse import destructive_commands, gh_bypass, guardrails, invocations, protected_paths
+from preToolUse import shell_reader
 from preToolUse.removal_roots import RemovalRoots
 
 _WRITE_TOOLS = {"Write": "file_path", "Edit": "file_path", "NotebookEdit": "notebook_path"}
@@ -14,7 +15,7 @@ def respond(payload: dict, project_dir: str) -> Optional[dict]:
     tool_name, tool_input = payload["tool_name"], payload["tool_input"]
 
     if tool_name in _WRITE_TOOLS:
-        return _respond_write(tool_input[_WRITE_TOOLS[tool_name]])
+        return _respond_write(tool_input[_WRITE_TOOLS[tool_name]], project_dir)
 
     runs_command = tool_name == "Bash" or (tool_name == "Monitor" and "command" in tool_input)
 
@@ -26,32 +27,50 @@ def respond(payload: dict, project_dir: str) -> Optional[dict]:
     return None
 
 
-def _respond_write(path: str) -> Optional[dict]:
+def _respond_write(path: str, project_dir: str) -> Optional[dict]:
     reason = protected_paths.write_reason(path)
 
     if reason:
         return hook_process.deny(f"{reason}. Peça ao usuário que faça a alteração")
+
+    reason = guardrails.write_reason(path, project_dir)
+
+    if reason:
+        return hook_process.deny(f"{reason}. {guardrails.how_to_release(project_dir)}")
 
     return None
 
 
 def _respond_command(source: str, cwd: str, roots: RemovalRoots) -> Optional[dict]:
     try:
-        reason = _command_reason(source, cwd, roots)
+        commands = shell_reader.parse(source)
+        reason = _unreleasable_reason(source, commands, cwd, roots)
     except shell_reader.UnreadableCommand as e:
         reason = str(e)
 
     if reason:
         return hook_process.deny(f"{reason}. Só o usuário deve rodar: ! {source}")
 
+    reason = guardrails.command_reason(commands, cwd, roots.project_dir)
+
+    if reason:
+        return hook_process.deny(f"{reason}. {guardrails.how_to_release(roots.project_dir)}")
+
     return None
 
 
-def _command_reason(source: str, cwd: str, roots: RemovalRoots) -> Optional[str]:
-    commands = shell_reader.parse(source)
+def _unreleasable_reason(
+    source: str, commands: list, cwd: str, roots: RemovalRoots
+) -> Optional[str]:
+    """Motivo, que nenhum interruptor libera, para negar a linha; `None` quando não há."""
     reason = protected_paths.command_reason(source, commands, cwd, roots.project_dir)
 
-    return reason or destructive_commands.deny_reason(invocations.resolve(commands, cwd), roots)
+    if reason:
+        return reason
+
+    found = invocations.resolve(commands, cwd)
+
+    return gh_bypass.deny_reason(source, found) or destructive_commands.deny_reason(found, roots)
 
 
 if __name__ == "__main__":
