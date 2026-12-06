@@ -2,6 +2,7 @@ package com.fstengineering.leasilycrm.signin.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fstengineering.leasilycrm.Destinations
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.fold
@@ -14,15 +15,16 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
 class SignInViewModel(
+    private val route: Destinations.SignIn,
     private val signIn: SignInUseCase,
     private val credentialManager: CredentialManagerAdapter,
 ) : ViewModel() {
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents = _uiEvents.receiveAsFlow()
 
-    fun onSignInSelect(mustEnableAutoSelect: Boolean) {
+    fun onSignInSelect() {
         viewModelScope.launch {
-            val idToken = credentialManager.chooseGoogleAccount(mustEnableAutoSelect)
+            val idToken = credentialManager.chooseGoogleAccount(!route.hasSessionExpired)
                 .fold(
                     onError = { error ->
                         _uiEvents.trySend(

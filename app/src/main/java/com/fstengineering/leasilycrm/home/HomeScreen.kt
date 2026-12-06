@@ -44,8 +44,8 @@ import com.fstengineering.leasilycrm.home.presentation.models.BottomNavBarDestin
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
-    startedFromEstadiaCheckInCheckOutNotification: Boolean,
     isEstadiaRegistrationSuccess: Boolean,
+    onEstadiaRegistrationSuccessHandle: () -> Unit,
     onSettingsSelect: () -> Unit,
     onProfileSelect: () -> Unit,
     dashboardPage: @Composable () -> Unit,
@@ -59,6 +59,9 @@ fun HomeScreen(
 
     val navController = rememberNavController()
 
+    val startedFromEstadiaCheckInCheckOutNotification =
+        viewModel.startedFromEstadiaCheckInCheckOutNotification
+
     val userProfilePictureUrl by viewModel.userProfilePictureUrl.collectAsStateWithLifecycle()
     val todayCheckInsAndCheckOutsCount by viewModel.todayCheckInsAndCheckoutsCount.collectAsStateWithLifecycle()
 
@@ -66,7 +69,7 @@ fun HomeScreen(
         startedFromEstadiaCheckInCheckOutNotification,
     ) {
         val startNavDestination =
-            if (startedFromEstadiaCheckInCheckOutNotification) BottomNavBarDestination.Occupation
+            if (startedFromEstadiaCheckInCheckOutNotification) BottomNavBarDestination.Ocupacao
             else BottomNavBarDestination.Dashboard
 
         mutableStateOf(startNavDestination)
@@ -96,13 +99,15 @@ fun HomeScreen(
 
     LaunchedEffect(isEstadiaRegistrationSuccess) {
         if (isEstadiaRegistrationSuccess) {
-            currentBottomNavDestination = BottomNavBarDestination.Occupation
+            currentBottomNavDestination = BottomNavBarDestination.Ocupacao
 
-            navController.navigate(BottomNavBarDestination.Occupation.navDestination) {
+            navController.navigate(BottomNavBarDestination.Ocupacao.navDestination) {
                 launchSingleTop = true
                 restoreState = true
                 popUpTo(navController.graph.startDestinationId) { saveState = true }
             }
+
+            onEstadiaRegistrationSuccessHandle()
         }
     }
 

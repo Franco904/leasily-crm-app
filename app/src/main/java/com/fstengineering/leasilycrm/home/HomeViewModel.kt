@@ -2,6 +2,7 @@ package com.fstengineering.leasilycrm.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fstengineering.leasilycrm.Destinations
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
@@ -16,9 +17,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
+    route: Destinations.Home,
     private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource,
     private val userQueryRepository: UserQueryRepository,
 ) : ViewModel() {
+    val startedFromEstadiaCheckInCheckOutNotification = route.startedFromEstadiaNotificationPopUp
+
     private var isInitialized = false
 
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
