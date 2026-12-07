@@ -196,13 +196,19 @@ class DashboardReadDataSourceTest : IntegrationTest() {
 
         // Clientes: 1 e 2 têm Estadia (não são Lead); 5 está excluído; 6 é anterior à janela.
         listOf(
-            ClienteSeed(id = 1, tag = "VIP", origin = "Instagram", monthsAgo = 0),
-            ClienteSeed(id = 2, tag = "VIP", origin = "Instagram", monthsAgo = 1),
-            ClienteSeed(id = 3, tag = "Indicação", origin = "WhatsApp", monthsAgo = 1),
-            ClienteSeed(id = 4, tag = null, origin = null, monthsAgo = 2),
-            ClienteSeed(id = 5, tag = "VIP", origin = "Instagram", monthsAgo = 0, isDeleted = true),
-            ClienteSeed(id = 6, tag = "Indicação", origin = "Instagram", monthsAgo = 14),
-            ClienteSeed(id = 7, tag = "VIP", origin = "WhatsApp", monthsAgo = 0),
+            ClienteSeed(id = 1, tag = "VIP", origemContato = "Instagram", monthsAgo = 0),
+            ClienteSeed(id = 2, tag = "VIP", origemContato = "Instagram", monthsAgo = 1),
+            ClienteSeed(id = 3, tag = "Indicação", origemContato = "WhatsApp", monthsAgo = 1),
+            ClienteSeed(id = 4, tag = null, origemContato = null, monthsAgo = 2),
+            ClienteSeed(
+                id = 5,
+                tag = "VIP",
+                origemContato = "Instagram",
+                monthsAgo = 0,
+                isDeleted = true,
+            ),
+            ClienteSeed(id = 6, tag = "Indicação", origemContato = "Instagram", monthsAgo = 14),
+            ClienteSeed(id = 7, tag = "VIP", origemContato = "WhatsApp", monthsAgo = 0),
         ).forEach { insertCliente(it) }
 
         // Mês atual: 3 reservas do Cliente 1, uma sem comissão.
@@ -237,7 +243,7 @@ class DashboardReadDataSourceTest : IntegrationTest() {
                 identityDocument = null,
                 phone = null,
                 email = null,
-                origemContato = seed.origin,
+                origemContato = seed.origemContato,
                 observations = null,
                 isDeleted = seed.isDeleted,
                 contractVersion = 1,
@@ -302,7 +308,7 @@ class DashboardReadDataSourceTest : IntegrationTest() {
     private data class ClienteSeed(
         val id: Long,
         val tag: String?,
-        val origin: String?,
+        val origemContato: String?,
         val monthsAgo: Long,
         val isDeleted: Boolean = false,
     )
