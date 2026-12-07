@@ -50,7 +50,7 @@ class SignInViewModelTest {
                 val sut = viewModelOf(hasSessionExpired = true)
                 coEvery {
                     credentialManagerMock.chooseGoogleAccount(false)
-                } returns AppResult.Error(ApplicationError.UserCancellation)
+                } returns AppResult.Error(ApplicationError.CorretorCancellation)
 
                 sut.uiEvents.test {
                     sut.onSignInSelect()

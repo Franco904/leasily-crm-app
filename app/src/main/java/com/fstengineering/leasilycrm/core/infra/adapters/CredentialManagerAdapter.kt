@@ -95,7 +95,7 @@ class CredentialManagerAdapter(
         // qualquer falha que não seja cancelamento pelo Corretor é atribuída a ela.
         val error = exception.toApplicationError()
 
-        if (error == ApplicationError.UserCancellation) return error
+        if (error == ApplicationError.CorretorCancellation) return error
 
         return if (connectivityAdapter.isDeviceConnectedToInternet()) error else ApplicationError.NoInternet
     }

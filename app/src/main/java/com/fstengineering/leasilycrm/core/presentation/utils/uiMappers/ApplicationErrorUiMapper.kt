@@ -52,7 +52,7 @@ fun ApplicationError.toBottomSheetData(
             )
         }
 
-        ApplicationError.UserCancellation -> {
+        ApplicationError.CorretorCancellation -> {
             ErrorBottomSheetUiState(
                 title = -1,
                 description = -1,

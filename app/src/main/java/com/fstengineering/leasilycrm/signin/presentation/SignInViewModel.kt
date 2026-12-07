@@ -28,7 +28,7 @@ class SignInViewModel(
                 .fold(
                     onError = { error ->
                         _uiEvents.trySend(
-                            if (error == ApplicationError.UserCancellation) UiEvent.CloseSignInAttempt
+                            if (error == ApplicationError.CorretorCancellation) UiEvent.CloseSignInAttempt
                             else UiEvent.ShowError(error),
                         )
 

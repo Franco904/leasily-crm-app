@@ -68,10 +68,10 @@ fun SettingsSection(
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     fun requestNotificationPermission() {
-        val isPreviousDeniedByUser =
+        val isPreviousDeniedByCorretor =
             !activity.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
 
-        if (isPreviousDeniedByUser) {
+        if (isPreviousDeniedByCorretor) {
             openAppNotificationSettings()
             hasOpenSettingsToAllowPermission = true
 
