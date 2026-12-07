@@ -74,13 +74,13 @@ class GlossaryTest {
                 ## Linguagem
 
                 **Hóspede**: Cliente com Estadia.
-                _Evitar_: Hospede; Locatário, Morador / Ocupante, Visitante ou Convidado,
+                _Evitar_: Inquilino; Locatário, Morador / Ocupante, Visitante ou Convidado,
             """.trimIndent()
 
             val result = Glossary.violations(glossary)
 
             result shouldBeEqualTo listOf(
-                "`_Evitar_` de `Hóspede` deve separar as entradas por vírgula: `Hospede; Locatário`",
+                "`_Evitar_` de `Hóspede` deve separar as entradas por vírgula: `Inquilino; Locatário`",
                 "`_Evitar_` de `Hóspede` deve separar as entradas por vírgula: `Morador / Ocupante`",
                 "`_Evitar_` de `Hóspede` deve separar as entradas por vírgula: `Visitante ou Convidado`",
                 "`_Evitar_` de `Hóspede` deve separar as entradas por vírgula: ``",
@@ -93,15 +93,15 @@ class GlossaryTest {
                 ## Linguagem
 
                 **Hóspede**: Cliente com Estadia.
-                _Alias de código_: Hospede, `Guest` e `Renter`, `lead hospede`
+                _Alias de código_: Tenant, `Guest` e `Renter`, `lead tenant`
             """.trimIndent()
 
             val result = Glossary.violations(glossary)
 
             result shouldBeEqualTo listOf(
-                "Alias de `Hóspede` deve ser um identificador entre crases: `Hospede`",
+                "Alias de `Hóspede` deve ser um identificador entre crases: `Tenant`",
                 "Alias de `Hóspede` deve ser um identificador entre crases: ``Guest` e `Renter``",
-                "Alias de `Hóspede` deve ser um identificador entre crases: ``lead hospede``",
+                "Alias de `Hóspede` deve ser um identificador entre crases: ``lead tenant``",
             )
         }
 
