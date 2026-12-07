@@ -94,8 +94,8 @@ CREATE TEMP TABLE seed_tags (i INTEGER PRIMARY KEY, name TEXT);
 INSERT INTO seed_tags VALUES
     (0, 'Família'), (1, 'Casal'), (2, 'Corporativo'), (3, 'Recorrente'), (4, 'VIP'), (5, NULL);
 
-CREATE TEMP TABLE seed_interaction_titles (i INTEGER PRIMARY KEY, title TEXT, description TEXT);
-INSERT INTO seed_interaction_titles VALUES
+CREATE TEMP TABLE seed_interacao_titles (i INTEGER PRIMARY KEY, title TEXT, description TEXT);
+INSERT INTO seed_interacao_titles VALUES
     (0, 'Primeiro contato',          'Lead pediu opções para o período e informou número de hóspedes.'),
     (1, 'Envio de opções',           'Enviadas fotos e valores de 3 Imóveis pelo WhatsApp.'),
     (2, 'Ligação de acompanhamento', 'Lead ainda comparando valores; pediu desconto para pagamento à vista.'),
@@ -415,7 +415,7 @@ SELECT a.create_date_time + (k.n - 1) * 2 * 86400000 + 10 * 3600000,
        a.id
 FROM atendimentos a
 JOIN seed_seq k ON k.n <= 1 + a.id % 4
-JOIN seed_interaction_titles it ON it.i = k.n - 1;
+JOIN seed_interacao_titles it ON it.i = k.n - 1;
 
 INSERT INTO atendimento_imoveis_enviados (atendimento_id, imovel_id)
 SELECT a.id, (a.id * 3 + k.n) % 40 + 1

@@ -88,7 +88,7 @@ fun AtendimentoRegistrationStep3Screen(
                     parentViewModel.onAtendimentoFormChange(loadedDraftForm.copy(interacoes = newInteracoes))
                     stepViewModel.clearInteracaoForm()
 
-                    onUiEvent(UiEvent.ShowSnackBar(R.string.create_assistance_interaction_success_message))
+                    onUiEvent(UiEvent.ShowSnackBar(R.string.create_assistance_interacao_success_message))
                 }
 
                 is AtendimentoRegistrationStep3ViewModel.UiEvent.FinishInteracaoEdit -> {

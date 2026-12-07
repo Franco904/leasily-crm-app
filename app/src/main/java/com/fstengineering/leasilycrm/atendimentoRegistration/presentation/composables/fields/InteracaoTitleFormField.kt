@@ -18,7 +18,7 @@ fun InteracaoTitleFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.assistance_registration_interaction_registration_title_label),
+        label = stringResource(R.string.assistance_registration_interacao_registration_title_label),
         value = value ?: "",
         onValueChange = { onValueChange(it.capitalizeFirst()) },
         isInvalid = error != null,

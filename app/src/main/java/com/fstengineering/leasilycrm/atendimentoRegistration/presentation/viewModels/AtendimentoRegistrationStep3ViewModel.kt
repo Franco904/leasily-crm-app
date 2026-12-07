@@ -24,8 +24,8 @@ class AtendimentoRegistrationStep3ViewModel : ViewModel() {
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents = _uiEvents.receiveAsFlow()
 
-    private val _interactionForm = MutableStateFlow<InteracaoDraftFormUiState?>(null)
-    val interacaoForm = _interactionForm.asStateFlow()
+    private val _interacaoForm = MutableStateFlow<InteracaoDraftFormUiState?>(null)
+    val interacaoForm = _interacaoForm.asStateFlow()
 
     var interacaoFormBeforeEdit: InteracaoDraftFormUiState.Loaded? = null
 
@@ -33,7 +33,7 @@ class AtendimentoRegistrationStep3ViewModel : ViewModel() {
     val formErrors = _formErrors.asStateFlow()
 
     fun onOpenInteracaoForm() {
-        _interactionForm.update { InteracaoDraftFormUiState.Loading }
+        _interacaoForm.update { InteracaoDraftFormUiState.Loading }
     }
 
     fun onInteracaoFormChange(newForm: InteracaoDraftFormUiState.Loaded) {
@@ -52,11 +52,11 @@ class AtendimentoRegistrationStep3ViewModel : ViewModel() {
             it.copy(errors = newErrors)
         }
 
-        _interactionForm.update { newForm }
+        _interacaoForm.update { newForm }
     }
 
     fun clearInteracaoForm() {
-        _interactionForm.update { null }
+        _interacaoForm.update { null }
         _formErrors.update { InteracaoErrorUiState() }
         interacaoFormBeforeEdit = null
     }
@@ -115,7 +115,7 @@ class AtendimentoRegistrationStep3ViewModel : ViewModel() {
                 }
 
             val saveEvent =
-                if (isEditing) UiEvent.FinishInteracaoEdit(messageId = R.string.edit_assistance_interaction_success_message)
+                if (isEditing) UiEvent.FinishInteracaoEdit(messageId = R.string.edit_assistance_interacao_success_message)
                 else UiEvent.FinishInteracaoCreate
 
             _uiEvents.trySend(saveEvent)

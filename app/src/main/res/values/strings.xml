@@ -303,7 +303,7 @@
     <string name="lead_tenant_details_top_app_bar_title_lead">Lead</string>
     <string name="lead_tenant_details_top_app_bar_title_tenant">Hóspede</string>
     <string name="lead_tenant_details_top_app_bar_title_all_sent_properties">Imóveis enviados</string>
-    <string name="lead_tenant_details_top_app_bar_title_all_interations">Interações</string>
+    <string name="lead_tenant_details_top_app_bar_title_all_interacoes">Interações</string>
     <string name="lead_tenant_details_top_app_bar_title_past_assistance">Atendimento passado</string>
 
     <string name="lead_tenant_details_tab_details_label_title">Detalhes</string>
@@ -347,7 +347,7 @@
 
     <string name="lead_tenant_assistance_details_observations_title">Observações sobre o atendimento</string>
     <string name="lead_tenant_assistance_details_last_sent_property_title">Último imóvel enviado</string>
-    <string name="lead_tenant_assistance_details_last_assistance_interaction_title">Última interação</string>
+    <string name="lead_tenant_assistance_details_last_assistance_interacao_title">Última interação</string>
 
     <string name="lead_tenant_history_details_this_year_label">Este ano</string>
     <string name="lead_tenant_history_details_assistance_at_label">Atendimento em %1$s/%2$s/%3$s</string>
@@ -400,20 +400,20 @@
     </plurals>
     <string name="assistance_registration_sent_properties_empty_text">Nenhum imóvel selecionado.</string>
 
-    <string name="assistance_registration_interaction_registration_title_create">Nova interação</string>
-    <string name="assistance_registration_interaction_registration_title_edit">Editar interação</string>
-    <string name="assistance_registration_interaction_registration_interaction_date_label">Data</string>
-    <string name="assistance_registration_interaction_registration_interaction_date_value">%1$s/%2$s/%3$s</string>
-    <string name="assistance_registration_interaction_registration_title_label">Título</string>
-    <string name="assistance_registration_interaction_registration_description_label">Descrição</string>
+    <string name="assistance_registration_interacao_registration_title_create">Nova interação</string>
+    <string name="assistance_registration_interacao_registration_title_edit">Editar interação</string>
+    <string name="assistance_registration_interacao_registration_interacao_date_label">Data</string>
+    <string name="assistance_registration_interacao_registration_interacao_date_value">%1$s/%2$s/%3$s</string>
+    <string name="assistance_registration_interacao_registration_title_label">Título</string>
+    <string name="assistance_registration_interacao_registration_description_label">Descrição</string>
 
-    <string name="assistance_registration_interactions_empty_text">Nenhuma interação registrada.</string>
-    <string name="assistance_registration_interaction_description_empty_text">Sem descrição.</string>
+    <string name="assistance_registration_interacoes_empty_text">Nenhuma interação registrada.</string>
+    <string name="assistance_registration_interacao_description_empty_text">Sem descrição.</string>
 
-    <string name="assistance_registration_interation_delete_dialog_headline">Excluir interação do atendimento?</string>
-    <string name="assistance_registration_interation_delete_dialog_supporting_text">Se confirmada a exclusão, esta interação não estará mais disponível.</string>
+    <string name="assistance_registration_interacao_delete_dialog_headline">Excluir interação do atendimento?</string>
+    <string name="assistance_registration_interacao_delete_dialog_supporting_text">Se confirmada a exclusão, esta interação não estará mais disponível.</string>
 
-    <string name="interaction_details_title">Interação</string>
+    <string name="interacao_details_title">Interação</string>
 
     <!-- Stays -->
     <string name="stays_upcoming_check_in_filter_text">Aguardando check-in</string>
@@ -699,9 +699,9 @@
     <string name="delete_lead_success_message">Lead excluído.</string>
     <string name="delete_tenant_success_message">Hóspede excluído.</string>
 
-    <string name="create_assistance_interaction_success_message">Interação criada.</string>
-    <string name="edit_assistance_interaction_success_message">Interação editada.</string>
-    <string name="delete_assistance_interaction_success_message">Interação excluída.</string>
+    <string name="create_assistance_interacao_success_message">Interação criada.</string>
+    <string name="edit_assistance_interacao_success_message">Interação editada.</string>
+    <string name="delete_assistance_interacao_success_message">Interação excluída.</string>
 
     <string name="create_assistance_success_message">Atendimento criado.</string>
     <string name="edit_assistance_success_message">Atendimento editado.</string>
