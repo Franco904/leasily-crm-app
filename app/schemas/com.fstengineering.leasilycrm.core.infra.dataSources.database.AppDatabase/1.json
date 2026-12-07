@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "05ad55cc0b1f004e690b20aef53903a4",
+    "identityHash": "d311663a241dff9257a18128a6a3cc0c",
     "entities": [
       {
         "tableName": "atendimentos",
@@ -471,7 +471,7 @@
       },
       {
         "tableName": "imoveis",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `neighborhood` TEXT NOT NULL, `street_address` TEXT NOT NULL, `cep_postal_code` TEXT, `number` INTEGER, `address_line_2` TEXT, `parking_spot_number` TEXT, `parking_basement_level_number` TEXT, `hobby_box_number` TEXT, `bedrooms` INTEGER NOT NULL, `en_suites` INTEGER NOT NULL, `double_beds` INTEGER NOT NULL, `single_beds` INTEGER NOT NULL, `bathrooms` INTEGER NOT NULL, `parking_spots` INTEGER NOT NULL, `air_conditioners` INTEGER NOT NULL, `max_guests` INTEGER NOT NULL, `distance_to_sea` TEXT, `included_items` TEXT, `has_included_items` INTEGER NOT NULL, `cleaning_service_tax` TEXT, `has_cleaning_service_included` INTEGER NOT NULL, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `proprietario_id` INTEGER NOT NULL, `imovel_type_id` INTEGER NOT NULL, `imovel_sea_proximity_type_id` INTEGER, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`proprietario_id`) REFERENCES `proprietarios`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `neighborhood` TEXT NOT NULL, `street_address` TEXT NOT NULL, `cep_postal_code` TEXT, `number` INTEGER, `address_line_2` TEXT, `parking_spot_number` TEXT, `parking_basement_level_number` TEXT, `hobby_box_number` TEXT, `bedrooms` INTEGER NOT NULL, `en_suites` INTEGER NOT NULL, `double_beds` INTEGER NOT NULL, `single_beds` INTEGER NOT NULL, `bathrooms` INTEGER NOT NULL, `parking_spots` INTEGER NOT NULL, `air_conditioners` INTEGER NOT NULL, `max_guests` INTEGER NOT NULL, `distance_to_sea` TEXT, `included_items` TEXT, `has_included_items` INTEGER NOT NULL, `taxa_limpeza` TEXT, `has_taxa_limpeza_included` INTEGER NOT NULL, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `proprietario_id` INTEGER NOT NULL, `imovel_type_id` INTEGER NOT NULL, `imovel_sea_proximity_type_id` INTEGER, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`proprietario_id`) REFERENCES `proprietarios`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -597,13 +597,13 @@
             "notNull": true
           },
           {
-            "fieldPath": "cleaningServiceTax",
-            "columnName": "cleaning_service_tax",
+            "fieldPath": "taxaLimpeza",
+            "columnName": "taxa_limpeza",
             "affinity": "TEXT"
           },
           {
-            "fieldPath": "hasCleaningServiceIncluded",
-            "columnName": "has_cleaning_service_included",
+            "fieldPath": "hasTaxaLimpezaIncluded",
+            "columnName": "has_taxa_limpeza_included",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -1246,7 +1246,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '05ad55cc0b1f004e690b20aef53903a4')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd311663a241dff9257a18128a6a3cc0c')"
     ]
   }
 }

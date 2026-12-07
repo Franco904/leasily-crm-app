@@ -79,7 +79,7 @@ INSERT INTO imoveis (
     id, create_date_time, update_date_time, neighborhood, street_address, cep_postal_code, number,
     address_line_2, parking_spot_number, parking_basement_level_number, hobby_box_number,
     bedrooms, en_suites, double_beds, single_beds, bathrooms, parking_spots, air_conditioners, max_guests,
-    distance_to_sea, included_items, has_included_items, cleaning_service_tax, has_cleaning_service_included,
+    distance_to_sea, included_items, has_included_items, taxa_limpeza, has_taxa_limpeza_included,
     observations, is_deleted, proprietario_id, imovel_type_id, imovel_sea_proximity_type_id, contract_version
 )
 SELECT

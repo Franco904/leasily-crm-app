@@ -49,18 +49,18 @@ fun ImovelDetailsFinancialPage(
     ) {
         item { Spacer(modifier = Modifier.height(24.dp)) }
         item {
-            val cleaningServiceTaxFormatted = imovel.cleaningServiceTax
+            val taxaLimpezaFormatted = imovel.taxaLimpeza
                 .toString()
                 .replace(".", ",")
 
             IconLabelValueDetailsItem(
                 icon = Icons.Outlined.CleaningServices,
-                label = stringResource(R.string.property_registration_cleaning_service_tax_label),
+                label = stringResource(R.string.property_registration_taxa_limpeza_label),
                 value = when {
-                    imovel.hasCleaningServiceIncluded == true -> "R$ $cleaningServiceTaxFormatted"
-                    else -> stringResource(R.string.property_registration_does_not_include_cleaning_service_body_text)
+                    imovel.hasTaxaLimpezaIncluded == true -> "R$ $taxaLimpezaFormatted"
+                    else -> stringResource(R.string.property_registration_does_not_include_taxa_limpeza_body_text)
                 },
-                isEmptyText = imovel.hasCleaningServiceIncluded != true,
+                isEmptyText = imovel.hasTaxaLimpezaIncluded != true,
             )
         }
         item { Spacer(modifier = Modifier.height(16.dp)) }

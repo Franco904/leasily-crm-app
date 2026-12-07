@@ -10,20 +10,20 @@ import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.textFields.FormTextField
 
 @Composable
-fun CleaningServiceTaxFormField(
-    cleaningServiceTax: String,
-    onCleaningServiceTaxChange: (String) -> Unit,
+fun TaxaLimpezaFormField(
+    taxaLimpeza: String,
+    onTaxaLimpezaChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_cleaning_service_tax_label),
-        value = cleaningServiceTax,
-        onValueChange = { cleaningServiceTaxInput ->
-            if (!cleaningServiceTaxInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
+        label = stringResource(R.string.property_registration_taxa_limpeza_label),
+        value = taxaLimpeza,
+        onValueChange = { taxaLimpezaInput ->
+            if (!taxaLimpezaInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
 
-            if (cleaningServiceTaxInput.count { it == ',' || it == '.' } > 1) return@FormTextField
+            if (taxaLimpezaInput.count { it == ',' || it == '.' } > 1) return@FormTextField
 
-            onCleaningServiceTaxChange(cleaningServiceTaxInput)
+            onTaxaLimpezaChange(taxaLimpezaInput)
         },
         prefix = {
             Text(

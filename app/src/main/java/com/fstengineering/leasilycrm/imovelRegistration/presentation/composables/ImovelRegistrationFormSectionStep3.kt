@@ -41,7 +41,7 @@ import com.fstengineering.leasilycrm.core.presentation.composables.cards.ImovelP
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelPriceUiState
 import com.fstengineering.leasilycrm.core.presentation.utils.getMonthLabelByNumber
 import com.fstengineering.leasilycrm.core.presentation.utils.itemsIndexed
-import com.fstengineering.leasilycrm.imovelRegistration.presentation.composables.fields.CleaningServiceTaxFormField
+import com.fstengineering.leasilycrm.imovelRegistration.presentation.composables.fields.TaxaLimpezaFormField
 import com.fstengineering.leasilycrm.imovelRegistration.presentation.models.ImovelDraftFormUiState
 
 @Composable
@@ -61,8 +61,8 @@ fun ImovelRegistrationFormSectionStep3(
     val dateProvider = LocalAppDateProvider.current
     val currentYear = remember { dateProvider.now().year }
 
-    var cleaningServiceTaxInput by rememberSaveable(form.cleaningServiceTax) {
-        mutableStateOf(form.cleaningServiceTax?.toString() ?: "")
+    var taxaLimpezaInput by rememberSaveable(form.taxaLimpeza) {
+        mutableStateOf(form.taxaLimpeza?.toString() ?: "")
     }
 
     Box(
@@ -83,28 +83,28 @@ fun ImovelRegistrationFormSectionStep3(
             }
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
-                CleaningServiceTaxFormField(
-                    cleaningServiceTax = cleaningServiceTaxInput,
-                    onCleaningServiceTaxChange = {
-                        cleaningServiceTaxInput = it
-                        onFormChange(form.copy(hasCleaningServiceIncluded = true))
+                TaxaLimpezaFormField(
+                    taxaLimpeza = taxaLimpezaInput,
+                    onTaxaLimpezaChange = {
+                        taxaLimpezaInput = it
+                        onFormChange(form.copy(hasTaxaLimpezaIncluded = true))
                     },
                 )
             }
             item {
                 AppCheckbox(
-                    label = stringResource(R.string.property_registration_does_not_include_cleaning_service_body_text),
-                    isChecked = !form.hasCleaningServiceIncluded,
-                    onCheckedChange = { newNotHasCleaningServiceIncluded ->
+                    label = stringResource(R.string.property_registration_does_not_include_taxa_limpeza_body_text),
+                    isChecked = !form.hasTaxaLimpezaIncluded,
+                    onCheckedChange = { newNotHasTaxaLimpezaIncluded ->
                         onFormChange(
-                            form.copy(hasCleaningServiceIncluded = !newNotHasCleaningServiceIncluded)
+                            form.copy(hasTaxaLimpezaIncluded = !newNotHasTaxaLimpezaIncluded)
                         )
 
-                        if (newNotHasCleaningServiceIncluded) {
-                            cleaningServiceTaxInput = ""
+                        if (newNotHasTaxaLimpezaIncluded) {
+                            taxaLimpezaInput = ""
                         }
                     },
-                    isEnabled = cleaningServiceTaxInput.isBlank(),
+                    isEnabled = taxaLimpezaInput.isBlank(),
                 )
             }
             item { Spacer(modifier = Modifier.height(24.dp)) }
@@ -181,12 +181,12 @@ fun ImovelRegistrationFormSectionStep3(
             ) {
                 Spacer(modifier = Modifier.weight(1f))
                 BackStepButton(onBack = {
-                    val cleaningServiceTax = cleaningServiceTaxInput
+                    val taxaLimpeza = taxaLimpezaInput
                         .replace(',', '.').toDecimalOrNull()
 
                     val updatedImovelForm = form.copy(
-                        cleaningServiceTax = cleaningServiceTax,
-                        hasCleaningServiceIncluded = !cleaningServiceTaxInput.isBlank(),
+                        taxaLimpeza = taxaLimpeza,
+                        hasTaxaLimpezaIncluded = !taxaLimpezaInput.isBlank(),
                     )
                     onFormChange(updatedImovelForm)
 
@@ -194,12 +194,12 @@ fun ImovelRegistrationFormSectionStep3(
                 })
                 Spacer(modifier = Modifier.width(8.dp))
                 NextStepButton(onNext = {
-                    val cleaningServiceTax = cleaningServiceTaxInput
+                    val taxaLimpeza = taxaLimpezaInput
                         .replace(',', '.').toDecimalOrNull()
 
                     val updatedImovelForm = form.copy(
-                        cleaningServiceTax = cleaningServiceTax,
-                        hasCleaningServiceIncluded = !cleaningServiceTaxInput.isBlank(),
+                        taxaLimpeza = taxaLimpeza,
+                        hasTaxaLimpezaIncluded = !taxaLimpezaInput.isBlank(),
                     )
                     onFormChange(updatedImovelForm)
 
