@@ -70,7 +70,7 @@ fun ImovelDashboardScreen(
                 }
 
                 is ShowDeleteSuccessSnackbar -> {
-                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_property_success_message))
+                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_imovel_success_message))
                 }
             }
         }

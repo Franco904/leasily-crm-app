@@ -37,7 +37,7 @@ fun DomainError.toInlineMessage() = when (this) {
     DomainError.ImovelPricePeriod.Required -> INLINE_REQUIRED
     DomainError.ImovelPricePeriod.StartAndEndDatesAreTheSame -> R.string.inline_period_start_end_date_are_same_period
     DomainError.ImovelPricePeriod.StartDateIsAfterEndDate -> R.string.inline_period_start_date_is_after_end_date_period
-    DomainError.ImovelPricePeriod.IsOverlappingOtherPricePeriod -> R.string.inline_period_is_overlapping_other_property_price_period
+    DomainError.ImovelPricePeriod.IsOverlappingOtherPricePeriod -> R.string.inline_period_is_overlapping_other_imovel_price_period
 
     DomainError.ImovelSeaProximity.ImovelSeaProximityInvalid -> INLINE_GENERIC_INVALID_DATA
     DomainError.ImovelSeaProximityDistanceToSea.Required -> INLINE_REQUIRED
@@ -56,6 +56,6 @@ fun DomainError.toInlineMessage() = when (this) {
     DomainError.EstadiaPeriod.Required -> INLINE_REQUIRED
     DomainError.EstadiaPeriod.StartAndEndDatesAreTheSame -> R.string.inline_period_start_end_date_are_same_period
     DomainError.EstadiaPeriod.StartDateIsAfterEndDate -> R.string.inline_period_start_date_is_after_end_date_period
-    DomainError.EstadiaPeriod.Overbooking -> R.string.inline_period_is_overlapping_other_property_estadia_period
+    DomainError.EstadiaPeriod.Overbooking -> R.string.inline_period_is_overlapping_other_imovel_estadia_period
     DomainError.EstadiaComissao.Required -> INLINE_REQUIRED
 }

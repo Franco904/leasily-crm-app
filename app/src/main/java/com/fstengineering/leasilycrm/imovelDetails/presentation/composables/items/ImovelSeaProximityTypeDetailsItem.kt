@@ -19,13 +19,13 @@ fun ImovelSeaProximityTypeDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.Outlined.BeachAccess,
-        label = stringResource(R.string.property_registration_sea_proximity_type_title),
+        label = stringResource(R.string.imovel_registration_sea_proximity_type_title),
         value = when (seaProximityTypeId) {
             null -> stringResource(R.string.not_registered_info_body_text)
 
             ImovelSeaProximityType.DISTANCE_TO_SEA_ID -> {
                 stringResource(
-                    R.string.properties_sea_proximity_distance_to_sea,
+                    R.string.imoveis_sea_proximity_distance_to_sea,
                     distanceToSea ?: R.string.not_registered_info_body_text,
                 )
             }

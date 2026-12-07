@@ -76,7 +76,7 @@ fun ImovelRegistrationFormSectionStep3(
             item { Spacer(modifier = Modifier.height(16.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.property_registration_step_3_title),
+                    text = stringResource(R.string.imovel_registration_step_3_title),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -93,7 +93,7 @@ fun ImovelRegistrationFormSectionStep3(
             }
             item {
                 AppCheckbox(
-                    label = stringResource(R.string.property_registration_does_not_include_taxa_limpeza_body_text),
+                    label = stringResource(R.string.imovel_registration_does_not_include_taxa_limpeza_body_text),
                     isChecked = !form.hasTaxaLimpezaIncluded,
                     onCheckedChange = { newNotHasTaxaLimpezaIncluded ->
                         onFormChange(
@@ -115,7 +115,7 @@ fun ImovelRegistrationFormSectionStep3(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = stringResource(R.string.property_registration_diaria_label),
+                        text = stringResource(R.string.imovel_registration_diaria_label),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier

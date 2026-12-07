@@ -38,8 +38,8 @@ fun ImovelRegistrationTopAppBar(
             Text(
                 text = stringResource(
                     when {
-                        isEditing -> R.string.property_registration_top_app_bar_title_edit
-                        else -> R.string.property_registration_top_app_bar_title_create
+                        isEditing -> R.string.imovel_registration_top_app_bar_title_edit
+                        else -> R.string.imovel_registration_top_app_bar_title_create
                     },
                 ),
                 style = MaterialTheme.typography.titleLarge,

@@ -55,10 +55,10 @@ fun ImovelDetailsFinancialPage(
 
             IconLabelValueDetailsItem(
                 icon = Icons.Outlined.CleaningServices,
-                label = stringResource(R.string.property_registration_taxa_limpeza_label),
+                label = stringResource(R.string.imovel_registration_taxa_limpeza_label),
                 value = when {
                     imovel.hasTaxaLimpezaIncluded == true -> "R$ $taxaLimpezaFormatted"
-                    else -> stringResource(R.string.property_registration_does_not_include_taxa_limpeza_body_text)
+                    else -> stringResource(R.string.imovel_registration_does_not_include_taxa_limpeza_body_text)
                 },
                 isEmptyText = imovel.hasTaxaLimpezaIncluded != true,
             )
@@ -91,7 +91,7 @@ fun LazyListScope.pricesDetailsItems(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.property_registration_diaria_label),
+                text = stringResource(R.string.imovel_registration_diaria_label),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurface,
             )

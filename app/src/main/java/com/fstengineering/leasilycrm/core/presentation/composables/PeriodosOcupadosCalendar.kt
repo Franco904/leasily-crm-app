@@ -384,7 +384,7 @@ fun SelectedCalendarDate(
                                     R.string.view_periodo_indisponivel_action_button_text
                                 }
 
-                                else -> R.string.view_property_estadia_action_button_text
+                                else -> R.string.view_imovel_estadia_action_button_text
                             }
                         ),
                         onClick = {

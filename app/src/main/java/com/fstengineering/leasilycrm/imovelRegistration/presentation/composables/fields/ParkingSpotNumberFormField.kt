@@ -16,7 +16,7 @@ fun ParkingSpotNumberFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_parking_spot_number_label),
+        label = stringResource(R.string.imovel_registration_parking_spot_number_label),
         value = value ?: "",
         onValueChange = onValueChange,
         maxLength = 20,

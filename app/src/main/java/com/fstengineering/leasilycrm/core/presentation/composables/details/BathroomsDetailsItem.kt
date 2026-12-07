@@ -17,12 +17,12 @@ fun BathroomsDetailsItem(
         icon = Icons.Outlined.Bathtub,
         value = when {
             qtBathrooms == 0 -> {
-                stringResource(R.string.property_details_no_bathrooms)
+                stringResource(R.string.imovel_details_no_bathrooms)
             }
 
             else -> {
                 pluralStringResource(
-                    R.plurals.property_details_qt_bathrooms,
+                    R.plurals.imovel_details_qt_bathrooms,
                     qtBathrooms,
                     qtBathrooms,
                 )

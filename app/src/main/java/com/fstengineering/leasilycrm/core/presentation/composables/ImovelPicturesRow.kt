@@ -110,7 +110,7 @@ private fun ImovelPictureItem(
         if (mustShowMainPictureIndicator) {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = stringResource(R.string.property_registration_pictures_main_picture_label),
+                text = stringResource(R.string.imovel_registration_pictures_main_picture_label),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier

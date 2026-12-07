@@ -9,9 +9,9 @@ enum class ImovelSeaProximityTypeDetails(
     val id: Long,
     val label: Int,
 ) {
-    SeaAccess(SEA_ACCESS_ID, R.string.sea_access_property_sea_proximity_type_text),
-    SeaView(SEA_VIEW_ID, R.string.sea_view_property_sea_proximity_type_text),
-    FarFromSea(FAR_FROM_SEA_ID, R.string.far_from_sea_property_sea_proximity_type_text);
+    SeaAccess(SEA_ACCESS_ID, R.string.sea_access_imovel_sea_proximity_type_text),
+    SeaView(SEA_VIEW_ID, R.string.sea_view_imovel_sea_proximity_type_text),
+    FarFromSea(FAR_FROM_SEA_ID, R.string.far_from_sea_imovel_sea_proximity_type_text);
 
     companion object {
         fun fromId(id: Long) = entries.find { it.id == id }

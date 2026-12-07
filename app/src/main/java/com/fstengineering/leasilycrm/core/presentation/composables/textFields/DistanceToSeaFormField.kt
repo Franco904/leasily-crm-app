@@ -18,7 +18,7 @@ fun DistanceToSeaFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_distance_to_sea_label),
+        label = stringResource(R.string.imovel_registration_distance_to_sea_label),
         value = value ?: "",
         onValueChange = { distanceToSeaInput ->
             if (!distanceToSeaInput.isDigitsOnly() || distanceToSeaInput.length > 5) return@FormTextField

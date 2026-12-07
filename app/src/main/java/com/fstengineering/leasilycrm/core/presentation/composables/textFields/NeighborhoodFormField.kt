@@ -42,7 +42,7 @@ fun NeighborhoodFormField(
         modifier = modifier
     ) {
         FormTextField(
-            label = stringResource(R.string.property_registration_neighborhood_label),
+            label = stringResource(R.string.imovel_registration_neighborhood_label),
             value = value ?: "",
             onValueChange = { onValueChange(it.capitalizeFirst()) },
             isInvalid = error != null,

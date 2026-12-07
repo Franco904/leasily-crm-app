@@ -17,7 +17,7 @@ fun CepPostalCodeFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_cep_postal_code_label),
+        label = stringResource(R.string.imovel_registration_cep_postal_code_label),
         value = value ?: "",
         onValueChange = onValueChange,
         maxLength = 20,

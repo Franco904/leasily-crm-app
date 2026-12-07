@@ -87,7 +87,7 @@ fun DashboardPage(
             Row {
                 HomeNavCard(
                     icon = Icons.Default.Apartment,
-                    title = stringResource(R.string.home_properties_label),
+                    title = stringResource(R.string.home_imoveis_label),
                     onSelect = onImoveisSelect,
                     modifier = Modifier.weight(1f)
                 )

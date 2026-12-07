@@ -16,7 +16,7 @@ fun TaxaLimpezaFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_taxa_limpeza_label),
+        label = stringResource(R.string.imovel_registration_taxa_limpeza_label),
         value = taxaLimpeza,
         onValueChange = { taxaLimpezaInput ->
             if (!taxaLimpezaInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField

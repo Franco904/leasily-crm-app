@@ -91,7 +91,7 @@ fun EstadiaRegistrationTopAppBar(
                                 onSearchInputChange = onSearchInputChange,
                                 label = stringResource(
                                     when {
-                                        isSelectingImovel -> R.string.search_property_label
+                                        isSelectingImovel -> R.string.search_imovel_label
                                         else -> R.string.search_hospede_label
                                     },
                                 ),
@@ -101,7 +101,7 @@ fun EstadiaRegistrationTopAppBar(
                             Text(
                                 text = stringResource(
                                     when {
-                                        isSelectingImovel -> R.string.estadia_registration_top_app_bar_select_property_title
+                                        isSelectingImovel -> R.string.estadia_registration_top_app_bar_select_imovel_title
                                         else -> R.string.estadia_registration_top_app_bar_select_hospede_title
                                     }
                                 ),

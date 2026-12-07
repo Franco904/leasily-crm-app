@@ -21,11 +21,11 @@ fun PricePeriodFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_date_range_label),
+        label = stringResource(R.string.imovel_registration_date_range_label),
         value = when {
             priceStartDate != null && priceEndDate != null -> {
                 stringResource(
-                    R.string.property_registration_date_range_value,
+                    R.string.imovel_registration_date_range_value,
                     priceStartDate.dayOfMonth.formatToTwoDigitsDateTime(),
                     priceStartDate.month.formatToTwoDigitsDateTime(),
                     priceEndDate.dayOfMonth.formatToTwoDigitsDateTime(),

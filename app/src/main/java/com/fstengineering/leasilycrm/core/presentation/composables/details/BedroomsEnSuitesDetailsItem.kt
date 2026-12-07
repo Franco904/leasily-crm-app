@@ -20,9 +20,9 @@ fun BedroomsEnSuitesDetailsItem(
 
     val enSuites = remember(qtEnSuites) {
         when {
-            qtEnSuites == 0 -> context.getString(R.string.property_details_no_en_suites)
+            qtEnSuites == 0 -> context.getString(R.string.imovel_details_no_en_suites)
             else -> context.resources.getQuantityString(
-                R.plurals.property_details_qt_en_suites,
+                R.plurals.imovel_details_qt_en_suites,
                 qtEnSuites,
                 qtEnSuites,
             )
@@ -33,12 +33,12 @@ fun BedroomsEnSuitesDetailsItem(
         icon = Icons.Outlined.AirlineSeatIndividualSuite,
         value = when {
             qtBedrooms == 0 -> {
-                stringResource(R.string.property_details_no_bedrooms)
+                stringResource(R.string.imovel_details_no_bedrooms)
             }
 
             else -> {
                 pluralStringResource(
-                    id = R.plurals.property_details_qt_bedrooms,
+                    id = R.plurals.imovel_details_qt_bedrooms,
                     count = qtBedrooms,
                     qtBedrooms,
                     enSuites,

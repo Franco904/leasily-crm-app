@@ -146,8 +146,8 @@ class ImovelRegistrationViewModel(
                 }
 
             val saveEvent =
-                if (formToEdit != null) UiEvent.CloseScreenWithSnackbar(messageId = R.string.edit_property_success_message)
-                else UiEvent.CloseScreenWithSnackbar(messageId = R.string.create_property_success_message)
+                if (formToEdit != null) UiEvent.CloseScreenWithSnackbar(messageId = R.string.edit_imovel_success_message)
+                else UiEvent.CloseScreenWithSnackbar(messageId = R.string.create_imovel_success_message)
 
             _uiEvents.trySend(saveEvent)
         }

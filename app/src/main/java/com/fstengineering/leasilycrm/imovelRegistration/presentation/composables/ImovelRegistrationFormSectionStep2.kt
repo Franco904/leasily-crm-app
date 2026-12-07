@@ -89,7 +89,7 @@ fun ImovelRegistrationFormSectionStep2(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = stringResource(R.string.property_registration_step_2_title),
+                text = stringResource(R.string.imovel_registration_step_2_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -100,7 +100,7 @@ fun ImovelRegistrationFormSectionStep2(
             )
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                text = stringResource(R.string.property_registration_sea_proximity_type_title),
+                text = stringResource(R.string.imovel_registration_sea_proximity_type_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -130,7 +130,7 @@ fun ImovelRegistrationFormSectionStep2(
                 },
             )
             AppCheckbox(
-                label = stringResource(R.string.property_registration_does_not_include_items_body_text),
+                label = stringResource(R.string.imovel_registration_does_not_include_items_body_text),
                 isChecked = !(form.hasIncludedItems ?: true),
                 onCheckedChange = { newNotHasItems ->
                     onFormChange(form.copy(hasIncludedItems = !newNotHasItems))
@@ -141,7 +141,7 @@ fun ImovelRegistrationFormSectionStep2(
             HorizontalDivider()
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                text = stringResource(R.string.property_registration_other_characteristics_title),
+                text = stringResource(R.string.imovel_registration_other_characteristics_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )

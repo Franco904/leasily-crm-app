@@ -61,7 +61,7 @@ fun ImovelRegistrationFormSectionStep4(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = stringResource(R.string.property_registration_step_4_title),
+                text = stringResource(R.string.imovel_registration_step_4_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -70,7 +70,7 @@ fun ImovelRegistrationFormSectionStep4(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = stringResource(R.string.property_registration_pictures_label),
+                    text = stringResource(R.string.imovel_registration_pictures_label),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier

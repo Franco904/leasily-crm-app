@@ -105,7 +105,7 @@ fun ColoredLabel(
                 options = persistentListOf(
                     MoreOptionsMenuOptionUiState(
                         iconDrawable = R.drawable.calendar_view,
-                        text = stringResource(R.string.view_property_estadia_action_button_text),
+                        text = stringResource(R.string.view_imovel_estadia_action_button_text),
                         onClick = onClick,
                     ),
                 ),

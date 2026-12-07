@@ -42,7 +42,7 @@ fun ImovelDashboardTopAppBar(
         },
         title = {
             Text(
-                text = stringResource(R.string.property_dashboard_top_app_bar_title),
+                text = stringResource(R.string.imovel_dashboard_top_app_bar_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier

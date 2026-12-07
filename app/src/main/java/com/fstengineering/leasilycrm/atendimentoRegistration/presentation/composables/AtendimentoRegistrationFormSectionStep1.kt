@@ -218,7 +218,7 @@ fun AtendimentoRegistrationFormSectionStep1(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = stringResource(R.string.atendimento_registration_property_location_title),
+                        text = stringResource(R.string.atendimento_registration_imovel_location_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier

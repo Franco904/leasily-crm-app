@@ -19,7 +19,7 @@ fun PriceAmountFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_price_amount_label),
+        label = stringResource(R.string.imovel_registration_price_amount_label),
         value = priceAmount,
         onValueChange = { priceAmountInput ->
             if (!priceAmountInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField

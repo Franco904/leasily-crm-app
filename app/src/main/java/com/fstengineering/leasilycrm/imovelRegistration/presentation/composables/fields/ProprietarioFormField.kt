@@ -37,7 +37,7 @@ fun ProprietarioFormField(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(R.string.property_registration_proprietario_title),
+                text = stringResource(R.string.imovel_registration_proprietario_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier

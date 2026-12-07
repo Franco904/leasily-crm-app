@@ -16,7 +16,7 @@ fun HobbyBoxNumberFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_hobby_box_number_label),
+        label = stringResource(R.string.imovel_registration_hobby_box_number_label),
         value = value ?: "",
         onValueChange = onValueChange,
         maxLength = 20,

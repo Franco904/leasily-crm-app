@@ -163,7 +163,7 @@ fun ClienteDetailsScreen(
         topBar = {
             ClienteDetailsTopAppBar(
                 titleText = when {
-                    isViewingAllSentImoveis -> stringResource(R.string.cliente_details_top_app_bar_title_all_sent_properties)
+                    isViewingAllSentImoveis -> stringResource(R.string.cliente_details_top_app_bar_title_all_sent_imoveis)
                     isViewingAllInteracoes -> stringResource(R.string.cliente_details_top_app_bar_title_all_interacoes)
                     pastAtendimentoToView != null -> stringResource(R.string.cliente_details_top_app_bar_title_past_atendimento)
                     loaded?.isLead == true -> stringResource(R.string.cliente_details_top_app_bar_title_lead)

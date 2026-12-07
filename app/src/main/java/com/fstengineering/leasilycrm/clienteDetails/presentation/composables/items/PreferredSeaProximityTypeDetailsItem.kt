@@ -25,7 +25,7 @@ fun PreferredSeaProximityTypeDetailsItem(
 
             ImovelSeaProximityType.DISTANCE_TO_SEA_ID -> {
                 stringResource(
-                    R.string.properties_sea_proximity_distance_to_sea,
+                    R.string.imoveis_sea_proximity_distance_to_sea,
                     distanceToSea ?: R.string.not_registered_info_body_text,
                 )
             }

@@ -91,7 +91,7 @@ fun ImovelDetailsScreen(
                 }
 
                 is ImovelDetailsViewModel.UiEvent.ShowDeleteSuccessSnackbar -> {
-                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_property_success_message))
+                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_imovel_success_message))
                 }
             }
         }
@@ -122,7 +122,7 @@ fun ImovelDetailsScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.new_property_estadia_action_button_text),
+                    text = stringResource(R.string.new_imovel_estadia_action_button_text),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onPrimary,
                 )

@@ -17,12 +17,12 @@ fun ParkingSpotsDetailsItem(
         icon = Icons.Outlined.DirectionsCar,
         value = when {
             qtParkingSpots == 0 -> {
-                stringResource(R.string.property_details_no_parking_spots)
+                stringResource(R.string.imovel_details_no_parking_spots)
             }
 
             else -> {
                 pluralStringResource(
-                    R.plurals.property_details_qt_parking_spots,
+                    R.plurals.imovel_details_qt_parking_spots,
                     qtParkingSpots,
                     qtParkingSpots,
                 )

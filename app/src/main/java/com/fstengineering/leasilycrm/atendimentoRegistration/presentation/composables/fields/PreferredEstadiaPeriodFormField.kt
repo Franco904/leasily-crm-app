@@ -24,7 +24,7 @@ fun PreferredEstadiaPeriodFormField(
         value = when {
             preferredStartDate != null && preferredEndDate != null -> {
                 stringResource(
-                    R.string.property_registration_date_range_value,
+                    R.string.imovel_registration_date_range_value,
                     preferredStartDate.dayOfMonth.formatToTwoDigitsDateTime(),
                     preferredStartDate.month.formatToTwoDigitsDateTime(),
                     preferredEndDate.dayOfMonth.formatToTwoDigitsDateTime(),

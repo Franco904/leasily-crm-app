@@ -60,7 +60,7 @@ fun ImovelPriceCard(
                 ) {
                     Text(
                         text = stringResource(
-                            id = R.string.property_registration_date_range_value,
+                            id = R.string.imovel_registration_date_range_value,
                             price.startDate.dayOfMonth.toString(),
                             price.startDate.month.toString(),
                             price.endDate.dayOfMonth.toString(),

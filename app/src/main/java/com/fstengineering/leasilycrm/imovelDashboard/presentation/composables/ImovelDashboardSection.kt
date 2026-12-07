@@ -104,7 +104,7 @@ fun ImovelDashboardSection(
         )
         Spacer(modifier = Modifier.height(24.dp))
         Text(
-            text = stringResource(R.string.property_dashboard_proprietario_title),
+            text = stringResource(R.string.imovel_dashboard_proprietario_title),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -117,14 +117,14 @@ fun ImovelDashboardSection(
             )
         } else {
             Text(
-                text = stringResource(R.string.property_dashboard_proprietario_deleted_text),
+                text = stringResource(R.string.imovel_dashboard_proprietario_deleted_text),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         Spacer(modifier = Modifier.height(24.dp))
         Text(
-            text = stringResource(R.string.property_dashboard_current_month_estadias_title),
+            text = stringResource(R.string.imovel_dashboard_current_month_estadias_title),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )

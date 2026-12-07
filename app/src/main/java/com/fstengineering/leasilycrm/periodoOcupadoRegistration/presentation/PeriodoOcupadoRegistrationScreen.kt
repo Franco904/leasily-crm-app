@@ -272,7 +272,7 @@ fun PeriodoOcupadoRegistrationScreen(
                                             PeriodoOcupadoRegistrationListState.SelectingImovel
                                     },
                                     onPeriodDisabledByImovelUnselected = {
-                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_first_select_property_warning_message))
+                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_first_select_imovel_warning_message))
                                     },
                                     scrollToFieldFlow = scrollToFieldFlow,
                                     modifier = Modifier
@@ -310,7 +310,7 @@ fun PeriodoOcupadoRegistrationScreen(
                                         }
                                     },
                                     onPeriodDisabledByImovelUnselected = {
-                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_first_select_property_warning_message))
+                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_first_select_imovel_warning_message))
                                     },
                                     onPeriodDisabledByCheckInDone = {
                                         onUiEvent(UiEvent.ShowSnackBar(R.string.register_estadia_check_in_already_done_warning_message))

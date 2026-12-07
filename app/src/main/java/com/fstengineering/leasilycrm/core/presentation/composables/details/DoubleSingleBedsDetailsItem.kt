@@ -20,11 +20,11 @@ fun DoubleSingleBedsDetailsItem(
 
     val singleBeds = remember(qtSingleBeds) {
         when {
-            qtSingleBeds == 0 -> context.getString(R.string.property_details_no_single_beds)
+            qtSingleBeds == 0 -> context.getString(R.string.imovel_details_no_single_beds)
                 .lowercase()
 
             else -> context.resources.getQuantityString(
-                R.plurals.property_details_qt_single_beds,
+                R.plurals.imovel_details_qt_single_beds,
                 qtSingleBeds,
                 qtSingleBeds,
             )
@@ -35,16 +35,16 @@ fun DoubleSingleBedsDetailsItem(
         icon = Icons.Outlined.Bed,
         value = when {
             qtDoubleBeds == 0 && qtSingleBeds == 0 -> {
-                stringResource(R.string.property_details_no_beds)
+                stringResource(R.string.imovel_details_no_beds)
             }
 
             qtDoubleBeds == 0 -> {
-                stringResource(R.string.property_details_no_double_beds, singleBeds)
+                stringResource(R.string.imovel_details_no_double_beds, singleBeds)
             }
 
             else -> {
                 pluralStringResource(
-                    id = R.plurals.property_details_qt_double_beds,
+                    id = R.plurals.imovel_details_qt_double_beds,
                     count = qtDoubleBeds,
                     qtDoubleBeds,
                     singleBeds,
