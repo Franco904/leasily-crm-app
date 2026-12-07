@@ -43,7 +43,7 @@ fun ClienteCityFormField(
             .fillMaxWidth()
     ) {
         FormTextField(
-            label = stringResource(R.string.lead_tenant_registration_city_label),
+            label = stringResource(R.string.cliente_registration_city_label),
             value = city ?: "",
             onValueChange = { onCityChange(it.capitalizeFirst()) },
             maxLength = 100,

@@ -31,11 +31,11 @@ enum class BottomNavBarDestination(
         selectedIcon = Icons.Default.PersonSearch,
         navDestination = Destinations.Home.Leads,
     ),
-    Tenants(
-        textId = R.string.home_tenants_label,
+    Hospedes(
+        textId = R.string.home_hospedes_label,
         icon = Icons.Outlined.Group,
         selectedIcon = Icons.Default.Group,
-        navDestination = Destinations.Home.Tenants,
+        navDestination = Destinations.Home.Hospedes,
     ),
     Ocupacao(
         textId = R.string.home_occupation_label,

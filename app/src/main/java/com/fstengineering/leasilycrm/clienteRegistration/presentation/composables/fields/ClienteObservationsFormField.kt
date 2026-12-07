@@ -20,8 +20,8 @@ fun ClienteObservationsFormField(
     FormTextField(
         label = stringResource(
             when {
-                isLead -> R.string.lead_tenant_registration_lead_observations_label
-                else -> R.string.lead_tenant_registration_tenant_observations_label
+                isLead -> R.string.cliente_registration_lead_observations_label
+                else -> R.string.cliente_registration_hospede_observations_label
             }
         ),
         value = observations ?: "",

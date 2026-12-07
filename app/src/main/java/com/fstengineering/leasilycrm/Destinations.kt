@@ -18,7 +18,7 @@ sealed interface Destinations {
         data object Leads
 
         @Serializable
-        data object Tenants
+        data object Hospedes
 
         @Serializable
         data object PeriodosOcupados

@@ -24,25 +24,25 @@ import kotlin.math.roundToInt
 @Composable
 fun OccupiedDatesCalendarsSection(
     periodosOcupados: ImovelPeriodosOcupadosUiState.Loaded,
-    estadiaColorToTenantsNames: ImmutableList<Triple<Long, @Composable () -> Color, String>>,
+    estadiaColorToHospedesNames: ImmutableList<Triple<Long, @Composable () -> Color, String>>,
     hasPeriodoIndisponivel: Boolean,
     onViewPeriod: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val estadiaColorToTenantsNamesChunked =
+    val estadiaColorToHospedesNamesChunked =
         when {
-            estadiaColorToTenantsNames.isEmpty() -> {
+            estadiaColorToHospedesNames.isEmpty() -> {
                 persistentListOf(persistentListOf(), persistentListOf())
             }
 
-            estadiaColorToTenantsNames.size == 1 -> {
-                val first = estadiaColorToTenantsNames.first()
+            estadiaColorToHospedesNames.size == 1 -> {
+                val first = estadiaColorToHospedesNames.first()
                 persistentListOf(persistentListOf(first), persistentListOf())
             }
 
             else -> {
-                estadiaColorToTenantsNames
-                    .chunked((estadiaColorToTenantsNames.size.toFloat() / 2).roundToInt())
+                estadiaColorToHospedesNames
+                    .chunked((estadiaColorToHospedesNames.size.toFloat() / 2).roundToInt())
                     .toImmutableList()
             }
         }
@@ -56,31 +56,31 @@ fun OccupiedDatesCalendarsSection(
                 modifier = Modifier
                     .weight(1f)
                     .then(
-                        if (estadiaColorToTenantsNamesChunked[1].isNotEmpty()) Modifier.widthIn(max = 360.dp)
+                        if (estadiaColorToHospedesNamesChunked[1].isNotEmpty()) Modifier.widthIn(max = 360.dp)
                         else Modifier
                     )
             ) {
-                estadiaColorToTenantsNamesChunked[0]
-                    .forEach { (estadiaId, estadiaTenantColor, clienteName) ->
+                estadiaColorToHospedesNamesChunked[0]
+                    .forEach { (estadiaId, estadiaHospedeColor, clienteName) ->
                         ColoredLabel(
-                            color = estadiaTenantColor(),
+                            color = estadiaHospedeColor(),
                             label = clienteName,
                             onClick = { onViewPeriod(estadiaId) },
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                     }
             }
-            if (estadiaColorToTenantsNamesChunked[1].isNotEmpty()) {
+            if (estadiaColorToHospedesNamesChunked[1].isNotEmpty()) {
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .widthIn(max = 360.dp)
                 ) {
-                    estadiaColorToTenantsNamesChunked[1]
-                        .forEach { (estadiaId, estadiaTenantColor, clienteName) ->
+                    estadiaColorToHospedesNamesChunked[1]
+                        .forEach { (estadiaId, estadiaHospedeColor, clienteName) ->
                             ColoredLabel(
-                                color = estadiaTenantColor(),
+                                color = estadiaHospedeColor(),
                                 label = clienteName,
                                 onClick = { onViewPeriod(estadiaId) },
                             )

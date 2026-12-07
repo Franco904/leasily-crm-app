@@ -118,12 +118,12 @@ fun MonthlyFaturamentoPerClienteTagAnalyticsCard(
                 .padding(16.dp)
         ) {
             Text(
-                text = stringResource(R.string.dashboard_monthly_faturamento_per_tenant_tag_metric_title),
+                text = stringResource(R.string.dashboard_monthly_faturamento_per_cliente_tag_metric_title),
                 style = MaterialTheme.typography.titleMedium,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = stringResource(R.string.dashboard_monthly_faturamento_per_tenant_tag_metric_description),
+                text = stringResource(R.string.dashboard_monthly_faturamento_per_cliente_tag_metric_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

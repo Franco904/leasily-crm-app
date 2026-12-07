@@ -43,7 +43,7 @@ fun ClienteOrigemContatoFormField(
             .fillMaxWidth()
     ) {
         FormTextField(
-            label = stringResource(R.string.lead_tenant_registration_origem_contato_type_label),
+            label = stringResource(R.string.cliente_registration_origem_contato_type_label),
             value = origemContato ?: "",
             onValueChange = { onOrigemContatoChange(it.capitalizeFirst()) },
             maxLength = 100,

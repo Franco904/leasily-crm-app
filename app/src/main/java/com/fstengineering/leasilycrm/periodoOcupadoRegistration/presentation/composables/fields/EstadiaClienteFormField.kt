@@ -35,7 +35,7 @@ fun EstadiaClienteFormField(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(R.string.estadia_registration_tenant_title),
+                text = stringResource(R.string.estadia_registration_hospede_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier

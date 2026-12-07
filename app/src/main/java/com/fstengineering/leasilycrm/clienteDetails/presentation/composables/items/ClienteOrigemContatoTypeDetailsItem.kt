@@ -15,7 +15,7 @@ fun ClienteOrigemContatoTypeDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.AutoMirrored.Outlined.Message,
-        label = stringResource(R.string.lead_tenant_registration_origem_contato_type_label),
+        label = stringResource(R.string.cliente_registration_origem_contato_type_label),
         value = origemContatoTypeName ?: stringResource(R.string.not_registered_info_body_text),
         isEmptyText = origemContatoTypeName == null,
         modifier = modifier

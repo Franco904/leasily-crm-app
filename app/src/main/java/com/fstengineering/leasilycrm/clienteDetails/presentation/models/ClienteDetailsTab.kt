@@ -6,9 +6,9 @@ enum class ClienteDetailsTab(
     val id: Int,
     val labelId: Int,
 ) {
-    Details(1, R.string.lead_tenant_details_tab_details_label_title),
-    CurrentAtendimento(2, R.string.lead_tenant_details_top_current_atendimento_label_title),
-    History(3, R.string.lead_tenant_details_top_history_label_title);
+    Details(1, R.string.cliente_details_tab_details_label_title),
+    CurrentAtendimento(2, R.string.cliente_details_top_current_atendimento_label_title),
+    History(3, R.string.cliente_details_top_history_label_title);
 
     companion object {
         fun fromId(id: Int) = entries.find { it.id == id }

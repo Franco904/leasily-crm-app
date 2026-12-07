@@ -92,7 +92,7 @@ fun EstadiaRegistrationTopAppBar(
                                 label = stringResource(
                                     when {
                                         isSelectingImovel -> R.string.search_property_label
-                                        else -> R.string.search_tenant_label
+                                        else -> R.string.search_hospede_label
                                     },
                                 ),
                                 fieldFocusRequester = searchFieldFocusRequester,
@@ -102,7 +102,7 @@ fun EstadiaRegistrationTopAppBar(
                                 text = stringResource(
                                     when {
                                         isSelectingImovel -> R.string.estadia_registration_top_app_bar_select_property_title
-                                        else -> R.string.estadia_registration_top_app_bar_select_tenant_title
+                                        else -> R.string.estadia_registration_top_app_bar_select_hospede_title
                                     }
                                 ),
                                 style = MaterialTheme.typography.titleLarge,

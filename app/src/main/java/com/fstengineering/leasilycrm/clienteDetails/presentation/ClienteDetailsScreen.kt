@@ -126,7 +126,7 @@ fun ClienteDetailsScreen(
                 is ShowClienteDeleteSnackbar -> {
                     val deleteMessageId = when {
                         uiEvent.isLead -> R.string.delete_lead_success_message
-                        else -> R.string.delete_tenant_success_message
+                        else -> R.string.delete_hospede_success_message
                     }
 
                     onUiEvent(UiEvent.ShowSnackBar(deleteMessageId))
@@ -163,11 +163,11 @@ fun ClienteDetailsScreen(
         topBar = {
             ClienteDetailsTopAppBar(
                 titleText = when {
-                    isViewingAllSentImoveis -> stringResource(R.string.lead_tenant_details_top_app_bar_title_all_sent_properties)
-                    isViewingAllInteracoes -> stringResource(R.string.lead_tenant_details_top_app_bar_title_all_interacoes)
-                    pastAtendimentoToView != null -> stringResource(R.string.lead_tenant_details_top_app_bar_title_past_atendimento)
-                    loaded?.isLead == true -> stringResource(R.string.lead_tenant_details_top_app_bar_title_lead)
-                    else -> stringResource(R.string.lead_tenant_details_top_app_bar_title_tenant)
+                    isViewingAllSentImoveis -> stringResource(R.string.cliente_details_top_app_bar_title_all_sent_properties)
+                    isViewingAllInteracoes -> stringResource(R.string.cliente_details_top_app_bar_title_all_interacoes)
+                    pastAtendimentoToView != null -> stringResource(R.string.cliente_details_top_app_bar_title_past_atendimento)
+                    loaded?.isLead == true -> stringResource(R.string.cliente_details_top_app_bar_title_lead)
+                    else -> stringResource(R.string.cliente_details_top_app_bar_title_hospede)
                 },
                 hasMoreOptions = !(isViewingAllSentImoveis || isViewingAllInteracoes || pastAtendimentoToView != null),
                 onBack = when {

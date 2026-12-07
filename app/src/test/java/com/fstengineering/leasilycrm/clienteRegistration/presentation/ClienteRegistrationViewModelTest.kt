@@ -237,7 +237,7 @@ class ClienteRegistrationViewModelTest {
                     sut.saveCliente()
 
                     awaitItem() shouldBeEqualTo ClienteRegistrationViewModel.UiEvent.CloseScreenWithSnackbar(
-                        messageId = R.string.edit_tenant_success_message,
+                        messageId = R.string.edit_hospede_success_message,
                     )
                 }
             }

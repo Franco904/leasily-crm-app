@@ -89,7 +89,7 @@ fun HospedesPage(
                 }
 
                 is HospedesViewModel.UiEvent.ShowDeleteSuccessSnackbar -> {
-                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_tenant_success_message))
+                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_hospede_success_message))
                 }
             }
         }
@@ -137,10 +137,10 @@ fun HospedesPage(
                 ListState.Empty -> {
                     HospedesEmptySection(
                         messageId = when {
-                            isSearchingHospede -> R.string.tenants_empty_search_text
-                            currentHospedeFilter == HospedeFilterType.ComEstadia -> R.string.tenants_upcoming_estadia_empty_text
-                            currentHospedeFilter == HospedeFilterType.Antigo -> R.string.tenants_old_empty_text
-                            else -> R.string.tenants_generic_empty_text
+                            isSearchingHospede -> R.string.hospedes_empty_search_text
+                            currentHospedeFilter == HospedeFilterType.ComEstadia -> R.string.hospedes_upcoming_estadia_empty_text
+                            currentHospedeFilter == HospedeFilterType.Antigo -> R.string.hospedes_old_empty_text
+                            else -> R.string.hospedes_generic_empty_text
                         },
                     )
                 }

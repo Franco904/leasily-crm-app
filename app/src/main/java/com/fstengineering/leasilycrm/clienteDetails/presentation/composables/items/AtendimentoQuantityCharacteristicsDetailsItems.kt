@@ -44,7 +44,7 @@ fun AtendimentoQuantityCharacteristicsDetailsItems(
         modifier = modifier
     ) {
         Text(
-            text = stringResource(R.string.lead_tenant_details_preferences_title),
+            text = stringResource(R.string.cliente_details_preferences_title),
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -103,12 +103,12 @@ fun SearchedDateRangeDetailsItem(
             icon = Icons.Outlined.DateRange,
             value = when {
                 !hasSearchedDateRange -> {
-                    context.getString(R.string.lead_tenant_atendimento_details_no_searched_date_range)
+                    context.getString(R.string.cliente_atendimento_details_no_searched_date_range)
                 }
 
                 else -> {
                     context.resources.getQuantityString(
-                        /* id = */ R.plurals.lead_tenant_atendimento_details_searched_date_range,
+                        /* id = */ R.plurals.cliente_atendimento_details_searched_date_range,
                         /* quantity = */ dateRangeDaysCount,
                         searchedStartDate.dayOfMonth.formatToTwoDigitsDateTime(),
                         searchedStartDate.month.formatToTwoDigitsDateTime(),
@@ -133,7 +133,7 @@ fun SearchedDateRangeDetailsItem(
                 modifier = modifier
             ) {
                 Text(
-                    text = stringResource(R.string.lead_tenant_atendimento_details_has_flexibility_for_period_label),
+                    text = stringResource(R.string.cliente_atendimento_details_has_flexibility_for_period_label),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     maxLines = 1,
@@ -155,12 +155,12 @@ fun MaxAcceptedDiariaDetailsItem(
         icon = Icons.Outlined.AttachMoney,
         value = when {
             maxAcceptedDiaria == null -> {
-                stringResource(R.string.lead_tenant_atendimento_details_no_max_accepted_diaria)
+                stringResource(R.string.cliente_atendimento_details_no_max_accepted_diaria)
             }
 
             else -> {
                 stringResource(
-                    R.string.lead_tenant_atendimento_details_max_accepted_diaria,
+                    R.string.cliente_atendimento_details_max_accepted_diaria,
                     maxAcceptedDiaria
                         .toString()
                         .replace(".", ","),
@@ -188,16 +188,16 @@ fun HospedesDetailsItem(
 
     val hospedesText = remember(qtAdultHospedes, qtKidHospedes, qtBabyHospedes, qtAnimalHospedes) {
         val qtAdultPlural = context.resources.getQuantityString(
-            R.plurals.lead_tenant_atendimento_details_adult_guests, qtAdultHospedes, qtAdultHospedes
+            R.plurals.cliente_atendimento_details_adult_guests, qtAdultHospedes, qtAdultHospedes
         )
         val qtKidPlural = context.resources.getQuantityString(
-            R.plurals.lead_tenant_atendimento_details_kid_guests, qtKidHospedes, qtKidHospedes
+            R.plurals.cliente_atendimento_details_kid_guests, qtKidHospedes, qtKidHospedes
         )
         val qtBabyPlural = context.resources.getQuantityString(
-            R.plurals.lead_tenant_atendimento_details_baby_guests, qtBabyHospedes, qtBabyHospedes
+            R.plurals.cliente_atendimento_details_baby_guests, qtBabyHospedes, qtBabyHospedes
         )
         val qtAnimalPlural = context.resources.getQuantityString(
-            R.plurals.lead_tenant_atendimento_details_animal_guests,
+            R.plurals.cliente_atendimento_details_animal_guests,
             qtAnimalHospedes,
             qtAnimalHospedes
         )
@@ -223,7 +223,7 @@ fun HospedesDetailsItem(
         icon = Icons.Outlined.FamilyRestroom,
         value = when {
             hospedesCount > 0 -> hospedesText
-            else -> stringResource(R.string.lead_tenant_atendimento_details_no_guests)
+            else -> stringResource(R.string.cliente_atendimento_details_no_guests)
         },
         modifier = modifier
     )

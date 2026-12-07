@@ -47,7 +47,7 @@ fun ImovelDashboardSection(
 
     val (currentYearMonth, periodosOcupados) = imovel.currentMonthPeriodosOcupados
 
-    val estadiaColorToTenantsNames = remember(periodosOcupados) {
+    val estadiaColorToHospedesNames = remember(periodosOcupados) {
         if (periodosOcupados.isEmpty()) return@remember persistentListOf()
 
         periodosOcupados
@@ -60,32 +60,32 @@ fun ImovelDashboardSection(
             .map { (periodId, dates) ->
                 val firstDate = dates.first()
 
-                val tenantColor = firstDate.secondHalfPeriodIndex
+                val hospedeColor = firstDate.secondHalfPeriodIndex
                     ?.let { i -> @Composable { customColors[i] } }
                     ?: @Composable { Color.Transparent }
 
                 val clienteName = firstDate.clienteName
                     ?: context.getString(R.string.unknown_text)
 
-                Triple(periodId, tenantColor, clienteName)
+                Triple(periodId, hospedeColor, clienteName)
             }
             .toPersistentList()
     }
 
-    val estadiaColorToTenantsNamesChunked =
+    val estadiaColorToHospedesNamesChunked =
         when {
-            estadiaColorToTenantsNames.isEmpty() -> {
+            estadiaColorToHospedesNames.isEmpty() -> {
                 persistentListOf(persistentListOf(), persistentListOf())
             }
 
-            estadiaColorToTenantsNames.size == 1 -> {
-                val first = estadiaColorToTenantsNames.first()
+            estadiaColorToHospedesNames.size == 1 -> {
+                val first = estadiaColorToHospedesNames.first()
                 persistentListOf(persistentListOf(first), persistentListOf())
             }
 
             else -> {
-                estadiaColorToTenantsNames
-                    .chunked((estadiaColorToTenantsNames.size.toDouble() / 2).roundToInt())
+                estadiaColorToHospedesNames
+                    .chunked((estadiaColorToHospedesNames.size.toDouble() / 2).roundToInt())
                     .toImmutableList()
             }
         }
@@ -152,14 +152,14 @@ fun ImovelDashboardSection(
                     modifier = Modifier
                         .weight(1f)
                         .then(
-                            if (estadiaColorToTenantsNamesChunked[1].isNotEmpty()) Modifier.widthIn(max = 360.dp)
+                            if (estadiaColorToHospedesNamesChunked[1].isNotEmpty()) Modifier.widthIn(max = 360.dp)
                             else Modifier
                         )
                 ) {
-                    estadiaColorToTenantsNamesChunked[0]
-                        .forEach { (estadiaId, estadiaTenantColor, clienteName) ->
+                    estadiaColorToHospedesNamesChunked[0]
+                        .forEach { (estadiaId, estadiaHospedeColor, clienteName) ->
                             ColoredLabel(
-                                color = estadiaTenantColor(),
+                                color = estadiaHospedeColor(),
                                 label = clienteName,
                                 onClick = { onViewEstadia(estadiaId) },
                             )
@@ -167,17 +167,17 @@ fun ImovelDashboardSection(
                         }
                 }
 
-                if (estadiaColorToTenantsNamesChunked[1].isNotEmpty()) {
+                if (estadiaColorToHospedesNamesChunked[1].isNotEmpty()) {
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .widthIn(max = 360.dp)
                     ) {
-                        estadiaColorToTenantsNamesChunked[1]
-                            .forEach { (estadiaId, estadiaTenantColor, clienteName) ->
+                        estadiaColorToHospedesNamesChunked[1]
+                            .forEach { (estadiaId, estadiaHospedeColor, clienteName) ->
                                 ColoredLabel(
-                                    color = estadiaTenantColor(),
+                                    color = estadiaHospedeColor(),
                                     label = clienteName,
                                     onClick = { onViewEstadia(estadiaId) },
                                 )

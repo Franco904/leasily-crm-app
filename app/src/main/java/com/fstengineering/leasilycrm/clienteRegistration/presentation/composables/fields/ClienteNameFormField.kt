@@ -18,7 +18,7 @@ fun ClienteNameFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.lead_tenant_registration_name_label),
+        label = stringResource(R.string.cliente_registration_name_label),
         value = name ?: "",
         onValueChange = { onNameChange(it.capitalizeFirst()) },
         isInvalid = error != null,

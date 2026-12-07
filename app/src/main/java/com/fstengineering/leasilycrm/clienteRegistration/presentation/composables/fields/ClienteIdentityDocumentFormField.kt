@@ -16,7 +16,7 @@ fun ClienteIdentityDocumentFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.lead_tenant_registration_identity_document_label),
+        label = stringResource(R.string.cliente_registration_identity_document_label),
         value = identityDocument ?: "",
         onValueChange = { onIdentityDocumentChange(it) },
         maxLength = 50,

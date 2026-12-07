@@ -15,7 +15,7 @@ fun ClienteNameDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.Outlined.Person,
-        label = stringResource(R.string.lead_tenant_registration_name_label),
+        label = stringResource(R.string.cliente_registration_name_label),
         value = name ?: "",
         modifier = modifier
     )

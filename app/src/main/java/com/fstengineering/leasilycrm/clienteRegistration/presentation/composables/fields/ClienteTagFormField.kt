@@ -55,7 +55,7 @@ fun ClienteTagFormField(
                         .padding(end = 8.dp)
                 )
             },
-            label = stringResource(R.string.lead_tenant_registration_tag_label),
+            label = stringResource(R.string.cliente_registration_tag_label),
             value = tag ?: "",
             onValueChange = { onTagChange(it.capitalizeFirst()) },
             maxLength = 100,

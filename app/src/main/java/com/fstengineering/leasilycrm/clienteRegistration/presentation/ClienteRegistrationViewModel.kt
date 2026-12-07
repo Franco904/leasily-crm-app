@@ -162,7 +162,7 @@ class ClienteRegistrationViewModel(
             val messageId = when {
                 formToEdit == null -> R.string.create_lead_success_message
                 form.isLead -> R.string.edit_lead_success_message
-                else -> R.string.edit_tenant_success_message
+                else -> R.string.edit_hospede_success_message
             }
 
             _uiEvents.trySend(UiEvent.CloseScreenWithSnackbar(messageId))

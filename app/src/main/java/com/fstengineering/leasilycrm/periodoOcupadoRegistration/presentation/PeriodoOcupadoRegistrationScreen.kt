@@ -371,8 +371,8 @@ fun PeriodoOcupadoRegistrationScreen(
                         PeriodoOcupadoRegistrationListState.SelectingCliente -> {
                             if (clientes.isEmpty()) {
                                 HospedesEmptySection(
-                                    messageId = if (isSearching) R.string.tenants_empty_search_text
-                                    else R.string.tenants_empty_select_text,
+                                    messageId = if (isSearching) R.string.hospedes_empty_search_text
+                                    else R.string.hospedes_empty_select_text,
                                 )
                             } else {
                                 EstadiaClienteSelectionList(

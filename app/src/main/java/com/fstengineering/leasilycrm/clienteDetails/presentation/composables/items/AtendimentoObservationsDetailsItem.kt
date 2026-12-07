@@ -15,7 +15,7 @@ fun AtendimentoObservationsDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.AutoMirrored.Outlined.Notes,
-        label = stringResource(R.string.lead_tenant_atendimento_details_observations_title),
+        label = stringResource(R.string.cliente_atendimento_details_observations_title),
         value = observations ?: stringResource(R.string.not_registered_info_body_text),
         isEmptyText = observations == null,
         modifier = modifier

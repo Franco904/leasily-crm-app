@@ -58,7 +58,7 @@ fun ClienteRegistrationTopAppBar(
                         when {
                             isEditing -> {
                                 if (isLead) R.string.lead_registration_top_app_bar_title_edit
-                                else R.string.tenant_registration_top_app_bar_title_edit
+                                else R.string.hospede_registration_top_app_bar_title_edit
                             }
 
                             else -> R.string.lead_registration_top_app_bar_title_create

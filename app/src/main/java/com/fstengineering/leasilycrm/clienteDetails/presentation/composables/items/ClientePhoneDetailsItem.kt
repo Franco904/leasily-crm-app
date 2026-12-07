@@ -15,7 +15,7 @@ fun ClientePhoneDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.Outlined.Phone,
-        label = stringResource(R.string.lead_tenant_registration_phone_label),
+        label = stringResource(R.string.cliente_registration_phone_label),
         value = phone ?: stringResource(R.string.not_registered_info_body_text),
         isEmptyText = phone == null,
         modifier = modifier
