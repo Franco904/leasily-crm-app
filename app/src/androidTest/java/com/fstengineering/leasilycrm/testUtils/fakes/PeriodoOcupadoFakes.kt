@@ -25,7 +25,7 @@ suspend fun AppDatabase.insertFakePeriodoOcupado(
     vehicleColor: String? = null,
     vehicleLicensePlate: String? = null,
     totalPrice: Int? = null,
-    commission: Int? = null,
+    comissao: Int? = null,
 ): Long = insertEstadiaOrm(
     EstadiaOrm(
         id = null,
@@ -40,7 +40,7 @@ suspend fun AppDatabase.insertFakePeriodoOcupado(
         isAutoCheckIn = null,
         isAutoCheckOut = null,
         totalPrice = totalPrice?.toDecimal(),
-        commission = commission?.toDecimal(),
+        comissao = comissao?.toDecimal(),
         observations = observations,
         isDeleted = false,
         status = status.id,

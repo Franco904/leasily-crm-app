@@ -39,8 +39,8 @@ fun ImoveisEmptySection(
         Spacer(modifier = Modifier.height(12.dp))
         Text(
             text = stringResource(
-                if (isSearchingImovel) R.string.properties_empty_search_text
-                else R.string.properties_empty_text
+                if (isSearchingImovel) R.string.imoveis_empty_search_text
+                else R.string.imoveis_empty_text
             ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

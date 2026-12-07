@@ -25,7 +25,7 @@ fun ImovelOtherCharacteristicsDetailsItems(
         modifier = modifier
     ) {
         Text(
-            text = stringResource(R.string.property_registration_other_characteristics_title),
+            text = stringResource(R.string.imovel_registration_other_characteristics_title),
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
             color = MaterialTheme.colorScheme.onSurface,
         )

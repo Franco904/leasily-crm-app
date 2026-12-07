@@ -35,7 +35,7 @@ fun ImovelPicturesEmptySection(
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = stringResource(R.string.property_registration_pictures_empty_text),
+            text = stringResource(R.string.imovel_registration_pictures_empty_text),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier

@@ -129,7 +129,7 @@ fun HomeScreen(
                     corretorProfilePictureUrl = corretorProfilePictureUrl,
                     hasSearchButton = currentBottomNavDestination in listOf(
                         BottomNavBarDestination.Leads,
-                        BottomNavBarDestination.Tenants,
+                        BottomNavBarDestination.Hospedes,
                     ),
                     onBack = {
                         isSearching = false
@@ -191,7 +191,7 @@ fun HomeScreen(
                 composable<Destinations.Home.Dashboard> { dashboardPage() }
 
                 composable<Destinations.Home.Leads> { leadsPage(isSearching, searchInput) }
-                composable<Destinations.Home.Tenants> { hospedesPage(isSearching, searchInput) }
+                composable<Destinations.Home.Hospedes> { hospedesPage(isSearching, searchInput) }
                 composable<Destinations.Home.PeriodosOcupados> { periodosOcupadosPage() }
             }
         }

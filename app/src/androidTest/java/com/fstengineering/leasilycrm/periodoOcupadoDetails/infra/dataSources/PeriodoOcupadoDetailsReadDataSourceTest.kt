@@ -165,7 +165,7 @@ class PeriodoOcupadoDetailsReadDataSourceTest : IntegrationTest() {
                 vehicleColor = "Prata",
                 vehicleLicensePlate = "ABC1D23",
                 totalPrice = 3000,
-                commission = 300,
+                comissao = 300,
             )
 
             val periodoOcupado = watchPeriodoOcupado(estadiaId)
@@ -178,7 +178,7 @@ class PeriodoOcupadoDetailsReadDataSourceTest : IntegrationTest() {
             periodoOcupado.vehicleLicensePlate shouldBeEqualTo "ABC1D23"
 
             periodoOcupado.totalPrice shouldBeEqualTo 3000.toDecimal()
-            periodoOcupado.commission shouldBeEqualTo 300.toDecimal()
+            periodoOcupado.comissao shouldBeEqualTo 300.toDecimal()
 
             periodoOcupado.checkInDateTime shouldBeEqualTo fakePeriodoOcupadoCheckIn
             periodoOcupado.checkInHourMinute shouldBeEqualTo (14 to 30)

@@ -34,7 +34,7 @@ fun PeriodoOcupadoTypeDialog(
     AlertDialog(
         title = {
             Text(
-                text = stringResource(R.string.stay_type_dialog_title),
+                text = stringResource(R.string.estadia_type_dialog_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -68,12 +68,12 @@ fun PeriodoOcupadoTypeDialog(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column {
                             Text(
-                                text = stringResource(R.string.stay_type_stay_title),
+                                text = stringResource(R.string.estadia_type_estadia_title),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = stringResource(R.string.stay_type_stay_description),
+                                text = stringResource(R.string.estadia_type_estadia_description),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -108,12 +108,12 @@ fun PeriodoOcupadoTypeDialog(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column {
                             Text(
-                                text = stringResource(R.string.stay_type_unavailable_period_title),
+                                text = stringResource(R.string.estadia_type_periodo_indisponivel_title),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = stringResource(R.string.stay_type_unavailable_period_description),
+                                text = stringResource(R.string.estadia_type_periodo_indisponivel_description),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

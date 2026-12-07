@@ -45,7 +45,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.com
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaClienteVehicleColorFormField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaClienteVehicleLicensePlateFormField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaClienteVehicleMakeFormField
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaCommissionFormField
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaComissaoFormField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaImovelFormField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaPeriodFormField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaTotalPriceFormField
@@ -66,8 +66,8 @@ fun EstadiaRegistrationFormSection(
     onFormChange: (PeriodoOcupadoFormUiState.Loaded.Estadia) -> Unit,
     totalPriceInput: String,
     onTotalPriceChange: (String) -> Unit,
-    commissionInput: String,
-    onCommissionChange: (String) -> Unit,
+    comissaoInput: String,
+    onComissaoChange: (String) -> Unit,
     estadiaFormErrors: ImmutableMap<PeriodoOcupadoField, Int?>,
     onSelectImovel: (isEnabled: Boolean) -> Unit,
     onSelectCliente: (isEnabled: Boolean) -> Unit,
@@ -88,7 +88,7 @@ fun EstadiaRegistrationFormSection(
 
     val vehicleColorFieldFocusRequester = remember { FocusRequester() }
     val vehicleLicensePlateFieldFocusRequester = remember { FocusRequester() }
-    val commissionFieldFocusRequester = remember { FocusRequester() }
+    val comissaoFieldFocusRequester = remember { FocusRequester() }
 
     val initialDateSelection = remember {
         val today = dateProvider.now()
@@ -188,7 +188,7 @@ fun EstadiaRegistrationFormSection(
         item { Spacer(modifier = Modifier.height(24.dp)) }
         item {
             Text(
-                text = stringResource(R.string.stay_registration_stay_title),
+                text = stringResource(R.string.estadia_registration_estadia_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -196,7 +196,7 @@ fun EstadiaRegistrationFormSection(
         item { Spacer(modifier = Modifier.height(16.dp)) }
         item {
             CountAnswerCounter(
-                label = stringResource(R.string.stay_registration_qt_guests_label),
+                label = stringResource(R.string.estadia_registration_qt_guests_label),
                 count = form.guests,
                 onCountChange = { onFormChange(form.copy(guests = it)) },
             )
@@ -262,7 +262,7 @@ fun EstadiaRegistrationFormSection(
                     }
                     Spacer(modifier = Modifier.height(16.dp))
                     AppCheckbox(
-                        label = stringResource(R.string.stay_registration_is_auto_check_in_label),
+                        label = stringResource(R.string.estadia_registration_is_auto_check_in_label),
                         isChecked = form.isAutoCheckIn,
                         onCheckedChange = { newIsAutoCheckIn ->
                             onFormChange(form.copy(isAutoCheckIn = newIsAutoCheckIn))
@@ -292,7 +292,7 @@ fun EstadiaRegistrationFormSection(
                     }
                     Spacer(modifier = Modifier.height(16.dp))
                     AppCheckbox(
-                        label = stringResource(R.string.stay_registration_is_auto_check_out_label),
+                        label = stringResource(R.string.estadia_registration_is_auto_check_out_label),
                         isChecked = form.isAutoCheckOut,
                         onCheckedChange = { newIsAutoCheckOut ->
                             onFormChange(form.copy(isAutoCheckOut = newIsAutoCheckOut))
@@ -309,20 +309,20 @@ fun EstadiaRegistrationFormSection(
             EstadiaTotalPriceFormField(
                 totalPrice = totalPriceInput,
                 onTotalPriceChange = onTotalPriceChange,
-                onDone = { commissionFieldFocusRequester.requestFocus() },
+                onDone = { comissaoFieldFocusRequester.requestFocus() },
             )
         }
         item { Spacer(modifier = Modifier.height(28.dp)) }
-        item(key = PeriodoOcupadoField.Commission) {
+        item(key = PeriodoOcupadoField.Comissao) {
             Box(
                 modifier = Modifier
-                    .bringIntoViewRequester(bringIntoViewRequesters.getValue(PeriodoOcupadoField.Commission))
+                    .bringIntoViewRequester(bringIntoViewRequesters.getValue(PeriodoOcupadoField.Comissao))
             ) {
-                EstadiaCommissionFormField(
-                    commission = commissionInput,
-                    onCommissionChange = onCommissionChange,
-                    error = estadiaFormErrors[PeriodoOcupadoField.Commission],
-                    fieldFocusRequester = commissionFieldFocusRequester,
+                EstadiaComissaoFormField(
+                    comissao = comissaoInput,
+                    onComissaoChange = onComissaoChange,
+                    error = estadiaFormErrors[PeriodoOcupadoField.Comissao],
+                    fieldFocusRequester = comissaoFieldFocusRequester,
                     onDone = { onLastTextFieldDone() },
                 )
             }
@@ -376,7 +376,7 @@ fun EstadiaRegistrationFormSection(
     }
     if (mustShowEstadiaCheckInTimePickerDialog) {
         TimePickerDialog(
-            title = stringResource(R.string.stay_registration_check_in_time_picker_dialog_title),
+            title = stringResource(R.string.estadia_registration_check_in_time_picker_dialog_title),
             onTimeSelect = {
                 onFormChange(
                     form.copy(checkInTime = Pair(it.hour, it.minute))
@@ -387,7 +387,7 @@ fun EstadiaRegistrationFormSection(
     }
     if (mustShowEstadiaCheckOutTimePickerDialog) {
         TimePickerDialog(
-            title = stringResource(R.string.stay_registration_check_out_time_picker_dialog_title),
+            title = stringResource(R.string.estadia_registration_check_out_time_picker_dialog_title),
             onTimeSelect = {
                 onFormChange(
                     form.copy(checkOutTime = Pair(it.hour, it.minute))

@@ -18,7 +18,7 @@ fun StreetAddressFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_street_address_label),
+        label = stringResource(R.string.imovel_registration_street_address_label),
         value = value ?: "",
         onValueChange = { onValueChange(it.capitalizeFirst()) },
         isInvalid = error != null,

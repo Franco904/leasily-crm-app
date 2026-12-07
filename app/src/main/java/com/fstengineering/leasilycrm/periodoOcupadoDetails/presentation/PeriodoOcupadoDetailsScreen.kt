@@ -91,8 +91,8 @@ fun PeriodoOcupadoDetailsScreen(
 
                 is FinishPeriodoOcupadoDelete -> {
                     val messageId =
-                        if (loaded?.isPeriodoIndisponivel == true) R.string.delete_unavailable_period_success_message
-                        else R.string.delete_stay_success_message
+                        if (loaded?.isPeriodoIndisponivel == true) R.string.delete_periodo_indisponivel_success_message
+                        else R.string.delete_estadia_success_message
 
                     onUiEvent(UiEvent.ShowSnackBar(messageId))
                 }
@@ -100,7 +100,7 @@ fun PeriodoOcupadoDetailsScreen(
                 RegisterCheckInSuccess -> {
                     onUiEvent(
                         UiEvent.ShowActionSnackBar(
-                            R.string.register_check_in_stay_success_message,
+                            R.string.register_check_in_estadia_success_message,
                             R.string.undo_button_text,
                             viewModel::undoRegisterEstadiaCheckIn,
                         )
@@ -110,7 +110,7 @@ fun PeriodoOcupadoDetailsScreen(
                 RegisterCheckOutSuccess -> {
                     onUiEvent(
                         UiEvent.ShowActionSnackBar(
-                            R.string.register_check_out_stay_success_message,
+                            R.string.register_check_out_estadia_success_message,
                             R.string.undo_button_text,
                             viewModel::undoRegisterEstadiaCheckOut,
                         )

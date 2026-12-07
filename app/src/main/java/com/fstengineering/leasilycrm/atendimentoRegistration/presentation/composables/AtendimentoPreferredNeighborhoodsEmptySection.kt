@@ -35,7 +35,7 @@ fun AtendimentoPreferredNeighborhoodsEmptySection(
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = stringResource(R.string.assistance_registration_no_selected_searched_neighborhoods),
+            text = stringResource(R.string.atendimento_registration_no_selected_searched_neighborhoods),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier

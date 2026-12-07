@@ -20,11 +20,11 @@ fun InteracaoDateFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.assistance_registration_interaction_registration_interaction_date_label),
+        label = stringResource(R.string.atendimento_registration_interacao_registration_interacao_date_label),
         value = when {
             interacaoDate != null -> {
                 stringResource(
-                    R.string.assistance_registration_interaction_registration_interaction_date_value,
+                    R.string.atendimento_registration_interacao_registration_interacao_date_value,
                     interacaoDate.dayOfMonth.formatToTwoDigitsDateTime(),
                     interacaoDate.month.formatToTwoDigitsDateTime(),
                     interacaoDate.year,

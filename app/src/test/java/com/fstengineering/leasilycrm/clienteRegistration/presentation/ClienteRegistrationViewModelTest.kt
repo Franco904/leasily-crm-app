@@ -39,7 +39,7 @@ class ClienteRegistrationViewModelTest {
             AppResult.Success(emptyList())
         coEvery { clienteRegistrationReadDataSourceMock.getCities() } returns
             AppResult.Success(emptyList())
-        coEvery { clienteRegistrationReadDataSourceMock.getContactOrigins() } returns
+        coEvery { clienteRegistrationReadDataSourceMock.getOrigensContato() } returns
             AppResult.Success(emptyList())
     }
 
@@ -68,7 +68,7 @@ class ClienteRegistrationViewModelTest {
                     identityDocument = cliente.identityDocument,
                     phone = cliente.phone,
                     email = cliente.email,
-                    contactOrigin = cliente.contactOrigin,
+                    origemContato = cliente.origemContato,
                     observations = cliente.observations,
                     isLead = cliente.isLead,
                 )
@@ -96,7 +96,7 @@ class ClienteRegistrationViewModelTest {
                     AppResult.Success(listOf("VIP"))
                 coEvery { clienteRegistrationReadDataSourceMock.getCities() } returns
                     AppResult.Success(listOf("Florianópolis"))
-                coEvery { clienteRegistrationReadDataSourceMock.getContactOrigins() } returns
+                coEvery { clienteRegistrationReadDataSourceMock.getOrigensContato() } returns
                     AppResult.Success(listOf("Instagram"))
                 val sut = createSut(route = Destinations.ClienteRegistration(clienteId = null))
 
@@ -104,7 +104,7 @@ class ClienteRegistrationViewModelTest {
 
                 sut.pastTags.value shouldBeEqualTo persistentListOf("VIP")
                 sut.pastCities.value shouldBeEqualTo persistentListOf("Florianópolis")
-                sut.pastContactOrigins.value shouldBeEqualTo persistentListOf("Instagram")
+                sut.pastOrigensContato.value shouldBeEqualTo persistentListOf("Instagram")
             }
 
         @Test
@@ -237,7 +237,7 @@ class ClienteRegistrationViewModelTest {
                     sut.saveCliente()
 
                     awaitItem() shouldBeEqualTo ClienteRegistrationViewModel.UiEvent.CloseScreenWithSnackbar(
-                        messageId = R.string.edit_tenant_success_message,
+                        messageId = R.string.edit_hospede_success_message,
                     )
                 }
             }
@@ -376,7 +376,7 @@ class ClienteRegistrationViewModelTest {
         identityDocument = faker.random.nextUUID(),
         phone = faker.random.nextInt(bound = 999999999).toString(),
         email = "${faker.random.nextUUID()}@leasily.com",
-        contactOrigin = faker.random.nextUUID(),
+        origemContato = faker.random.nextUUID(),
         observations = faker.random.nextUUID(),
         isLead = isLead,
     )

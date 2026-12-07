@@ -8,18 +8,18 @@
 
     <!-- Home -->
     <string name="home_crm_metrics_label">Desempenho</string>
-    <string name="home_properties_label">Imóveis</string>
-    <string name="home_property_owners_label">Proprietários</string>
+    <string name="home_imoveis_label">Imóveis</string>
+    <string name="home_proprietarios_label">Proprietários</string>
 
     <string name="home_dashboard_label">Painel</string>
     <string name="home_leads_label">Leads</string>
-    <string name="home_tenants_label">Hóspedes</string>
+    <string name="home_hospedes_label">Hóspedes</string>
     <string name="home_occupation_label">Ocupação</string>
 
     <!-- Search -->
-    <string name="search_property_label">Buscar imóvel</string>
+    <string name="search_imovel_label">Buscar imóvel</string>
     <string name="search_lead_label">Buscar lead</string>
-    <string name="search_tenant_label">Buscar hóspede</string>
+    <string name="search_hospede_label">Buscar hóspede</string>
 
     <!-- Settings -->
     <string name="settings_top_app_bar_title">Configurações</string>
@@ -44,36 +44,36 @@
     <string name="dashboard_my_metrics_title">Minhas métricas</string>
 
     <string name="dashboard_leads_group_title">Leads</string>
-    <string name="dashboard_stay_bookings_group_title">Reservas</string>
-    <string name="dashboard_commission_invoice_group_title">Faturamento</string>
+    <string name="dashboard_estadia_bookings_group_title">Reservas</string>
+    <string name="dashboard_faturamento_group_title">Faturamento</string>
 
     <string name="dashboard_monthly_lead_generation_metric_title">Geração total de leads</string>
     <string name="dashboard_monthly_lead_generation_metric_description">Mede o número de novos leads gerados em cada mês.</string>
-    <string name="dashboard_monthly_lead_generation_per_tenant_tag_metric_title">Geração de leads por categoria de hóspede</string>
-    <string name="dashboard_monthly_lead_generation_per_tenant_tag_metric_description">Mede o número de novos leads gerados por categoria de hóspede em cada mês.</string>
-    <string name="dashboard_lead_contact_channels_distribution_metric_title">Canais de contato dos leads</string>
-    <string name="dashboard_lead_contact_channels_distribution_metric_description">Mede a distribuição atual dos leads por seus respectivos canais de contato.</string>
+    <string name="dashboard_monthly_lead_generation_per_cliente_tag_metric_title">Geração de leads por categoria de hóspede</string>
+    <string name="dashboard_monthly_lead_generation_per_cliente_tag_metric_description">Mede o número de novos leads gerados por categoria de hóspede em cada mês.</string>
+    <string name="dashboard_lead_origens_contato_distribution_metric_title">Canais de contato dos leads</string>
+    <string name="dashboard_lead_origens_contato_distribution_metric_description">Mede a distribuição atual dos leads por seus respectivos canais de contato.</string>
 
     <string name="dashboard_leads_body_text">leads</string>
-    <string name="dashboard_stay_bookings_body_text">reservas</string>
+    <string name="dashboard_estadia_bookings_body_text">reservas</string>
     <string name="dashboard_leads_qtd_body_text">Número de leads</string>
-    <string name="dashboard_stay_bookings_qtd_body_text">Número de reservas de estadia</string>
-    <string name="dashboard_commission_invoice_body_text">Faturamento</string>
+    <string name="dashboard_estadia_bookings_qtd_body_text">Número de reservas de estadia</string>
+    <string name="dashboard_faturamento_body_text">Faturamento</string>
     <string name="dashboard_average_ticket_body_text">Ticket médio</string>
 
     <string name="dashboard_monthly_new_bookings_metric_title">Novas reservas</string>
     <string name="dashboard_monthly_new_bookings_metric_description">Mede o número de novas reservas de estadia agendadas em cada mês.</string>
-    <string name="dashboard_monthly_new_bookings_per_tenant_tag_metric_title">Novas reservas por categoria de hóspede</string>
-    <string name="dashboard_monthly_new_bookings_per_tenant_tag_metric_description">Mede o número de novas reservas de estadia agendadas por categoria de hóspede em cada mês.</string>
+    <string name="dashboard_monthly_new_bookings_per_cliente_tag_metric_title">Novas reservas por categoria de hóspede</string>
+    <string name="dashboard_monthly_new_bookings_per_cliente_tag_metric_description">Mede o número de novas reservas de estadia agendadas por categoria de hóspede em cada mês.</string>
     <string name="dashboard_monthly_new_bookings_per_top3_neighborhoods_metric_title">Bairros mais alugados</string>
     <string name="dashboard_monthly_new_bookings_per_top3_neighborhoods_metric_description">Mede o número de novas reservas de estadia agendadas nos 3 bairros mais alugados pelo corretor em cada mês.</string>
 
-    <string name="dashboard_monthly_commission_invoice_metric_title">Faturamento total (R$)</string>
-    <string name="dashboard_monthly_commission_invoice_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada em cada mês.</string>
-    <string name="dashboard_monthly_commission_invoice_per_tenant_tag_metric_title">Faturamento por categoria de hóspede (R$)</string>
-    <string name="dashboard_monthly_commission_invoice_per_tenant_tag_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada por categoria de hóspede em cada mês.</string>
-    <string name="dashboard_monthly_commission_invoice_per_top3_neighborhoods_metric_title">Bairros mais rentáveis (R$)</string>
-    <string name="dashboard_monthly_commission_invoice_per_top3_neighborhoods_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada nos 3 bairros mais rentáveis de cada mês.</string>
+    <string name="dashboard_monthly_faturamento_metric_title">Faturamento total (R$)</string>
+    <string name="dashboard_monthly_faturamento_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada em cada mês.</string>
+    <string name="dashboard_monthly_faturamento_per_cliente_tag_metric_title">Faturamento por categoria de hóspede (R$)</string>
+    <string name="dashboard_monthly_faturamento_per_cliente_tag_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada por categoria de hóspede em cada mês.</string>
+    <string name="dashboard_monthly_faturamento_per_top3_neighborhoods_metric_title">Bairros mais rentáveis (R$)</string>
+    <string name="dashboard_monthly_faturamento_per_top3_neighborhoods_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada nos 3 bairros mais rentáveis de cada mês.</string>
     <string name="dashboard_average_monthly_ticket_metric_title">Ticket médio (R$)</string>
     <string name="dashboard_average_monthly_ticket_metric_description">Mede o faturamento médio do corretor (comissão recebida) em cada mês, dividindo o faturamento total do mês pelo número de estadias de aluguel de temporada do mesmo período.</string>
 
@@ -83,173 +83,173 @@
     <string name="dashboard_crm_metric_chart_last_12_months_empty_text">Nenhum dado nos últimos 12 meses.</string>
     <string name="dashboard_crm_metric_chart_empty_text">Nenhum dado para exibir.</string>
 
-    <!-- Properties -->
-    <string name="properties_top_app_bar_title">Imóveis</string>
-    <string name="properties_empty_text">Nenhum imóvel registrado.</string>
-    <string name="properties_empty_search_text">Nenhum imóvel encontrado.</string>
-    <plurals name="properties_number_of_properties">
+    <!-- Imoveis -->
+    <string name="imoveis_top_app_bar_title">Imóveis</string>
+    <string name="imoveis_empty_text">Nenhum imóvel registrado.</string>
+    <string name="imoveis_empty_search_text">Nenhum imóvel encontrado.</string>
+    <plurals name="imoveis_number_of_imoveis">
         <item quantity="one">%1$d imóvel</item>
         <item quantity="other">%1$d imóveis</item>
     </plurals>
 
-    <string name="properties_sea_proximity_distance_to_sea">%1$s m até o mar</string>
-    <plurals name="properties_qt_bedrooms">
+    <string name="imoveis_sea_proximity_distance_to_sea">%1$s m até o mar</string>
+    <plurals name="imoveis_qt_bedrooms">
         <item quantity="one">%1$d dormitório</item>
         <item quantity="other">%1$d dormitórios</item>
     </plurals>
 
-    <string name="properties_delete_dialog_headline">Excluir imóvel?</string>
-    <string name="properties_delete_dialog_supporting_text">Se confirmada a exclusão, este imóvel e suas estadias não estarão mais disponíveis.</string>
+    <string name="imoveis_delete_dialog_headline">Excluir imóvel?</string>
+    <string name="imoveis_delete_dialog_supporting_text">Se confirmada a exclusão, este imóvel e suas estadias não estarão mais disponíveis.</string>
 
-    <!-- Property registration -->
-    <string name="property_registration_top_app_bar_title_create">Novo imóvel</string>
-    <string name="property_registration_top_app_bar_title_edit">Editar imóvel</string>
+    <!-- Imovel registration -->
+    <string name="imovel_registration_top_app_bar_title_create">Novo imóvel</string>
+    <string name="imovel_registration_top_app_bar_title_edit">Editar imóvel</string>
 
-    <string name="property_registration_step_1_title">Identificação</string>
-    <string name="property_registration_step_2_title">Características básicas</string>
-    <string name="property_registration_step_3_title">Financeiro</string>
-    <string name="property_registration_step_4_title">Informações adicionais</string>
+    <string name="imovel_registration_step_1_title">Identificação</string>
+    <string name="imovel_registration_step_2_title">Características básicas</string>
+    <string name="imovel_registration_step_3_title">Financeiro</string>
+    <string name="imovel_registration_step_4_title">Informações adicionais</string>
 
-    <string name="property_registration_property_owner_title">Proprietário</string>
-    <string name="property_registration_property_type_title">Tipo do imóvel</string>
-    <string name="property_registration_neighborhood_label">Bairro</string>
-    <string name="property_registration_street_address_label">Logradouro</string>
-    <string name="property_registration_cep_postal_code_label">CEP</string>
-    <string name="property_registration_number_label">Número</string>
-    <string name="property_registration_address_line_2_label">Complemento</string>
-    <string name="property_registration_parking_spot_number_label">Vaga de estacionamento (número)</string>
-    <string name="property_registration_parking_basement_level_number_label">Subsolo do estacionamento (número)</string>
-    <string name="property_registration_hobby_box_number_label">Hobby box (número)</string>
+    <string name="imovel_registration_proprietario_title">Proprietário</string>
+    <string name="imovel_registration_imovel_type_title">Tipo do imóvel</string>
+    <string name="imovel_registration_neighborhood_label">Bairro</string>
+    <string name="imovel_registration_street_address_label">Logradouro</string>
+    <string name="imovel_registration_cep_postal_code_label">CEP</string>
+    <string name="imovel_registration_number_label">Número</string>
+    <string name="imovel_registration_address_line_2_label">Complemento</string>
+    <string name="imovel_registration_parking_spot_number_label">Vaga de estacionamento (número)</string>
+    <string name="imovel_registration_parking_basement_level_number_label">Subsolo do estacionamento (número)</string>
+    <string name="imovel_registration_hobby_box_number_label">Hobby box (número)</string>
 
-    <string name="property_registration_bedrooms_body_text">Dormitórios</string>
-    <string name="property_registration_en_suites_body_text">Suítes</string>
-    <string name="property_registration_double_beds_body_text">Camas de casal</string>
-    <string name="property_registration_single_beds_body_text">Camas de solteiro</string>
-    <string name="property_registration_bathrooms_body_text">Banheiros</string>
-    <string name="property_registration_parking_spots_body_text">Vagas de estacionamento</string>
-    <string name="property_registration_air_conditioners_body_text">Ares condicionados</string>
-    <string name="property_registration_max_guests_body_text">Máximo de hóspedes</string>
-    <string name="property_registration_sea_proximity_type_title">Proximidade para o mar</string>
-    <string name="property_registration_distance_to_sea_label">Distância</string>
-    <string name="property_registration_included_items_label">Itens incluídos</string>
-    <string name="property_registration_does_not_include_items_body_text">Não inclui itens</string>
-    <string name="property_registration_other_characteristics_title">Outras características</string>
+    <string name="imovel_registration_bedrooms_body_text">Dormitórios</string>
+    <string name="imovel_registration_en_suites_body_text">Suítes</string>
+    <string name="imovel_registration_double_beds_body_text">Camas de casal</string>
+    <string name="imovel_registration_single_beds_body_text">Camas de solteiro</string>
+    <string name="imovel_registration_bathrooms_body_text">Banheiros</string>
+    <string name="imovel_registration_parking_spots_body_text">Vagas de estacionamento</string>
+    <string name="imovel_registration_air_conditioners_body_text">Ares condicionados</string>
+    <string name="imovel_registration_max_guests_body_text">Máximo de hóspedes</string>
+    <string name="imovel_registration_sea_proximity_type_title">Proximidade para o mar</string>
+    <string name="imovel_registration_distance_to_sea_label">Distância</string>
+    <string name="imovel_registration_included_items_label">Itens incluídos</string>
+    <string name="imovel_registration_does_not_include_items_body_text">Não inclui itens</string>
+    <string name="imovel_registration_other_characteristics_title">Outras características</string>
 
-    <string name="property_registration_cleaning_service_tax_label">Valor da faxina</string>
-    <string name="property_registration_does_not_include_cleaning_service_body_text">Não inclui serviço de faxina</string>
-    <string name="property_registration_daily_price_label">Valores da diária por período</string>
+    <string name="imovel_registration_taxa_limpeza_label">Valor da faxina</string>
+    <string name="imovel_registration_does_not_include_taxa_limpeza_body_text">Não inclui serviço de faxina</string>
+    <string name="imovel_registration_diaria_label">Valores da diária por período</string>
 
-    <string name="property_registration_date_range_price_dialog_title_create">Novo valor de diária</string>
-    <string name="property_registration_date_range_price_dialog_title_edit">Editar valor de diária</string>
-    <string name="property_registration_date_range_price_dialog_supporting_text">Preencha o valor da diária do aluguel estabelecido pelo proprietário para o período.</string>
-    <string name="property_registration_date_range_label">Período</string>
-    <string name="property_registration_date_range_value">%1$s/%2$s a %3$s/%4$s</string>
-    <string name="property_registration_price_amount_label">Valor da diária</string>
+    <string name="imovel_registration_date_range_price_dialog_title_create">Novo valor de diária</string>
+    <string name="imovel_registration_date_range_price_dialog_title_edit">Editar valor de diária</string>
+    <string name="imovel_registration_date_range_price_dialog_supporting_text">Preencha o valor da diária do aluguel estabelecido pelo proprietário para o período.</string>
+    <string name="imovel_registration_date_range_label">Período</string>
+    <string name="imovel_registration_date_range_value">%1$s/%2$s a %3$s/%4$s</string>
+    <string name="imovel_registration_price_amount_label">Valor da diária</string>
 
-    <string name="property_registration_property_price_empty_text">Nenhum valor de diária registrado.</string>
-    <string name="property_registration_price_delete_dialog_headline">Excluir valor de diária?</string>
-    <string name="property_registration_price_delete_dialog_supporting_text">Se confirmada a exclusão, este valor de diária não estará mais disponível.</string>
+    <string name="imovel_registration_imovel_price_empty_text">Nenhum valor de diária registrado.</string>
+    <string name="imovel_registration_price_delete_dialog_headline">Excluir valor de diária?</string>
+    <string name="imovel_registration_price_delete_dialog_supporting_text">Se confirmada a exclusão, este valor de diária não estará mais disponível.</string>
 
-    <string name="property_registration_pictures_label">Fotos</string>
-    <string name="property_registration_pictures_empty_text">Nenhuma foto do imóvel adicionada.</string>
-    <string name="property_registration_pictures_main_picture_label">Principal</string>
-    <string name="property_registration_observations_label">Observações sobre o imóvel</string>
+    <string name="imovel_registration_pictures_label">Fotos</string>
+    <string name="imovel_registration_pictures_empty_text">Nenhuma foto do imóvel adicionada.</string>
+    <string name="imovel_registration_pictures_main_picture_label">Principal</string>
+    <string name="imovel_registration_observations_label">Observações sobre o imóvel</string>
 
-    <string name="property_registration_property_owner_empty_text">Nenhum proprietário registrado.</string>
+    <string name="imovel_registration_proprietario_empty_text">Nenhum proprietário registrado.</string>
 
-    <!-- Property dashboard -->
-    <string name="property_dashboard_top_app_bar_title">Imóvel</string>
+    <!-- Imovel dashboard -->
+    <string name="imovel_dashboard_top_app_bar_title">Imóvel</string>
 
-    <string name="property_dashboard_property_owner_title">Proprietário</string>
-    <string name="property_dashboard_property_owner_deleted_text">Proprietário excluído</string>
-    <string name="property_dashboard_current_month_stays_title">Estadias no mês atual</string>
+    <string name="imovel_dashboard_proprietario_title">Proprietário</string>
+    <string name="imovel_dashboard_proprietario_deleted_text">Proprietário excluído</string>
+    <string name="imovel_dashboard_current_month_estadias_title">Estadias no mês atual</string>
 
-    <!-- Property details -->
-    <string name="property_details_top_app_bar_title">Imóvel</string>
+    <!-- Imovel details -->
+    <string name="imovel_details_top_app_bar_title">Imóvel</string>
 
-    <string name="property_details_tab_identification_label_title">Identificação</string>
-    <string name="property_details_top_financial_label_title">Financeiro</string>
+    <string name="imovel_details_tab_identification_label_title">Identificação</string>
+    <string name="imovel_details_top_financial_label_title">Financeiro</string>
 
-    <string name="property_details_location_title">Localização</string>
-    <string name="property_details_basic_characteristics_title">Características básicas</string>
+    <string name="imovel_details_location_title">Localização</string>
+    <string name="imovel_details_basic_characteristics_title">Características básicas</string>
 
-    <string name="property_details_apartment_specific_characteristics_body_text">Vaga %1$s, Subsolo %2$s, Hobby box %3$s</string>
+    <string name="imovel_details_apartment_specific_characteristics_body_text">Vaga %1$s, Subsolo %2$s, Hobby box %3$s</string>
 
-    <string name="property_details_no_bedrooms">Nenhum dormitório</string>
-    <plurals name="property_details_qt_bedrooms">
+    <string name="imovel_details_no_bedrooms">Nenhum dormitório</string>
+    <plurals name="imovel_details_qt_bedrooms">
         <item quantity="one">%1$d dormitório (%2$s)</item>
         <item quantity="other">%1$d dormitórios (%2$s)</item>
     </plurals>
 
-    <string name="property_details_no_en_suites">Nenhuma suíte</string>
-    <plurals name="property_details_qt_en_suites">
+    <string name="imovel_details_no_en_suites">Nenhuma suíte</string>
+    <plurals name="imovel_details_qt_en_suites">
         <item quantity="one">%1$d suíte</item>
         <item quantity="other">%1$d suítes</item>
     </plurals>
 
-    <string name="property_details_no_beds">Nenhuma cama</string>
-    <string name="property_details_no_double_beds">Nenhuma cama de casal e %1$s</string>
-    <string name="property_details_no_single_beds">Nenhuma cama de solteiro</string>
+    <string name="imovel_details_no_beds">Nenhuma cama</string>
+    <string name="imovel_details_no_double_beds">Nenhuma cama de casal e %1$s</string>
+    <string name="imovel_details_no_single_beds">Nenhuma cama de solteiro</string>
 
-    <plurals name="property_details_qt_double_beds">
+    <plurals name="imovel_details_qt_double_beds">
         <item quantity="one">%1$d cama de casal e %2$s</item>
         <item quantity="other">%1$d camas de casal e %2$s</item>
     </plurals>
-    <plurals name="property_details_qt_single_beds">
+    <plurals name="imovel_details_qt_single_beds">
         <item quantity="one">%1$d cama de solteiro</item>
         <item quantity="other">%1$d camas de solteiro</item>
     </plurals>
 
-    <string name="property_details_no_bathrooms">Nenhum banheiro</string>
-    <plurals name="property_details_qt_bathrooms">
+    <string name="imovel_details_no_bathrooms">Nenhum banheiro</string>
+    <plurals name="imovel_details_qt_bathrooms">
         <item quantity="one">%1$d banheiro</item>
         <item quantity="other">%1$d banheiros</item>
     </plurals>
 
-    <string name="property_details_no_parking_spots">Nenhuma vaga de estacionamento</string>
-    <plurals name="property_details_qt_parking_spots">
+    <string name="imovel_details_no_parking_spots">Nenhuma vaga de estacionamento</string>
+    <plurals name="imovel_details_qt_parking_spots">
         <item quantity="one">%1$d vaga de estacionamento</item>
         <item quantity="other">%1$d vagas de estacionamento</item>
     </plurals>
 
-    <string name="property_details_no_air_conditioners">Nenhum ar condicionado</string>
-    <plurals name="property_details_qt_air_conditioners">
+    <string name="imovel_details_no_air_conditioners">Nenhum ar condicionado</string>
+    <plurals name="imovel_details_qt_air_conditioners">
         <item quantity="one">%1$d ar condicionado</item>
         <item quantity="other">%1$d ares condicionados</item>
     </plurals>
 
-    <string name="property_details_no_max_guests">Sem restrição máxima de hóspedes</string>
-    <plurals name="property_details_qt_max_guests">
+    <string name="imovel_details_no_max_guests">Sem restrição máxima de hóspedes</string>
+    <plurals name="imovel_details_qt_max_guests">
         <item quantity="one">Máximo de %1$d hóspede</item>
         <item quantity="other">Máximo de %1$d hóspedes</item>
     </plurals>
 
-    <!-- Property stays -->
-    <string name="property_stays_top_app_bar_title">Estadias do imóvel</string>
+    <!-- Imovel estadias -->
+    <string name="imovel_estadias_top_app_bar_title">Estadias do imóvel</string>
 
-    <string name="property_stays_start_month_year_filter_field_placeholder">Início</string>
-    <string name="property_stays_end_month_year_filter_field_placeholder">Fim</string>
-    <string name="property_stays_month_year_filter_field_empty_text">Nenhum mês/ano para exibir</string>
+    <string name="imovel_estadias_start_month_year_filter_field_placeholder">Início</string>
+    <string name="imovel_estadias_end_month_year_filter_field_placeholder">Fim</string>
+    <string name="imovel_estadias_month_year_filter_field_empty_text">Nenhum mês/ano para exibir</string>
 
-    <!-- Property owners -->
-    <string name="property_owners_top_app_bar_title">Proprietários</string>
-    <string name="property_owners_empty_text">Nenhum proprietário registrado.</string>
-    <string name="property_owners_delete_dialog_headline">Excluir proprietário?</string>
-    <string name="property_owners_delete_dialog_supporting_text">Se confirmada a exclusão, este proprietário não estará mais disponível.</string>
+    <!-- Proprietarios -->
+    <string name="proprietarios_top_app_bar_title">Proprietários</string>
+    <string name="proprietarios_empty_text">Nenhum proprietário registrado.</string>
+    <string name="proprietarios_delete_dialog_headline">Excluir proprietário?</string>
+    <string name="proprietarios_delete_dialog_supporting_text">Se confirmada a exclusão, este proprietário não estará mais disponível.</string>
 
-    <!-- Property owner registration -->
-    <string name="property_owner_registration_top_app_bar_title_create">Novo proprietário</string>
-    <string name="property_owner_registration_top_app_bar_title_edit">Editar proprietário</string>
+    <!-- Proprietario registration -->
+    <string name="proprietario_registration_top_app_bar_title_create">Novo proprietário</string>
+    <string name="proprietario_registration_top_app_bar_title_edit">Editar proprietário</string>
 
-    <string name="property_owner_registration_name_label">Nome</string>
-    <string name="property_owner_registration_phone_label">Telefone</string>
-    <string name="property_owner_registration_email_label">Email</string>
-    <string name="property_owner_registration_payment_key_label">Chave de pagamento (PIX, outro)</string>
-    <string name="property_owner_registration_documents_title">Documentos</string>
-    <string name="property_owner_registration_documents_body_text">Documentos relacionados ao proprietário podem ser, por exemplo, cópia(s) do(s) contrato(s) de administração imobiliária.</string>
+    <string name="proprietario_registration_name_label">Nome</string>
+    <string name="proprietario_registration_phone_label">Telefone</string>
+    <string name="proprietario_registration_email_label">Email</string>
+    <string name="proprietario_registration_payment_key_label">Chave de pagamento (PIX, outro)</string>
+    <string name="proprietario_registration_documents_title">Documentos</string>
+    <string name="proprietario_registration_documents_body_text">Documentos relacionados ao proprietário podem ser, por exemplo, cópia(s) do(s) contrato(s) de administração imobiliária.</string>
 
-    <!-- Property owner details -->
-    <string name="property_owner_details_top_app_bar_title">Proprietário</string>
+    <!-- Proprietario details -->
+    <string name="proprietario_details_top_app_bar_title">Proprietário</string>
 
     <!-- Leads -->
     <string name="leads_empty_text">Nenhum lead registrado.</string>
@@ -261,279 +261,279 @@
     </plurals>
 
     <string name="lead_searching_qt_guests_empty_text">Quant. hóspedes não informada</string>
-    <string name="no_unfinished_assistance_text">Sem atendimento em andamento</string>
+    <string name="no_unfinished_atendimento_text">Sem atendimento em andamento</string>
 
     <string name="leads_delete_dialog_headline">Excluir lead?</string>
     <string name="leads_delete_dialog_supporting_text">Se confirmada a exclusão, este lead, seu(s) atendimento(s) e sua(s) estadia(s) não estarão mais disponíveis.</string>
 
-    <!-- Tenants -->
-    <string name="tenants_upcoming_stay_empty_text">Nenhum hóspede com estadia agendada.</string>
-    <string name="tenants_old_empty_text">Nenhum hóspede antigo.</string>
-    <string name="tenants_generic_empty_text">Nenhum hóspede registrado.</string>
-    <string name="tenants_empty_search_text">Nenhum hóspede encontrado.</string>
-    <string name="tenants_empty_select_text">Nenhum hóspede disponível.</string>
+    <!-- Hospedes -->
+    <string name="hospedes_upcoming_estadia_empty_text">Nenhum hóspede com estadia agendada.</string>
+    <string name="hospedes_old_empty_text">Nenhum hóspede antigo.</string>
+    <string name="hospedes_generic_empty_text">Nenhum hóspede registrado.</string>
+    <string name="hospedes_empty_search_text">Nenhum hóspede encontrado.</string>
+    <string name="hospedes_empty_select_text">Nenhum hóspede disponível.</string>
 
-    <plurals name="tenant_stay_qt_guests_label">
+    <plurals name="hospede_estadia_qt_guests_label">
         <item quantity="one">%1$d hóspede na estadia</item>
         <item quantity="other">%1$d hóspedes na estadia</item>
     </plurals>
 
-    <string name="tenants_delete_dialog_headline">Excluir hóspede?</string>
-    <string name="tenants_delete_dialog_supporting_text">Se confirmada a exclusão, este hóspede, seu(s) atendimento(s) e sua(s) estadia(s) não estarão mais disponíveis.</string>
+    <string name="hospedes_delete_dialog_headline">Excluir hóspede?</string>
+    <string name="hospedes_delete_dialog_supporting_text">Se confirmada a exclusão, este hóspede, seu(s) atendimento(s) e sua(s) estadia(s) não estarão mais disponíveis.</string>
 
-    <string name="tenants_upcoming_stays_filter_text">Estadia agendada</string>
-    <string name="tenants_old_filter_text">Antigos</string>
+    <string name="hospedes_upcoming_estadias_filter_text">Estadia agendada</string>
+    <string name="hospedes_old_filter_text">Antigos</string>
 
-    <!-- Lead/tenant registration -->
+    <!-- Cliente registration -->
     <string name="lead_registration_top_app_bar_title_create">Novo lead</string>
     <string name="lead_registration_top_app_bar_title_edit">Editar lead</string>
-    <string name="tenant_registration_top_app_bar_title_edit">Editar hóspede</string>
+    <string name="hospede_registration_top_app_bar_title_edit">Editar hóspede</string>
 
-    <string name="lead_tenant_registration_tag_label">Categoria</string>
-    <string name="lead_tenant_registration_name_label">Nome</string>
-    <string name="lead_tenant_registration_city_label">Cidade</string>
-    <string name="lead_tenant_registration_identity_document_label">Documento de identidade</string>
-    <string name="lead_tenant_registration_phone_label">Telefone</string>
-    <string name="lead_tenant_registration_email_label">Email</string>
-    <string name="lead_tenant_registration_contact_origin_type_label">Origem do contato</string>
-    <string name="lead_tenant_registration_lead_observations_label">Observações sobre o lead</string>
-    <string name="lead_tenant_registration_tenant_observations_label">Observações sobre o hóspede</string>
+    <string name="cliente_registration_tag_label">Categoria</string>
+    <string name="cliente_registration_name_label">Nome</string>
+    <string name="cliente_registration_city_label">Cidade</string>
+    <string name="cliente_registration_identity_document_label">Documento de identidade</string>
+    <string name="cliente_registration_phone_label">Telefone</string>
+    <string name="cliente_registration_email_label">Email</string>
+    <string name="cliente_registration_origem_contato_type_label">Origem do contato</string>
+    <string name="cliente_registration_lead_observations_label">Observações sobre o lead</string>
+    <string name="cliente_registration_hospede_observations_label">Observações sobre o hóspede</string>
 
-    <!-- Lead/tenant details -->
-    <string name="lead_tenant_details_top_app_bar_title_lead">Lead</string>
-    <string name="lead_tenant_details_top_app_bar_title_tenant">Hóspede</string>
-    <string name="lead_tenant_details_top_app_bar_title_all_sent_properties">Imóveis enviados</string>
-    <string name="lead_tenant_details_top_app_bar_title_all_interations">Interações</string>
-    <string name="lead_tenant_details_top_app_bar_title_past_assistance">Atendimento passado</string>
+    <!-- Cliente details -->
+    <string name="cliente_details_top_app_bar_title_lead">Lead</string>
+    <string name="cliente_details_top_app_bar_title_hospede">Hóspede</string>
+    <string name="cliente_details_top_app_bar_title_all_sent_imoveis">Imóveis enviados</string>
+    <string name="cliente_details_top_app_bar_title_all_interacoes">Interações</string>
+    <string name="cliente_details_top_app_bar_title_past_atendimento">Atendimento passado</string>
 
-    <string name="lead_tenant_details_tab_details_label_title">Detalhes</string>
-    <string name="lead_tenant_details_top_current_assistance_label_title">Atendimento</string>
-    <string name="lead_tenant_details_top_history_label_title">Histórico</string>
+    <string name="cliente_details_tab_details_label_title">Detalhes</string>
+    <string name="cliente_details_top_current_atendimento_label_title">Atendimento</string>
+    <string name="cliente_details_top_history_label_title">Histórico</string>
 
-    <string name="lead_tenant_details_lead_observations_title">Observações sobre o lead</string>
-    <string name="lead_tenant_details_tenant_observations_title">Observações sobre o hóspede</string>
+    <string name="cliente_details_lead_observations_title">Observações sobre o lead</string>
+    <string name="cliente_details_hospede_observations_title">Observações sobre o hóspede</string>
 
-    <string name="lead_tenant_assistance_details_last_update_at_label">Última atualização em: %1$s/%2$s/%3$s %4$s:%5$s</string>
+    <string name="cliente_atendimento_details_last_update_at_label">Última atualização em: %1$s/%2$s/%3$s %4$s:%5$s</string>
 
-    <string name="lead_tenant_details_preferences_title">Preferências</string>
+    <string name="cliente_details_preferences_title">Preferências</string>
 
-    <string name="lead_tenant_assistance_details_no_searched_date_range">Período da estadia não informado.</string>
-    <plurals name="lead_tenant_assistance_details_searched_date_range">
+    <string name="cliente_atendimento_details_no_searched_date_range">Período da estadia não informado.</string>
+    <plurals name="cliente_atendimento_details_searched_date_range">
         <item quantity="one">%1$s/%2$s/%3$s a %4$s/%5$s/%6$s (%7$s diária)</item>
         <item quantity="other">%1$s/%2$s/%3$s a %4$s/%5$s/%6$s (%7$s diárias)</item>
     </plurals>
-    <string name="lead_tenant_assistance_details_has_flexibility_for_period_label">Flexível</string>
+    <string name="cliente_atendimento_details_has_flexibility_for_period_label">Flexível</string>
 
-    <string name="lead_tenant_assistance_details_no_max_accepted_nighly_rate">Preço máximo da diária não informado.</string>
-    <string name="lead_tenant_assistance_details_max_accepted_nighly_rate">Diária de até R$ %1$s.</string>
+    <string name="cliente_atendimento_details_no_max_accepted_diaria">Preço máximo da diária não informado.</string>
+    <string name="cliente_atendimento_details_max_accepted_diaria">Diária de até R$ %1$s.</string>
 
-    <string name="lead_tenant_assistance_details_no_guests">Nenhum hóspede.</string>
-    <plurals name="lead_tenant_assistance_details_adult_guests">
+    <string name="cliente_atendimento_details_no_guests">Nenhum hóspede.</string>
+    <plurals name="cliente_atendimento_details_adult_guests">
         <item quantity="one">%1$d adulto</item>
         <item quantity="other">%1$d adultos</item>
     </plurals>
-    <plurals name="lead_tenant_assistance_details_kid_guests">
+    <plurals name="cliente_atendimento_details_kid_guests">
         <item quantity="one">%1$d criança</item>
         <item quantity="other">%1$d crianças</item>
     </plurals>
-    <plurals name="lead_tenant_assistance_details_baby_guests">
+    <plurals name="cliente_atendimento_details_baby_guests">
         <item quantity="one">%1$d bebê</item>
         <item quantity="other">%1$d bebês</item>
     </plurals>
-    <plurals name="lead_tenant_assistance_details_animal_guests">
+    <plurals name="cliente_atendimento_details_animal_guests">
         <item quantity="one">%1$d animal</item>
         <item quantity="other">%1$d animais</item>
     </plurals>
 
-    <string name="lead_tenant_assistance_details_observations_title">Observações sobre o atendimento</string>
-    <string name="lead_tenant_assistance_details_last_sent_property_title">Último imóvel enviado</string>
-    <string name="lead_tenant_assistance_details_last_assistance_interaction_title">Última interação</string>
+    <string name="cliente_atendimento_details_observations_title">Observações sobre o atendimento</string>
+    <string name="cliente_atendimento_details_last_sent_imovel_title">Último imóvel enviado</string>
+    <string name="cliente_atendimento_details_last_atendimento_interacao_title">Última interação</string>
 
-    <string name="lead_tenant_history_details_this_year_label">Este ano</string>
-    <string name="lead_tenant_history_details_assistance_at_label">Atendimento em %1$s/%2$s/%3$s</string>
-    <string name="lead_tenant_history_details_stay_at_label">Estadia em %1$s/%2$s/%3$s</string>
+    <string name="cliente_history_details_this_year_label">Este ano</string>
+    <string name="cliente_history_details_atendimento_at_label">Atendimento em %1$s/%2$s/%3$s</string>
+    <string name="cliente_history_details_estadia_at_label">Estadia em %1$s/%2$s/%3$s</string>
 
-    <string name="assistance_delete_dialog_headline">Excluir atendimento em andamento?</string>
-    <string name="assistance_delete_dialog_supporting_text">Se confirmada a exclusão, este atendimento não estará mais disponível.</string>
+    <string name="atendimento_delete_dialog_headline">Excluir atendimento em andamento?</string>
+    <string name="atendimento_delete_dialog_supporting_text">Se confirmada a exclusão, este atendimento não estará mais disponível.</string>
 
-    <string name="assistance_empty_text">Nada em andamento no momento.</string>
+    <string name="atendimento_empty_text">Nada em andamento no momento.</string>
 
-    <!-- Assistance registration -->
-    <string name="assistance_registration_top_app_bar_title">Atendimento</string>
-    <string name="assistance_registration_top_app_bar_subtitle">de %1$s</string>
-    <string name="assistance_registration_top_app_bar_select_property_to_send_title">Selecionar imóvel(eis)</string>
+    <!-- Atendimento registration -->
+    <string name="atendimento_registration_top_app_bar_title">Atendimento</string>
+    <string name="atendimento_registration_top_app_bar_subtitle">de %1$s</string>
+    <string name="atendimento_registration_top_app_bar_select_imovel_to_send_title">Selecionar imóvel(eis)</string>
 
-    <string name="assistance_registration_step_1_title">Preferências</string>
-    <string name="assistance_registration_step_2_title">Imóveis enviados</string>
-    <string name="assistance_registration_step_3_title">Interações</string>
+    <string name="atendimento_registration_step_1_title">Preferências</string>
+    <string name="atendimento_registration_step_2_title">Imóveis enviados</string>
+    <string name="atendimento_registration_step_3_title">Interações</string>
 
-    <string name="assistance_registration_date_range_label">Período da estadia</string>
-    <string name="assistance_registration_customer_has_flexibility_body_text">Cliente tem flexibilidade para o período</string>
-    <string name="assistance_registration_max_accepted_nightly_rate_label">Preço máximo da diária (R$)</string>
+    <string name="atendimento_registration_date_range_label">Período da estadia</string>
+    <string name="atendimento_registration_customer_has_flexibility_body_text">Cliente tem flexibilidade para o período</string>
+    <string name="atendimento_registration_max_accepted_diaria_label">Preço máximo da diária (R$)</string>
 
-    <string name="assistance_registration_guests_title">Hóspedes</string>
-    <string name="assistance_registration_guests_helper_text">Quantidade estimada de hóspedes que estarão acomodados no imóvel, contando com o responsável que entrou em contato.</string>
-    <string name="assistance_registration_adult_guests_title">Adultos</string>
-    <string name="assistance_registration_kid_guests_title">Crianças</string>
-    <string name="assistance_registration_baby_guests_title">Bebês</string>
-    <string name="assistance_registration_animal_guests_title">Animais</string>
+    <string name="atendimento_registration_guests_title">Hóspedes</string>
+    <string name="atendimento_registration_guests_helper_text">Quantidade estimada de hóspedes que estarão acomodados no imóvel, contando com o responsável que entrou em contato.</string>
+    <string name="atendimento_registration_adult_guests_title">Adultos</string>
+    <string name="atendimento_registration_kid_guests_title">Crianças</string>
+    <string name="atendimento_registration_baby_guests_title">Bebês</string>
+    <string name="atendimento_registration_animal_guests_title">Animais</string>
 
-    <string name="assistance_registration_basic_preferences_title">Preferências básicas</string>
+    <string name="atendimento_registration_basic_preferences_title">Preferências básicas</string>
 
-    <string name="assistance_registration_sea_proximity_type_title">Proximidade para o mar preferida</string>
-    <string name="assistance_registration_distance_to_sea_label">Distância</string>
+    <string name="atendimento_registration_sea_proximity_type_title">Proximidade para o mar preferida</string>
+    <string name="atendimento_registration_distance_to_sea_label">Distância</string>
 
-    <string name="assistance_registration_property_location_title">Bairros preferidos</string>
-    <string name="assistance_registration_add_preferred_neighborhood_title">Adicionar mais um bairro</string>
-    <string name="assistance_registration_no_selected_searched_neighborhoods">Nenhum bairro informado.</string>
+    <string name="atendimento_registration_imovel_location_title">Bairros preferidos</string>
+    <string name="atendimento_registration_add_preferred_neighborhood_title">Adicionar mais um bairro</string>
+    <string name="atendimento_registration_no_selected_searched_neighborhoods">Nenhum bairro informado.</string>
 
-    <string name="assistance_registration_searched_neighborhood_save_dialog_headline">Novo bairro</string>
-    <string name="assistance_registration_searched_neighborhood_edit_dialog_headline">Editar bairro</string>
+    <string name="atendimento_registration_searched_neighborhood_save_dialog_headline">Novo bairro</string>
+    <string name="atendimento_registration_searched_neighborhood_edit_dialog_headline">Editar bairro</string>
 
-    <string name="assistance_registration_other_preferences_title">Outras preferências</string>
-    <string name="assistance_registration_assistance_observations_label">Observações sobre o atendimento</string>
+    <string name="atendimento_registration_other_preferences_title">Outras preferências</string>
+    <string name="atendimento_registration_atendimento_observations_label">Observações sobre o atendimento</string>
 
-    <string name="assistance_registration_no_selected_sent_properties">Nenhum selecionado</string>
-    <plurals name="assistance_registration_number_of_selected_sent_properties">
+    <string name="atendimento_registration_no_selected_sent_imoveis">Nenhum selecionado</string>
+    <plurals name="atendimento_registration_number_of_selected_sent_imoveis">
         <item quantity="one">%1$d selecionado</item>
         <item quantity="other">%1$d selecionados</item>
     </plurals>
-    <string name="assistance_registration_sent_properties_empty_text">Nenhum imóvel selecionado.</string>
+    <string name="atendimento_registration_sent_imoveis_empty_text">Nenhum imóvel selecionado.</string>
 
-    <string name="assistance_registration_interaction_registration_title_create">Nova interação</string>
-    <string name="assistance_registration_interaction_registration_title_edit">Editar interação</string>
-    <string name="assistance_registration_interaction_registration_interaction_date_label">Data</string>
-    <string name="assistance_registration_interaction_registration_interaction_date_value">%1$s/%2$s/%3$s</string>
-    <string name="assistance_registration_interaction_registration_title_label">Título</string>
-    <string name="assistance_registration_interaction_registration_description_label">Descrição</string>
+    <string name="atendimento_registration_interacao_registration_title_create">Nova interação</string>
+    <string name="atendimento_registration_interacao_registration_title_edit">Editar interação</string>
+    <string name="atendimento_registration_interacao_registration_interacao_date_label">Data</string>
+    <string name="atendimento_registration_interacao_registration_interacao_date_value">%1$s/%2$s/%3$s</string>
+    <string name="atendimento_registration_interacao_registration_title_label">Título</string>
+    <string name="atendimento_registration_interacao_registration_description_label">Descrição</string>
 
-    <string name="assistance_registration_interactions_empty_text">Nenhuma interação registrada.</string>
-    <string name="assistance_registration_interaction_description_empty_text">Sem descrição.</string>
+    <string name="atendimento_registration_interacoes_empty_text">Nenhuma interação registrada.</string>
+    <string name="atendimento_registration_interacao_description_empty_text">Sem descrição.</string>
 
-    <string name="assistance_registration_interation_delete_dialog_headline">Excluir interação do atendimento?</string>
-    <string name="assistance_registration_interation_delete_dialog_supporting_text">Se confirmada a exclusão, esta interação não estará mais disponível.</string>
+    <string name="atendimento_registration_interacao_delete_dialog_headline">Excluir interação do atendimento?</string>
+    <string name="atendimento_registration_interacao_delete_dialog_supporting_text">Se confirmada a exclusão, esta interação não estará mais disponível.</string>
 
-    <string name="interaction_details_title">Interação</string>
+    <string name="interacao_details_title">Interação</string>
 
-    <!-- Stays -->
-    <string name="stays_upcoming_check_in_filter_text">Aguardando check-in</string>
-    <string name="stays_upcoming_check_out_filter_text">Em andamento</string>
-    <string name="stays_finished_filter_text">Finalizadas</string>
-    <string name="stays_unavailable_period_filter_text">Períodos indiponíveis</string>
-    <string name="stays_all_filter_text">Todas</string>
+    <!-- Estadias -->
+    <string name="estadias_upcoming_check_in_filter_text">Aguardando check-in</string>
+    <string name="estadias_upcoming_check_out_filter_text">Em andamento</string>
+    <string name="estadias_finished_filter_text">Finalizadas</string>
+    <string name="estadias_periodo_indisponivel_filter_text">Períodos indiponíveis</string>
+    <string name="estadias_all_filter_text">Todas</string>
 
-    <string name="stays_upcoming_check_in_empty_text">Nenhuma estadia aguardando check-in.</string>
-    <string name="stays_upcoming_check_out_empty_text">Nenhuma estadia em andamento.</string>
-    <string name="stays_finished_empty_text">Nenhuma estadia finalizada.</string>
-    <string name="stays_unavailable_period_empty_text">Nenhum período indisponível.</string>
-    <string name="stays_generic_empty_text">Nenhuma estadia registrada.</string>
+    <string name="estadias_upcoming_check_in_empty_text">Nenhuma estadia aguardando check-in.</string>
+    <string name="estadias_upcoming_check_out_empty_text">Nenhuma estadia em andamento.</string>
+    <string name="estadias_finished_empty_text">Nenhuma estadia finalizada.</string>
+    <string name="estadias_periodo_indisponivel_empty_text">Nenhum período indisponível.</string>
+    <string name="estadias_generic_empty_text">Nenhuma estadia registrada.</string>
 
-    <string name="stay_card_subtitle_text">%1$s em %2$s</string>
+    <string name="estadia_card_subtitle_text">%1$s em %2$s</string>
 
-    <string name="stay_card_check_in_chip_label_text">CHECK-IN</string>
-    <string name="stay_card_check_out_chip_label_text">CHECK-OUT</string>
-    <string name="stay_card_start_chip_label_text">INÍCIO</string>
-    <string name="stay_card_end_chip_label_text">FIM</string>
+    <string name="estadia_card_check_in_chip_label_text">CHECK-IN</string>
+    <string name="estadia_card_check_out_chip_label_text">CHECK-OUT</string>
+    <string name="estadia_card_start_chip_label_text">INÍCIO</string>
+    <string name="estadia_card_end_chip_label_text">FIM</string>
 
-    <string name="stay_auto_check_in_suffix_text">(Auto check-in)</string>
-    <string name="stay_auto_check_out_suffix_text">(Auto check-out)</string>
-    <string name="stay_check_in_check_out_date_time_text">%1$s/%2$s/%3$s • %4$sh%5$s %6$s</string>
+    <string name="estadia_auto_check_in_suffix_text">(Auto check-in)</string>
+    <string name="estadia_auto_check_out_suffix_text">(Auto check-out)</string>
+    <string name="estadia_check_in_check_out_date_time_text">%1$s/%2$s/%3$s • %4$sh%5$s %6$s</string>
 
-    <string name="stay_type_dialog_title">Escolha uma opção</string>
+    <string name="estadia_type_dialog_title">Escolha uma opção</string>
 
-    <string name="stay_type_stay_title">Estadia de cliente</string>
-    <string name="stay_type_stay_description">Registre uma estadia para um de seus leads</string>
+    <string name="estadia_type_estadia_title">Estadia de cliente</string>
+    <string name="estadia_type_estadia_description">Registre uma estadia para um de seus leads</string>
 
-    <string name="stay_type_unavailable_period_title">Período indisponível</string>
-    <string name="stay_type_unavailable_period_description">Registre a indisponibilidade de um imóvel por motivos externos</string>
+    <string name="estadia_type_periodo_indisponivel_title">Período indisponível</string>
+    <string name="estadia_type_periodo_indisponivel_description">Registre a indisponibilidade de um imóvel por motivos externos</string>
 
-    <string name="stay_delete_dialog_headline">Excluir estadia?</string>
-    <string name="stay_delete_dialog_supporting_text">Se confirmada a exclusão, esta estadia não estará mais disponível.</string>
+    <string name="estadia_delete_dialog_headline">Excluir estadia?</string>
+    <string name="estadia_delete_dialog_supporting_text">Se confirmada a exclusão, esta estadia não estará mais disponível.</string>
 
-    <string name="stay_unavailable_period_delete_dialog_headline">Excluir período?</string>
-    <string name="stay_unavailable_period_delete_dialog_supporting_text">Se confirmada a exclusão, este período não estará mais disponível.</string>
+    <string name="estadia_periodo_indisponivel_delete_dialog_headline">Excluir período?</string>
+    <string name="estadia_periodo_indisponivel_delete_dialog_supporting_text">Se confirmada a exclusão, este período não estará mais disponível.</string>
 
-    <string name="stay_register_check_out_dialog_headline">Registrar check-out?</string>
-    <string name="stay_register_check_out_dialog_supporting_text">O atendimento e a estadia do hóspede serão marcados como finalizados e o hóspede será marcado como antigo.</string>
+    <string name="estadia_register_check_out_dialog_headline">Registrar check-out?</string>
+    <string name="estadia_register_check_out_dialog_supporting_text">O atendimento e a estadia do hóspede serão marcados como finalizados e o hóspede será marcado como antigo.</string>
 
-    <!-- Stay registration -->
-    <string name="stay_registration_top_app_bar_title_create">Nova estadia</string>
-    <string name="stay_registration_unavailable_period_top_app_bar_title_create">Novo período indisponível</string>
-    <string name="stay_registration_top_app_bar_title_edit">Editar estadia</string>
-    <string name="stay_registration_unavailable_period_top_app_bar_title_edit">Editar período indisponível</string>
-    <string name="stay_registration_top_app_bar_select_property_title">Selecionar imóvel</string>
-    <string name="stay_registration_top_app_bar_select_tenant_title">Selecionar hóspede</string>
+    <!-- Estadia registration -->
+    <string name="estadia_registration_top_app_bar_title_create">Nova estadia</string>
+    <string name="estadia_registration_periodo_indisponivel_top_app_bar_title_create">Novo período indisponível</string>
+    <string name="estadia_registration_top_app_bar_title_edit">Editar estadia</string>
+    <string name="estadia_registration_periodo_indisponivel_top_app_bar_title_edit">Editar período indisponível</string>
+    <string name="estadia_registration_top_app_bar_select_imovel_title">Selecionar imóvel</string>
+    <string name="estadia_registration_top_app_bar_select_hospede_title">Selecionar hóspede</string>
 
-    <string name="stay_registration_property_title">Imóvel</string>
+    <string name="estadia_registration_imovel_title">Imóvel</string>
 
-    <string name="stay_registration_tenant_title">Hóspede</string>
-    <string name="stay_registration_tenant_vehicle_make_label">Marca do automóvel</string>
-    <string name="stay_registration_tenant_vehicle_color_label">Cor do automóvel</string>
-    <string name="stay_registration_tenant_vehicle_license_plate_label">Placa do automóvel</string>
+    <string name="estadia_registration_hospede_title">Hóspede</string>
+    <string name="estadia_registration_hospede_vehicle_make_label">Marca do automóvel</string>
+    <string name="estadia_registration_hospede_vehicle_color_label">Cor do automóvel</string>
+    <string name="estadia_registration_hospede_vehicle_license_plate_label">Placa do automóvel</string>
 
-    <string name="stay_registration_stay_title">Estadia</string>
-    <string name="stay_registration_qt_guests_label">Quantidade de hóspedes</string>
-    <string name="stay_registration_total_price_label">Preço total (R$)</string>
-    <string name="stay_registration_period_label">Período</string>
-    <string name="stay_registration_date_range_value">%1$s/%2$s/%3$s a %4$s/%5$s/%6$s</string>
-    <string name="stay_registration_check_in_time_label">Horário do check-in</string>
-    <string name="stay_registration_unavailable_period_start_time_label">Horário de início</string>
-    <string name="stay_registration_check_out_time_label">Horário do check-out</string>
-    <string name="stay_registration_unavailable_period_end_time_label">Horário de fim</string>
-    <string name="stay_registration_time_value">%1$s:%2$s</string>
-    <string name="stay_registration_is_auto_check_in_label">É auto check-in?</string>
-    <string name="stay_registration_is_auto_check_out_label">É auto check-out?</string>
-    <string name="stay_registration_commission_label">Minha comissão (R$)</string>
-    <string name="stay_registration_observations_label">Observações sobre a estadia</string>
-    <string name="stay_registration_unavailable_period_observations_label">Observações sobre o período indisponível</string>
+    <string name="estadia_registration_estadia_title">Estadia</string>
+    <string name="estadia_registration_qt_guests_label">Quantidade de hóspedes</string>
+    <string name="estadia_registration_total_price_label">Preço total (R$)</string>
+    <string name="estadia_registration_period_label">Período</string>
+    <string name="estadia_registration_date_range_value">%1$s/%2$s/%3$s a %4$s/%5$s/%6$s</string>
+    <string name="estadia_registration_check_in_time_label">Horário do check-in</string>
+    <string name="estadia_registration_periodo_indisponivel_start_time_label">Horário de início</string>
+    <string name="estadia_registration_check_out_time_label">Horário do check-out</string>
+    <string name="estadia_registration_periodo_indisponivel_end_time_label">Horário de fim</string>
+    <string name="estadia_registration_time_value">%1$s:%2$s</string>
+    <string name="estadia_registration_is_auto_check_in_label">É auto check-in?</string>
+    <string name="estadia_registration_is_auto_check_out_label">É auto check-out?</string>
+    <string name="estadia_registration_comissao_label">Minha comissão (R$)</string>
+    <string name="estadia_registration_observations_label">Observações sobre a estadia</string>
+    <string name="estadia_registration_periodo_indisponivel_observations_label">Observações sobre o período indisponível</string>
 
-    <string name="stay_registration_check_in_time_picker_dialog_title">Selecione o horário do check-in</string>
-    <string name="stay_registration_start_time_picker_dialog_title">Selecione o horário de início</string>
-    <string name="stay_registration_check_out_time_picker_dialog_title">Selecione o horário do check-out</string>
-    <string name="stay_registration_end_time_picker_dialog_title">Selecione o horário de fim</string>
+    <string name="estadia_registration_check_in_time_picker_dialog_title">Selecione o horário do check-in</string>
+    <string name="estadia_registration_start_time_picker_dialog_title">Selecione o horário de início</string>
+    <string name="estadia_registration_check_out_time_picker_dialog_title">Selecione o horário do check-out</string>
+    <string name="estadia_registration_end_time_picker_dialog_title">Selecione o horário de fim</string>
 
-    <string name="stay_registration_transfers_title">Transferências realizadas</string>
-    <string name="stay_registration_transfers_body_text">Transferências financeiras podem ser, por exemplo, envio da entrada para o corretor por parte do hóspede ou extração do valor da comissão do corretor.</string>
+    <string name="estadia_registration_transfers_title">Transferências realizadas</string>
+    <string name="estadia_registration_transfers_body_text">Transferências financeiras podem ser, por exemplo, envio da entrada para o corretor por parte do hóspede ou extração do valor da comissão do corretor.</string>
 
-    <string name="stay_registration_transfer_registration_title_create">Nova transferência</string>
-    <string name="stay_registration_transfer_registration_title_edit">Editar transferência</string>
+    <string name="estadia_registration_transfer_registration_title_create">Nova transferência</string>
+    <string name="estadia_registration_transfer_registration_title_edit">Editar transferência</string>
 
-    <string name="stay_registration_transfers_date_column_header">Data</string>
-    <string name="stay_registration_transfers_amount_column_header">Valor</string>
-    <string name="stay_registration_transfers_amount_label">Valor (R$)</string>
-    <string name="stay_registration_transfers_description_column_header">Descrição</string>
+    <string name="estadia_registration_transfers_date_column_header">Data</string>
+    <string name="estadia_registration_transfers_amount_column_header">Valor</string>
+    <string name="estadia_registration_transfers_amount_label">Valor (R$)</string>
+    <string name="estadia_registration_transfers_description_column_header">Descrição</string>
 
-    <string name="stay_registration_transfers_date_column_value">%1$s/%2$s/%3$s</string>
-    <string name="stay_registration_transfer_description_empty_text">Sem descrição</string>
+    <string name="estadia_registration_transfers_date_column_value">%1$s/%2$s/%3$s</string>
+    <string name="estadia_registration_transfer_description_empty_text">Sem descrição</string>
 
-    <string name="stay_registration_transfer_delete_dialog_headline">Excluir transferência financeira?</string>
-    <string name="stay_registration_transfer_delete_dialog_supporting_text">Se confirmada a exclusão, esta transferência não estará mais disponível.</string>
+    <string name="estadia_registration_transfer_delete_dialog_headline">Excluir transferência financeira?</string>
+    <string name="estadia_registration_transfer_delete_dialog_supporting_text">Se confirmada a exclusão, esta transferência não estará mais disponível.</string>
 
-    <string name="stay_registration_documents_title">Documentos do aluguel</string>
-    <string name="stay_registration_documents_body_text">Documentos relacionados ao aluguel podem ser, por exemplo, uma cópia do contrato ou recibo de locação elaborado entre as partes do processo.</string>
+    <string name="estadia_registration_documents_title">Documentos do aluguel</string>
+    <string name="estadia_registration_documents_body_text">Documentos relacionados ao aluguel podem ser, por exemplo, uma cópia do contrato ou recibo de locação elaborado entre as partes do processo.</string>
 
-    <!-- Stay details -->
-    <string name="stay_details_top_app_bar_title">Estadia</string>
-    <string name="stay_unavailable_period_details_top_app_bar_title">Período indisponível</string>
+    <!-- Estadia details -->
+    <string name="estadia_details_top_app_bar_title">Estadia</string>
+    <string name="estadia_periodo_indisponivel_details_top_app_bar_title">Período indisponível</string>
 
-    <string name="stay_details_tenant_vehicle_data_body_text">Marca %1$s, Cor %2$s, Placa %3$s</string>
+    <string name="estadia_details_hospede_vehicle_data_body_text">Marca %1$s, Cor %2$s, Placa %3$s</string>
 
-    <plurals name="stay_details_qt_guests">
+    <plurals name="estadia_details_qt_guests">
         <item quantity="one">%1$d hóspede</item>
         <item quantity="other">%1$d hóspedes</item>
     </plurals>
 
-    <plurals name="stay_details_period_qt_dailies">
+    <plurals name="estadia_details_period_qt_diarias">
         <item quantity="one">%1$s diária</item>
         <item quantity="other">%1$s diárias</item>
     </plurals>
 
-    <string name="stay_details_check_in_check_out_times_title">Horários</string>
-    <string name="stay_details_check_in_check_out_time">%1$sh%2$s %3$s</string>
-    <string name="stay_details_total_price_label">Preço total</string>
-    <string name="stay_details_commission_label">Minha comissão</string>
+    <string name="estadia_details_check_in_check_out_times_title">Horários</string>
+    <string name="estadia_details_check_in_check_out_time">%1$sh%2$s %3$s</string>
+    <string name="estadia_details_total_price_label">Preço total</string>
+    <string name="estadia_details_comissao_label">Minha comissão</string>
 
-    <string name="stay_details_transfers_empty_text">Nenhuma transferência registrada.</string>
+    <string name="estadia_details_transfers_empty_text">Nenhuma transferência registrada.</string>
 
     <!-- Calendar -->
     <string name="this_month_label">Este mês</string>
@@ -581,30 +581,30 @@
     <string name="until_label">até</string>
 
     <!-- Fixed options texts -->
-    <string name="apartment_property_type_text">Apartamento</string>
-    <string name="house_property_type_text">Casa</string>
+    <string name="apartment_imovel_type_text">Apartamento</string>
+    <string name="house_imovel_type_text">Casa</string>
 
-    <string name="sea_access_property_sea_proximity_type_text">Saída para o mar</string>
-    <string name="sea_view_property_sea_proximity_type_text">Vista para o mar</string>
-    <string name="far_from_sea_property_sea_proximity_type_text">Longe do mar</string>
-    <string name="distance_to_sea_property_sea_proximity_type_text">Distância até o mar</string>
+    <string name="sea_access_imovel_sea_proximity_type_text">Saída para o mar</string>
+    <string name="sea_view_imovel_sea_proximity_type_text">Vista para o mar</string>
+    <string name="far_from_sea_imovel_sea_proximity_type_text">Longe do mar</string>
+    <string name="distance_to_sea_imovel_sea_proximity_type_text">Distância até o mar</string>
 
-    <string name="accessibility_property_characteristic_text">Acessibilidade</string>
-    <string name="balcony_property_characteristic_text">Varanda</string>
-    <string name="barbecue_area_property_characteristic_text">Churrasqueira</string>
-    <string name="bath_linen_property_characteristic_text">Roupa de banho</string>
-    <string name="beach_chair_property_characteristic_text">Cadeira de praia</string>
-    <string name="beach_umbrella_property_characteristic_text">Guarda-sol</string>
-    <string name="bed_linen_property_characteristic_text">Roupa de cama</string>
-    <string name="commercial_area_property_characteristic_text">Área comercial</string>
-    <string name="common_area_condominium_property_characteristic_text">Área comum (condomínio)</string>
-    <string name="elevator_property_characteristic_text">Elevador</string>
-    <string name="home_office_property_characteristic_text">Escritório em casa</string>
-    <string name="modern_property_characteristic_text">Moderno</string>
-    <string name="pet_friendly_property_characteristic_text">Aceita animais domésticos</string>
-    <string name="playground_property_characteristic_text">Parquinho infantil</string>
-    <string name="swimming_pool_property_characteristic_text">Piscina</string>
-    <string name="washing_machine_property_characteristic_text">Máquina de lavar</string>
+    <string name="accessibility_imovel_characteristic_text">Acessibilidade</string>
+    <string name="balcony_imovel_characteristic_text">Varanda</string>
+    <string name="barbecue_area_imovel_characteristic_text">Churrasqueira</string>
+    <string name="bath_linen_imovel_characteristic_text">Roupa de banho</string>
+    <string name="beach_chair_imovel_characteristic_text">Cadeira de praia</string>
+    <string name="beach_umbrella_imovel_characteristic_text">Guarda-sol</string>
+    <string name="bed_linen_imovel_characteristic_text">Roupa de cama</string>
+    <string name="commercial_area_imovel_characteristic_text">Área comercial</string>
+    <string name="common_area_condominium_imovel_characteristic_text">Área comum (condomínio)</string>
+    <string name="elevator_imovel_characteristic_text">Elevador</string>
+    <string name="home_office_imovel_characteristic_text">Escritório em casa</string>
+    <string name="modern_imovel_characteristic_text">Moderno</string>
+    <string name="pet_friendly_imovel_characteristic_text">Aceita animais domésticos</string>
+    <string name="playground_imovel_characteristic_text">Parquinho infantil</string>
+    <string name="swimming_pool_imovel_characteristic_text">Piscina</string>
+    <string name="washing_machine_imovel_characteristic_text">Máquina de lavar</string>
 
     <!-- Common dialogs -->
     <string name="confirm_leave_registration_dialog_headline_create">Sair do cadastro?</string>
@@ -638,10 +638,10 @@
     <string name="confirm_action_button_text">Confirmar</string>
     <string name="contact_support_action_button_text">Contatar canal de suporte</string>
     <string name="delete_action_button_text">Excluir</string>
-    <string name="delete_assistance_action_button_text">Excluir atendimento</string>
+    <string name="delete_atendimento_action_button_text">Excluir atendimento</string>
     <string name="edit_action_button_text">Editar</string>
-    <string name="edit_assistance_action_button_text">Editar atendimento</string>
-    <string name="new_property_stay_action_button_text">Nova estadia</string>
+    <string name="edit_atendimento_action_button_text">Editar atendimento</string>
+    <string name="new_imovel_estadia_action_button_text">Nova estadia</string>
     <string name="register_action_button_text">Cadastrar</string>
     <string name="register_account_action_button_text">Cadastrar conta</string>
     <string name="register_button_text">Registrar</string>
@@ -655,10 +655,10 @@
     <string name="understand_button_text">Entendi</string>
     <string name="view_all_a_action_button_text">Ver todas</string>
     <string name="view_all_o_action_button_text">Ver todos</string>
-    <string name="view_assistance_action_button_text">Ver atendimento</string>
+    <string name="view_atendimento_action_button_text">Ver atendimento</string>
     <string name="view_details_action_button_text">Ver detalhes</string>
-    <string name="view_property_stay_action_button_text">Ver estadia</string>
-    <string name="view_unavailable_period_action_button_text">Ver período</string>
+    <string name="view_imovel_estadia_action_button_text">Ver estadia</string>
+    <string name="view_periodo_indisponivel_action_button_text">Ver período</string>
 
     <!-- Validation messages -->
     <string name="inline_required">Obrigatório</string>
@@ -672,63 +672,63 @@
 
     <string name="inline_invalid_email">Email inválido</string>
 
-    <string name="inline_name_belongs_other_property_owner">Já existe um proprietário com este nome</string>
-    <string name="inline_name_belongs_other_tenant">Já existe um lead ou hóspede com este nome</string>
+    <string name="inline_name_belongs_other_proprietario">Já existe um proprietário com este nome</string>
+    <string name="inline_name_belongs_other_hospede">Já existe um lead ou hóspede com este nome</string>
 
     <string name="inline_period_start_end_date_are_same_period">Data de fim não deve ser a mesma da de início</string>
     <string name="inline_period_start_date_is_after_end_date_period">Data de fim não deve ser anterior à de início</string>
-    <string name="inline_period_is_overlapping_other_property_stay_period">Imóvel está ocupado por outra estadia neste período</string>
-    <string name="inline_period_is_overlapping_other_property_price_period">Imóvel já possui um preço fixado neste período</string>
+    <string name="inline_period_is_overlapping_other_imovel_estadia_period">Imóvel está ocupado por outra estadia neste período</string>
+    <string name="inline_period_is_overlapping_other_imovel_price_period">Imóvel já possui um preço fixado neste período</string>
 
     <!-- Success messages -->
     <string name="no_data_changed_success_message">Nenhum dado foi editado.</string>
 
     <string name="edit_corretor_creci_success_message">Número de CRECI editado.</string>
 
-    <string name="create_property_success_message">Imóvel criado.</string>
-    <string name="edit_property_success_message">Imóvel editado.</string>
-    <string name="delete_property_success_message">Imóvel excluído.</string>
+    <string name="create_imovel_success_message">Imóvel criado.</string>
+    <string name="edit_imovel_success_message">Imóvel editado.</string>
+    <string name="delete_imovel_success_message">Imóvel excluído.</string>
 
-    <string name="create_property_owner_success_message">Proprietário criado.</string>
-    <string name="edit_property_owner_success_message">Proprietário editado.</string>
-    <string name="delete_property_owner_success_message">Proprietário excluído.</string>
+    <string name="create_proprietario_success_message">Proprietário criado.</string>
+    <string name="edit_proprietario_success_message">Proprietário editado.</string>
+    <string name="delete_proprietario_success_message">Proprietário excluído.</string>
 
     <string name="create_lead_success_message">Lead criado.</string>
     <string name="edit_lead_success_message">Lead editado.</string>
-    <string name="edit_tenant_success_message">Hóspede editado.</string>
+    <string name="edit_hospede_success_message">Hóspede editado.</string>
     <string name="delete_lead_success_message">Lead excluído.</string>
-    <string name="delete_tenant_success_message">Hóspede excluído.</string>
+    <string name="delete_hospede_success_message">Hóspede excluído.</string>
 
-    <string name="create_assistance_interaction_success_message">Interação criada.</string>
-    <string name="edit_assistance_interaction_success_message">Interação editada.</string>
-    <string name="delete_assistance_interaction_success_message">Interação excluída.</string>
+    <string name="create_atendimento_interacao_success_message">Interação criada.</string>
+    <string name="edit_atendimento_interacao_success_message">Interação editada.</string>
+    <string name="delete_atendimento_interacao_success_message">Interação excluída.</string>
 
-    <string name="create_assistance_success_message">Atendimento criado.</string>
-    <string name="edit_assistance_success_message">Atendimento editado.</string>
-    <string name="delete_assistance_success_message">Atendimento excluído.</string>
+    <string name="create_atendimento_success_message">Atendimento criado.</string>
+    <string name="edit_atendimento_success_message">Atendimento editado.</string>
+    <string name="delete_atendimento_success_message">Atendimento excluído.</string>
 
-    <string name="create_stay_success_message">Estadia criada.</string>
-    <string name="edit_stay_success_message">Estadia editada.</string>
-    <string name="delete_stay_success_message">Estadia excluída.</string>
+    <string name="create_estadia_success_message">Estadia criada.</string>
+    <string name="edit_estadia_success_message">Estadia editada.</string>
+    <string name="delete_estadia_success_message">Estadia excluída.</string>
 
-    <string name="create_unavailable_period_success_message">Período criado.</string>
-    <string name="edit_unavailable_period_success_message">Período editado.</string>
-    <string name="delete_unavailable_period_success_message">Período excluído.</string>
+    <string name="create_periodo_indisponivel_success_message">Período criado.</string>
+    <string name="edit_periodo_indisponivel_success_message">Período editado.</string>
+    <string name="delete_periodo_indisponivel_success_message">Período excluído.</string>
 
-    <string name="convert_tenant_to_lead_success_message">Hóspede movido para \"Leads\".</string>
-    <string name="convert_tenant_to_with_upcoming_stay_success_message">Hóspede movido para \"Estadia agendada\".</string>
-    <string name="convert_tenant_to_old_success_message">Hóspede movido para \"Antigos\".</string>
-    <string name="register_check_in_stay_success_message">Estadia movida para \"Em andamento\".</string>
-    <string name="register_check_out_stay_success_message">Estadia movida para \"Finalizadas\".</string>
+    <string name="convert_hospede_to_lead_success_message">Hóspede movido para \"Leads\".</string>
+    <string name="convert_hospede_to_with_upcoming_estadia_success_message">Hóspede movido para \"Estadia agendada\".</string>
+    <string name="convert_hospede_to_old_success_message">Hóspede movido para \"Antigos\".</string>
+    <string name="register_check_in_estadia_success_message">Estadia movida para \"Em andamento\".</string>
+    <string name="register_check_out_estadia_success_message">Estadia movida para \"Finalizadas\".</string>
 
-    <string name="create_stay_transfer_success_message">Transferência criada.</string>
-    <string name="edit_stay_transfer_success_message">Transferência editada.</string>
-    <string name="delete_stay_transfer_success_message">Transferência excluída.</string>
+    <string name="create_estadia_transfer_success_message">Transferência criada.</string>
+    <string name="edit_estadia_transfer_success_message">Transferência editada.</string>
+    <string name="delete_estadia_transfer_success_message">Transferência excluída.</string>
 
     <!-- Warning messages -->
     <string name="enable_notifications_warning_message">Habilite as notificações para poder ativar a configuração.</string>
-    <string name="register_first_select_property_warning_message">Selecione o imóvel primeiro.</string>
-    <string name="register_stay_check_in_already_done_warning_message">O check-in desta estadia já foi registrado.</string>
+    <string name="register_first_select_imovel_warning_message">Selecione o imóvel primeiro.</string>
+    <string name="register_estadia_check_in_already_done_warning_message">O check-in desta estadia já foi registrado.</string>
 
     <!-- Error messages -->
     <string name="no_credentials_found_error_title">Cadastre uma conta Google</string>

@@ -176,12 +176,12 @@ private fun LazyListScope.addingImoveisEnviadosList(
         Text(
             text = when {
                 selectedImoveisCount == 0 -> {
-                    stringResource(R.string.assistance_registration_no_selected_sent_properties)
+                    stringResource(R.string.atendimento_registration_no_selected_sent_imoveis)
                 }
 
                 else -> {
                     pluralStringResource(
-                        R.plurals.assistance_registration_number_of_selected_sent_properties,
+                        R.plurals.atendimento_registration_number_of_selected_sent_imoveis,
                         selectedImoveisCount,
                         selectedImoveisCount,
                     )
@@ -218,7 +218,7 @@ private fun LazyListScope.showingSelectedImoveisEnviadosList(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(R.string.assistance_registration_step_2_title),
+                text = stringResource(R.string.atendimento_registration_step_2_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier

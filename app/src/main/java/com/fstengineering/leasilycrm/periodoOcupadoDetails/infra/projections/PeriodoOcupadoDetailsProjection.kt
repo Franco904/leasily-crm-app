@@ -30,7 +30,7 @@ data class PeriodoOcupadoDetailsProjection(
     @ColumnInfo(name = "is_auto_check_in") val isAutoCheckIn: Boolean?,
     @ColumnInfo(name = "is_auto_check_out") val isAutoCheckOut: Boolean?,
     @ColumnInfo(name = "total_price") val totalPrice: AppDecimal?,
-    val commission: AppDecimal?,
+    val comissao: AppDecimal?,
     val observations: String?,
     val status: Int?,
     @Relation(

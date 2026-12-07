@@ -55,14 +55,14 @@ fun OrigemContatoDistributionPieChartCard(
             }
             .toPersistentList()
             .mutate {
-                val noContactChannelPercent = origemContatoDistribution[null]
+                val noOrigemContatoPercent = origemContatoDistribution[null]
 
-                if (noContactChannelPercent != null) {
+                if (noOrigemContatoPercent != null) {
                     val label = context.getString(R.string.not_registered_info_var_1_body_text)
                     it.add(
                         Pie(
                             label = label,
-                            data = noContactChannelPercent,
+                            data = noOrigemContatoPercent,
                             color = greyColor,
                         )
                     )
@@ -101,13 +101,13 @@ fun OrigemContatoDistributionPieChartCard(
                 .padding(16.dp)
         ) {
             Text(
-                text = stringResource(R.string.dashboard_lead_contact_channels_distribution_metric_title),
+                text = stringResource(R.string.dashboard_lead_origens_contato_distribution_metric_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = stringResource(R.string.dashboard_lead_contact_channels_distribution_metric_description),
+                text = stringResource(R.string.dashboard_lead_origens_contato_distribution_metric_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

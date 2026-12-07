@@ -44,7 +44,7 @@ fun MonthlyNewEstadiaBookingsPerTop3NeighborhoodsAnalyticsCard(
 
     val neighborhoods = remember(newEstadiaBookingsPerTop3NeighborhoodsPerMonth) {
         newEstadiaBookingsPerTop3NeighborhoodsPerMonth.entries
-            .flatMap { it.value.entries.map { neighborhoodToInvoice -> neighborhoodToInvoice.key } }
+            .flatMap { it.value.entries.map { neighborhoodToFaturamento -> neighborhoodToFaturamento.key } }
             .toPersistentSet()
     }
 

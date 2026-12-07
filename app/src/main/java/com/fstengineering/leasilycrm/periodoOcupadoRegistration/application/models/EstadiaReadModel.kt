@@ -18,7 +18,7 @@ data class EstadiaReadModel(
     val isAutoCheckIn: Boolean?,
     val isAutoCheckOut: Boolean?,
     val totalPrice: AppDecimal?,
-    val commission: AppDecimal?,
+    val comissao: AppDecimal?,
     val files: ImmutableList<EstadiaFileReadModel>?,
     val observations: String?,
 ) {
@@ -37,7 +37,7 @@ data class EstadiaReadModel(
             isAutoCheckIn = null,
             isAutoCheckOut = null,
             totalPrice = null,
-            commission = null,
+            comissao = null,
             files = null,
             observations = null,
         )

@@ -30,7 +30,7 @@ fun ImovelQuantityCharacteristicsDetailsItems(
         modifier = modifier
     ) {
         Text(
-            text = stringResource(R.string.property_details_basic_characteristics_title),
+            text = stringResource(R.string.imovel_details_basic_characteristics_title),
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -67,12 +67,12 @@ fun AirConditionersDetailsItem(
         iconDrawable = R.drawable.airwave,
         value = when {
             qtAirConditioners == 0 -> {
-                stringResource(R.string.property_details_no_air_conditioners)
+                stringResource(R.string.imovel_details_no_air_conditioners)
             }
 
             else -> {
                 pluralStringResource(
-                    R.plurals.property_details_qt_air_conditioners,
+                    R.plurals.imovel_details_qt_air_conditioners,
                     qtAirConditioners,
                     qtAirConditioners,
                 )
@@ -91,12 +91,12 @@ fun MaxHospedesDetailsItem(
         icon = Icons.Outlined.FamilyRestroom,
         value = when {
             qtMaxHospedes == 0 -> {
-                stringResource(R.string.property_details_no_max_guests)
+                stringResource(R.string.imovel_details_no_max_guests)
             }
 
             else -> {
                 pluralStringResource(
-                    R.plurals.property_details_qt_max_guests,
+                    R.plurals.imovel_details_qt_max_guests,
                     qtMaxHospedes,
                     qtMaxHospedes,
                 )

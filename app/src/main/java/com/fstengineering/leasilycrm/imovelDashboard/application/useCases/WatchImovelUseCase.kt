@@ -62,7 +62,7 @@ class WatchImovelUseCase(
                 onSuccess = { periods -> periods.toPersistentList() },
             )
 
-        val tenantNamesById = periodosOcupados
+        val hospedeNamesById = periodosOcupados
             .mapNotNull { it.clienteId }
             .distinct()
             .associateWith { clienteId ->
@@ -81,7 +81,7 @@ class WatchImovelUseCase(
 
         val currentMonthPeriodosOcupados = periodosOcupadosGrouped[currentYearMonth]
             ?.map { date ->
-                val clienteName = date.clienteId?.let(tenantNamesById::get)
+                val clienteName = date.clienteId?.let(hospedeNamesById::get)
                 date.toReadModel(clienteName)
             }
             ?.toPersistentList()

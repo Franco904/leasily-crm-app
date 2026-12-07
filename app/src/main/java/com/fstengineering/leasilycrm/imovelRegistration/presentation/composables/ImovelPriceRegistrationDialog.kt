@@ -69,8 +69,8 @@ fun ImovelPriceRegistrationDialog(
             Text(
                 text = stringResource(
                     when {
-                        isEditing -> R.string.property_registration_date_range_price_dialog_title_edit
-                        else -> R.string.property_registration_date_range_price_dialog_title_create
+                        isEditing -> R.string.imovel_registration_date_range_price_dialog_title_edit
+                        else -> R.string.imovel_registration_date_range_price_dialog_title_create
                     }
                 ),
                 color = MaterialTheme.colorScheme.onSurface,

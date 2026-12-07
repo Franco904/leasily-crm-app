@@ -37,7 +37,7 @@ fun AtendimentoLastInteracaoDetailsItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(R.string.lead_tenant_assistance_details_last_assistance_interaction_title),
+                text = stringResource(R.string.cliente_atendimento_details_last_atendimento_interacao_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier

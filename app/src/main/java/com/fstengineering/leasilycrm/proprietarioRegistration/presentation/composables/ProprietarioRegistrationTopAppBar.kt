@@ -55,8 +55,8 @@ fun ProprietarioRegistrationTopAppBar(
                 Text(
                     text = stringResource(
                         when {
-                            isEditing -> R.string.property_owner_registration_top_app_bar_title_edit
-                            else -> R.string.property_owner_registration_top_app_bar_title_create
+                            isEditing -> R.string.proprietario_registration_top_app_bar_title_edit
+                            else -> R.string.proprietario_registration_top_app_bar_title_create
                         },
                     ),
                     style = MaterialTheme.typography.titleLarge,

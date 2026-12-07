@@ -93,7 +93,7 @@ class ImovelRegistrationViewModelTest {
                 sut.saveImovel()
 
                 awaitItem() shouldBeEqualTo ImovelRegistrationViewModel.UiEvent.CloseScreenWithSnackbar(
-                    messageId = R.string.create_property_success_message,
+                    messageId = R.string.create_imovel_success_message,
                 )
             }
             coVerify {
@@ -127,7 +127,7 @@ class ImovelRegistrationViewModelTest {
                 sut.saveImovel()
 
                 awaitItem() shouldBeEqualTo ImovelRegistrationViewModel.UiEvent.CloseScreenWithSnackbar(
-                    messageId = R.string.edit_property_success_message,
+                    messageId = R.string.edit_imovel_success_message,
                 )
             }
             coVerify {
@@ -389,8 +389,8 @@ class ImovelRegistrationViewModelTest {
         includedItems = null,
         hasIncludedItems = false,
         characteristics = persistentListOf(),
-        cleaningServiceTax = null,
-        hasCleaningServiceIncluded = false,
+        taxaLimpeza = null,
+        hasTaxaLimpezaIncluded = false,
         prices = persistentListOf(),
         files = persistentListOf(),
         observations = null,

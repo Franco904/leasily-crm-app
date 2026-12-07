@@ -16,7 +16,7 @@ fun EstadiaTotalPriceDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.Outlined.AttachMoney,
-        label = stringResource(R.string.stay_details_total_price_label),
+        label = stringResource(R.string.estadia_details_total_price_label),
         value = when {
             totalPrice != null -> {
                 stringResource(

@@ -15,7 +15,7 @@ fun ObservationsFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_observations_label),
+        label = stringResource(R.string.imovel_registration_observations_label),
         value = value ?: "",
         onValueChange = onValueChange,
         isSingleLine = false,

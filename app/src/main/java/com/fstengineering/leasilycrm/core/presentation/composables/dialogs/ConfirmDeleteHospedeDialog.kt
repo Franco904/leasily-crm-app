@@ -12,8 +12,8 @@ fun ConfirmDeleteHospedeDialog(
     modifier: Modifier = Modifier,
 ) {
     AppTitleAndMessageDialog(
-        title = stringResource(R.string.tenants_delete_dialog_headline),
-        message = stringResource(R.string.tenants_delete_dialog_supporting_text),
+        title = stringResource(R.string.hospedes_delete_dialog_headline),
+        message = stringResource(R.string.hospedes_delete_dialog_supporting_text),
         confirmButtonText = stringResource(id = R.string.delete_action_button_text),
         dismissButtonText = stringResource(id = R.string.cancel_action_button_text),
         onConfirmButtonClick = onConfirmDelete,

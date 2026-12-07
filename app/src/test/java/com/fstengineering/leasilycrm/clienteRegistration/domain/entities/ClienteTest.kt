@@ -77,7 +77,7 @@ class ClienteTest {
         identityDocument = null,
         phone = phone,
         email = email,
-        contactOrigin = null,
+        origemContato = null,
         observations = null,
     )
 

@@ -31,7 +31,7 @@ fun AppDatabase.insertEstadiaOrm(estadia: EstadiaOrm): Long = insertRow(
         put("is_auto_check_in", estadia.isAutoCheckIn)
         put("is_auto_check_out", estadia.isAutoCheckOut)
         put("total_price", estadia.totalPrice?.toString())
-        put("commission", estadia.commission?.toString())
+        put("comissao", estadia.comissao?.toString())
         put("observations", estadia.observations)
         put("is_deleted", estadia.isDeleted)
         put("status", estadia.status)

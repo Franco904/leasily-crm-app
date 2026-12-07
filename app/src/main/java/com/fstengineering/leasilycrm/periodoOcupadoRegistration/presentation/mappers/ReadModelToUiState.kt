@@ -29,7 +29,7 @@ fun EstadiaReadModel.toEstadiaFormUiState(): PeriodoOcupadoFormUiState.Loaded.Es
         isAutoCheckIn = isAutoCheckIn == true,
         isAutoCheckOut = isAutoCheckOut == true,
         totalPrice = totalPrice,
-        commission = commission,
+        comissao = comissao,
         files = files?.map { it.toEstadiaFileUiState() }?.toPersistentList() ?: persistentListOf(),
         observations = observations,
     )

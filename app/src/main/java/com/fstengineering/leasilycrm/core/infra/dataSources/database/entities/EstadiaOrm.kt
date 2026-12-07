@@ -40,7 +40,7 @@ data class EstadiaOrm(
     @ColumnInfo(name = "is_auto_check_in") val isAutoCheckIn: Boolean?,
     @ColumnInfo(name = "is_auto_check_out") val isAutoCheckOut: Boolean?,
     @ColumnInfo(name = "total_price") val totalPrice: AppDecimal?,
-    val commission: AppDecimal?,
+    val comissao: AppDecimal?,
     val observations: String?,
     @ColumnInfo(name = "is_deleted") val isDeleted: Boolean,
     @ColumnInfo(name = "status") val status: Int?,

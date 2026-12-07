@@ -10,7 +10,7 @@ data class ClienteReadModel(
     val identityDocument: String?,
     val phone: String?,
     val email: String?,
-    val contactOrigin: String?,
+    val origemContato: String?,
     val observations: String?,
     val isLead: Boolean,
     val isOld: Boolean,

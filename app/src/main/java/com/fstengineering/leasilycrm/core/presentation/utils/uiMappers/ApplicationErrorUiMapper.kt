@@ -15,20 +15,20 @@ import com.fstengineering.leasilycrm.core.presentation.utils.strategies.ErrorBot
  * tela como falha de infra: a tela já o trata no formulário, e se chegar mostra o erro genérico.
  */
 fun BaseError.toBottomSheetData(
-    imoveis: ErrorBottomSheetDataPropertiesStrategy,
+    strategy: ErrorBottomSheetDataPropertiesStrategy,
 ): ErrorBottomSheetUiState = when (this) {
-    is ApplicationError -> toBottomSheetData(imoveis)
-    is DomainError, is ValidationErrors -> ApplicationError.Unknown.toBottomSheetData(imoveis)
+    is ApplicationError -> toBottomSheetData(strategy)
+    is DomainError, is ValidationErrors -> ApplicationError.Unknown.toBottomSheetData(strategy)
 }
 
 fun ApplicationError.toBottomSheetData(
-    imoveis: ErrorBottomSheetDataPropertiesStrategy,
+    strategy: ErrorBottomSheetDataPropertiesStrategy,
 ): ErrorBottomSheetUiState =
     when (this) {
         ApplicationError.NoInternet -> {
             ErrorBottomSheetUiState(
-                title = imoveis.noInternetErrorTitle,
-                description = imoveis.noInternetErrorDescription,
+                title = strategy.noInternetErrorTitle,
+                description = strategy.noInternetErrorDescription,
                 onSecondaryAction = null,
                 secondaryActionLabel = null,
             )
@@ -36,8 +36,8 @@ fun ApplicationError.toBottomSheetData(
 
         ApplicationError.Timeout -> {
             ErrorBottomSheetUiState(
-                title = imoveis.timeOutErrorTitle,
-                description = imoveis.timeOutErrorDescription,
+                title = strategy.timeOutErrorTitle,
+                description = strategy.timeOutErrorDescription,
                 onSecondaryAction = null,
                 secondaryActionLabel = null,
             )
@@ -45,14 +45,14 @@ fun ApplicationError.toBottomSheetData(
 
         ApplicationError.Unauthorized -> {
             ErrorBottomSheetUiState(
-                title = imoveis.unauthorizedErrorTitle,
-                description = imoveis.unauthorizedErrorDescription,
+                title = strategy.unauthorizedErrorTitle,
+                description = strategy.unauthorizedErrorDescription,
                 onSecondaryAction = null,
                 secondaryActionLabel = null,
             )
         }
 
-        ApplicationError.UserCancellation -> {
+        ApplicationError.CorretorCancellation -> {
             ErrorBottomSheetUiState(
                 title = -1,
                 description = -1,
@@ -74,8 +74,8 @@ fun ApplicationError.toBottomSheetData(
 
         ApplicationError.Unknown -> {
             ErrorBottomSheetUiState(
-                title = imoveis.unknownErrorTitle,
-                description = imoveis.unknownErrorDescription,
+                title = strategy.unknownErrorTitle,
+                description = strategy.unknownErrorDescription,
                 secondaryActionLabel = R.string.contact_support_action_button_text,
                 onSecondaryAction = { onErrorEvent ->
                     mailToSupportChannel { errorUiEvent -> onErrorEvent(errorUiEvent) }

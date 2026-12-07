@@ -96,7 +96,7 @@ fun ClienteDetailsScreen(
     var pastAtendimentoToView by remember { mutableStateOf<AtendimentoUiState?>(null) }
 
     var isViewingAllSentImoveis by rememberSaveable { mutableStateOf(false) }
-    var isViewingAllInterations by rememberSaveable { mutableStateOf(false) }
+    var isViewingAllInteracoes by rememberSaveable { mutableStateOf(false) }
 
     var mustShowConfirmDeleteClienteDialog by rememberSaveable { mutableStateOf(false) }
     var mustShowConfirmDeleteAtendimentoDialog by rememberSaveable { mutableStateOf(false) }
@@ -126,14 +126,14 @@ fun ClienteDetailsScreen(
                 is ShowClienteDeleteSnackbar -> {
                     val deleteMessageId = when {
                         uiEvent.isLead -> R.string.delete_lead_success_message
-                        else -> R.string.delete_tenant_success_message
+                        else -> R.string.delete_hospede_success_message
                     }
 
                     onUiEvent(UiEvent.ShowSnackBar(deleteMessageId))
                 }
 
                 is ShowAtendimentoDeleteSnackbar -> {
-                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_assistance_success_message))
+                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_atendimento_success_message))
                 }
             }
         }
@@ -147,9 +147,9 @@ fun ClienteDetailsScreen(
     BackHandler {
         when {
             pastAtendimentoToView != null -> pastAtendimentoToView = null
-            isViewingAllSentImoveis || isViewingAllInterations -> {
+            isViewingAllSentImoveis || isViewingAllInteracoes -> {
                 isViewingAllSentImoveis = false
-                isViewingAllInterations = false
+                isViewingAllInteracoes = false
                 pastAtendimentoToView = null
 
                 isBringIntoViewEnabled = true
@@ -163,22 +163,22 @@ fun ClienteDetailsScreen(
         topBar = {
             ClienteDetailsTopAppBar(
                 titleText = when {
-                    isViewingAllSentImoveis -> stringResource(R.string.lead_tenant_details_top_app_bar_title_all_sent_properties)
-                    isViewingAllInterations -> stringResource(R.string.lead_tenant_details_top_app_bar_title_all_interations)
-                    pastAtendimentoToView != null -> stringResource(R.string.lead_tenant_details_top_app_bar_title_past_assistance)
-                    loaded?.isLead == true -> stringResource(R.string.lead_tenant_details_top_app_bar_title_lead)
-                    else -> stringResource(R.string.lead_tenant_details_top_app_bar_title_tenant)
+                    isViewingAllSentImoveis -> stringResource(R.string.cliente_details_top_app_bar_title_all_sent_imoveis)
+                    isViewingAllInteracoes -> stringResource(R.string.cliente_details_top_app_bar_title_all_interacoes)
+                    pastAtendimentoToView != null -> stringResource(R.string.cliente_details_top_app_bar_title_past_atendimento)
+                    loaded?.isLead == true -> stringResource(R.string.cliente_details_top_app_bar_title_lead)
+                    else -> stringResource(R.string.cliente_details_top_app_bar_title_hospede)
                 },
-                hasMoreOptions = !(isViewingAllSentImoveis || isViewingAllInterations || pastAtendimentoToView != null),
+                hasMoreOptions = !(isViewingAllSentImoveis || isViewingAllInteracoes || pastAtendimentoToView != null),
                 onBack = when {
                     pastAtendimentoToView != null -> {
                         { pastAtendimentoToView = null }
                     }
 
-                    isViewingAllSentImoveis || isViewingAllInterations -> {
+                    isViewingAllSentImoveis || isViewingAllInteracoes -> {
                         {
                             isViewingAllSentImoveis = false
-                            isViewingAllInterations = false
+                            isViewingAllInteracoes = false
 
                             isBringIntoViewEnabled = true
                         }
@@ -208,7 +208,7 @@ fun ClienteDetailsScreen(
                 FullScreenLoadingIndicator(innerPadding)
             }
 
-            loaded != null && (isViewingAllSentImoveis || isViewingAllInterations) -> {
+            loaded != null && (isViewingAllSentImoveis || isViewingAllInteracoes) -> {
                 val currentAtendimento = loaded.currentAtendimento
 
                 LazyColumn(
@@ -239,7 +239,7 @@ fun ClienteDetailsScreen(
                             }
                         }
 
-                        isViewingAllInterations -> {
+                        isViewingAllInteracoes -> {
                             val interacoes = currentAtendimento?.interacoesByMonth
                                 ?: emptyMap()
 
@@ -288,7 +288,7 @@ fun ClienteDetailsScreen(
                     onEditAtendimento = { onRegisterAtendimento(loaded.currentAtendimento?.id) },
                     onDeleteAtendimento = { mustShowConfirmDeleteAtendimentoDialog = true },
                     onViewAllSentImoveis = { isViewingAllSentImoveis = true },
-                    onViewAllInteracoes = { isViewingAllInterations = true },
+                    onViewAllInteracoes = { isViewingAllInteracoes = true },
                     onViewSentImovelDetails = { imovelId ->
                         onViewSentImovelDetails(imovelId)
                     },
@@ -296,7 +296,7 @@ fun ClienteDetailsScreen(
                         interacaoToView = interacao
                     },
                     isViewingAllSentImoveis = isViewingAllSentImoveis,
-                    isViewingAllInterations = isViewingAllInterations,
+                    isViewingAllInteracoes = isViewingAllInteracoes,
                     isBringIntoViewEnabled = isBringIntoViewEnabled,
                     modifier = Modifier
                         .padding(innerPadding)
@@ -307,7 +307,7 @@ fun ClienteDetailsScreen(
             loaded != null -> {
                 Column {
                     AnimatedVisibility(
-                        visible = !(isViewingAllSentImoveis || isViewingAllInterations),
+                        visible = !(isViewingAllSentImoveis || isViewingAllInteracoes),
                     ) {
                         ClienteDetailsTabRow(
                             selectedTabId = selectedTabId,
@@ -332,7 +332,7 @@ fun ClienteDetailsScreen(
                                     identityDocument = loaded.identityDocument,
                                     phone = loaded.phone,
                                     email = loaded.email,
-                                    contactOrigin = loaded.contactOrigin,
+                                    origemContato = loaded.origemContato,
                                     observations = loaded.observations,
                                     isLead = loaded.isLead,
                                 )
@@ -347,7 +347,7 @@ fun ClienteDetailsScreen(
                                         mustShowConfirmDeleteAtendimentoDialog = true
                                     },
                                     onViewAllSentImoveis = { isViewingAllSentImoveis = true },
-                                    onViewAllInteracoes = { isViewingAllInterations = true },
+                                    onViewAllInteracoes = { isViewingAllInteracoes = true },
                                     onViewSentImovelDetails = { imovelId ->
                                         onViewSentImovelDetails(imovelId)
                                     },
@@ -355,7 +355,7 @@ fun ClienteDetailsScreen(
                                         interacaoToView = interacao
                                     },
                                     isViewingAllSentImoveis = isViewingAllSentImoveis,
-                                    isViewingAllInterations = isViewingAllInterations,
+                                    isViewingAllInteracoes = isViewingAllInteracoes,
                                     isBringIntoViewEnabled = isBringIntoViewEnabled,
                                 )
                             }

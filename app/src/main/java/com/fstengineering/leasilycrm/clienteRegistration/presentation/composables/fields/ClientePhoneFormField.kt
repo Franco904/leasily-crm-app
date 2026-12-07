@@ -18,7 +18,7 @@ fun ClientePhoneFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.property_owner_registration_phone_label),
+        label = stringResource(R.string.proprietario_registration_phone_label),
         value = phone ?: "",
         onValueChange = onPhoneChange,
         isInvalid = error != null,

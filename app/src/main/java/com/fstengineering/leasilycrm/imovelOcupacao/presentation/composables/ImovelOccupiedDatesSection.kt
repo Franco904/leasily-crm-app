@@ -37,7 +37,7 @@ fun ImovelOccupiedDatesSection(
         periodosOcupados.selected.values.flatten()
     }
 
-    val estadiaColorToTenantsNames = remember(periodosOcupados.selected) {
+    val estadiaColorToHospedesNames = remember(periodosOcupados.selected) {
         val idsGroup = occupiedDates.groupBy { it.periodId }
 
         idsGroup
@@ -45,14 +45,14 @@ fun ImovelOccupiedDatesSection(
             .map { (periodId, dates) ->
                 val firstDate = dates.first()
 
-                val tenantColor = firstDate.secondHalfPeriodIndex
+                val hospedeColor = firstDate.secondHalfPeriodIndex
                     ?.let { i -> @Composable { customColors[i] } }
                     ?: @Composable { Color.Transparent }
 
                 val clienteName = firstDate.clienteName
                     ?: context.getString(R.string.unknown_text)
 
-                Triple(periodId, tenantColor, clienteName)
+                Triple(periodId, hospedeColor, clienteName)
             }
             .toPersistentList()
     }
@@ -70,7 +70,7 @@ fun ImovelOccupiedDatesSection(
             } else {
                 OccupiedDatesCalendarsSection(
                     periodosOcupados = periodosOcupados,
-                    estadiaColorToTenantsNames = estadiaColorToTenantsNames,
+                    estadiaColorToHospedesNames = estadiaColorToHospedesNames,
                     hasPeriodoIndisponivel = occupiedDates.any { it.isPeriodoIndisponivel },
                     onViewPeriod = onViewPeriod,
                 )

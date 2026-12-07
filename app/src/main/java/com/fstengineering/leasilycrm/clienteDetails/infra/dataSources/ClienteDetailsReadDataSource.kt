@@ -27,7 +27,7 @@ abstract class ClienteDetailsReadDataSource {
     @Transaction
     @Query(
         """
-        SELECT id, tag, name, city, identity_document, phone, email, contact_origin, observations,
+        SELECT id, tag, name, city, identity_document, phone, email, origem_contato, observations,
             status
         FROM clientes_read_view
         WHERE id = :clienteId AND is_deleted = 0

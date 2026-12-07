@@ -36,7 +36,7 @@ sealed interface PeriodoOcupadoFormUiState {
             val isAutoCheckIn: Boolean,
             val isAutoCheckOut: Boolean,
             val totalPrice: AppDecimal?,
-            val commission: AppDecimal?,
+            val comissao: AppDecimal?,
             val files: ImmutableList<EstadiaFileUiState>,
             override val observations: String?,
         ) : Loaded {
@@ -54,7 +54,7 @@ sealed interface PeriodoOcupadoFormUiState {
                 isAutoCheckIn ||
                 isAutoCheckOut ||
                 totalPrice != null ||
-                commission != null ||
+                comissao != null ||
                 files.isNotEmpty() ||
                 observations != null
 

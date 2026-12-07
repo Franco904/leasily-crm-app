@@ -136,8 +136,8 @@ class ProprietarioRegistrationViewModel(
                 }
 
             val saveEvent =
-                if (formToEdit != null) UiEvent.CloseScreenWithSnackbar(messageId = R.string.edit_property_owner_success_message)
-                else UiEvent.CloseScreenWithSnackbar(messageId = R.string.create_property_owner_success_message)
+                if (formToEdit != null) UiEvent.CloseScreenWithSnackbar(messageId = R.string.edit_proprietario_success_message)
+                else UiEvent.CloseScreenWithSnackbar(messageId = R.string.create_proprietario_success_message)
 
             _uiEvents.trySend(saveEvent)
         }

@@ -20,7 +20,7 @@ fun MovimentacaoFinanceiraAmountFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.stay_registration_transfers_amount_label),
+        label = stringResource(R.string.estadia_registration_transfers_amount_label),
         value = movimentacaoFinanceiraAmount,
         onValueChange = { movimentacaoFinanceiraAmountInput ->
             if (!movimentacaoFinanceiraAmountInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField

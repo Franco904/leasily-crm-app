@@ -86,8 +86,8 @@ fun InteracaoRegistrationBottomSheet(
                 Text(
                     text = stringResource(
                         when {
-                            interacaoForm.id == null -> R.string.assistance_registration_interaction_registration_title_create
-                            else -> R.string.assistance_registration_interaction_registration_title_edit
+                            interacaoForm.id == null -> R.string.atendimento_registration_interacao_registration_title_create
+                            else -> R.string.atendimento_registration_interacao_registration_title_edit
                         }
                     ),
                     style = MaterialTheme.typography.titleLarge,

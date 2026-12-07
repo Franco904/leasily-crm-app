@@ -31,7 +31,7 @@ fun AtendimentoSearchedNeighborhoodsDetailsItem(
 
     IconLabelValueDetailsItem(
         icon = Icons.Outlined.LocationOn,
-        label = stringResource(R.string.assistance_registration_property_location_title),
+        label = stringResource(R.string.atendimento_registration_imovel_location_title),
         value = when {
             searchedNeighborhoods.isEmpty() -> stringResource(R.string.not_registered_info_body_text)
             else -> neighborhoodsText

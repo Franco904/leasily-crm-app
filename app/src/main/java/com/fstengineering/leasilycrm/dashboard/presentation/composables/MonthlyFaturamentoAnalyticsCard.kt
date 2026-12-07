@@ -74,12 +74,12 @@ fun MonthlyFaturamentoAnalyticsCard(
                 .padding(16.dp)
         ) {
             Text(
-                text = stringResource(R.string.dashboard_monthly_commission_invoice_metric_title),
+                text = stringResource(R.string.dashboard_monthly_faturamento_metric_title),
                 style = MaterialTheme.typography.titleMedium,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = stringResource(R.string.dashboard_monthly_commission_invoice_metric_description),
+                text = stringResource(R.string.dashboard_monthly_faturamento_metric_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -121,7 +121,7 @@ fun MonthlyFaturamentoAnalyticsCard(
                 Spacer(modifier = Modifier.height(32.dp))
                 ColoredLabel(
                     color = teal,
-                    label = stringResource(R.string.dashboard_commission_invoice_body_text),
+                    label = stringResource(R.string.dashboard_faturamento_body_text),
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
                 )

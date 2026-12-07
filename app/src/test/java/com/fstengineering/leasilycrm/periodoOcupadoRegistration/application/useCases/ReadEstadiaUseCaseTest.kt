@@ -134,7 +134,7 @@ class ReadEstadiaUseCaseTest {
         isAutoCheckIn = false,
         isAutoCheckOut = false,
         totalPrice = null,
-        commission = null,
+        comissao = null,
         files = null,
         observations = null,
     )

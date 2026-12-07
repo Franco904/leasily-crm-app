@@ -37,7 +37,7 @@ fun LazyListScope.estadiaDocumentsDetailsItem(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.stay_registration_documents_title),
+                text = stringResource(R.string.estadia_registration_documents_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier

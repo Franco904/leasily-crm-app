@@ -18,13 +18,13 @@ fun EstadiaCheckOutTimeFormField(
 ) {
     FormTextField(
         label = stringResource(
-            if (isPeriodoIndisponivel) R.string.stay_registration_unavailable_period_end_time_label
-            else R.string.stay_registration_check_out_time_label
+            if (isPeriodoIndisponivel) R.string.estadia_registration_periodo_indisponivel_end_time_label
+            else R.string.estadia_registration_check_out_time_label
         ),
         value = when {
             checkOutHour != null && checkOutMinute != null -> {
                 stringResource(
-                    R.string.stay_registration_time_value,
+                    R.string.estadia_registration_time_value,
                     checkOutHour.formatToTwoDigitsDateTime(),
                     checkOutMinute.formatToTwoDigitsDateTime(),
                 )

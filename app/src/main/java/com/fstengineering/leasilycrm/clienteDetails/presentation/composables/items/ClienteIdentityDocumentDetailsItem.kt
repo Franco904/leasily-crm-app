@@ -13,7 +13,7 @@ fun ClienteIdentityDocumentDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         iconDrawable = R.drawable.id_card,
-        label = stringResource(R.string.lead_tenant_registration_identity_document_label),
+        label = stringResource(R.string.cliente_registration_identity_document_label),
         value = identityDocument ?: stringResource(R.string.not_registered_info_body_text),
         isEmptyText = identityDocument == null,
         modifier = modifier

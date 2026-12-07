@@ -89,7 +89,7 @@ fun ProprietarioRegistrationFormSection(
                     .bringIntoViewRequester(bringIntoViewRequesters.getValue(ProprietarioField.Name))
             ) {
                 FormTextField(
-                    label = stringResource(R.string.property_owner_registration_name_label),
+                    label = stringResource(R.string.proprietario_registration_name_label),
                     value = proprietarioForm.name ?: "",
                     onValueChange = { nameInput ->
                         onProprietarioFormChange(
@@ -114,7 +114,7 @@ fun ProprietarioRegistrationFormSection(
                     .bringIntoViewRequester(bringIntoViewRequesters.getValue(ProprietarioField.Phone))
             ) {
                 FormTextField(
-                    label = stringResource(R.string.property_owner_registration_phone_label),
+                    label = stringResource(R.string.proprietario_registration_phone_label),
                     value = proprietarioForm.phone ?: "",
                     onValueChange = { phoneInput ->
                         onProprietarioFormChange(
@@ -140,7 +140,7 @@ fun ProprietarioRegistrationFormSection(
                     .bringIntoViewRequester(bringIntoViewRequesters.getValue(ProprietarioField.Email))
             ) {
                 FormTextField(
-                    label = stringResource(R.string.property_owner_registration_email_label),
+                    label = stringResource(R.string.proprietario_registration_email_label),
                     value = proprietarioForm.email ?: "",
                     onValueChange = { emailInput ->
                         onProprietarioFormChange(
@@ -166,7 +166,7 @@ fun ProprietarioRegistrationFormSection(
                     .bringIntoViewRequester(bringIntoViewRequesters.getValue(ProprietarioField.PaymentKey))
             ) {
                 FormTextField(
-                    label = stringResource(R.string.property_owner_registration_payment_key_label),
+                    label = stringResource(R.string.proprietario_registration_payment_key_label),
                     value = proprietarioForm.paymentKey ?: "",
                     onValueChange = { paymentKeyInput ->
                         onProprietarioFormChange(
@@ -192,7 +192,7 @@ fun ProprietarioRegistrationFormSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = stringResource(R.string.property_owner_registration_documents_title),
+                    text = stringResource(R.string.proprietario_registration_documents_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
@@ -216,7 +216,7 @@ fun ProprietarioRegistrationFormSection(
         item { Spacer(modifier = Modifier.height(16.dp)) }
         item {
             Text(
-                text = stringResource(R.string.property_owner_registration_documents_body_text),
+                text = stringResource(R.string.proprietario_registration_documents_body_text),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -55,7 +55,7 @@ fun DashboardPage(
     val newEstadiaBookingsPerClienteTagPerMonth by viewModel.newEstadiaBookingsPerClienteTagPerMonth.collectAsStateWithLifecycle()
     val newEstadiaBookingsPerTop3NeighborhoodsPerMonth by viewModel.newEstadiaBookingsPerTop3NeighborhoodsPerMonth.collectAsStateWithLifecycle()
 
-    // Commission invoice CRM metrics
+    // Métricas de CRM de Faturamento
     val faturamentoPerMonth by viewModel.faturamentoPerMonth.collectAsStateWithLifecycle()
     val faturamentoPerClienteTagPerMonth by viewModel.faturamentoPerClienteTagPerMonth.collectAsStateWithLifecycle()
     val faturamentoPerTop3NeighborhoodsPerMonth by viewModel.faturamentoPerTop3NeighborhoodsPerMonth.collectAsStateWithLifecycle()
@@ -87,13 +87,13 @@ fun DashboardPage(
             Row {
                 HomeNavCard(
                     icon = Icons.Default.Apartment,
-                    title = stringResource(R.string.home_properties_label),
+                    title = stringResource(R.string.home_imoveis_label),
                     onSelect = onImoveisSelect,
                     modifier = Modifier.weight(1f)
                 )
                 HomeNavCard(
                     icon = Icons.Outlined.Person,
-                    title = stringResource(R.string.home_property_owners_label),
+                    title = stringResource(R.string.home_proprietarios_label),
                     onSelect = onProprietariosSelect,
                     modifier = Modifier.weight(1f)
                 )
@@ -141,7 +141,7 @@ fun DashboardPage(
         // === Bookings section ===
         item {
             Text(
-                text = stringResource(R.string.dashboard_stay_bookings_group_title),
+                text = stringResource(R.string.dashboard_estadia_bookings_group_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.primary
             )
@@ -166,10 +166,10 @@ fun DashboardPage(
         item { HorizontalDivider() }
         item { Spacer(modifier = Modifier.height(32.dp)) }
 
-        // === Commission invoice section ===
+        // === Seção de Faturamento ===
         item {
             Text(
-                text = stringResource(R.string.dashboard_commission_invoice_group_title),
+                text = stringResource(R.string.dashboard_faturamento_group_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.primary
             )

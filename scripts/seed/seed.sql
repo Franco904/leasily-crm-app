@@ -86,16 +86,16 @@ INSERT INTO seed_cities VALUES
     (0, 'Curitiba'), (1, 'São Paulo'), (2, 'Porto Alegre'), (3, 'Blumenau'), (4, 'Joinville'),
     (5, 'Buenos Aires'), (6, 'Florianópolis'), (7, 'Londrina'), (8, 'Campinas'), (9, 'Montevidéu');
 
-CREATE TEMP TABLE seed_contact_origins (i INTEGER PRIMARY KEY, name TEXT);
-INSERT INTO seed_contact_origins VALUES
+CREATE TEMP TABLE seed_origens_contato (i INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO seed_origens_contato VALUES
     (0, 'WhatsApp'), (1, 'Instagram'), (2, 'Indicação'), (3, 'Airbnb'), (4, 'Google'), (5, 'Facebook');
 
 CREATE TEMP TABLE seed_tags (i INTEGER PRIMARY KEY, name TEXT);
 INSERT INTO seed_tags VALUES
     (0, 'Família'), (1, 'Casal'), (2, 'Corporativo'), (3, 'Recorrente'), (4, 'VIP'), (5, NULL);
 
-CREATE TEMP TABLE seed_interaction_titles (i INTEGER PRIMARY KEY, title TEXT, description TEXT);
-INSERT INTO seed_interaction_titles VALUES
+CREATE TEMP TABLE seed_interacao_titles (i INTEGER PRIMARY KEY, title TEXT, description TEXT);
+INSERT INTO seed_interacao_titles VALUES
     (0, 'Primeiro contato',          'Lead pediu opções para o período e informou número de hóspedes.'),
     (1, 'Envio de opções',           'Enviadas fotos e valores de 3 Imóveis pelo WhatsApp.'),
     (2, 'Ligação de acompanhamento', 'Lead ainda comparando valores; pediu desconto para pagamento à vista.'),
@@ -151,8 +151,8 @@ INSERT INTO imoveis (
     id, create_date_time, update_date_time, neighborhood, street_address, cep_postal_code, number,
     address_line_2, parking_spot_number, parking_basement_level_number, hobby_box_number, bedrooms,
     en_suites, double_beds, single_beds, bathrooms, parking_spots, air_conditioners, max_guests,
-    distance_to_sea, included_items, has_included_items, cleaning_service_tax,
-    has_cleaning_service_included, observations, is_deleted, proprietario_id, imovel_type_id,
+    distance_to_sea, included_items, has_included_items, taxa_limpeza,
+    has_taxa_limpeza_included, observations, is_deleted, proprietario_id, imovel_type_id,
     imovel_sea_proximity_type_id, contract_version
 )
 SELECT
@@ -232,7 +232,7 @@ JOIN (
 
 INSERT INTO clientes (
     id, create_date_time, update_date_time, tag, name, city, identity_document, phone, email,
-    contact_origin, observations, is_deleted, contract_version
+    origem_contato, observations, is_deleted, contract_version
 )
 SELECT
     q.n,
@@ -258,7 +258,7 @@ JOIN seed_params p
 JOIN seed_first_names f ON f.i = q.n % 20
 JOIN seed_last_names l ON l.i = (q.n * 7 + q.n / 20) % 15
 JOIN seed_cities c ON c.i = q.n % 10
-JOIN seed_contact_origins o ON o.i = q.n % 6
+JOIN seed_origens_contato o ON o.i = q.n % 6
 JOIN seed_tags t ON t.i = q.n % 6
 WHERE q.n <= 60;
 
@@ -282,7 +282,7 @@ FROM seed_seq k;
 INSERT INTO estadias (
     id, create_date_time, update_date_time, vehicle_make, vehicle_color, vehicle_license_plate, guests,
     check_in_date_time, check_out_date_time, is_auto_check_in, is_auto_check_out, total_price,
-    commission, observations, is_deleted, status, imovel_id, cliente_id, contract_version
+    comissao, observations, is_deleted, status, imovel_id, cliente_id, contract_version
 )
 SELECT
     s.id,
@@ -336,7 +336,7 @@ JOIN (SELECT id, local, CAST(strftime('%s', local) AS INTEGER) * 1000 AS ms FROM
 JOIN (
     SELECT s2.id,
            s2.nights * (250 + pr2.bedrooms * 120 + CASE WHEN pr2.imovel_sea_proximity_type_id = 1 THEN 150 ELSE 0 END)
-               + CASE WHEN pr2.has_cleaning_service_included = 1 THEN 0 ELSE 150 + (pr2.id % 4) * 40 END AS total
+               + CASE WHEN pr2.has_taxa_limpeza_included = 1 THEN 0 ELSE 150 + (pr2.id % 4) * 40 END AS total
     FROM seed_estadias s2 JOIN imoveis pr2 ON pr2.id = s2.imovel_id
 ) price ON price.id = s.id;
 
@@ -375,7 +375,7 @@ FROM estadias st WHERE st.cliente_id IS NOT NULL AND st.id % 5 = 0;
 
 INSERT INTO atendimentos (
     id, create_date_time, update_date_time, searched_start_date, searched_end_date,
-    has_flexibility_for_period, max_accepted_nightly_rate, adults, kids, babies, animals, bedrooms,
+    has_flexibility_for_period, max_accepted_diaria, adults, kids, babies, animals, bedrooms,
     en_suites, double_beds, single_beds, bathrooms, parking_spots, distance_to_sea, observations,
     is_finished, is_deleted, imovel_sea_proximity_type_id, cliente_id, contract_version
 )
@@ -415,7 +415,7 @@ SELECT a.create_date_time + (k.n - 1) * 2 * 86400000 + 10 * 3600000,
        a.id
 FROM atendimentos a
 JOIN seed_seq k ON k.n <= 1 + a.id % 4
-JOIN seed_interaction_titles it ON it.i = k.n - 1;
+JOIN seed_interacao_titles it ON it.i = k.n - 1;
 
 INSERT INTO atendimento_imoveis_enviados (atendimento_id, imovel_id)
 SELECT a.id, (a.id * 3 + k.n) % 40 + 1

@@ -16,7 +16,7 @@ fun AddressLine2FormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_address_line_2_label),
+        label = stringResource(R.string.imovel_registration_address_line_2_label),
         value = value ?: "",
         onValueChange = onValueChange,
         maxLength = 75,

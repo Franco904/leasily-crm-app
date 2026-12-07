@@ -21,7 +21,7 @@ fun AppDatabase.insertClienteOrm(cliente: ClienteOrm): Long = insertRow(
         put("identity_document", cliente.identityDocument)
         put("phone", cliente.phone)
         put("email", cliente.email)
-        put("contact_origin", cliente.contactOrigin)
+        put("origem_contato", cliente.origemContato)
         put("observations", cliente.observations)
         put("is_deleted", cliente.isDeleted)
         put("contract_version", cliente.contractVersion)

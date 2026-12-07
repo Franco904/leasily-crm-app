@@ -38,7 +38,7 @@ import com.fstengineering.leasilycrm.core.infra.backgroundWork.enqueueBootstrapp
 import com.fstengineering.leasilycrm.core.infra.backgroundWork.enqueueLazyWritesWorker
 import com.fstengineering.leasilycrm.core.infra.backgroundWork.workers.BootstrappingWorker
 import com.fstengineering.leasilycrm.core.infra.backgroundWork.workers.LazyWritesWorker
-import com.fstengineering.leasilycrm.core.infra.constants.NAVIGATE_TO_STAYS_EXTRA
+import com.fstengineering.leasilycrm.core.infra.constants.NAVIGATE_TO_ESTADIAS_EXTRA
 import com.fstengineering.leasilycrm.core.presentation.composables.AppErrorBottomSheet
 import com.fstengineering.leasilycrm.core.presentation.composables.AppSnackbarHost
 import com.fstengineering.leasilycrm.core.presentation.models.ErrorBottomSheetUiState
@@ -64,7 +64,7 @@ class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
     private fun setContent() {
         val startedFromEstadiaNotificationPopUp = intent
-            ?.getBooleanExtra(NAVIGATE_TO_STAYS_EXTRA, false) == true
+            ?.getBooleanExtra(NAVIGATE_TO_ESTADIAS_EXTRA, false) == true
 
         setContent {
             CompositionLocalProvider(

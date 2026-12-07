@@ -16,13 +16,13 @@ class ClientesLocalStorage(
 
     /** Id da ordenação preferida na listagem de Hóspedes; 1 (por nome) se nunca escolhida. */
     suspend fun getHospedesOrderTypeId(): AppResult<Int> =
-        readOrderTypeId { it.tenantsOrderTypeId }
+        readOrderTypeId { it.hospedesOrderTypeId }
 
     suspend fun saveLeadsOrderTypeId(orderTypeId: Int): AppResult<Unit> =
         plainLocalStorage.savePreferences { it.copy(leadsOrderTypeId = orderTypeId) }
 
     suspend fun saveHospedesOrderTypeId(orderTypeId: Int): AppResult<Unit> =
-        plainLocalStorage.savePreferences { it.copy(tenantsOrderTypeId = orderTypeId) }
+        plainLocalStorage.savePreferences { it.copy(hospedesOrderTypeId = orderTypeId) }
 
     private suspend fun readOrderTypeId(
         selector: (PlainPreferences) -> Int?,

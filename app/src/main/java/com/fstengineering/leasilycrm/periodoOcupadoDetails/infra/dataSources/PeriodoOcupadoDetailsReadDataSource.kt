@@ -30,7 +30,7 @@ abstract class PeriodoOcupadoDetailsReadDataSource {
         SELECT
             id, imovel_id, cliente_id, vehicle_make, vehicle_color, vehicle_license_plate, guests,
             check_in_date_time, check_out_date_time, is_auto_check_in, is_auto_check_out,
-            total_price, commission, observations, status
+            total_price, comissao, observations, status
         FROM estadias
         WHERE id = :periodoOcupadoId AND is_deleted = 0
         """

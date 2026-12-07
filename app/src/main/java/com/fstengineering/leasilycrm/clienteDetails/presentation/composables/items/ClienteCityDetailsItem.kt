@@ -15,7 +15,7 @@ fun ClienteCityDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.Outlined.LocationCity,
-        label = stringResource(R.string.lead_tenant_registration_city_label),
+        label = stringResource(R.string.cliente_registration_city_label),
         value = city ?: stringResource(R.string.not_registered_info_body_text),
         isEmptyText = city == null,
         modifier = modifier

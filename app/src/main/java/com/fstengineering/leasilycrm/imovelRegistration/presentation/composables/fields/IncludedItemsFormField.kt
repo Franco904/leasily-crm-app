@@ -15,7 +15,7 @@ fun IncludedItemsFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_included_items_label),
+        label = stringResource(R.string.imovel_registration_included_items_label),
         value = value ?: "",
         onValueChange = onValueChange,
         isSingleLine = false,

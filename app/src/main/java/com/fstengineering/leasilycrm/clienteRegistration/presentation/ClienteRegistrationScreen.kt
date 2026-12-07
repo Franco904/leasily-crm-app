@@ -55,7 +55,7 @@ fun ClienteRegistrationScreen(
 
     val pastTags by viewModel.pastTags.collectAsStateWithLifecycle()
     val pastCities by viewModel.pastCities.collectAsStateWithLifecycle()
-    val pastContactOrigins by viewModel.pastContactOrigins.collectAsStateWithLifecycle()
+    val pastOrigensContato by viewModel.pastOrigensContato.collectAsStateWithLifecycle()
 
     val scrollToFieldChannel = remember { Channel<ClienteField>(Channel.BUFFERED) }
     val scrollToFieldFlow = remember(scrollToFieldChannel) { scrollToFieldChannel.receiveAsFlow() }
@@ -139,7 +139,7 @@ fun ClienteRegistrationScreen(
                     onClienteFormChange = viewModel::onClienteFormChange,
                     pastTags = pastTags,
                     pastCities = pastCities,
-                    pastContactOrigins = pastContactOrigins,
+                    pastOrigensContato = pastOrigensContato,
                     formErrors = formErrors.errors,
                     onLastTextFieldDone = { focusManager.clearFocus() },
                     scrollToFieldFlow = scrollToFieldFlow,

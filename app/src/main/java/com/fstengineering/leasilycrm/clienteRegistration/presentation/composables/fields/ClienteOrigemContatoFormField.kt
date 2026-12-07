@@ -22,10 +22,10 @@ import kotlinx.collections.immutable.ImmutableList
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ClienteContactOriginFormField(
-    contactOrigin: String?,
-    onContactOriginChange: (String?) -> Unit,
-    pastContactOrigins: ImmutableList<String>,
+fun ClienteOrigemContatoFormField(
+    origemContato: String?,
+    onOrigemContatoChange: (String?) -> Unit,
+    pastOrigensContato: ImmutableList<String>,
     onDone: () -> Unit,
     fieldFocusRequester: FocusRequester,
     modifier: Modifier = Modifier
@@ -35,7 +35,7 @@ fun ClienteContactOriginFormField(
     ExposedDropdownMenuBox(
         expanded = isMenuExpanded,
         onExpandedChange = {
-            if (pastContactOrigins.isNotEmpty()) {
+            if (pastOrigensContato.isNotEmpty()) {
                 isMenuExpanded = !isMenuExpanded
             }
         },
@@ -43,9 +43,9 @@ fun ClienteContactOriginFormField(
             .fillMaxWidth()
     ) {
         FormTextField(
-            label = stringResource(R.string.lead_tenant_registration_contact_origin_type_label),
-            value = contactOrigin ?: "",
-            onValueChange = { onContactOriginChange(it.capitalizeFirst()) },
+            label = stringResource(R.string.cliente_registration_origem_contato_type_label),
+            value = origemContato ?: "",
+            onValueChange = { onOrigemContatoChange(it.capitalizeFirst()) },
             maxLength = 100,
             onDone = { onDone() },
             fieldFocusRequester = fieldFocusRequester,
@@ -60,17 +60,17 @@ fun ClienteContactOriginFormField(
             shape = MaterialTheme.shapes.small,
             onDismissRequest = { isMenuExpanded = false }
         ) {
-            pastContactOrigins.forEach { pastContactOrigin ->
+            pastOrigensContato.forEach { pastOrigemContato ->
                 DropdownMenuItem(
                     text = {
                         Text(
-                            text = pastContactOrigin,
+                            text = pastOrigemContato,
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                     },
                     onClick = {
-                        onContactOriginChange(pastContactOrigin)
+                        onOrigemContatoChange(pastOrigemContato)
                         isMenuExpanded = false
                     },
                 )

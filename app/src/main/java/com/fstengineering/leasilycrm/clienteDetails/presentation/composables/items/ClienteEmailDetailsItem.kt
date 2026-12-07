@@ -15,7 +15,7 @@ fun ClienteEmailDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.Outlined.Email,
-        label = stringResource(R.string.lead_tenant_registration_email_label),
+        label = stringResource(R.string.cliente_registration_email_label),
         value = email ?: stringResource(R.string.not_registered_info_body_text),
         isEmptyText = email == null,
         modifier = modifier

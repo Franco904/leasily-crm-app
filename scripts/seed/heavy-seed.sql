@@ -79,7 +79,7 @@ INSERT INTO imoveis (
     id, create_date_time, update_date_time, neighborhood, street_address, cep_postal_code, number,
     address_line_2, parking_spot_number, parking_basement_level_number, hobby_box_number,
     bedrooms, en_suites, double_beds, single_beds, bathrooms, parking_spots, air_conditioners, max_guests,
-    distance_to_sea, included_items, has_included_items, cleaning_service_tax, has_cleaning_service_included,
+    distance_to_sea, included_items, has_included_items, taxa_limpeza, has_taxa_limpeza_included,
     observations, is_deleted, proprietario_id, imovel_type_id, imovel_sea_proximity_type_id, contract_version
 )
 SELECT
@@ -114,7 +114,7 @@ SELECT
 FROM seed_seq, seed_params;
 
 -- Clientes
-INSERT INTO clientes (id, create_date_time, update_date_time, tag, name, city, identity_document, phone, email, contact_origin, observations, is_deleted, contract_version)
+INSERT INTO clientes (id, create_date_time, update_date_time, tag, name, city, identity_document, phone, email, origem_contato, observations, is_deleted, contract_version)
 SELECT
     n,
     now_ms - n * 60000,
@@ -134,7 +134,7 @@ FROM seed_seq, seed_params;
 -- Atendimentos (1 por Cliente; metade finalizada)
 INSERT INTO atendimentos (
     id, create_date_time, update_date_time, searched_start_date, searched_end_date, has_flexibility_for_period,
-    max_accepted_nightly_rate, adults, kids, babies, animals, bedrooms, en_suites, double_beds, single_beds,
+    max_accepted_diaria, adults, kids, babies, animals, bedrooms, en_suites, double_beds, single_beds,
     bathrooms, parking_spots, distance_to_sea, observations, is_finished, is_deleted,
     imovel_sea_proximity_type_id, cliente_id, contract_version
 )
@@ -157,7 +157,7 @@ SELECT n, (n * 7) % 20000 + 1 FROM seed_seq;
 -- Estadias (1 por Cliente, em Imóveis variados; status 0 = aguardando check-in, 1 = em andamento, 2 = finalizada)
 INSERT INTO estadias (
     id, create_date_time, update_date_time, vehicle_make, vehicle_color, vehicle_license_plate, guests,
-    check_in_date_time, check_out_date_time, is_auto_check_in, is_auto_check_out, total_price, commission,
+    check_in_date_time, check_out_date_time, is_auto_check_in, is_auto_check_out, total_price, comissao,
     observations, is_deleted, status, imovel_id, cliente_id, contract_version
 )
 SELECT

@@ -80,7 +80,7 @@ fun HomeTopAppBar(
                                 stringResource(R.string.search_lead_label)
                             }
 
-                            else -> stringResource(R.string.search_tenant_label)
+                            else -> stringResource(R.string.search_hospede_label)
                         },
                         fieldFocusRequester = searchFieldFocusRequester,
                     )

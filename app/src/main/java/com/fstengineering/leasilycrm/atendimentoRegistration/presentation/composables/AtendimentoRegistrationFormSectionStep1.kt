@@ -37,12 +37,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.GuestsCountFormField
-import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.MaxAcceptedNightlyRateFormField
+import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.MaxAcceptedDiariaFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.ObservationsFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredCharacteristicsCountFormField
+import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredEstadiaPeriodFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredOtherCharacteristicsFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredSeaProximityTypeFormField
-import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredStayPeriodFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.AtendimentoDraftFormUiState
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.fields.AtendimentoStep1Field
 import com.fstengineering.leasilycrm.core.di.LocalAppDateProvider
@@ -87,8 +87,8 @@ fun AtendimentoRegistrationFormSectionStep1(
         Triple(today.dayOfMonth, today.month, today.year)
     }
 
-    var maxAcceptedNightlyRateInput by rememberSaveable(atendimentoForm.maxAcceptedNightlyRate) {
-        mutableStateOf(atendimentoForm.maxAcceptedNightlyRate?.toString() ?: "")
+    var maxAcceptedDiariaInput by rememberSaveable(atendimentoForm.maxAcceptedDiaria) {
+        mutableStateOf(atendimentoForm.maxAcceptedDiaria?.toString() ?: "")
     }
 
     val atendimentoNotDeletedPreferredNeighborhoods = remember(atendimentoForm) {
@@ -122,14 +122,14 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(16.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_step_1_title),
+                    text = stringResource(R.string.atendimento_registration_step_1_title),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
-                PreferredStayPeriodFormField(
+                PreferredEstadiaPeriodFormField(
                     preferredStartDate = atendimentoForm.preferredStartDate,
                     preferredEndDate = atendimentoForm.preferredEndDate,
                     onTap = { mustShowDateRangePickerDialog = true },
@@ -137,7 +137,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             }
             item {
                 AppCheckbox(
-                    label = stringResource(R.string.assistance_registration_customer_has_flexibility_body_text),
+                    label = stringResource(R.string.atendimento_registration_customer_has_flexibility_body_text),
                     isChecked = atendimentoForm.hasFlexibilityForPeriod,
                     onCheckedChange = {
                         onAtendimentoFormChange(atendimentoForm.copy(hasFlexibilityForPeriod = it))
@@ -146,15 +146,15 @@ fun AtendimentoRegistrationFormSectionStep1(
             }
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
-                MaxAcceptedNightlyRateFormField(
-                    maxAcceptedNightlyRate = maxAcceptedNightlyRateInput,
-                    onMaxAcceptedNightlyRateChange = { maxAcceptedNightlyRateInput = it }
+                MaxAcceptedDiariaFormField(
+                    maxAcceptedDiaria = maxAcceptedDiariaInput,
+                    onMaxAcceptedDiariaChange = { maxAcceptedDiariaInput = it }
                 )
             }
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_guests_title),
+                    text = stringResource(R.string.atendimento_registration_guests_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -162,7 +162,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(8.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_guests_helper_text),
+                    text = stringResource(R.string.atendimento_registration_guests_helper_text),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -177,7 +177,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_basic_preferences_title),
+                    text = stringResource(R.string.atendimento_registration_basic_preferences_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -192,7 +192,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_sea_proximity_type_title),
+                    text = stringResource(R.string.atendimento_registration_sea_proximity_type_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -218,7 +218,7 @@ fun AtendimentoRegistrationFormSectionStep1(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = stringResource(R.string.assistance_registration_property_location_title),
+                        text = stringResource(R.string.atendimento_registration_imovel_location_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier
@@ -260,7 +260,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_other_preferences_title),
+                    text = stringResource(R.string.atendimento_registration_other_preferences_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -305,9 +305,9 @@ fun AtendimentoRegistrationFormSectionStep1(
             ) {
                 Spacer(modifier = Modifier.weight(1f))
                 NextStepButton(onNext = {
-                    val maxAcceptedNightlyRate = maxAcceptedNightlyRateInput
+                    val maxAcceptedDiaria = maxAcceptedDiariaInput
                         .replace(',', '.').toDecimalOrNull()
-                    onAtendimentoFormChange(atendimentoForm.copy(maxAcceptedNightlyRate = maxAcceptedNightlyRate))
+                    onAtendimentoFormChange(atendimentoForm.copy(maxAcceptedDiaria = maxAcceptedDiaria))
 
                     onNext()
                 })

@@ -18,7 +18,7 @@ fun NumberFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.property_registration_number_label),
+        label = stringResource(R.string.imovel_registration_number_label),
         value = value ?: "",
         onValueChange = { numberInput ->
             if (!numberInput.isDigitsOnly()) return@FormTextField

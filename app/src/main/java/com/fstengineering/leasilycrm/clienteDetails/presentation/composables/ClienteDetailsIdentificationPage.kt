@@ -11,11 +11,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.ClienteCityDetailsItem
-import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.ClienteContactOriginTypeDetailsItem
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.ClienteEmailDetailsItem
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.ClienteIdentityDocumentDetailsItem
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.ClienteNameDetailsItem
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.ClienteObservationsDetailsItem
+import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.ClienteOrigemContatoTypeDetailsItem
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.ClientePhoneDetailsItem
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.ClienteTagDetailsItem
 
@@ -27,7 +27,7 @@ fun ClienteDetailsIdentificationPage(
     identityDocument: String?,
     phone: String?,
     email: String?,
-    contactOrigin: String?,
+    origemContato: String?,
     observations: String?,
     isLead: Boolean,
     modifier: Modifier = Modifier,
@@ -58,7 +58,7 @@ fun ClienteDetailsIdentificationPage(
         ClienteEmailDetailsItem(email = email)
 
         Spacer(modifier = Modifier.height(24.dp))
-        ClienteContactOriginTypeDetailsItem(contactOriginTypeName = contactOrigin)
+        ClienteOrigemContatoTypeDetailsItem(origemContatoTypeName = origemContato)
 
         Spacer(modifier = Modifier.height(24.dp))
         HorizontalDivider()

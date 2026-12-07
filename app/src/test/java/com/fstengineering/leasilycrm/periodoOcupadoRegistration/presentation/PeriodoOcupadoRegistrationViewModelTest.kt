@@ -364,8 +364,8 @@ class PeriodoOcupadoRegistrationViewModelTest {
     }
 
     @Nested
-    @DisplayName("clearCommissionError")
-    inner class ClearCommissionErrorTests {
+    @DisplayName("clearComissaoError")
+    inner class ClearComissaoErrorTests {
         @Test
         fun `Deve limpar o erro da comissão quando a comissão é digitada, dado que ela estava inválida`() =
             runTest {
@@ -374,11 +374,11 @@ class PeriodoOcupadoRegistrationViewModelTest {
 
                 sut.saveEstadia()
                 advanceTimeBy(200)
-                sut.formErrors.value.errors[PeriodoOcupadoField.Commission].shouldNotBeNull()
+                sut.formErrors.value.errors[PeriodoOcupadoField.Comissao].shouldNotBeNull()
 
-                sut.clearCommissionError()
+                sut.clearComissaoError()
 
-                sut.formErrors.value.errors[PeriodoOcupadoField.Commission].shouldBeNull()
+                sut.formErrors.value.errors[PeriodoOcupadoField.Comissao].shouldBeNull()
             }
     }
 
@@ -447,7 +447,7 @@ class PeriodoOcupadoRegistrationViewModelTest {
                     sut.saveEstadia()
 
                     awaitItem() shouldBeEqualTo
-                        UiEvent.FinishEstadiaEdit(messageId = R.string.edit_stay_success_message)
+                        UiEvent.FinishEstadiaEdit(messageId = R.string.edit_estadia_success_message)
                 }
                 coVerify(exactly = 1) {
                     estadiaWriteDataSourceMock.save(
@@ -626,7 +626,7 @@ class PeriodoOcupadoRegistrationViewModelTest {
                 checkInTime = 14 to 0,
                 checkOutDateTime = AppDateTime(LocalDateTime.of(2030, 1, 10, 0, 0)),
                 checkOutTime = 11 to 0,
-                commission = AppDecimal(BigDecimal("100")),
+                comissao = AppDecimal(BigDecimal("100")),
             ),
         )
     }
@@ -708,7 +708,7 @@ class PeriodoOcupadoRegistrationViewModelTest {
             checkOutDateTime = checkIn.plusDays(3),
             isAutoCheckIn = false,
             isAutoCheckOut = false,
-            commission = AppDecimal(BigDecimal("100")),
+            comissao = AppDecimal(BigDecimal("100")),
             files = persistentListOf(),
             observations = observations,
         )
@@ -728,7 +728,7 @@ class PeriodoOcupadoRegistrationViewModelTest {
         isAutoCheckIn = null,
         isAutoCheckOut = null,
         totalPrice = null,
-        commission = null,
+        comissao = null,
         files = null,
         observations = null,
     )

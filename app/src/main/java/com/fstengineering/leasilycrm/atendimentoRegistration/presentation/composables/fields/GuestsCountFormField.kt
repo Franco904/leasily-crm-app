@@ -18,22 +18,22 @@ fun GuestsCountFormField(
     CountAnswersFormField(
         countAnswers = persistentListOf(
             CountAnswer(
-                label = stringResource(R.string.assistance_registration_adult_guests_title),
+                label = stringResource(R.string.atendimento_registration_adult_guests_title),
                 count = atendimentoForm.adultsCount,
                 onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(adultsCount = it)) },
             ),
             CountAnswer(
-                label = stringResource(R.string.assistance_registration_kid_guests_title),
+                label = stringResource(R.string.atendimento_registration_kid_guests_title),
                 count = atendimentoForm.kidsCount,
                 onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(kidsCount = it)) },
             ),
             CountAnswer(
-                label = stringResource(R.string.assistance_registration_baby_guests_title),
+                label = stringResource(R.string.atendimento_registration_baby_guests_title),
                 count = atendimentoForm.babiesCount,
                 onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(babiesCount = it)) },
             ),
             CountAnswer(
-                label = stringResource(R.string.assistance_registration_animal_guests_title),
+                label = stringResource(R.string.atendimento_registration_animal_guests_title),
                 count = atendimentoForm.animalsCount,
                 onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(animalsCount = it)) },
             ),

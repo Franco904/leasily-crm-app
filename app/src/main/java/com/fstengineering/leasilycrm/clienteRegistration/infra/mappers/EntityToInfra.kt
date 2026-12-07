@@ -17,7 +17,7 @@ fun Cliente.toClienteOrm(now: AppDateTime): ClienteOrm {
         identityDocument = identityDocument,
         phone = phone?.value,
         email = email?.value,
-        contactOrigin = contactOrigin,
+        origemContato = origemContato,
         observations = observations,
         isDeleted = false,
         contractVersion = BuildConfig.CONTRACT_VERSION,

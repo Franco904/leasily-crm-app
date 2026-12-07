@@ -104,7 +104,7 @@ fun ImoveisScreen(
                 }
 
                 is ShowDeleteSuccessSnackbar -> {
-                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_property_success_message))
+                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_imovel_success_message))
                 }
             }
         }
@@ -188,7 +188,7 @@ fun ImoveisScreen(
                         item {
                             Text(
                                 text = pluralStringResource(
-                                    R.plurals.properties_number_of_properties,
+                                    R.plurals.imoveis_number_of_imoveis,
                                     imoveis.size,
                                     imoveis.size,
                                 ),

@@ -17,7 +17,7 @@ fun AtendimentoLastUpdateDateDetailsItem(
 ) {
     Text(
         text = stringResource(
-            id = R.string.lead_tenant_assistance_details_last_update_at_label,
+            id = R.string.cliente_atendimento_details_last_update_at_label,
             updateDateTime.dayOfMonth.formatToTwoDigitsDateTime(),
             updateDateTime.month.formatToTwoDigitsDateTime(),
             updateDateTime.year,

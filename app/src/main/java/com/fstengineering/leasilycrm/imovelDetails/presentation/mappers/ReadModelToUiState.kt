@@ -42,8 +42,8 @@ fun ImovelReadModel.toUiState(): ImovelUiState.Loaded = ImovelUiState.Loaded(
     includedItems = includedItems,
     hasIncludedItems = hasIncludedItems,
     characteristics = characteristics,
-    cleaningServiceTax = cleaningServiceTax,
-    hasCleaningServiceIncluded = hasCleaningServiceIncluded,
+    taxaLimpeza = taxaLimpeza,
+    hasTaxaLimpezaIncluded = hasTaxaLimpezaIncluded,
     prices = prices.toUiState(),
     files = files
         .map { it.toUiState() }

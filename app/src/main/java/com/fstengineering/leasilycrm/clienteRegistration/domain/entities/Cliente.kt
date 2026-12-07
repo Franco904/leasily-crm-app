@@ -20,7 +20,7 @@ class Cliente private constructor(
     val identityDocument: String?,
     val phone: Phone?,
     val email: Email?,
-    val contactOrigin: String?,
+    val origemContato: String?,
     val observations: String?,
 ) {
     companion object {
@@ -33,7 +33,7 @@ class Cliente private constructor(
             identityDocument: String?,
             phone: String?,
             email: String?,
-            contactOrigin: String?,
+            origemContato: String?,
             observations: String?,
         ): AppResult<Cliente> {
             val errors = mutableListOf<DomainError>()
@@ -62,7 +62,7 @@ class Cliente private constructor(
                 identityDocument = identityDocument,
                 phone = parsedPhone,
                 email = parsedEmail,
-                contactOrigin = contactOrigin,
+                origemContato = origemContato,
                 observations = observations,
             )
 

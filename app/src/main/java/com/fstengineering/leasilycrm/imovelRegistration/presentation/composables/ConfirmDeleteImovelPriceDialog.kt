@@ -13,8 +13,8 @@ fun ConfirmDeleteImovelPriceDialog(
     modifier: Modifier = Modifier,
 ) {
     AppTitleAndMessageDialog(
-        title = stringResource(R.string.property_registration_price_delete_dialog_headline),
-        message = stringResource(R.string.property_registration_price_delete_dialog_supporting_text),
+        title = stringResource(R.string.imovel_registration_price_delete_dialog_headline),
+        message = stringResource(R.string.imovel_registration_price_delete_dialog_supporting_text),
         confirmButtonText = stringResource(R.string.delete_action_button_text),
         dismissButtonText = stringResource(R.string.cancel_action_button_text),
         onConfirmButtonClick = onConfirmDelete,

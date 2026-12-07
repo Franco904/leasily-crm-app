@@ -46,8 +46,8 @@ fun EstadiaDetailsTopAppBar(
             Text(
                 text = stringResource(
                     when {
-                        isPeriodoIndisponivel -> R.string.stay_unavailable_period_details_top_app_bar_title
-                        else -> R.string.stay_details_top_app_bar_title
+                        isPeriodoIndisponivel -> R.string.estadia_periodo_indisponivel_details_top_app_bar_title
+                        else -> R.string.estadia_details_top_app_bar_title
                     },
                 ),
                 style = MaterialTheme.typography.titleLarge,

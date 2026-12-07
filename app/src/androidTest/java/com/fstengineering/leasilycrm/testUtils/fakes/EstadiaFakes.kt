@@ -43,7 +43,7 @@ fun createFakeEstadia(
         isAutoCheckIn = false,
         isAutoCheckOut = false,
         totalPrice = null,
-        commission = AppDecimal(BigDecimal("100")),
+        comissao = AppDecimal(BigDecimal("100")),
         files = fileNames
             .map { EstadiaFile.parse(uriString = "content://$it", name = it) }
             .toPersistentList(),

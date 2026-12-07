@@ -59,12 +59,12 @@ fun ImoveisTopAppBar(
                     SearchTextField(
                         searchInput = searchInput ?: "",
                         onSearchInputChange = onSearchInputChange,
-                        stringResource(R.string.search_property_label),
+                        stringResource(R.string.search_imovel_label),
                         fieldFocusRequester = searchFieldFocusRequester,
                     )
                 } else {
                     Text(
-                        text = stringResource(R.string.properties_top_app_bar_title),
+                        text = stringResource(R.string.imoveis_top_app_bar_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier

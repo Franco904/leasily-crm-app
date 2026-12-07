@@ -13,18 +13,18 @@ import com.fstengineering.leasilycrm.core.infra.utils.formatToTwoDigitsDateTime
 import com.fstengineering.leasilycrm.core.presentation.composables.textFields.FormTextField
 
 @Composable
-fun PreferredStayPeriodFormField(
+fun PreferredEstadiaPeriodFormField(
     preferredStartDate: AppDate?,
     preferredEndDate: AppDate?,
     onTap: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.assistance_registration_date_range_label),
+        label = stringResource(R.string.atendimento_registration_date_range_label),
         value = when {
             preferredStartDate != null && preferredEndDate != null -> {
                 stringResource(
-                    R.string.property_registration_date_range_value,
+                    R.string.imovel_registration_date_range_value,
                     preferredStartDate.dayOfMonth.formatToTwoDigitsDateTime(),
                     preferredStartDate.month.formatToTwoDigitsDateTime(),
                     preferredEndDate.dayOfMonth.formatToTwoDigitsDateTime(),

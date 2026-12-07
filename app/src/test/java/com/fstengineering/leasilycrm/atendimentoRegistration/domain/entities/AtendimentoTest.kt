@@ -71,7 +71,7 @@ class AtendimentoTest {
         preferredStartDate = preferredStartDate,
         preferredEndDate = preferredEndDate,
         hasFlexibilityForPeriod = false,
-        maxAcceptedNightlyRate = null,
+        maxAcceptedDiaria = null,
         adultsCount = 1,
         kidsCount = 0,
         babiesCount = 0,

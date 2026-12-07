@@ -4,7 +4,7 @@ enum class ApplicationError : BaseError {
     NoInternet,
     Timeout,
     Unauthorized,
-    UserCancellation,
+    CorretorCancellation,
     NoCredentialsFound,
     Unknown,
 }

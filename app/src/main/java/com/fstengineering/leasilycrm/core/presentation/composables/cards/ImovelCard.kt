@@ -178,13 +178,13 @@ fun CharacteristicsChipsRow(
             Spacer(modifier = Modifier.width(4.dp))
             CharacteristicReadOnlyChip(
                 characteristicText = when (imovelDetails.seaProximityTypeId) {
-                    ImovelSeaProximityType.SEA_ACCESS_ID -> stringResource(R.string.sea_access_property_sea_proximity_type_text)
-                    ImovelSeaProximityType.SEA_VIEW_ID -> stringResource(R.string.sea_view_property_sea_proximity_type_text)
-                    ImovelSeaProximityType.FAR_FROM_SEA_ID -> stringResource(R.string.far_from_sea_property_sea_proximity_type_text)
+                    ImovelSeaProximityType.SEA_ACCESS_ID -> stringResource(R.string.sea_access_imovel_sea_proximity_type_text)
+                    ImovelSeaProximityType.SEA_VIEW_ID -> stringResource(R.string.sea_view_imovel_sea_proximity_type_text)
+                    ImovelSeaProximityType.FAR_FROM_SEA_ID -> stringResource(R.string.far_from_sea_imovel_sea_proximity_type_text)
 
                     ImovelSeaProximityType.DISTANCE_TO_SEA_ID -> {
                         stringResource(
-                            R.string.properties_sea_proximity_distance_to_sea,
+                            R.string.imoveis_sea_proximity_distance_to_sea,
                             imovelDetails.distanceToSea ?: "",
                         )
                     }
@@ -197,7 +197,7 @@ fun CharacteristicsChipsRow(
             Spacer(modifier = Modifier.width(4.dp))
             CharacteristicReadOnlyChip(
                 characteristicText = pluralStringResource(
-                    R.plurals.properties_qt_bedrooms,
+                    R.plurals.imoveis_qt_bedrooms,
                     imovelDetails.bedroomsCount,
                     imovelDetails.bedroomsCount,
                 ),

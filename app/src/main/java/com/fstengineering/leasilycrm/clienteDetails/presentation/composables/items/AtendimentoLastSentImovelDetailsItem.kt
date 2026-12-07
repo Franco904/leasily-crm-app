@@ -37,7 +37,7 @@ fun AtendimentoLastSentImovelDetailsItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(R.string.lead_tenant_assistance_details_last_sent_property_title),
+                text = stringResource(R.string.cliente_atendimento_details_last_sent_imovel_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier

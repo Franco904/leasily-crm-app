@@ -29,7 +29,7 @@ data class AtendimentoOrm(
     @ColumnInfo(name = "searched_start_date") val searchedStartDate: AppDate?,
     @ColumnInfo(name = "searched_end_date") val searchedEndDate: AppDate?,
     @ColumnInfo(name = "has_flexibility_for_period") val hasFlexibilityForPeriod: Boolean,
-    @ColumnInfo(name = "max_accepted_nightly_rate") val maxAcceptedNightlyRate: AppDecimal?,
+    @ColumnInfo(name = "max_accepted_diaria") val maxAcceptedDiaria: AppDecimal?,
     @ColumnInfo(name = "adults") val adults: Int,
     @ColumnInfo(name = "kids") val kids: Int,
     @ColumnInfo(name = "babies") val babies: Int,

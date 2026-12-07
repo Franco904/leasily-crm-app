@@ -17,7 +17,7 @@ fun EstadiaTotalPriceFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.stay_registration_total_price_label),
+        label = stringResource(R.string.estadia_registration_total_price_label),
         value = totalPrice,
         onValueChange = { totalPriceInput ->
             if (!totalPriceInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField

@@ -72,12 +72,12 @@ fun AtendimentoRegistrationTopAppBar(
                             SearchTextField(
                                 searchInput = searchInput ?: "",
                                 onSearchInputChange = onSearchInputChange,
-                                label = stringResource(R.string.search_property_label),
+                                label = stringResource(R.string.search_imovel_label),
                                 fieldFocusRequester = searchFieldFocusRequester,
                             )
                         } else {
                             Text(
-                                text = stringResource(R.string.assistance_registration_top_app_bar_select_property_to_send_title),
+                                text = stringResource(R.string.atendimento_registration_top_app_bar_select_imovel_to_send_title),
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier
@@ -93,14 +93,14 @@ fun AtendimentoRegistrationTopAppBar(
                             .padding(start = 8.dp)
                     ) {
                         Text(
-                            text = stringResource(R.string.assistance_registration_top_app_bar_title),
+                            text = stringResource(R.string.atendimento_registration_top_app_bar_title),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = stringResource(
-                                R.string.assistance_registration_top_app_bar_subtitle,
+                                R.string.atendimento_registration_top_app_bar_subtitle,
                                 clienteName,
                             ),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),

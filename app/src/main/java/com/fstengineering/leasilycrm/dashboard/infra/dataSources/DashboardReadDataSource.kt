@@ -124,12 +124,12 @@ abstract class DashboardReadDataSource {
     @Query(
         """
         SELECT
-            t.contact_origin AS origem_contato,
+            t.origem_contato AS origem_contato,
             COUNT(*) AS lead_count
         FROM clientes_read_view t
         WHERE status = 0
             AND is_deleted = 0
-        GROUP BY t.contact_origin
+        GROUP BY t.origem_contato
         """
     )
     protected abstract fun observeLeadsPerOrigemContato(): Flow<List<OrigemContatoCountProjection>>
@@ -191,12 +191,12 @@ abstract class DashboardReadDataSource {
         """
         SELECT
             strftime('%m-%Y', datetime(create_date_time / 1000, 'unixepoch')) AS month_year,
-            SUM(commission) AS amount
+            SUM(comissao) AS amount
         FROM estadias
         WHERE is_deleted = 0
             AND cliente_id IS NOT NULL
             AND datetime(create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
-            AND commission IS NOT NULL
+            AND comissao IS NOT NULL
         GROUP BY month_year
         """
     )
@@ -207,14 +207,14 @@ abstract class DashboardReadDataSource {
         SELECT
             strftime('%m-%Y', datetime(s.create_date_time / 1000, 'unixepoch')) AS month_year,
             t.tag AS cliente_tag,
-            SUM(commission) AS amount
+            SUM(comissao) AS amount
         FROM estadias s
         INNER JOIN clientes t
             ON s.cliente_id = t.id
             AND t.is_deleted = 0
         WHERE s.is_deleted = 0
             AND datetime(s.create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
-            AND commission IS NOT NULL
+            AND comissao IS NOT NULL
             AND t.tag IS NOT NULL
         GROUP BY month_year, t.tag
         """
@@ -227,7 +227,7 @@ abstract class DashboardReadDataSource {
         SELECT
             strftime('%m-%Y', datetime(s.create_date_time / 1000, 'unixepoch')) AS month_year,
             p.neighborhood AS neighborhood,
-            SUM(commission) AS amount
+            SUM(comissao) AS amount
         FROM estadias s
         INNER JOIN imoveis p
             ON s.imovel_id = p.id
@@ -235,7 +235,7 @@ abstract class DashboardReadDataSource {
         WHERE s.is_deleted = 0
             AND s.cliente_id IS NOT NULL
             AND datetime(s.create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
-            AND commission IS NOT NULL
+            AND comissao IS NOT NULL
         GROUP BY month_year, p.neighborhood
         ORDER BY amount DESC
         """
@@ -247,12 +247,12 @@ abstract class DashboardReadDataSource {
         """
         SELECT
             strftime('%m-%Y', datetime(create_date_time / 1000, 'unixepoch')) AS month_year,
-            ROUND(SUM(commission) * 1.0 / COUNT(*), 2) AS amount
+            ROUND(SUM(comissao) * 1.0 / COUNT(*), 2) AS amount
         FROM estadias
         WHERE is_deleted = 0
             AND cliente_id IS NOT NULL
             AND datetime(create_date_time / 1000, 'unixepoch') >= datetime('now', '-12 months')
-            AND commission IS NOT NULL
+            AND comissao IS NOT NULL
         GROUP BY month_year
         """
     )

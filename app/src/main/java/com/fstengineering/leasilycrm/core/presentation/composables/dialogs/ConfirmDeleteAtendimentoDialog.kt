@@ -12,8 +12,8 @@ fun ConfirmDeleteAtendimentoDialog(
     modifier: Modifier = Modifier,
 ) {
     AppTitleAndMessageDialog(
-        title = stringResource(R.string.assistance_delete_dialog_headline),
-        message = stringResource(R.string.assistance_delete_dialog_supporting_text),
+        title = stringResource(R.string.atendimento_delete_dialog_headline),
+        message = stringResource(R.string.atendimento_delete_dialog_supporting_text),
         confirmButtonText = stringResource(id = R.string.delete_action_button_text),
         dismissButtonText = stringResource(id = R.string.cancel_action_button_text),
         onConfirmButtonClick = onConfirmDelete,

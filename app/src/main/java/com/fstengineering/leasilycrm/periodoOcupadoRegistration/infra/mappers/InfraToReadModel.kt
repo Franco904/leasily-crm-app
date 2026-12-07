@@ -40,7 +40,7 @@ fun EstadiaRegistrationProjection.toReadModel(): EstadiaReadModel {
         isAutoCheckIn = requireNotNull(estadia.isAutoCheckIn),
         isAutoCheckOut = requireNotNull(estadia.isAutoCheckOut),
         totalPrice = estadia.totalPrice,
-        commission = estadia.commission,
+        comissao = estadia.comissao,
         files = files.map { it.toReadModel() }.toPersistentList(),
         observations = estadia.observations,
     )

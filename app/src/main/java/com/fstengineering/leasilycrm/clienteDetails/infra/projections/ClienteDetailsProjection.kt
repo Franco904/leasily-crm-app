@@ -27,7 +27,7 @@ data class ClienteDetailsProjection(
     @ColumnInfo(name = "identity_document") val identityDocument: String?,
     val phone: String?,
     val email: String?,
-    @ColumnInfo(name = "contact_origin") val contactOrigin: String?,
+    @ColumnInfo(name = "origem_contato") val origemContato: String?,
     val observations: String?,
     val status: Int,
     @Relation(

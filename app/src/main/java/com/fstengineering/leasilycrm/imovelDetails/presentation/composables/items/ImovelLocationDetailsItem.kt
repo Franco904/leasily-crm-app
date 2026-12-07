@@ -44,7 +44,7 @@ fun ImovelLocationDetailsItem(
         modifier = modifier
     ) {
         Text(
-            text = stringResource(R.string.property_details_location_title),
+            text = stringResource(R.string.imovel_details_location_title),
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -91,7 +91,7 @@ fun ImovelLocationDetailsItem(
             IconValueDetailsItem(
                 icon = Icons.Outlined.DirectionsCar,
                 value = stringResource(
-                    id = R.string.property_details_apartment_specific_characteristics_body_text,
+                    id = R.string.imovel_details_apartment_specific_characteristics_body_text,
                     parkingSpotNumber, parkingBasementLevelNumber, hobbyBoxNumber,
                 ),
             )

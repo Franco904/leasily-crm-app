@@ -15,7 +15,7 @@ fun ClienteTagDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.Outlined.BookmarkBorder,
-        label = stringResource(R.string.lead_tenant_registration_tag_label),
+        label = stringResource(R.string.cliente_registration_tag_label),
         value = tagName ?: stringResource(R.string.not_registered_info_body_text),
         isEmptyText = tagName == null,
         modifier = modifier

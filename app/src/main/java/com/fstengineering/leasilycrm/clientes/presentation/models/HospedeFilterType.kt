@@ -7,6 +7,6 @@ enum class HospedeFilterType(
     val status: ClienteStatus,
     val label: Int,
 ) {
-    ComEstadia(ClienteStatus.Hospede, R.string.tenants_upcoming_stays_filter_text),
-    Antigo(ClienteStatus.HospedeAntigo, R.string.tenants_old_filter_text),
+    ComEstadia(ClienteStatus.Hospede, R.string.hospedes_upcoming_estadias_filter_text),
+    Antigo(ClienteStatus.HospedeAntigo, R.string.hospedes_old_filter_text),
 }

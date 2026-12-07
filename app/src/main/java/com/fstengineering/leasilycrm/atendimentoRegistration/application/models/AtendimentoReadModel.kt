@@ -14,7 +14,7 @@ data class AtendimentoReadModel(
     val preferredStartDate: AppDate?,
     val preferredEndDate: AppDate?,
     val hasFlexibilityForPeriod: Boolean,
-    val maxAcceptedNightlyRate: AppDecimal?,
+    val maxAcceptedDiaria: AppDecimal?,
     val adultsCount: Int,
     val kidsCount: Int,
     val babiesCount: Int,

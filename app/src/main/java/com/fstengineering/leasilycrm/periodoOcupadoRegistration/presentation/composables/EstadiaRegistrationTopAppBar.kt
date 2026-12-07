@@ -83,7 +83,7 @@ fun EstadiaRegistrationTopAppBar(
                 if (isSelectingImovel || isSelectingCliente) {
                     AnimatedContent(
                         targetState = isSearching,
-                        label = "StayRegistrationTopAppBarTitle",
+                        label = "EstadiaRegistrationTopAppBarTitle",
                     ) { isSearching ->
                         if (isSearching) {
                             SearchTextField(
@@ -91,8 +91,8 @@ fun EstadiaRegistrationTopAppBar(
                                 onSearchInputChange = onSearchInputChange,
                                 label = stringResource(
                                     when {
-                                        isSelectingImovel -> R.string.search_property_label
-                                        else -> R.string.search_tenant_label
+                                        isSelectingImovel -> R.string.search_imovel_label
+                                        else -> R.string.search_hospede_label
                                     },
                                 ),
                                 fieldFocusRequester = searchFieldFocusRequester,
@@ -101,8 +101,8 @@ fun EstadiaRegistrationTopAppBar(
                             Text(
                                 text = stringResource(
                                     when {
-                                        isSelectingImovel -> R.string.stay_registration_top_app_bar_select_property_title
-                                        else -> R.string.stay_registration_top_app_bar_select_tenant_title
+                                        isSelectingImovel -> R.string.estadia_registration_top_app_bar_select_imovel_title
+                                        else -> R.string.estadia_registration_top_app_bar_select_hospede_title
                                     }
                                 ),
                                 style = MaterialTheme.typography.titleLarge,
@@ -117,13 +117,13 @@ fun EstadiaRegistrationTopAppBar(
                         text = stringResource(
                             when {
                                 isEditing -> {
-                                    if (isPeriodoIndisponivel) R.string.stay_registration_unavailable_period_top_app_bar_title_edit
-                                    else R.string.stay_registration_top_app_bar_title_edit
+                                    if (isPeriodoIndisponivel) R.string.estadia_registration_periodo_indisponivel_top_app_bar_title_edit
+                                    else R.string.estadia_registration_top_app_bar_title_edit
                                 }
 
                                 else -> {
-                                    if (isPeriodoIndisponivel) R.string.stay_registration_unavailable_period_top_app_bar_title_create
-                                    else R.string.stay_registration_top_app_bar_title_create
+                                    if (isPeriodoIndisponivel) R.string.estadia_registration_periodo_indisponivel_top_app_bar_title_create
+                                    else R.string.estadia_registration_top_app_bar_title_create
                                 }
                             },
                         ),

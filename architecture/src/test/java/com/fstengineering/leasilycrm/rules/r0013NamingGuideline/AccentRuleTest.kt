@@ -74,7 +74,7 @@ class AccentRuleTest {
         fun `Deve aceitar o acento quando ele está em comentário, texto ou conteúdo de arquivo`() {
             val result = AccentRule.violations(
                 files = mapOf(
-                    "Foo.kt" to "/** Comissão. */\nfun commission() = \"Comissão\" // diária",
+                    "Foo.kt" to "/** Comissão. */\nfun comissao() = \"Comissão\" // diária",
                     "README.md" to "# Imóveis",
                 ),
             )

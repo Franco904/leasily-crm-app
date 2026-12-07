@@ -87,8 +87,8 @@ fun PeriodoOcupadoRegistrationScreen(
     var totalPriceInput by rememberSaveable(estadiaForm?.totalPrice) {
         mutableStateOf(estadiaForm?.totalPrice?.toString() ?: "")
     }
-    var commissionInput by rememberSaveable(estadiaForm?.commission) {
-        mutableStateOf(estadiaForm?.commission?.toString() ?: "")
+    var comissaoInput by rememberSaveable(estadiaForm?.comissao) {
+        mutableStateOf(estadiaForm?.comissao?.toString() ?: "")
     }
 
     val openDocumentFile = rememberLauncherForActivityResult(
@@ -130,8 +130,8 @@ fun PeriodoOcupadoRegistrationScreen(
                     onBack(true)
 
                     val messageId =
-                        if (isPeriodoIndisponivel) R.string.create_unavailable_period_success_message
-                        else R.string.create_stay_success_message
+                        if (isPeriodoIndisponivel) R.string.create_periodo_indisponivel_success_message
+                        else R.string.create_estadia_success_message
                     onUiEvent(UiEvent.ShowSnackBar(messageId))
                 }
 
@@ -190,7 +190,7 @@ fun PeriodoOcupadoRegistrationScreen(
                                 estadiaForm.copy(
                                     totalPrice = totalPriceInput.replace(',', '.')
                                         .toDecimalOrNull(),
-                                    commission = commissionInput.replace(',', '.')
+                                    comissao = comissaoInput.replace(',', '.')
                                         .toDecimalOrNull(),
                                 )
                             )
@@ -272,7 +272,7 @@ fun PeriodoOcupadoRegistrationScreen(
                                             PeriodoOcupadoRegistrationListState.SelectingImovel
                                     },
                                     onPeriodDisabledByImovelUnselected = {
-                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_first_select_property_warning_message))
+                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_first_select_imovel_warning_message))
                                     },
                                     scrollToFieldFlow = scrollToFieldFlow,
                                     modifier = Modifier
@@ -287,10 +287,10 @@ fun PeriodoOcupadoRegistrationScreen(
                                     onFormChange = viewModel::onOwnedEstadiaFormChange,
                                     totalPriceInput = totalPriceInput,
                                     onTotalPriceChange = { totalPriceInput = it },
-                                    commissionInput = commissionInput,
-                                    onCommissionChange = {
-                                        commissionInput = it
-                                        viewModel.clearCommissionError()
+                                    comissaoInput = comissaoInput,
+                                    onComissaoChange = {
+                                        comissaoInput = it
+                                        viewModel.clearComissaoError()
                                     },
                                     estadiaFormErrors = formErrors.errors,
                                     onSelectImovel = { isEnabled ->
@@ -298,7 +298,7 @@ fun PeriodoOcupadoRegistrationScreen(
                                             listStatus =
                                                 PeriodoOcupadoRegistrationListState.SelectingImovel
                                         } else {
-                                            onUiEvent(UiEvent.ShowSnackBar(R.string.register_stay_check_in_already_done_warning_message))
+                                            onUiEvent(UiEvent.ShowSnackBar(R.string.register_estadia_check_in_already_done_warning_message))
                                         }
                                     },
                                     onSelectCliente = { isEnabled ->
@@ -306,14 +306,14 @@ fun PeriodoOcupadoRegistrationScreen(
                                             listStatus =
                                                 PeriodoOcupadoRegistrationListState.SelectingCliente
                                         } else {
-                                            onUiEvent(UiEvent.ShowSnackBar(R.string.register_stay_check_in_already_done_warning_message))
+                                            onUiEvent(UiEvent.ShowSnackBar(R.string.register_estadia_check_in_already_done_warning_message))
                                         }
                                     },
                                     onPeriodDisabledByImovelUnselected = {
-                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_first_select_property_warning_message))
+                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_first_select_imovel_warning_message))
                                     },
                                     onPeriodDisabledByCheckInDone = {
-                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_stay_check_in_already_done_warning_message))
+                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_estadia_check_in_already_done_warning_message))
                                     },
                                     onLastTextFieldDone = { focusManager.clearFocus() },
                                     onAddEstadiaFile = {
@@ -371,8 +371,8 @@ fun PeriodoOcupadoRegistrationScreen(
                         PeriodoOcupadoRegistrationListState.SelectingCliente -> {
                             if (clientes.isEmpty()) {
                                 HospedesEmptySection(
-                                    messageId = if (isSearching) R.string.tenants_empty_search_text
-                                    else R.string.tenants_empty_select_text,
+                                    messageId = if (isSearching) R.string.hospedes_empty_search_text
+                                    else R.string.hospedes_empty_select_text,
                                 )
                             } else {
                                 EstadiaClienteSelectionList(

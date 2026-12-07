@@ -76,7 +76,7 @@ fun PeriodosOcupadosCalendar(
     month: Int,
     year: Int,
     modifier: Modifier = Modifier,
-    periodDailiesCount: Int? = null,
+    periodDiariasCount: Int? = null,
     periodosOcupados: ImmutableList<ImovelCalendarOccupiedDateUiState> = persistentListOf(),
     singlePeriodColor: Color? = null,
     onViewPeriod: ((Long) -> Unit)? = null,
@@ -125,9 +125,9 @@ fun PeriodosOcupadosCalendar(
                     modifier = Modifier
                         .weight(1f)
                 )
-                if (periodDailiesCount != null) {
-                    PeriodDailiesCountChipLabel(
-                        periodDailiesCount = periodDailiesCount,
+                if (periodDiariasCount != null) {
+                    PeriodDiariasCountChipLabel(
+                        periodDiariasCount = periodDiariasCount,
                     )
                 }
             }
@@ -184,8 +184,8 @@ fun MonthYearLabelSection(
 }
 
 @Composable
-fun PeriodDailiesCountChipLabel(
-    periodDailiesCount: Int,
+fun PeriodDiariasCountChipLabel(
+    periodDiariasCount: Int,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -197,9 +197,9 @@ fun PeriodDailiesCountChipLabel(
     ) {
         Text(
             text = pluralStringResource(
-                R.plurals.stay_details_period_qt_dailies,
-                periodDailiesCount,
-                periodDailiesCount,
+                R.plurals.estadia_details_period_qt_diarias,
+                periodDiariasCount,
+                periodDiariasCount,
             ),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.SemiBold,
@@ -381,10 +381,10 @@ fun SelectedCalendarDate(
                         text = stringResource(
                             when {
                                 selectedDate?.firstHalfPeriodIndex == PERIODO_INDISPONIVEL_INDEX -> {
-                                    R.string.view_unavailable_period_action_button_text
+                                    R.string.view_periodo_indisponivel_action_button_text
                                 }
 
-                                else -> R.string.view_property_stay_action_button_text
+                                else -> R.string.view_imovel_estadia_action_button_text
                             }
                         ),
                         onClick = {

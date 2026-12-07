@@ -37,19 +37,19 @@ fun SeaProximityTypeFormField(
         radioOptions = persistentListOf(
             AppRadioOption(
                 type = ImovelSeaProximityType.SEA_ACCESS_ID,
-                label = stringResource(R.string.sea_access_property_sea_proximity_type_text),
+                label = stringResource(R.string.sea_access_imovel_sea_proximity_type_text),
             ),
             AppRadioOption(
                 type = ImovelSeaProximityType.SEA_VIEW_ID,
-                label = stringResource(R.string.sea_view_property_sea_proximity_type_text),
+                label = stringResource(R.string.sea_view_imovel_sea_proximity_type_text),
             ),
             AppRadioOption(
                 type = ImovelSeaProximityType.FAR_FROM_SEA_ID,
-                label = stringResource(R.string.far_from_sea_property_sea_proximity_type_text),
+                label = stringResource(R.string.far_from_sea_imovel_sea_proximity_type_text),
             ),
             AppRadioOption(
                 type = ImovelSeaProximityType.DISTANCE_TO_SEA_ID,
-                label = stringResource(R.string.distance_to_sea_property_sea_proximity_type_text),
+                label = stringResource(R.string.distance_to_sea_imovel_sea_proximity_type_text),
                 contentOnCheck = {
                     AnimatedVisibility(
                         visible = selectedSeaProximityTypeId == ImovelSeaProximityType.DISTANCE_TO_SEA_ID,

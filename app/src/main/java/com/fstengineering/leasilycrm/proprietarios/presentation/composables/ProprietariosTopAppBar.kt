@@ -35,7 +35,7 @@ fun ProprietariosTopAppBar(
         },
         title = {
             Text(
-                text = stringResource(R.string.property_owners_top_app_bar_title),
+                text = stringResource(R.string.proprietarios_top_app_bar_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier

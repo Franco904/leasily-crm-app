@@ -6,7 +6,7 @@ import androidx.compose.material.icons.outlined.House
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.fstengineering.leasilycrm.core.domain.constants.APARTMENT_PROPERTY_TYPE_ID
+import com.fstengineering.leasilycrm.core.domain.constants.APARTMENT_IMOVEL_TYPE_ID
 import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelType
 import com.fstengineering.leasilycrm.core.infra.utils.presentationLabel
 import com.fstengineering.leasilycrm.core.presentation.composables.details.IconValueDetailsItem
@@ -18,7 +18,7 @@ fun ImovelTypeDetailsItem(
 ) {
     IconValueDetailsItem(
         icon = when {
-            imovelType?.id == APARTMENT_PROPERTY_TYPE_ID -> Icons.Outlined.Apartment
+            imovelType?.id == APARTMENT_IMOVEL_TYPE_ID -> Icons.Outlined.Apartment
             else -> Icons.Outlined.House
         },
         value = imovelType?.let { stringResource(it.presentationLabel()) } ?: "",

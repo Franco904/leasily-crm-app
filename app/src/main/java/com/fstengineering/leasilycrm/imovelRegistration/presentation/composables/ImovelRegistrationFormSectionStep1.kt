@@ -108,7 +108,7 @@ fun ImovelRegistrationFormSectionStep1(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = stringResource(R.string.property_registration_step_1_title),
+                text = stringResource(R.string.imovel_registration_step_1_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -128,7 +128,7 @@ fun ImovelRegistrationFormSectionStep1(
             HorizontalDivider()
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                text = stringResource(R.string.property_registration_property_type_title),
+                text = stringResource(R.string.imovel_registration_imovel_type_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )

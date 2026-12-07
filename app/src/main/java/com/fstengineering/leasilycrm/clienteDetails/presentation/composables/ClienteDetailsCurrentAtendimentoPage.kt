@@ -47,7 +47,7 @@ fun ClienteDetailsCurrentAtendimentoPage(
     onViewSentImovelDetails: (Long) -> Unit,
     onViewInteracaoDetails: (InteracaoUiState) -> Unit,
     isViewingAllSentImoveis: Boolean,
-    isViewingAllInterations: Boolean,
+    isViewingAllInteracoes: Boolean,
     isBringIntoViewEnabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -62,8 +62,8 @@ fun ClienteDetailsCurrentAtendimentoPage(
         }
     }
 
-    LaunchedEffect(isViewingAllInterations) {
-        if (isBringIntoViewEnabled && !isViewingAllInterations) {
+    LaunchedEffect(isViewingAllInteracoes) {
+        if (isBringIntoViewEnabled && !isViewingAllInteracoes) {
             interacoesBringIntoViewRequester.bringIntoView()
         }
     }

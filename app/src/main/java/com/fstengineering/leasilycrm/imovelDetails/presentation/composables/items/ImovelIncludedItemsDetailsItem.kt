@@ -14,10 +14,10 @@ fun ImovelIncludedItemsDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         iconDrawable = R.drawable.box,
-        label = stringResource(R.string.property_registration_included_items_label),
+        label = stringResource(R.string.imovel_registration_included_items_label),
         value = when {
             !hasIncludedItems || includedItems.isNullOrBlank() -> {
-                stringResource(R.string.property_registration_does_not_include_items_body_text)
+                stringResource(R.string.imovel_registration_does_not_include_items_body_text)
             }
 
             else -> includedItems

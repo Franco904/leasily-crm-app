@@ -441,7 +441,7 @@ class PeriodoOcupadoDetailsViewModelTest {
             isAutoCheckIn = false,
             isAutoCheckOut = false,
             totalPrice = null,
-            commission = null,
+            comissao = null,
             observations = null,
             isCheckInDone = false,
             isCheckOutDone = false,

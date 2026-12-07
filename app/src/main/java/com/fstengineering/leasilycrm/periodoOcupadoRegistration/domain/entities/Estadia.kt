@@ -27,7 +27,7 @@ class Estadia private constructor(
     val isAutoCheckIn: Boolean,
     val isAutoCheckOut: Boolean,
     val totalPrice: Amount?,
-    val commission: Amount,
+    val comissao: Amount,
     val files: ImmutableList<EstadiaFile>,
 ) {
     companion object {
@@ -47,7 +47,7 @@ class Estadia private constructor(
             isAutoCheckIn: Boolean,
             isAutoCheckOut: Boolean,
             totalPrice: AppDecimal?,
-            commission: AppDecimal?,
+            comissao: AppDecimal?,
             files: ImmutableList<AppResult<EstadiaFile>>,
             observations: String?,
         ): AppResult<Estadia> {
@@ -96,14 +96,14 @@ class Estadia private constructor(
             }
                 ?.fold(onError = { errors.addAll(it.toDomainErrors()); null }, onSuccess = { it })
 
-            if (commission == null) errors.add(DomainError.EstadiaCommission.Required)
+            if (comissao == null) errors.add(DomainError.EstadiaComissao.Required)
 
             if (
                 errors.isNotEmpty() ||
                 imovelId == null ||
                 clienteId == null ||
                 period == null ||
-                commission == null
+                comissao == null
             ) {
                 return AppResult.Error(ValidationErrors(errors.toPersistentList()))
             }
@@ -121,7 +121,7 @@ class Estadia private constructor(
                 isAutoCheckIn = isAutoCheckIn,
                 isAutoCheckOut = isAutoCheckOut,
                 totalPrice = totalPrice?.let { Amount.of(it) },
-                commission = Amount.of(commission),
+                comissao = Amount.of(comissao),
                 files = parsedFiles.toPersistentList(),
                 observations = observations,
             )

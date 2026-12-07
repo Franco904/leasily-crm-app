@@ -15,7 +15,7 @@ fun ImovelObservationsDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.AutoMirrored.Outlined.Notes,
-        label = stringResource(R.string.property_registration_observations_label),
+        label = stringResource(R.string.imovel_registration_observations_label),
         value = observations ?: stringResource(R.string.not_registered_info_body_text),
         isEmptyText = observations == null,
         modifier = modifier

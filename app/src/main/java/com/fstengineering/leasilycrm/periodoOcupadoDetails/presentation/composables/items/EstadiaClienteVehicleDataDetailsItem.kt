@@ -26,7 +26,7 @@ fun EstadiaClienteVehicleDataDetailsItem(
     IconValueDetailsItem(
         icon = Icons.Outlined.DirectionsCar,
         value = stringResource(
-            id = R.string.stay_details_tenant_vehicle_data_body_text,
+            id = R.string.estadia_details_hospede_vehicle_data_body_text,
             vehicleMake.orNotRegistered(notRegisteredString),
             vehicleColor.orNotRegistered(notRegisteredString),
             vehicleLicensePlate.orNotRegistered(notRegisteredString),

@@ -13,7 +13,7 @@ fun ClienteRegistrationProjection.toReadModel() = ClienteReadModel(
     identityDocument = identityDocument,
     phone = phone,
     email = email,
-    contactOrigin = contactOrigin,
+    origemContato = origemContato,
     observations = observations,
     isLead = status == ClienteStatus.Lead.id,
 )

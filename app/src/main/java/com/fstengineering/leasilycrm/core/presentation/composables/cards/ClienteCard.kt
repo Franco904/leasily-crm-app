@@ -78,7 +78,7 @@ fun ClienteCard(
                     hasAtendimentoText && !cliente.hasUnfinishedAtendimento -> {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = stringResource(R.string.no_unfinished_assistance_text),
+                            text = stringResource(R.string.no_unfinished_atendimento_text),
                             style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
                             color = MaterialTheme.colorScheme.outline,
                         )

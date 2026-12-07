@@ -22,11 +22,11 @@ fun EstadiaPeriodFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.stay_registration_period_label),
+        label = stringResource(R.string.estadia_registration_period_label),
         value = when {
             checkInDateTime != null && checkOutDateTime != null -> {
                 stringResource(
-                    R.string.stay_registration_date_range_value,
+                    R.string.estadia_registration_date_range_value,
                     checkInDateTime.dayOfMonth.formatToTwoDigitsDateTime(),
                     checkInDateTime.month.formatToTwoDigitsDateTime(),
                     checkInDateTime.year.toString(),

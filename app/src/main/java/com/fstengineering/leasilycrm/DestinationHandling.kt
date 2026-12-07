@@ -57,7 +57,7 @@ private fun viewEstadiaOf(estadiaId: Long, cameFromCliente: Boolean) =
         cameFromCliente = cameFromCliente,
     )
 
-private const val STAY_REGISTRATION_SUCCESS_KEY = "stay_registration_success"
+private const val ESTADIA_REGISTRATION_SUCCESS_KEY = "stay_registration_success"
 
 fun NavGraphBuilder.destinations(
     navController: NavController,
@@ -100,14 +100,14 @@ fun NavGraphBuilder.destinations(
 
     composable<Destinations.Home> { backStackEntry ->
         val isEstadiaRegistrationSuccess by backStackEntry.savedStateHandle
-            .getStateFlow(STAY_REGISTRATION_SUCCESS_KEY, false)
+            .getStateFlow(ESTADIA_REGISTRATION_SUCCESS_KEY, false)
             .collectAsStateWithLifecycle()
 
         HomeScreen(
             viewModel = koinViewModel(),
             isEstadiaRegistrationSuccess = isEstadiaRegistrationSuccess,
             onEstadiaRegistrationSuccessHandle = {
-                backStackEntry.savedStateHandle[STAY_REGISTRATION_SUCCESS_KEY] = false
+                backStackEntry.savedStateHandle[ESTADIA_REGISTRATION_SUCCESS_KEY] = false
             },
             onSettingsSelect = {
                 navController.navigateAndPopAllTo(Destinations.Settings)
@@ -583,7 +583,7 @@ fun NavGraphBuilder.destinations(
             onBack = { success ->
                 previousBackStackEntry
                     ?.savedStateHandle
-                    ?.set(STAY_REGISTRATION_SUCCESS_KEY, success)
+                    ?.set(ESTADIA_REGISTRATION_SUCCESS_KEY, success)
 
                 navController.navigateUp()
             },

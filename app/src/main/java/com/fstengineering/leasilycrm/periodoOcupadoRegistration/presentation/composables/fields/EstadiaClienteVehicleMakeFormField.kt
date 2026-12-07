@@ -14,7 +14,7 @@ fun EstadiaClienteVehicleMakeFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.stay_registration_tenant_vehicle_make_label),
+        label = stringResource(R.string.estadia_registration_hospede_vehicle_make_label),
         value = value ?: "",
         onValueChange = onValueChange,
         maxLength = 75,

@@ -39,9 +39,9 @@ class HospedesViewModel(
     private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents = _uiEvents.receiveAsFlow()
 
-    private val _inquilinos =
+    private val _hospedes =
         MutableStateFlow<ImmutableList<ClienteListItemUiState>>(persistentListOf())
-    val hospedes = _inquilinos.asStateFlow()
+    val hospedes = _hospedes.asStateFlow()
 
     private val _hospedeToDelete = MutableStateFlow<Long?>(null)
     val hospedeToDelete = _hospedeToDelete.asStateFlow()
@@ -104,7 +104,7 @@ class HospedesViewModel(
                     result
                         .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
                         .onSuccess { readModels ->
-                            _inquilinos.update {
+                            _hospedes.update {
                                 readModels.map { it.toClienteListItemUiState() }.toPersistentList()
                             }
                         }

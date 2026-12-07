@@ -41,11 +41,11 @@ fun PeriodosOcupadosEmptySection(
         Text(
             text = stringResource(
                 when (periodoOcupadoFilterType) {
-                    PeriodoOcupadoFilterType.UpcomingCheckIn -> R.string.stays_upcoming_check_in_empty_text
-                    PeriodoOcupadoFilterType.UpcomingCheckOut -> R.string.stays_upcoming_check_out_empty_text
-                    PeriodoOcupadoFilterType.Finished -> R.string.stays_finished_empty_text
-                    PeriodoOcupadoFilterType.PeriodoIndisponivel -> R.string.stays_unavailable_period_empty_text
-                    PeriodoOcupadoFilterType.All -> R.string.stays_generic_empty_text
+                    PeriodoOcupadoFilterType.UpcomingCheckIn -> R.string.estadias_upcoming_check_in_empty_text
+                    PeriodoOcupadoFilterType.UpcomingCheckOut -> R.string.estadias_upcoming_check_out_empty_text
+                    PeriodoOcupadoFilterType.Finished -> R.string.estadias_finished_empty_text
+                    PeriodoOcupadoFilterType.PeriodoIndisponivel -> R.string.estadias_periodo_indisponivel_empty_text
+                    PeriodoOcupadoFilterType.All -> R.string.estadias_generic_empty_text
                 },
             ),
             style = MaterialTheme.typography.bodyMedium,
