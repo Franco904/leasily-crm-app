@@ -63,7 +63,7 @@ fun InteracaoDetailsBottomSheet(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = stringResource(
-                        R.string.assistance_registration_interacao_registration_interacao_date_value,
+                        R.string.atendimento_registration_interacao_registration_interacao_date_value,
                         interacao.date.dayOfMonth.formatToTwoDigitsDateTime(),
                         interacao.date.month.formatToTwoDigitsDateTime(),
                         interacao.date.year,
@@ -83,7 +83,7 @@ fun InteracaoDetailsBottomSheet(
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = interacao.description
-                    ?: stringResource(R.string.assistance_registration_interacao_description_empty_text),
+                    ?: stringResource(R.string.atendimento_registration_interacao_description_empty_text),
                 style = when {
                     interacao.description == null -> {
                         MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic)

@@ -60,7 +60,7 @@ fun ClienteDetailsHistoryPage(
             Column {
                 yearHistoryItems.forEachIndexed { i, historyItem ->
                     val labelStringId =
-                        if (historyItem.isAtendimento) R.string.lead_tenant_history_details_assistance_at_label
+                        if (historyItem.isAtendimento) R.string.lead_tenant_history_details_atendimento_at_label
                         else R.string.lead_tenant_history_details_estadia_at_label
 
                     if (i > 0) Spacer(modifier = Modifier.height(8.dp))

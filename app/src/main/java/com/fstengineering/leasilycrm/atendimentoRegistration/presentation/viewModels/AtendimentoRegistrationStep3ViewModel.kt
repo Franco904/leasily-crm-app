@@ -115,7 +115,7 @@ class AtendimentoRegistrationStep3ViewModel : ViewModel() {
                 }
 
             val saveEvent =
-                if (isEditing) UiEvent.FinishInteracaoEdit(messageId = R.string.edit_assistance_interacao_success_message)
+                if (isEditing) UiEvent.FinishInteracaoEdit(messageId = R.string.edit_atendimento_interacao_success_message)
                 else UiEvent.FinishInteracaoCreate
 
             _uiEvents.trySend(saveEvent)

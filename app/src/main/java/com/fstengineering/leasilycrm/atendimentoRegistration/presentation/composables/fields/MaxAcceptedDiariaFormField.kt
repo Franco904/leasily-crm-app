@@ -16,7 +16,7 @@ fun MaxAcceptedDiariaFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.assistance_registration_max_accepted_diaria_label),
+        label = stringResource(R.string.atendimento_registration_max_accepted_diaria_label),
         value = maxAcceptedDiaria,
         onValueChange = { maxRateInput ->
             if (!maxRateInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField

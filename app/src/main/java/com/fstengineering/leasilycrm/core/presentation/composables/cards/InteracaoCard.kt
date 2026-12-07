@@ -73,7 +73,7 @@ fun InteracaoCard(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = stringResource(
-                            R.string.assistance_registration_interacao_registration_interacao_date_value,
+                            R.string.atendimento_registration_interacao_registration_interacao_date_value,
                             interacao.date.dayOfMonth.formatToTwoDigitsDateTime(),
                             interacao.date.month.formatToTwoDigitsDateTime(),
                             interacao.date.year,

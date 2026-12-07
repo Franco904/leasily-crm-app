@@ -261,7 +261,7 @@
     </plurals>
 
     <string name="lead_searching_qt_guests_empty_text">Quant. hóspedes não informada</string>
-    <string name="no_unfinished_assistance_text">Sem atendimento em andamento</string>
+    <string name="no_unfinished_atendimento_text">Sem atendimento em andamento</string>
 
     <string name="leads_delete_dialog_headline">Excluir lead?</string>
     <string name="leads_delete_dialog_supporting_text">Se confirmada a exclusão, este lead, seu(s) atendimento(s) e sua(s) estadia(s) não estarão mais disponíveis.</string>
@@ -304,114 +304,114 @@
     <string name="lead_tenant_details_top_app_bar_title_tenant">Hóspede</string>
     <string name="lead_tenant_details_top_app_bar_title_all_sent_properties">Imóveis enviados</string>
     <string name="lead_tenant_details_top_app_bar_title_all_interacoes">Interações</string>
-    <string name="lead_tenant_details_top_app_bar_title_past_assistance">Atendimento passado</string>
+    <string name="lead_tenant_details_top_app_bar_title_past_atendimento">Atendimento passado</string>
 
     <string name="lead_tenant_details_tab_details_label_title">Detalhes</string>
-    <string name="lead_tenant_details_top_current_assistance_label_title">Atendimento</string>
+    <string name="lead_tenant_details_top_current_atendimento_label_title">Atendimento</string>
     <string name="lead_tenant_details_top_history_label_title">Histórico</string>
 
     <string name="lead_tenant_details_lead_observations_title">Observações sobre o lead</string>
     <string name="lead_tenant_details_tenant_observations_title">Observações sobre o hóspede</string>
 
-    <string name="lead_tenant_assistance_details_last_update_at_label">Última atualização em: %1$s/%2$s/%3$s %4$s:%5$s</string>
+    <string name="lead_tenant_atendimento_details_last_update_at_label">Última atualização em: %1$s/%2$s/%3$s %4$s:%5$s</string>
 
     <string name="lead_tenant_details_preferences_title">Preferências</string>
 
-    <string name="lead_tenant_assistance_details_no_searched_date_range">Período da estadia não informado.</string>
-    <plurals name="lead_tenant_assistance_details_searched_date_range">
+    <string name="lead_tenant_atendimento_details_no_searched_date_range">Período da estadia não informado.</string>
+    <plurals name="lead_tenant_atendimento_details_searched_date_range">
         <item quantity="one">%1$s/%2$s/%3$s a %4$s/%5$s/%6$s (%7$s diária)</item>
         <item quantity="other">%1$s/%2$s/%3$s a %4$s/%5$s/%6$s (%7$s diárias)</item>
     </plurals>
-    <string name="lead_tenant_assistance_details_has_flexibility_for_period_label">Flexível</string>
+    <string name="lead_tenant_atendimento_details_has_flexibility_for_period_label">Flexível</string>
 
-    <string name="lead_tenant_assistance_details_no_max_accepted_diaria">Preço máximo da diária não informado.</string>
-    <string name="lead_tenant_assistance_details_max_accepted_diaria">Diária de até R$ %1$s.</string>
+    <string name="lead_tenant_atendimento_details_no_max_accepted_diaria">Preço máximo da diária não informado.</string>
+    <string name="lead_tenant_atendimento_details_max_accepted_diaria">Diária de até R$ %1$s.</string>
 
-    <string name="lead_tenant_assistance_details_no_guests">Nenhum hóspede.</string>
-    <plurals name="lead_tenant_assistance_details_adult_guests">
+    <string name="lead_tenant_atendimento_details_no_guests">Nenhum hóspede.</string>
+    <plurals name="lead_tenant_atendimento_details_adult_guests">
         <item quantity="one">%1$d adulto</item>
         <item quantity="other">%1$d adultos</item>
     </plurals>
-    <plurals name="lead_tenant_assistance_details_kid_guests">
+    <plurals name="lead_tenant_atendimento_details_kid_guests">
         <item quantity="one">%1$d criança</item>
         <item quantity="other">%1$d crianças</item>
     </plurals>
-    <plurals name="lead_tenant_assistance_details_baby_guests">
+    <plurals name="lead_tenant_atendimento_details_baby_guests">
         <item quantity="one">%1$d bebê</item>
         <item quantity="other">%1$d bebês</item>
     </plurals>
-    <plurals name="lead_tenant_assistance_details_animal_guests">
+    <plurals name="lead_tenant_atendimento_details_animal_guests">
         <item quantity="one">%1$d animal</item>
         <item quantity="other">%1$d animais</item>
     </plurals>
 
-    <string name="lead_tenant_assistance_details_observations_title">Observações sobre o atendimento</string>
-    <string name="lead_tenant_assistance_details_last_sent_property_title">Último imóvel enviado</string>
-    <string name="lead_tenant_assistance_details_last_assistance_interacao_title">Última interação</string>
+    <string name="lead_tenant_atendimento_details_observations_title">Observações sobre o atendimento</string>
+    <string name="lead_tenant_atendimento_details_last_sent_property_title">Último imóvel enviado</string>
+    <string name="lead_tenant_atendimento_details_last_atendimento_interacao_title">Última interação</string>
 
     <string name="lead_tenant_history_details_this_year_label">Este ano</string>
-    <string name="lead_tenant_history_details_assistance_at_label">Atendimento em %1$s/%2$s/%3$s</string>
+    <string name="lead_tenant_history_details_atendimento_at_label">Atendimento em %1$s/%2$s/%3$s</string>
     <string name="lead_tenant_history_details_estadia_at_label">Estadia em %1$s/%2$s/%3$s</string>
 
-    <string name="assistance_delete_dialog_headline">Excluir atendimento em andamento?</string>
-    <string name="assistance_delete_dialog_supporting_text">Se confirmada a exclusão, este atendimento não estará mais disponível.</string>
+    <string name="atendimento_delete_dialog_headline">Excluir atendimento em andamento?</string>
+    <string name="atendimento_delete_dialog_supporting_text">Se confirmada a exclusão, este atendimento não estará mais disponível.</string>
 
-    <string name="assistance_empty_text">Nada em andamento no momento.</string>
+    <string name="atendimento_empty_text">Nada em andamento no momento.</string>
 
-    <!-- Assistance registration -->
-    <string name="assistance_registration_top_app_bar_title">Atendimento</string>
-    <string name="assistance_registration_top_app_bar_subtitle">de %1$s</string>
-    <string name="assistance_registration_top_app_bar_select_property_to_send_title">Selecionar imóvel(eis)</string>
+    <!-- Atendimento registration -->
+    <string name="atendimento_registration_top_app_bar_title">Atendimento</string>
+    <string name="atendimento_registration_top_app_bar_subtitle">de %1$s</string>
+    <string name="atendimento_registration_top_app_bar_select_property_to_send_title">Selecionar imóvel(eis)</string>
 
-    <string name="assistance_registration_step_1_title">Preferências</string>
-    <string name="assistance_registration_step_2_title">Imóveis enviados</string>
-    <string name="assistance_registration_step_3_title">Interações</string>
+    <string name="atendimento_registration_step_1_title">Preferências</string>
+    <string name="atendimento_registration_step_2_title">Imóveis enviados</string>
+    <string name="atendimento_registration_step_3_title">Interações</string>
 
-    <string name="assistance_registration_date_range_label">Período da estadia</string>
-    <string name="assistance_registration_customer_has_flexibility_body_text">Cliente tem flexibilidade para o período</string>
-    <string name="assistance_registration_max_accepted_diaria_label">Preço máximo da diária (R$)</string>
+    <string name="atendimento_registration_date_range_label">Período da estadia</string>
+    <string name="atendimento_registration_customer_has_flexibility_body_text">Cliente tem flexibilidade para o período</string>
+    <string name="atendimento_registration_max_accepted_diaria_label">Preço máximo da diária (R$)</string>
 
-    <string name="assistance_registration_guests_title">Hóspedes</string>
-    <string name="assistance_registration_guests_helper_text">Quantidade estimada de hóspedes que estarão acomodados no imóvel, contando com o responsável que entrou em contato.</string>
-    <string name="assistance_registration_adult_guests_title">Adultos</string>
-    <string name="assistance_registration_kid_guests_title">Crianças</string>
-    <string name="assistance_registration_baby_guests_title">Bebês</string>
-    <string name="assistance_registration_animal_guests_title">Animais</string>
+    <string name="atendimento_registration_guests_title">Hóspedes</string>
+    <string name="atendimento_registration_guests_helper_text">Quantidade estimada de hóspedes que estarão acomodados no imóvel, contando com o responsável que entrou em contato.</string>
+    <string name="atendimento_registration_adult_guests_title">Adultos</string>
+    <string name="atendimento_registration_kid_guests_title">Crianças</string>
+    <string name="atendimento_registration_baby_guests_title">Bebês</string>
+    <string name="atendimento_registration_animal_guests_title">Animais</string>
 
-    <string name="assistance_registration_basic_preferences_title">Preferências básicas</string>
+    <string name="atendimento_registration_basic_preferences_title">Preferências básicas</string>
 
-    <string name="assistance_registration_sea_proximity_type_title">Proximidade para o mar preferida</string>
-    <string name="assistance_registration_distance_to_sea_label">Distância</string>
+    <string name="atendimento_registration_sea_proximity_type_title">Proximidade para o mar preferida</string>
+    <string name="atendimento_registration_distance_to_sea_label">Distância</string>
 
-    <string name="assistance_registration_property_location_title">Bairros preferidos</string>
-    <string name="assistance_registration_add_preferred_neighborhood_title">Adicionar mais um bairro</string>
-    <string name="assistance_registration_no_selected_searched_neighborhoods">Nenhum bairro informado.</string>
+    <string name="atendimento_registration_property_location_title">Bairros preferidos</string>
+    <string name="atendimento_registration_add_preferred_neighborhood_title">Adicionar mais um bairro</string>
+    <string name="atendimento_registration_no_selected_searched_neighborhoods">Nenhum bairro informado.</string>
 
-    <string name="assistance_registration_searched_neighborhood_save_dialog_headline">Novo bairro</string>
-    <string name="assistance_registration_searched_neighborhood_edit_dialog_headline">Editar bairro</string>
+    <string name="atendimento_registration_searched_neighborhood_save_dialog_headline">Novo bairro</string>
+    <string name="atendimento_registration_searched_neighborhood_edit_dialog_headline">Editar bairro</string>
 
-    <string name="assistance_registration_other_preferences_title">Outras preferências</string>
-    <string name="assistance_registration_assistance_observations_label">Observações sobre o atendimento</string>
+    <string name="atendimento_registration_other_preferences_title">Outras preferências</string>
+    <string name="atendimento_registration_atendimento_observations_label">Observações sobre o atendimento</string>
 
-    <string name="assistance_registration_no_selected_sent_properties">Nenhum selecionado</string>
-    <plurals name="assistance_registration_number_of_selected_sent_properties">
+    <string name="atendimento_registration_no_selected_sent_properties">Nenhum selecionado</string>
+    <plurals name="atendimento_registration_number_of_selected_sent_properties">
         <item quantity="one">%1$d selecionado</item>
         <item quantity="other">%1$d selecionados</item>
     </plurals>
-    <string name="assistance_registration_sent_properties_empty_text">Nenhum imóvel selecionado.</string>
+    <string name="atendimento_registration_sent_properties_empty_text">Nenhum imóvel selecionado.</string>
 
-    <string name="assistance_registration_interacao_registration_title_create">Nova interação</string>
-    <string name="assistance_registration_interacao_registration_title_edit">Editar interação</string>
-    <string name="assistance_registration_interacao_registration_interacao_date_label">Data</string>
-    <string name="assistance_registration_interacao_registration_interacao_date_value">%1$s/%2$s/%3$s</string>
-    <string name="assistance_registration_interacao_registration_title_label">Título</string>
-    <string name="assistance_registration_interacao_registration_description_label">Descrição</string>
+    <string name="atendimento_registration_interacao_registration_title_create">Nova interação</string>
+    <string name="atendimento_registration_interacao_registration_title_edit">Editar interação</string>
+    <string name="atendimento_registration_interacao_registration_interacao_date_label">Data</string>
+    <string name="atendimento_registration_interacao_registration_interacao_date_value">%1$s/%2$s/%3$s</string>
+    <string name="atendimento_registration_interacao_registration_title_label">Título</string>
+    <string name="atendimento_registration_interacao_registration_description_label">Descrição</string>
 
-    <string name="assistance_registration_interacoes_empty_text">Nenhuma interação registrada.</string>
-    <string name="assistance_registration_interacao_description_empty_text">Sem descrição.</string>
+    <string name="atendimento_registration_interacoes_empty_text">Nenhuma interação registrada.</string>
+    <string name="atendimento_registration_interacao_description_empty_text">Sem descrição.</string>
 
-    <string name="assistance_registration_interacao_delete_dialog_headline">Excluir interação do atendimento?</string>
-    <string name="assistance_registration_interacao_delete_dialog_supporting_text">Se confirmada a exclusão, esta interação não estará mais disponível.</string>
+    <string name="atendimento_registration_interacao_delete_dialog_headline">Excluir interação do atendimento?</string>
+    <string name="atendimento_registration_interacao_delete_dialog_supporting_text">Se confirmada a exclusão, esta interação não estará mais disponível.</string>
 
     <string name="interacao_details_title">Interação</string>
 
@@ -638,9 +638,9 @@
     <string name="confirm_action_button_text">Confirmar</string>
     <string name="contact_support_action_button_text">Contatar canal de suporte</string>
     <string name="delete_action_button_text">Excluir</string>
-    <string name="delete_assistance_action_button_text">Excluir atendimento</string>
+    <string name="delete_atendimento_action_button_text">Excluir atendimento</string>
     <string name="edit_action_button_text">Editar</string>
-    <string name="edit_assistance_action_button_text">Editar atendimento</string>
+    <string name="edit_atendimento_action_button_text">Editar atendimento</string>
     <string name="new_property_estadia_action_button_text">Nova estadia</string>
     <string name="register_action_button_text">Cadastrar</string>
     <string name="register_account_action_button_text">Cadastrar conta</string>
@@ -655,7 +655,7 @@
     <string name="understand_button_text">Entendi</string>
     <string name="view_all_a_action_button_text">Ver todas</string>
     <string name="view_all_o_action_button_text">Ver todos</string>
-    <string name="view_assistance_action_button_text">Ver atendimento</string>
+    <string name="view_atendimento_action_button_text">Ver atendimento</string>
     <string name="view_details_action_button_text">Ver detalhes</string>
     <string name="view_property_estadia_action_button_text">Ver estadia</string>
     <string name="view_periodo_indisponivel_action_button_text">Ver período</string>
@@ -699,13 +699,13 @@
     <string name="delete_lead_success_message">Lead excluído.</string>
     <string name="delete_tenant_success_message">Hóspede excluído.</string>
 
-    <string name="create_assistance_interacao_success_message">Interação criada.</string>
-    <string name="edit_assistance_interacao_success_message">Interação editada.</string>
-    <string name="delete_assistance_interacao_success_message">Interação excluída.</string>
+    <string name="create_atendimento_interacao_success_message">Interação criada.</string>
+    <string name="edit_atendimento_interacao_success_message">Interação editada.</string>
+    <string name="delete_atendimento_interacao_success_message">Interação excluída.</string>
 
-    <string name="create_assistance_success_message">Atendimento criado.</string>
-    <string name="edit_assistance_success_message">Atendimento editado.</string>
-    <string name="delete_assistance_success_message">Atendimento excluído.</string>
+    <string name="create_atendimento_success_message">Atendimento criado.</string>
+    <string name="edit_atendimento_success_message">Atendimento editado.</string>
+    <string name="delete_atendimento_success_message">Atendimento excluído.</string>
 
     <string name="create_estadia_success_message">Estadia criada.</string>
     <string name="edit_estadia_success_message">Estadia editada.</string>

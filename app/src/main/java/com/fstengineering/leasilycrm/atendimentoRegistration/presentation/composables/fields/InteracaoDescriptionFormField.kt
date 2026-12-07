@@ -17,7 +17,7 @@ fun InteracaoDescriptionFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.assistance_registration_interacao_registration_description_label),
+        label = stringResource(R.string.atendimento_registration_interacao_registration_description_label),
         value = value ?: "",
         onValueChange = onValueChange,
         isSingleLine = false,

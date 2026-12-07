@@ -175,7 +175,7 @@ class AtendimentoRegistrationViewModelTest {
 
                     awaitItem() shouldBeEqualTo
                         AtendimentoRegistrationViewModel.UiEvent.CloseScreenWithSnackbar(
-                            messageId = R.string.create_assistance_success_message,
+                            messageId = R.string.create_atendimento_success_message,
                         )
                 }
                 coVerify {
@@ -201,7 +201,7 @@ class AtendimentoRegistrationViewModelTest {
 
                 awaitItem() shouldBeEqualTo
                     AtendimentoRegistrationViewModel.UiEvent.CloseScreenWithSnackbar(
-                        messageId = R.string.edit_assistance_success_message,
+                        messageId = R.string.edit_atendimento_success_message,
                     )
             }
             coVerify {

@@ -19,7 +19,7 @@ fun PreferredSeaProximityTypeDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         icon = Icons.Outlined.BeachAccess,
-        label = stringResource(R.string.assistance_registration_sea_proximity_type_title),
+        label = stringResource(R.string.atendimento_registration_sea_proximity_type_title),
         value = when (seaProximityTypeId) {
             null -> stringResource(R.string.not_registered_info_body_text)
 

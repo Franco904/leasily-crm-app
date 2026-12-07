@@ -20,7 +20,7 @@ fun PreferredEstadiaPeriodFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.assistance_registration_date_range_label),
+        label = stringResource(R.string.atendimento_registration_date_range_label),
         value = when {
             preferredStartDate != null && preferredEndDate != null -> {
                 stringResource(

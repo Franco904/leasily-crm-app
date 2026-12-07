@@ -126,8 +126,8 @@ class AtendimentoRegistrationViewModel(
                 }
 
             val messageId =
-                if (formToEdit != null) R.string.edit_assistance_success_message
-                else R.string.create_assistance_success_message
+                if (formToEdit != null) R.string.edit_atendimento_success_message
+                else R.string.create_atendimento_success_message
 
             _uiEvents.trySend(UiEvent.CloseScreenWithSnackbar(messageId))
         }

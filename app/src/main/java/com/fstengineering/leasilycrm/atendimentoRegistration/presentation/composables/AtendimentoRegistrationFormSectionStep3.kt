@@ -73,7 +73,7 @@ fun AtendimentoRegistrationFormSectionStep3(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = stringResource(R.string.assistance_registration_step_3_title),
+                        text = stringResource(R.string.atendimento_registration_step_3_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier

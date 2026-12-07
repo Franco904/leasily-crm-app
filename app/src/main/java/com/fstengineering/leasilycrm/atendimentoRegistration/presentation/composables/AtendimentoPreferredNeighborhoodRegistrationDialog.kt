@@ -42,8 +42,8 @@ fun AtendimentoPreferredNeighborhoodRegistrationDialog(
             Text(
                 text = stringResource(
                     when {
-                        isEditing -> R.string.assistance_registration_searched_neighborhood_edit_dialog_headline
-                        else -> R.string.assistance_registration_searched_neighborhood_save_dialog_headline
+                        isEditing -> R.string.atendimento_registration_searched_neighborhood_edit_dialog_headline
+                        else -> R.string.atendimento_registration_searched_neighborhood_save_dialog_headline
                     }
                 ),
                 color = MaterialTheme.colorScheme.onSurface,

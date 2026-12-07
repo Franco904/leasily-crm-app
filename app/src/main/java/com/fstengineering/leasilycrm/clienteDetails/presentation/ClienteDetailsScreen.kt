@@ -133,7 +133,7 @@ fun ClienteDetailsScreen(
                 }
 
                 is ShowAtendimentoDeleteSnackbar -> {
-                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_assistance_success_message))
+                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_atendimento_success_message))
                 }
             }
         }
@@ -165,7 +165,7 @@ fun ClienteDetailsScreen(
                 titleText = when {
                     isViewingAllSentImoveis -> stringResource(R.string.lead_tenant_details_top_app_bar_title_all_sent_properties)
                     isViewingAllInteracoes -> stringResource(R.string.lead_tenant_details_top_app_bar_title_all_interacoes)
-                    pastAtendimentoToView != null -> stringResource(R.string.lead_tenant_details_top_app_bar_title_past_assistance)
+                    pastAtendimentoToView != null -> stringResource(R.string.lead_tenant_details_top_app_bar_title_past_atendimento)
                     loaded?.isLead == true -> stringResource(R.string.lead_tenant_details_top_app_bar_title_lead)
                     else -> stringResource(R.string.lead_tenant_details_top_app_bar_title_tenant)
                 },

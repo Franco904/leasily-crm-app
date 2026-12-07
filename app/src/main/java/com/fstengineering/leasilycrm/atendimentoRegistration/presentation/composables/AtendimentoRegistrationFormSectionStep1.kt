@@ -122,7 +122,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(16.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_step_1_title),
+                    text = stringResource(R.string.atendimento_registration_step_1_title),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -137,7 +137,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             }
             item {
                 AppCheckbox(
-                    label = stringResource(R.string.assistance_registration_customer_has_flexibility_body_text),
+                    label = stringResource(R.string.atendimento_registration_customer_has_flexibility_body_text),
                     isChecked = atendimentoForm.hasFlexibilityForPeriod,
                     onCheckedChange = {
                         onAtendimentoFormChange(atendimentoForm.copy(hasFlexibilityForPeriod = it))
@@ -154,7 +154,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_guests_title),
+                    text = stringResource(R.string.atendimento_registration_guests_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -162,7 +162,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(8.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_guests_helper_text),
+                    text = stringResource(R.string.atendimento_registration_guests_helper_text),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -177,7 +177,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_basic_preferences_title),
+                    text = stringResource(R.string.atendimento_registration_basic_preferences_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -192,7 +192,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_sea_proximity_type_title),
+                    text = stringResource(R.string.atendimento_registration_sea_proximity_type_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -218,7 +218,7 @@ fun AtendimentoRegistrationFormSectionStep1(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = stringResource(R.string.assistance_registration_property_location_title),
+                        text = stringResource(R.string.atendimento_registration_property_location_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier
@@ -260,7 +260,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
                 Text(
-                    text = stringResource(R.string.assistance_registration_other_preferences_title),
+                    text = stringResource(R.string.atendimento_registration_other_preferences_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
