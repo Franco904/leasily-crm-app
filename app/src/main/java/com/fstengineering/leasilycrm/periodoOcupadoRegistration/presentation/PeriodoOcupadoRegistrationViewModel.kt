@@ -343,9 +343,9 @@ class PeriodoOcupadoRegistrationViewModel(
             }
 
             val editMessageId = when (form) {
-                is PeriodoOcupadoFormUiState.Loaded.Estadia -> R.string.edit_stay_success_message
+                is PeriodoOcupadoFormUiState.Loaded.Estadia -> R.string.edit_estadia_success_message
                 is PeriodoOcupadoFormUiState.Loaded.PeriodoIndisponivel ->
-                    R.string.edit_unavailable_period_success_message
+                    R.string.edit_periodo_indisponivel_success_message
             }
 
             val saveEvent =

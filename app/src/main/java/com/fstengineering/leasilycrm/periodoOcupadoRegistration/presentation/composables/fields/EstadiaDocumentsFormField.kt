@@ -34,7 +34,7 @@ fun LazyListScope.estadiaDocumentsFormField(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(R.string.stay_registration_documents_title),
+                text = stringResource(R.string.estadia_registration_documents_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
@@ -58,7 +58,7 @@ fun LazyListScope.estadiaDocumentsFormField(
     item { Spacer(modifier = Modifier.height(16.dp)) }
     item {
         Text(
-            text = stringResource(R.string.stay_registration_documents_body_text),
+            text = stringResource(R.string.estadia_registration_documents_body_text),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

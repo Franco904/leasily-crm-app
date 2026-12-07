@@ -13,7 +13,7 @@ import com.fstengineering.leasilycrm.core.infra.utils.formatToTwoDigitsDateTime
 import com.fstengineering.leasilycrm.core.presentation.composables.textFields.FormTextField
 
 @Composable
-fun PreferredStayPeriodFormField(
+fun PreferredEstadiaPeriodFormField(
     preferredStartDate: AppDate?,
     preferredEndDate: AppDate?,
     onTap: () -> Unit,

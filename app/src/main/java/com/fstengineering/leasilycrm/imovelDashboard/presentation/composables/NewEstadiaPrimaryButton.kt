@@ -13,7 +13,7 @@ fun NewEstadiaPrimaryButton(
 ) {
     AppPrimaryButton(
         prefixIconDrawable = R.drawable.calendar_add_on,
-        label = stringResource(R.string.new_property_stay_action_button_text),
+        label = stringResource(R.string.new_property_estadia_action_button_text),
         onClick = onNewEstadia,
         modifier = modifier
     )

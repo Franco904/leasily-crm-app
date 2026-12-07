@@ -14,7 +14,7 @@ fun EstadiaComissaoDetailsItem(
 ) {
     IconLabelValueDetailsItem(
         iconDrawable = R.drawable.wallet,
-        label = stringResource(R.string.stay_details_comissao_label),
+        label = stringResource(R.string.estadia_details_comissao_label),
         value = when {
             comissao != null -> {
                 stringResource(

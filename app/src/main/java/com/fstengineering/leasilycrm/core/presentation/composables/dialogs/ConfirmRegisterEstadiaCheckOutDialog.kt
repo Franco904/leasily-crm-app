@@ -18,8 +18,8 @@ fun ConfirmRegisterEstadiaCheckOutDialog(
     var mustNotShowCheckOutDialogAnymore by rememberSaveable { mutableStateOf(false) }
 
     AppTitleAndMessageDialog(
-        title = stringResource(R.string.stay_register_check_out_dialog_headline),
-        message = stringResource(R.string.stay_register_check_out_dialog_supporting_text),
+        title = stringResource(R.string.estadia_register_check_out_dialog_headline),
+        message = stringResource(R.string.estadia_register_check_out_dialog_supporting_text),
         confirmButtonText = stringResource(id = R.string.register_button_text),
         dismissButtonText = stringResource(id = R.string.cancel_action_button_text),
         onConfirmButtonClick = { onConfirmCheckOut(mustNotShowCheckOutDialogAnymore) },

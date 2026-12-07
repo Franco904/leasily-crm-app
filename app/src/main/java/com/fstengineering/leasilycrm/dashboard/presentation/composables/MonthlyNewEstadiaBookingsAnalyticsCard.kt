@@ -115,7 +115,8 @@ fun MonthlyNewEstadiaBookingsAnalyticsCard(
                             fontSize = MaterialTheme.typography.titleMedium.fontSize,
                             color = MaterialTheme.colorScheme.tertiary,
                         )
-                        val secondText = stringResource(R.string.dashboard_stay_bookings_body_text)
+                        val secondText =
+                            stringResource(R.string.dashboard_estadia_bookings_body_text)
 
                         withStyle(firstStyle) { append(firstText) }
                         withStyle(secondStyle) { append("  $secondText") }
@@ -133,7 +134,7 @@ fun MonthlyNewEstadiaBookingsAnalyticsCard(
                 Spacer(modifier = Modifier.height(32.dp))
                 ColoredLabel(
                     color = deepOrange,
-                    label = stringResource(R.string.dashboard_stay_bookings_qtd_body_text),
+                    label = stringResource(R.string.dashboard_estadia_bookings_qtd_body_text),
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
                 )

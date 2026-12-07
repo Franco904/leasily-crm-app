@@ -447,7 +447,7 @@ class PeriodoOcupadoRegistrationViewModelTest {
                     sut.saveEstadia()
 
                     awaitItem() shouldBeEqualTo
-                        UiEvent.FinishEstadiaEdit(messageId = R.string.edit_stay_success_message)
+                        UiEvent.FinishEstadiaEdit(messageId = R.string.edit_estadia_success_message)
                 }
                 coVerify(exactly = 1) {
                     estadiaWriteDataSourceMock.save(

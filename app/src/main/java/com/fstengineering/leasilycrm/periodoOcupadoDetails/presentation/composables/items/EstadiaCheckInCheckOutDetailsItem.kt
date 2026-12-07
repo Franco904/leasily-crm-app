@@ -66,7 +66,7 @@ fun EstadiaCheckInCheckOutDetailsItem(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.stay_details_check_in_check_out_times_title),
+                text = stringResource(R.string.estadia_details_check_in_check_out_times_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -94,10 +94,10 @@ fun EstadiaCheckInCheckOutDetailsItem(
             if (checkInHour != null && checkInMinute != null) {
                 Text(
                     text = stringResource(
-                        R.string.stay_details_check_in_check_out_time,
+                        R.string.estadia_details_check_in_check_out_time,
                         checkInHour.formatToTwoDigitsDateTime(),
                         checkInMinute.formatToTwoDigitsDateTime(),
-                        if (isAutoCheckIn) stringResource(R.string.stay_auto_check_in_suffix_text) else "",
+                        if (isAutoCheckIn) stringResource(R.string.estadia_auto_check_in_suffix_text) else "",
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -132,10 +132,10 @@ fun EstadiaCheckInCheckOutDetailsItem(
             if (checkOutHour != null && checkOutMinute != null) {
                 Text(
                     text = stringResource(
-                        R.string.stay_details_check_in_check_out_time,
+                        R.string.estadia_details_check_in_check_out_time,
                         checkOutHour.formatToTwoDigitsDateTime(),
                         checkOutMinute.formatToTwoDigitsDateTime(),
-                        if (isAutoCheckOut) stringResource(R.string.stay_auto_check_out_suffix_text) else "",
+                        if (isAutoCheckOut) stringResource(R.string.estadia_auto_check_out_suffix_text) else "",
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

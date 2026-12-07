@@ -16,7 +16,7 @@ fun EstadiaClienteVehicleColorFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.stay_registration_tenant_vehicle_color_label),
+        label = stringResource(R.string.estadia_registration_tenant_vehicle_color_label),
         value = value ?: "",
         onValueChange = onValueChange,
         maxLength = 25,

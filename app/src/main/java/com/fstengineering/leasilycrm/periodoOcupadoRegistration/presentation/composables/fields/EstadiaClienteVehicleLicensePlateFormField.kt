@@ -16,7 +16,7 @@ fun EstadiaClienteVehicleLicensePlateFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.stay_registration_tenant_vehicle_license_plate_label),
+        label = stringResource(R.string.estadia_registration_tenant_vehicle_license_plate_label),
         value = value ?: "",
         onValueChange = onValueChange,
         maxLength = 25,

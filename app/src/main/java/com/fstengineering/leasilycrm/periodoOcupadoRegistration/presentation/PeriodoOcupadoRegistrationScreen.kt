@@ -130,8 +130,8 @@ fun PeriodoOcupadoRegistrationScreen(
                     onBack(true)
 
                     val messageId =
-                        if (isPeriodoIndisponivel) R.string.create_unavailable_period_success_message
-                        else R.string.create_stay_success_message
+                        if (isPeriodoIndisponivel) R.string.create_periodo_indisponivel_success_message
+                        else R.string.create_estadia_success_message
                     onUiEvent(UiEvent.ShowSnackBar(messageId))
                 }
 
@@ -298,7 +298,7 @@ fun PeriodoOcupadoRegistrationScreen(
                                             listStatus =
                                                 PeriodoOcupadoRegistrationListState.SelectingImovel
                                         } else {
-                                            onUiEvent(UiEvent.ShowSnackBar(R.string.register_stay_check_in_already_done_warning_message))
+                                            onUiEvent(UiEvent.ShowSnackBar(R.string.register_estadia_check_in_already_done_warning_message))
                                         }
                                     },
                                     onSelectCliente = { isEnabled ->
@@ -306,14 +306,14 @@ fun PeriodoOcupadoRegistrationScreen(
                                             listStatus =
                                                 PeriodoOcupadoRegistrationListState.SelectingCliente
                                         } else {
-                                            onUiEvent(UiEvent.ShowSnackBar(R.string.register_stay_check_in_already_done_warning_message))
+                                            onUiEvent(UiEvent.ShowSnackBar(R.string.register_estadia_check_in_already_done_warning_message))
                                         }
                                     },
                                     onPeriodDisabledByImovelUnselected = {
                                         onUiEvent(UiEvent.ShowSnackBar(R.string.register_first_select_property_warning_message))
                                     },
                                     onPeriodDisabledByCheckInDone = {
-                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_stay_check_in_already_done_warning_message))
+                                        onUiEvent(UiEvent.ShowSnackBar(R.string.register_estadia_check_in_already_done_warning_message))
                                     },
                                     onLastTextFieldDone = { focusManager.clearFocus() },
                                     onAddEstadiaFile = {

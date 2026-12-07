@@ -46,7 +46,7 @@ fun EstadiaPeriodDetailsItem(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.stay_registration_period_label),
+                text = stringResource(R.string.estadia_registration_period_label),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurface,
             )

@@ -35,13 +35,13 @@ fun CheckInCheckOutChipLabel(
             text = stringResource(
                 when {
                     isCheckIn -> {
-                        if (isPeriodoIndisponivel) R.string.stay_card_start_chip_label_text
-                        else R.string.stay_card_check_in_chip_label_text
+                        if (isPeriodoIndisponivel) R.string.estadia_card_start_chip_label_text
+                        else R.string.estadia_card_check_in_chip_label_text
                     }
 
                     else -> {
-                        if (isPeriodoIndisponivel) R.string.stay_card_end_chip_label_text
-                        else R.string.stay_card_check_out_chip_label_text
+                        if (isPeriodoIndisponivel) R.string.estadia_card_end_chip_label_text
+                        else R.string.estadia_card_check_out_chip_label_text
                     }
                 }
             ),

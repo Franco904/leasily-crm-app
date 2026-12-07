@@ -35,7 +35,7 @@ fun EstadiaImovelFormField(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(R.string.stay_registration_property_title),
+                text = stringResource(R.string.estadia_registration_property_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier

@@ -73,7 +73,7 @@ fun EstadiaDetailsSection(
         item { Spacer(modifier = Modifier.height(24.dp)) }
         item {
             Text(
-                text = stringResource(R.string.stay_registration_stay_title),
+                text = stringResource(R.string.estadia_registration_estadia_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )

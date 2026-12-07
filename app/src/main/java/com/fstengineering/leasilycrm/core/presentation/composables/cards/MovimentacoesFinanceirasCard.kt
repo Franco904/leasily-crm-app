@@ -53,7 +53,7 @@ fun MovimentacoesFinanceirasCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = stringResource(R.string.stay_registration_transfers_date_column_header),
+                        text = stringResource(R.string.estadia_registration_transfers_date_column_header),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
@@ -61,14 +61,14 @@ fun MovimentacoesFinanceirasCard(
                             .weight(3f)
                     )
                     Text(
-                        text = stringResource(R.string.stay_registration_transfers_amount_column_header),
+                        text = stringResource(R.string.estadia_registration_transfers_amount_column_header),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
                             .weight(2f)
                     )
                     Text(
-                        text = stringResource(R.string.stay_registration_transfers_description_column_header),
+                        text = stringResource(R.string.estadia_registration_transfers_description_column_header),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
@@ -87,7 +87,7 @@ fun MovimentacoesFinanceirasCard(
                             text = when {
                                 transfer.date != null -> {
                                     stringResource(
-                                        id = R.string.stay_registration_transfers_date_column_value,
+                                        id = R.string.estadia_registration_transfers_date_column_value,
                                         transfer.date.dayOfMonth.formatToTwoDigitsDateTime(),
                                         transfer.date.month.formatToTwoDigitsDateTime(),
                                         transfer.date.year.formatToTwoDigitsDateTime(),
@@ -122,7 +122,7 @@ fun MovimentacoesFinanceirasCard(
                         )
                         Text(
                             text = transfer.transferDescription
-                                ?: stringResource(R.string.stay_registration_transfer_description_empty_text),
+                                ?: stringResource(R.string.estadia_registration_transfer_description_empty_text),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier

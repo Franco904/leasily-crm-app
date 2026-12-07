@@ -19,7 +19,7 @@ fun EstadiaQtGuestsDetailsItem(
         value = when {
             qtGuests != null -> {
                 pluralStringResource(
-                    R.plurals.stay_details_qt_guests,
+                    R.plurals.estadia_details_qt_guests,
                     qtGuests,
                     qtGuests,
                 )

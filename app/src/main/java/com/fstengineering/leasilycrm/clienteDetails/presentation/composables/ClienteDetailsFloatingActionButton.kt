@@ -32,7 +32,7 @@ fun ClienteDetailsFloatingActionButton(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.view_property_stay_action_button_text),
+                text = stringResource(R.string.view_property_estadia_action_button_text),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onPrimary,
             )
@@ -44,7 +44,7 @@ fun ClienteDetailsFloatingActionButton(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.new_property_stay_action_button_text),
+                text = stringResource(R.string.new_property_estadia_action_button_text),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onPrimary,
             )

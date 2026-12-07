@@ -110,7 +110,7 @@ fun PeriodoIndisponivelRegistrationFormSection(
         item { Spacer(modifier = Modifier.height(24.dp)) }
         item {
             Text(
-                text = stringResource(R.string.stay_registration_period_label),
+                text = stringResource(R.string.estadia_registration_period_label),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )

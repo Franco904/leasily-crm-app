@@ -197,7 +197,7 @@ fun PeriodDiariasCountChipLabel(
     ) {
         Text(
             text = pluralStringResource(
-                R.plurals.stay_details_period_qt_diarias,
+                R.plurals.estadia_details_period_qt_diarias,
                 periodDiariasCount,
                 periodDiariasCount,
             ),
@@ -381,10 +381,10 @@ fun SelectedCalendarDate(
                         text = stringResource(
                             when {
                                 selectedDate?.firstHalfPeriodIndex == PERIODO_INDISPONIVEL_INDEX -> {
-                                    R.string.view_unavailable_period_action_button_text
+                                    R.string.view_periodo_indisponivel_action_button_text
                                 }
 
-                                else -> R.string.view_property_stay_action_button_text
+                                else -> R.string.view_property_estadia_action_button_text
                             }
                         ),
                         onClick = {

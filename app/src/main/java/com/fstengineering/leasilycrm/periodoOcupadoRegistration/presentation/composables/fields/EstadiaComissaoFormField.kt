@@ -20,7 +20,7 @@ fun EstadiaComissaoFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.stay_registration_comissao_label),
+        label = stringResource(R.string.estadia_registration_comissao_label),
         value = comissao,
         onValueChange = { comissaoInput ->
             if (!comissaoInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField

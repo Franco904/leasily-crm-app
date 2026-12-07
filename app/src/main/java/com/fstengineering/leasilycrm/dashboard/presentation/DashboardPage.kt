@@ -141,7 +141,7 @@ fun DashboardPage(
         // === Bookings section ===
         item {
             Text(
-                text = stringResource(R.string.dashboard_stay_bookings_group_title),
+                text = stringResource(R.string.dashboard_estadia_bookings_group_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.primary
             )

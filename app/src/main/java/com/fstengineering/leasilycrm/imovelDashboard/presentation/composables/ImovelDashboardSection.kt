@@ -124,7 +124,7 @@ fun ImovelDashboardSection(
         }
         Spacer(modifier = Modifier.height(24.dp))
         Text(
-            text = stringResource(R.string.property_dashboard_current_month_stays_title),
+            text = stringResource(R.string.property_dashboard_current_month_estadias_title),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -188,7 +188,7 @@ fun ImovelDashboardSection(
             }
 
             if (periodosOcupados.any { it.isPeriodoIndisponivel }) {
-                ColoredLabel(label = stringResource(R.string.stay_type_unavailable_period_title))
+                ColoredLabel(label = stringResource(R.string.estadia_type_periodo_indisponivel_title))
             }
         }
         Spacer(modifier = Modifier.height(120.dp))

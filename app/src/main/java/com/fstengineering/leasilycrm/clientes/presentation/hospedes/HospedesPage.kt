@@ -138,7 +138,7 @@ fun HospedesPage(
                     HospedesEmptySection(
                         messageId = when {
                             isSearchingHospede -> R.string.tenants_empty_search_text
-                            currentHospedeFilter == HospedeFilterType.ComEstadia -> R.string.tenants_upcoming_stay_empty_text
+                            currentHospedeFilter == HospedeFilterType.ComEstadia -> R.string.tenants_upcoming_estadia_empty_text
                             currentHospedeFilter == HospedeFilterType.Antigo -> R.string.tenants_old_empty_text
                             else -> R.string.tenants_generic_empty_text
                         },

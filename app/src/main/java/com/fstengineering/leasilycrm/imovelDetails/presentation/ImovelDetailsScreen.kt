@@ -122,7 +122,7 @@ fun ImovelDetailsScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.new_property_stay_action_button_text),
+                    text = stringResource(R.string.new_property_estadia_action_button_text),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onPrimary,
                 )

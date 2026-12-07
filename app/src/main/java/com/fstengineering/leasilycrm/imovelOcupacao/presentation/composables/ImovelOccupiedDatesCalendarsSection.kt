@@ -90,7 +90,7 @@ fun OccupiedDatesCalendarsSection(
             }
         }
         if (hasPeriodoIndisponivel) {
-            ColoredLabel(label = stringResource(R.string.stay_type_unavailable_period_title))
+            ColoredLabel(label = stringResource(R.string.estadia_type_periodo_indisponivel_title))
         }
     }
     Spacer(modifier = Modifier.height(24.dp))

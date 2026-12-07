@@ -56,6 +56,6 @@ fun DomainError.toInlineMessage() = when (this) {
     DomainError.EstadiaPeriod.Required -> INLINE_REQUIRED
     DomainError.EstadiaPeriod.StartAndEndDatesAreTheSame -> R.string.inline_period_start_end_date_are_same_period
     DomainError.EstadiaPeriod.StartDateIsAfterEndDate -> R.string.inline_period_start_date_is_after_end_date_period
-    DomainError.EstadiaPeriod.Overbooking -> R.string.inline_period_is_overlapping_other_property_stay_period
+    DomainError.EstadiaPeriod.Overbooking -> R.string.inline_period_is_overlapping_other_property_estadia_period
     DomainError.EstadiaComissao.Required -> INLINE_REQUIRED
 }

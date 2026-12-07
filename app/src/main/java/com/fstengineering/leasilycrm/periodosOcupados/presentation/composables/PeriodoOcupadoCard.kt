@@ -107,7 +107,7 @@ fun PeriodoOcupadoCard(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = stringResource(R.string.stay_type_unavailable_period_title),
+                                text = stringResource(R.string.estadia_type_periodo_indisponivel_title),
                                 style = MaterialTheme.typography.titleMedium.copy(fontStyle = FontStyle.Italic),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -153,7 +153,7 @@ fun PeriodoOcupadoCard(
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = stringResource(
-                    id = R.string.stay_card_subtitle_text,
+                    id = R.string.estadia_card_subtitle_text,
                     periodoOcupado.imovelType?.name ?: "",
                     periodoOcupado.imovelNeighborhood ?: "",
                 ),
@@ -184,13 +184,13 @@ fun PeriodoOcupadoCard(
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
                     text = stringResource(
-                        R.string.stay_check_in_check_out_date_time_text,
+                        R.string.estadia_check_in_check_out_date_time_text,
                         periodoOcupado.checkInDateTime.dayOfMonth.formatToTwoDigitsDateTime(),
                         periodoOcupado.checkInDateTime.month.formatToTwoDigitsDateTime(),
                         periodoOcupado.checkInDateTime.year.toString(),
                         periodoOcupado.checkInHourMinute.first.formatToTwoDigitsDateTime(),
                         periodoOcupado.checkInHourMinute.second.formatToTwoDigitsDateTime(),
-                        if (periodoOcupado.isAutoCheckIn) stringResource(R.string.stay_auto_check_in_suffix_text) else "",
+                        if (periodoOcupado.isAutoCheckIn) stringResource(R.string.estadia_auto_check_in_suffix_text) else "",
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -221,13 +221,13 @@ fun PeriodoOcupadoCard(
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
                     text = stringResource(
-                        R.string.stay_check_in_check_out_date_time_text,
+                        R.string.estadia_check_in_check_out_date_time_text,
                         periodoOcupado.checkOutDateTime.dayOfMonth.formatToTwoDigitsDateTime(),
                         periodoOcupado.checkOutDateTime.month.formatToTwoDigitsDateTime(),
                         periodoOcupado.checkOutDateTime.year.toString(),
                         periodoOcupado.checkOutHourMinute.first.formatToTwoDigitsDateTime(),
                         periodoOcupado.checkOutHourMinute.second.formatToTwoDigitsDateTime(),
-                        if (periodoOcupado.isAutoCheckOut) stringResource(R.string.stay_auto_check_out_suffix_text) else "",
+                        if (periodoOcupado.isAutoCheckOut) stringResource(R.string.estadia_auto_check_out_suffix_text) else "",
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

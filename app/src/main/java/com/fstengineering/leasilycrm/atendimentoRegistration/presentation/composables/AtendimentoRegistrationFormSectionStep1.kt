@@ -40,9 +40,9 @@ import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.compos
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.MaxAcceptedDiariaFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.ObservationsFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredCharacteristicsCountFormField
+import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredEstadiaPeriodFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredOtherCharacteristicsFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredSeaProximityTypeFormField
-import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredStayPeriodFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.AtendimentoDraftFormUiState
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.models.fields.AtendimentoStep1Field
 import com.fstengineering.leasilycrm.core.di.LocalAppDateProvider
@@ -129,7 +129,7 @@ fun AtendimentoRegistrationFormSectionStep1(
             }
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
-                PreferredStayPeriodFormField(
+                PreferredEstadiaPeriodFormField(
                     preferredStartDate = atendimentoForm.preferredStartDate,
                     preferredEndDate = atendimentoForm.preferredEndDate,
                     onTap = { mustShowDateRangePickerDialog = true },
