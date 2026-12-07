@@ -45,7 +45,7 @@ fun MonthlyFaturamentoPerClienteTagAnalyticsCard(
 
     val clienteTags = remember(faturamentoPerClienteTagPerMonth) {
         faturamentoPerClienteTagPerMonth.entries
-            .flatMap { it.value.entries.map { clienteTagToInvoice -> clienteTagToInvoice.key } }
+            .flatMap { it.value.entries.map { clienteTagToFaturamento -> clienteTagToFaturamento.key } }
             .toPersistentSet()
     }
 
@@ -118,12 +118,12 @@ fun MonthlyFaturamentoPerClienteTagAnalyticsCard(
                 .padding(16.dp)
         ) {
             Text(
-                text = stringResource(R.string.dashboard_monthly_comissao_invoice_per_tenant_tag_metric_title),
+                text = stringResource(R.string.dashboard_monthly_faturamento_per_tenant_tag_metric_title),
                 style = MaterialTheme.typography.titleMedium,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = stringResource(R.string.dashboard_monthly_comissao_invoice_per_tenant_tag_metric_description),
+                text = stringResource(R.string.dashboard_monthly_faturamento_per_tenant_tag_metric_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

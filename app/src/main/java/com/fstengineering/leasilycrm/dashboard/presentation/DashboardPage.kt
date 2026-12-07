@@ -55,7 +55,7 @@ fun DashboardPage(
     val newEstadiaBookingsPerClienteTagPerMonth by viewModel.newEstadiaBookingsPerClienteTagPerMonth.collectAsStateWithLifecycle()
     val newEstadiaBookingsPerTop3NeighborhoodsPerMonth by viewModel.newEstadiaBookingsPerTop3NeighborhoodsPerMonth.collectAsStateWithLifecycle()
 
-    // Comissao invoice CRM metrics
+    // Métricas de CRM de Faturamento
     val faturamentoPerMonth by viewModel.faturamentoPerMonth.collectAsStateWithLifecycle()
     val faturamentoPerClienteTagPerMonth by viewModel.faturamentoPerClienteTagPerMonth.collectAsStateWithLifecycle()
     val faturamentoPerTop3NeighborhoodsPerMonth by viewModel.faturamentoPerTop3NeighborhoodsPerMonth.collectAsStateWithLifecycle()
@@ -166,10 +166,10 @@ fun DashboardPage(
         item { HorizontalDivider() }
         item { Spacer(modifier = Modifier.height(32.dp)) }
 
-        // === Comissao invoice section ===
+        // === Seção de Faturamento ===
         item {
             Text(
-                text = stringResource(R.string.dashboard_comissao_invoice_group_title),
+                text = stringResource(R.string.dashboard_faturamento_group_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.primary
             )
