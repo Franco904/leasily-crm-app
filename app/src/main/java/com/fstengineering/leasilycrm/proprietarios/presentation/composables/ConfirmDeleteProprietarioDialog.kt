@@ -13,8 +13,8 @@ fun ConfirmDeleteProprietarioDialog(
     modifier: Modifier = Modifier,
 ) {
     AppTitleAndMessageDialog(
-        title = stringResource(R.string.property_owners_delete_dialog_headline),
-        message = stringResource(R.string.property_owners_delete_dialog_supporting_text),
+        title = stringResource(R.string.proprietarios_delete_dialog_headline),
+        message = stringResource(R.string.proprietarios_delete_dialog_supporting_text),
         confirmButtonText = stringResource(id = R.string.delete_action_button_text),
         dismissButtonText = stringResource(id = R.string.cancel_action_button_text),
         onConfirmButtonClick = onConfirmDelete,

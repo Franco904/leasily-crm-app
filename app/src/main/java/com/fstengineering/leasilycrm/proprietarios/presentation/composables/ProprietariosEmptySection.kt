@@ -37,7 +37,7 @@ fun ProprietariosEmptySection(
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = stringResource(R.string.property_owners_empty_text),
+            text = stringResource(R.string.proprietarios_empty_text),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier

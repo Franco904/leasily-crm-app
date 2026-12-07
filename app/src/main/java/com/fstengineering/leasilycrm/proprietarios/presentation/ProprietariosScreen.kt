@@ -68,7 +68,7 @@ fun ProprietariosScreen(
                 }
 
                 is ProprietariosViewModel.UiEvent.ShowDeleteSuccessSnackbar -> {
-                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_property_owner_success_message))
+                    onUiEvent(UiEvent.ShowSnackBar(R.string.delete_proprietario_success_message))
                 }
             }
         }

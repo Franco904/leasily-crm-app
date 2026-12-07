@@ -93,7 +93,7 @@ fun DashboardPage(
                 )
                 HomeNavCard(
                     icon = Icons.Outlined.Person,
-                    title = stringResource(R.string.home_property_owners_label),
+                    title = stringResource(R.string.home_proprietarios_label),
                     onSelect = onProprietariosSelect,
                     modifier = Modifier.weight(1f)
                 )

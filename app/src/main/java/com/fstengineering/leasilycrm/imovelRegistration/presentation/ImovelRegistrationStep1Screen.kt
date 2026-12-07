@@ -193,7 +193,7 @@ fun ImovelRegistrationStep1Screen(
                     focusManager.clearFocus()
                 },
                 emptyOptionsIcon = Icons.Outlined.Person,
-                emptyOptionsText = stringResource(R.string.property_registration_property_owner_empty_text),
+                emptyOptionsText = stringResource(R.string.property_registration_proprietario_empty_text),
                 emptyAction = {
                     TextButton(onRegisterNewProprietario) {
                         Icon(

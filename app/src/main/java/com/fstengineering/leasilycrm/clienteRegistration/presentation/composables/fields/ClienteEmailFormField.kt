@@ -18,7 +18,7 @@ fun ClienteEmailFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.property_owner_registration_email_label),
+        label = stringResource(R.string.proprietario_registration_email_label),
         value = email ?: "",
         onValueChange = onEmailChange,
         isInvalid = error != null,

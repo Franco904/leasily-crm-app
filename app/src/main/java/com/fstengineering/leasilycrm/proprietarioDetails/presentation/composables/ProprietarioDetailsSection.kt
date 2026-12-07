@@ -42,7 +42,7 @@ fun ProprietarioDetailsSection(
         item {
             IconLabelValueDetailsItem(
                 icon = Icons.Outlined.Person,
-                label = stringResource(R.string.property_owner_registration_name_label),
+                label = stringResource(R.string.proprietario_registration_name_label),
                 value = proprietario.name
                     ?: stringResource(R.string.not_registered_info_body_text),
                 isEmptyText = proprietario.name == null,
@@ -52,7 +52,7 @@ fun ProprietarioDetailsSection(
         item {
             IconLabelValueDetailsItem(
                 icon = Icons.Outlined.Phone,
-                label = stringResource(R.string.property_owner_registration_phone_label),
+                label = stringResource(R.string.proprietario_registration_phone_label),
                 value = proprietario.phone
                     ?: stringResource(R.string.not_registered_info_body_text),
                 isEmptyText = proprietario.phone == null,
@@ -62,7 +62,7 @@ fun ProprietarioDetailsSection(
         item {
             IconLabelValueDetailsItem(
                 icon = Icons.Outlined.Email,
-                label = stringResource(R.string.property_owner_registration_email_label),
+                label = stringResource(R.string.proprietario_registration_email_label),
                 value = proprietario.email
                     ?: stringResource(R.string.not_registered_info_body_text),
                 isEmptyText = proprietario.email == null,
@@ -72,7 +72,7 @@ fun ProprietarioDetailsSection(
         item {
             IconLabelValueDetailsItem(
                 icon = Icons.Outlined.Payment,
-                label = stringResource(R.string.property_owner_registration_payment_key_label),
+                label = stringResource(R.string.proprietario_registration_payment_key_label),
                 value = proprietario.paymentKey
                     ?: stringResource(R.string.not_registered_info_body_text),
                 isEmptyText = proprietario.paymentKey == null,
@@ -90,7 +90,7 @@ fun ProprietarioDetailsSection(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.property_owner_registration_documents_title),
+                    text = stringResource(R.string.proprietario_registration_documents_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier

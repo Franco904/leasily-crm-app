@@ -138,7 +138,7 @@ class ProprietarioRegistrationViewModelTest {
                     sut.saveProprietario()
 
                     awaitItem() shouldBeEqualTo ProprietarioRegistrationViewModel.UiEvent.CloseScreenWithSnackbar(
-                        messageId = R.string.create_property_owner_success_message,
+                        messageId = R.string.create_proprietario_success_message,
                     )
                 }
                 coVerify {
