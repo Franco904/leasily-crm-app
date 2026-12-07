@@ -51,8 +51,8 @@
     <string name="dashboard_monthly_lead_generation_metric_description">Mede o número de novos leads gerados em cada mês.</string>
     <string name="dashboard_monthly_lead_generation_per_tenant_tag_metric_title">Geração de leads por categoria de hóspede</string>
     <string name="dashboard_monthly_lead_generation_per_tenant_tag_metric_description">Mede o número de novos leads gerados por categoria de hóspede em cada mês.</string>
-    <string name="dashboard_lead_contact_channels_distribution_metric_title">Canais de contato dos leads</string>
-    <string name="dashboard_lead_contact_channels_distribution_metric_description">Mede a distribuição atual dos leads por seus respectivos canais de contato.</string>
+    <string name="dashboard_lead_origens_contato_distribution_metric_title">Canais de contato dos leads</string>
+    <string name="dashboard_lead_origens_contato_distribution_metric_description">Mede a distribuição atual dos leads por seus respectivos canais de contato.</string>
 
     <string name="dashboard_leads_body_text">leads</string>
     <string name="dashboard_stay_bookings_body_text">reservas</string>
@@ -295,7 +295,7 @@
     <string name="lead_tenant_registration_identity_document_label">Documento de identidade</string>
     <string name="lead_tenant_registration_phone_label">Telefone</string>
     <string name="lead_tenant_registration_email_label">Email</string>
-    <string name="lead_tenant_registration_contact_origin_type_label">Origem do contato</string>
+    <string name="lead_tenant_registration_origem_contato_type_label">Origem do contato</string>
     <string name="lead_tenant_registration_lead_observations_label">Observações sobre o lead</string>
     <string name="lead_tenant_registration_tenant_observations_label">Observações sobre o hóspede</string>
 

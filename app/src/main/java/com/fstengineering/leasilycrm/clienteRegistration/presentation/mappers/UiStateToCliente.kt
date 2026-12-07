@@ -14,7 +14,7 @@ fun ClienteDraftFormUiState.Loaded.toCliente(): AppResult<Cliente> {
         identityDocument = identityDocument,
         phone = phone,
         email = email,
-        contactOrigin = contactOrigin,
+        origemContato = origemContato,
         observations = observations,
     )
 }

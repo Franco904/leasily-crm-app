@@ -332,7 +332,7 @@ fun ClienteDetailsScreen(
                                     identityDocument = loaded.identityDocument,
                                     phone = loaded.phone,
                                     email = loaded.email,
-                                    contactOrigin = loaded.contactOrigin,
+                                    origemContato = loaded.origemContato,
                                     observations = loaded.observations,
                                     isLead = loaded.isLead,
                                 )

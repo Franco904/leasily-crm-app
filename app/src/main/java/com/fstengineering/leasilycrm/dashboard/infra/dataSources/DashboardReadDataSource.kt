@@ -124,12 +124,12 @@ abstract class DashboardReadDataSource {
     @Query(
         """
         SELECT
-            t.contact_origin AS origem_contato,
+            t.origem_contato AS origem_contato,
             COUNT(*) AS lead_count
         FROM clientes_read_view t
         WHERE status = 0
             AND is_deleted = 0
-        GROUP BY t.contact_origin
+        GROUP BY t.origem_contato
         """
     )
     protected abstract fun observeLeadsPerOrigemContato(): Flow<List<OrigemContatoCountProjection>>

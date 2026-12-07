@@ -52,13 +52,13 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
         runBlocking(Dispatchers.Default) {
             val clienteId = db.saveFakeCliente(
                 identityDocument = "123.456.789-00",
-                contactOrigin = "Instagram",
+                origemContato = "Instagram",
             )
 
             val cliente = watchCliente(clienteId)
 
             cliente.identityDocument shouldBeEqualTo "123.456.789-00"
-            cliente.contactOrigin shouldBeEqualTo "Instagram"
+            cliente.origemContato shouldBeEqualTo "Instagram"
         }
 
     @Test

@@ -86,8 +86,8 @@ INSERT INTO seed_cities VALUES
     (0, 'Curitiba'), (1, 'São Paulo'), (2, 'Porto Alegre'), (3, 'Blumenau'), (4, 'Joinville'),
     (5, 'Buenos Aires'), (6, 'Florianópolis'), (7, 'Londrina'), (8, 'Campinas'), (9, 'Montevidéu');
 
-CREATE TEMP TABLE seed_contact_origins (i INTEGER PRIMARY KEY, name TEXT);
-INSERT INTO seed_contact_origins VALUES
+CREATE TEMP TABLE seed_origens_contato (i INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO seed_origens_contato VALUES
     (0, 'WhatsApp'), (1, 'Instagram'), (2, 'Indicação'), (3, 'Airbnb'), (4, 'Google'), (5, 'Facebook');
 
 CREATE TEMP TABLE seed_tags (i INTEGER PRIMARY KEY, name TEXT);
@@ -232,7 +232,7 @@ JOIN (
 
 INSERT INTO clientes (
     id, create_date_time, update_date_time, tag, name, city, identity_document, phone, email,
-    contact_origin, observations, is_deleted, contract_version
+    origem_contato, observations, is_deleted, contract_version
 )
 SELECT
     q.n,
@@ -258,7 +258,7 @@ JOIN seed_params p
 JOIN seed_first_names f ON f.i = q.n % 20
 JOIN seed_last_names l ON l.i = (q.n * 7 + q.n / 20) % 15
 JOIN seed_cities c ON c.i = q.n % 10
-JOIN seed_contact_origins o ON o.i = q.n % 6
+JOIN seed_origens_contato o ON o.i = q.n % 6
 JOIN seed_tags t ON t.i = q.n % 6
 WHERE q.n <= 60;
 

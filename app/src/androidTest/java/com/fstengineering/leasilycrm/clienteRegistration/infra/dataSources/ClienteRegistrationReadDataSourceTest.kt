@@ -37,7 +37,7 @@ class ClienteRegistrationReadDataSourceTest : IntegrationTest() {
                 id = clienteId,
                 city = faker.random.nextUUID(),
                 tag = faker.random.nextUUID(),
-                contactOrigin = faker.random.nextUUID(),
+                origemContato = faker.random.nextUUID(),
             )
             db.clienteWriteDataSource().save(cliente)
 
@@ -50,7 +50,7 @@ class ClienteRegistrationReadDataSourceTest : IntegrationTest() {
             readModel.city shouldBeEqualTo cliente.city
 
             readModel.tag shouldBeEqualTo cliente.tag
-            readModel.contactOrigin shouldBeEqualTo cliente.contactOrigin
+            readModel.origemContato shouldBeEqualTo cliente.origemContato
 
             readModel.phone shouldBeEqualTo cliente.phone?.value
             readModel.email shouldBeEqualTo cliente.email?.value
@@ -117,11 +117,11 @@ class ClienteRegistrationReadDataSourceTest : IntegrationTest() {
     @Test
     fun deveSugerirOrigensDoContatoUsadasSemRepetirEmOrdemAlfabeticaQuandoClienteECadastrado(): Unit =
         runBlocking(Dispatchers.Default) {
-            db.saveFakeCliente(contactOrigin = "Instagram")
-            db.saveFakeCliente(contactOrigin = "Indicação")
-            db.saveFakeCliente(contactOrigin = "Instagram")
+            db.saveFakeCliente(origemContato = "Instagram")
+            db.saveFakeCliente(origemContato = "Indicação")
+            db.saveFakeCliente(origemContato = "Instagram")
 
-            val result = sut.getContactOrigins()
+            val result = sut.getOrigensContato()
 
             result.shouldBeInstanceOf<AppResult.Success<*>>()
                 .data shouldBeEqualTo listOf("Indicação", "Instagram")

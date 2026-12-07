@@ -237,7 +237,7 @@ class DashboardReadDataSourceTest : IntegrationTest() {
                 identityDocument = null,
                 phone = null,
                 email = null,
-                contactOrigin = seed.origin,
+                origemContato = seed.origin,
                 observations = null,
                 isDeleted = seed.isDeleted,
                 contractVersion = 1,

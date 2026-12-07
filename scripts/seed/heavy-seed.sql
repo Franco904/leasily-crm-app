@@ -114,7 +114,7 @@ SELECT
 FROM seed_seq, seed_params;
 
 -- Clientes
-INSERT INTO clientes (id, create_date_time, update_date_time, tag, name, city, identity_document, phone, email, contact_origin, observations, is_deleted, contract_version)
+INSERT INTO clientes (id, create_date_time, update_date_time, tag, name, city, identity_document, phone, email, origem_contato, observations, is_deleted, contract_version)
 SELECT
     n,
     now_ms - n * 60000,

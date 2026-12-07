@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "6b30302439477c27432a1c11b6a71321",
+    "identityHash": "05ad55cc0b1f004e690b20aef53903a4",
     "entities": [
       {
         "tableName": "atendimentos",
@@ -389,7 +389,7 @@
       },
       {
         "tableName": "clientes",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `tag` TEXT, `name` TEXT NOT NULL, `city` TEXT, `identity_document` TEXT, `phone` TEXT, `email` TEXT, `contact_origin` TEXT, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `contract_version` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `tag` TEXT, `name` TEXT NOT NULL, `city` TEXT, `identity_document` TEXT, `phone` TEXT, `email` TEXT, `origem_contato` TEXT, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `contract_version` INTEGER NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -440,8 +440,8 @@
             "affinity": "TEXT"
           },
           {
-            "fieldPath": "contactOrigin",
-            "columnName": "contact_origin",
+            "fieldPath": "origemContato",
+            "columnName": "origem_contato",
             "affinity": "TEXT"
           },
           {
@@ -1246,7 +1246,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6b30302439477c27432a1c11b6a71321')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '05ad55cc0b1f004e690b20aef53903a4')"
     ]
   }
 }

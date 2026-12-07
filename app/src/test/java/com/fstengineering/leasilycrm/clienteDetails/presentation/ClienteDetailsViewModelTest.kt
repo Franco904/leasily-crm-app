@@ -218,7 +218,7 @@ class ClienteDetailsViewModelTest {
         identityDocument = null,
         phone = null,
         email = null,
-        contactOrigin = null,
+        origemContato = null,
         observations = null,
         isLead = isLead,
         isOld = false,

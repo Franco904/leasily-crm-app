@@ -13,7 +13,7 @@ fun ClienteReadModel.toClienteDraftFormUiState(): ClienteDraftFormUiState.Loaded
         identityDocument = identityDocument,
         phone = phone,
         email = email,
-        contactOrigin = contactOrigin,
+        origemContato = origemContato,
         observations = observations,
         isLead = isLead,
     )

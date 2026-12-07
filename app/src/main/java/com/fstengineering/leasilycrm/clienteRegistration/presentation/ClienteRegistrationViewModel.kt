@@ -60,8 +60,8 @@ class ClienteRegistrationViewModel(
     private val _pastCities = MutableStateFlow<ImmutableList<String>>(persistentListOf())
     val pastCities = _pastCities.asStateFlow()
 
-    private val _pastContactOrigins = MutableStateFlow<ImmutableList<String>>(persistentListOf())
-    val pastContactOrigins = _pastContactOrigins.asStateFlow()
+    private val _pastOrigensContato = MutableStateFlow<ImmutableList<String>>(persistentListOf())
+    val pastOrigensContato = _pastOrigensContato.asStateFlow()
 
     fun init() {
         if (isLoaded) return
@@ -70,7 +70,7 @@ class ClienteRegistrationViewModel(
 
         loadPastTags()
         loadPastCities()
-        loadPastContactOrigins()
+        loadPastOrigensContato()
 
         val clienteId = route.clienteId
         if (clienteId == null) {
@@ -98,12 +98,12 @@ class ClienteRegistrationViewModel(
         }
     }
 
-    private fun loadPastContactOrigins() {
+    private fun loadPastOrigensContato() {
         viewModelScope.launch {
-            clienteRegistrationReadDataSource.getContactOrigins()
+            clienteRegistrationReadDataSource.getOrigensContato()
                 .onError { e -> _uiEvents.trySend(UiEvent.ShowErrorBottomSheet(e)) }
-                .onSuccess { contactOrigins ->
-                    _pastContactOrigins.update { contactOrigins.toPersistentList() }
+                .onSuccess { origensContato ->
+                    _pastOrigensContato.update { origensContato.toPersistentList() }
                 }
         }
     }

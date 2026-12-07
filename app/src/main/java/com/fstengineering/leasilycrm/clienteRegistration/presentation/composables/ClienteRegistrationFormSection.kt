@@ -17,11 +17,11 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.clienteRegistration.presentation.composables.fields.ClienteCityFormField
-import com.fstengineering.leasilycrm.clienteRegistration.presentation.composables.fields.ClienteContactOriginFormField
 import com.fstengineering.leasilycrm.clienteRegistration.presentation.composables.fields.ClienteEmailFormField
 import com.fstengineering.leasilycrm.clienteRegistration.presentation.composables.fields.ClienteIdentityDocumentFormField
 import com.fstengineering.leasilycrm.clienteRegistration.presentation.composables.fields.ClienteNameFormField
 import com.fstengineering.leasilycrm.clienteRegistration.presentation.composables.fields.ClienteObservationsFormField
+import com.fstengineering.leasilycrm.clienteRegistration.presentation.composables.fields.ClienteOrigemContatoFormField
 import com.fstengineering.leasilycrm.clienteRegistration.presentation.composables.fields.ClientePhoneFormField
 import com.fstengineering.leasilycrm.clienteRegistration.presentation.composables.fields.ClienteTagFormField
 import com.fstengineering.leasilycrm.clienteRegistration.presentation.models.ClienteDraftFormUiState
@@ -40,7 +40,7 @@ fun ClienteRegistrationFormSection(
     onClienteFormChange: (ClienteDraftFormUiState.Loaded) -> Unit,
     pastTags: ImmutableList<String>,
     pastCities: ImmutableList<String>,
-    pastContactOrigins: ImmutableList<String>,
+    pastOrigensContato: ImmutableList<String>,
     formErrors: ImmutableMap<ClienteField, Int?>,
     onLastTextFieldDone: () -> Unit,
     scrollToFieldFlow: Flow<ClienteField>,
@@ -65,7 +65,7 @@ fun ClienteRegistrationFormSection(
     val phoneFieldFocusRequester = remember { FocusRequester() }
     val emailFieldFocusRequester = remember { FocusRequester() }
 
-    val contactOriginFieldFocusRequester = remember { FocusRequester() }
+    val origemContatoFieldFocusRequester = remember { FocusRequester() }
     val observationsFieldFocusRequester = remember { FocusRequester() }
 
     LaunchedEffect(Unit) {
@@ -133,7 +133,7 @@ fun ClienteRegistrationFormSection(
             email = clienteForm.email,
             onEmailChange = { onClienteFormChange(clienteForm.copy(email = it?.ifBlank { null })) },
             error = formErrors[ClienteField.Email],
-            onDone = { contactOriginFieldFocusRequester.requestFocus() },
+            onDone = { origemContatoFieldFocusRequester.requestFocus() },
             fieldFocusRequester = emailFieldFocusRequester,
             modifier = Modifier
                 .onGloballyPositioned { coords ->
@@ -141,14 +141,14 @@ fun ClienteRegistrationFormSection(
                 }
         )
         Spacer(modifier = Modifier.height(28.dp))
-        ClienteContactOriginFormField(
-            contactOrigin = clienteForm.contactOrigin,
-            onContactOriginChange = {
-                onClienteFormChange(clienteForm.copy(contactOrigin = it?.ifBlank { null }))
+        ClienteOrigemContatoFormField(
+            origemContato = clienteForm.origemContato,
+            onOrigemContatoChange = {
+                onClienteFormChange(clienteForm.copy(origemContato = it?.ifBlank { null }))
             },
-            pastContactOrigins = pastContactOrigins,
+            pastOrigensContato = pastOrigensContato,
             onDone = onLastTextFieldDone,
-            fieldFocusRequester = contactOriginFieldFocusRequester,
+            fieldFocusRequester = origemContatoFieldFocusRequester,
         )
         Spacer(modifier = Modifier.height(28.dp))
         ClienteObservationsFormField(

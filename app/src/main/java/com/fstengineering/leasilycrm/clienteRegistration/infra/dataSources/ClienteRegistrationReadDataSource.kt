@@ -24,13 +24,13 @@ abstract class ClienteRegistrationReadDataSource {
         onDatabase { selectCities() }
 
     /** Lista as Origens do contato já usadas por Clientes não excluídos, em ordem alfabética. */
-    suspend fun getContactOrigins(): AppResult<List<String>> =
-        onDatabase { selectContactOrigins() }
+    suspend fun getOrigensContato(): AppResult<List<String>> =
+        onDatabase { selectOrigensContato() }
 
     @Query(
         """
         SELECT id, create_date_time, tag, name, city, identity_document, phone, email,
-            contact_origin, observations, status
+            origem_contato, observations, status
         FROM clientes_read_view
         WHERE id = :clienteId AND is_deleted = 0
         """
@@ -59,11 +59,11 @@ abstract class ClienteRegistrationReadDataSource {
 
     @Query(
         """
-        SELECT DISTINCT contact_origin
+        SELECT DISTINCT origem_contato
         FROM clientes
-        WHERE contact_origin IS NOT NULL AND is_deleted = 0
-        ORDER BY contact_origin
+        WHERE origem_contato IS NOT NULL AND is_deleted = 0
+        ORDER BY origem_contato
         """
     )
-    protected abstract suspend fun selectContactOrigins(): List<String>
+    protected abstract suspend fun selectOrigensContato(): List<String>
 }

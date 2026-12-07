@@ -36,7 +36,7 @@ fun ClienteReadModel.toClienteDetailsUiState(): ClienteDetailsUiState.Loaded {
         identityDocument = identityDocument,
         phone = phone,
         email = email,
-        contactOrigin = contactOrigin,
+        origemContato = origemContato,
         observations = observations,
         isLead = isLead,
         isOld = isOld,

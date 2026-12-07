@@ -14,13 +14,13 @@ sealed interface ClienteDraftFormUiState {
         val identityDocument: String? = null,
         val phone: String? = null,
         val email: String? = null,
-        val contactOrigin: String? = null,
+        val origemContato: String? = null,
         val observations: String? = null,
         val isLead: Boolean,
     ) : ClienteDraftFormUiState {
         val isAnyFormFieldInitialized: Boolean
             get() =
-                tag != null || name != null || city != null || identityDocument != null || phone != null || email != null || contactOrigin != null || observations != null
+                tag != null || name != null || city != null || identityDocument != null || phone != null || email != null || origemContato != null || observations != null
 
         companion object {
             val Empty = Loaded(isLead = true)

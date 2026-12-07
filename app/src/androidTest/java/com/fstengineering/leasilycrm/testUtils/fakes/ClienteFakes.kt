@@ -17,7 +17,7 @@ fun createFakeCliente(
     name: String = faker.random.nextUUID(),
     city: String? = null,
     tag: String? = null,
-    contactOrigin: String? = null,
+    origemContato: String? = null,
     identityDocument: String? = null,
 ): Cliente = Cliente.parse(
     id = id,
@@ -28,7 +28,7 @@ fun createFakeCliente(
     identityDocument = identityDocument,
     phone = faker.random.nextInt(bound = 999999999).toString(),
     email = "${faker.random.nextUUID()}@leasily.com",
-    contactOrigin = contactOrigin,
+    origemContato = origemContato,
     observations = null,
 ).shouldBeInstanceOf<AppResult.Success<*>>().data.shouldBeInstanceOf<Cliente>()
 
@@ -38,11 +38,11 @@ suspend fun AppDatabase.saveFakeCliente(
     name: String = faker.random.nextUUID(),
     city: String? = null,
     tag: String? = null,
-    contactOrigin: String? = null,
+    origemContato: String? = null,
     identityDocument: String? = null,
 ): Long {
     clienteWriteDataSource()
-        .save(createFakeCliente(id, name, city, tag, contactOrigin, identityDocument))
+        .save(createFakeCliente(id, name, city, tag, origemContato, identityDocument))
         .shouldBeInstanceOf<AppResult.Success<*>>()
 
     return id
