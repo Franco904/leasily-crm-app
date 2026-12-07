@@ -8,18 +8,18 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 import com.fstengineering.leasilycrm.core.presentation.composables.details.IconLabelValueDetailsItem
 
 @Composable
-fun EstadiaCommissionDetailsItem(
-    commission: AppDecimal?,
+fun EstadiaComissaoDetailsItem(
+    comissao: AppDecimal?,
     modifier: Modifier = Modifier,
 ) {
     IconLabelValueDetailsItem(
         iconDrawable = R.drawable.wallet,
-        label = stringResource(R.string.stay_details_commission_label),
+        label = stringResource(R.string.stay_details_comissao_label),
         value = when {
-            commission != null -> {
+            comissao != null -> {
                 stringResource(
                     R.string.reais_currency_value,
-                    commission
+                    comissao
                         .toString()
                         .replace(".", ","),
                 )
@@ -27,7 +27,7 @@ fun EstadiaCommissionDetailsItem(
 
             else -> stringResource(R.string.not_registered_info_body_text)
         },
-        isEmptyText = commission == null,
+        isEmptyText = comissao == null,
         modifier = modifier
     )
 }

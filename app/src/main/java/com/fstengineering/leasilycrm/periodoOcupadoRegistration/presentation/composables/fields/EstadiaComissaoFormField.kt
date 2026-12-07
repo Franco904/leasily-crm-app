@@ -11,23 +11,23 @@ import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.textFields.FormTextField
 
 @Composable
-fun EstadiaCommissionFormField(
-    commission: String,
-    onCommissionChange: (String) -> Unit,
+fun EstadiaComissaoFormField(
+    comissao: String,
+    onComissaoChange: (String) -> Unit,
     error: Int?,
     fieldFocusRequester: FocusRequester,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.stay_registration_commission_label),
-        value = commission,
-        onValueChange = { commissionInput ->
-            if (!commissionInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
+        label = stringResource(R.string.stay_registration_comissao_label),
+        value = comissao,
+        onValueChange = { comissaoInput ->
+            if (!comissaoInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
 
-            if (commissionInput.count { it == ',' || it == '.' } > 1) return@FormTextField
+            if (comissaoInput.count { it == ',' || it == '.' } > 1) return@FormTextField
 
-            onCommissionChange(commissionInput)
+            onComissaoChange(comissaoInput)
         },
         isInvalid = error != null,
         prefix = {

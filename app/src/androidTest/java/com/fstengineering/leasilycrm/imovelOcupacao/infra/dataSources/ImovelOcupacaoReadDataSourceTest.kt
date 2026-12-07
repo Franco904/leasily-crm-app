@@ -77,7 +77,7 @@ class ImovelOcupacaoReadDataSourceTest : IntegrationTest() {
                 isAutoCheckIn = null,
                 isAutoCheckOut = null,
                 totalPrice = null,
-                commission = null,
+                comissao = null,
                 observations = null,
                 isDeleted = isDeleted,
                 status = null,

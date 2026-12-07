@@ -22,7 +22,7 @@ fun PeriodoOcupadoFormUiState.Loaded.Estadia.toEstadia(): AppResult<Estadia> = E
     isAutoCheckIn = isAutoCheckIn,
     isAutoCheckOut = isAutoCheckOut,
     totalPrice = totalPrice,
-    commission = commission,
+    comissao = comissao,
     files = files
         .map { EstadiaFile.parse(id = it.id, uriString = it.uriString, name = it.name) }
         .toPersistentList(),

@@ -282,7 +282,7 @@ FROM seed_seq k;
 INSERT INTO estadias (
     id, create_date_time, update_date_time, vehicle_make, vehicle_color, vehicle_license_plate, guests,
     check_in_date_time, check_out_date_time, is_auto_check_in, is_auto_check_out, total_price,
-    commission, observations, is_deleted, status, imovel_id, cliente_id, contract_version
+    comissao, observations, is_deleted, status, imovel_id, cliente_id, contract_version
 )
 SELECT
     s.id,

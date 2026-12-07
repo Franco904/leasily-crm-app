@@ -29,7 +29,7 @@ sealed interface PeriodoOcupadoDetailsUiState {
         val isAutoCheckIn: Boolean,
         val isAutoCheckOut: Boolean,
         val totalPrice: AppDecimal?,
-        val commission: AppDecimal?,
+        val comissao: AppDecimal?,
         val observations: String?,
         val isCheckInDone: Boolean,
         val isCheckOutDone: Boolean,

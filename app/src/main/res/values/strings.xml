@@ -45,7 +45,7 @@
 
     <string name="dashboard_leads_group_title">Leads</string>
     <string name="dashboard_stay_bookings_group_title">Reservas</string>
-    <string name="dashboard_commission_invoice_group_title">Faturamento</string>
+    <string name="dashboard_comissao_invoice_group_title">Faturamento</string>
 
     <string name="dashboard_monthly_lead_generation_metric_title">Geração total de leads</string>
     <string name="dashboard_monthly_lead_generation_metric_description">Mede o número de novos leads gerados em cada mês.</string>
@@ -58,7 +58,7 @@
     <string name="dashboard_stay_bookings_body_text">reservas</string>
     <string name="dashboard_leads_qtd_body_text">Número de leads</string>
     <string name="dashboard_stay_bookings_qtd_body_text">Número de reservas de estadia</string>
-    <string name="dashboard_commission_invoice_body_text">Faturamento</string>
+    <string name="dashboard_comissao_invoice_body_text">Faturamento</string>
     <string name="dashboard_average_ticket_body_text">Ticket médio</string>
 
     <string name="dashboard_monthly_new_bookings_metric_title">Novas reservas</string>
@@ -68,12 +68,12 @@
     <string name="dashboard_monthly_new_bookings_per_top3_neighborhoods_metric_title">Bairros mais alugados</string>
     <string name="dashboard_monthly_new_bookings_per_top3_neighborhoods_metric_description">Mede o número de novas reservas de estadia agendadas nos 3 bairros mais alugados pelo corretor em cada mês.</string>
 
-    <string name="dashboard_monthly_commission_invoice_metric_title">Faturamento total (R$)</string>
-    <string name="dashboard_monthly_commission_invoice_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada em cada mês.</string>
-    <string name="dashboard_monthly_commission_invoice_per_tenant_tag_metric_title">Faturamento por categoria de hóspede (R$)</string>
-    <string name="dashboard_monthly_commission_invoice_per_tenant_tag_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada por categoria de hóspede em cada mês.</string>
-    <string name="dashboard_monthly_commission_invoice_per_top3_neighborhoods_metric_title">Bairros mais rentáveis (R$)</string>
-    <string name="dashboard_monthly_commission_invoice_per_top3_neighborhoods_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada nos 3 bairros mais rentáveis de cada mês.</string>
+    <string name="dashboard_monthly_comissao_invoice_metric_title">Faturamento total (R$)</string>
+    <string name="dashboard_monthly_comissao_invoice_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada em cada mês.</string>
+    <string name="dashboard_monthly_comissao_invoice_per_tenant_tag_metric_title">Faturamento por categoria de hóspede (R$)</string>
+    <string name="dashboard_monthly_comissao_invoice_per_tenant_tag_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada por categoria de hóspede em cada mês.</string>
+    <string name="dashboard_monthly_comissao_invoice_per_top3_neighborhoods_metric_title">Bairros mais rentáveis (R$)</string>
+    <string name="dashboard_monthly_comissao_invoice_per_top3_neighborhoods_metric_description">Mede o faturamento total do corretor (comissão recebida) em estadias de aluguel de temporada nos 3 bairros mais rentáveis de cada mês.</string>
     <string name="dashboard_average_monthly_ticket_metric_title">Ticket médio (R$)</string>
     <string name="dashboard_average_monthly_ticket_metric_description">Mede o faturamento médio do corretor (comissão recebida) em cada mês, dividindo o faturamento total do mês pelo número de estadias de aluguel de temporada do mesmo período.</string>
 
@@ -483,7 +483,7 @@
     <string name="stay_registration_time_value">%1$s:%2$s</string>
     <string name="stay_registration_is_auto_check_in_label">É auto check-in?</string>
     <string name="stay_registration_is_auto_check_out_label">É auto check-out?</string>
-    <string name="stay_registration_commission_label">Minha comissão (R$)</string>
+    <string name="stay_registration_comissao_label">Minha comissão (R$)</string>
     <string name="stay_registration_observations_label">Observações sobre a estadia</string>
     <string name="stay_registration_unavailable_period_observations_label">Observações sobre o período indisponível</string>
 
@@ -531,7 +531,7 @@
     <string name="stay_details_check_in_check_out_times_title">Horários</string>
     <string name="stay_details_check_in_check_out_time">%1$sh%2$s %3$s</string>
     <string name="stay_details_total_price_label">Preço total</string>
-    <string name="stay_details_commission_label">Minha comissão</string>
+    <string name="stay_details_comissao_label">Minha comissão</string>
 
     <string name="stay_details_transfers_empty_text">Nenhuma transferência registrada.</string>
 

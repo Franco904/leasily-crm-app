@@ -45,7 +45,7 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.com
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaClienteVehicleColorFormField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaClienteVehicleLicensePlateFormField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaClienteVehicleMakeFormField
-import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaCommissionFormField
+import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaComissaoFormField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaImovelFormField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaPeriodFormField
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.presentation.composables.fields.EstadiaTotalPriceFormField
@@ -66,8 +66,8 @@ fun EstadiaRegistrationFormSection(
     onFormChange: (PeriodoOcupadoFormUiState.Loaded.Estadia) -> Unit,
     totalPriceInput: String,
     onTotalPriceChange: (String) -> Unit,
-    commissionInput: String,
-    onCommissionChange: (String) -> Unit,
+    comissaoInput: String,
+    onComissaoChange: (String) -> Unit,
     estadiaFormErrors: ImmutableMap<PeriodoOcupadoField, Int?>,
     onSelectImovel: (isEnabled: Boolean) -> Unit,
     onSelectCliente: (isEnabled: Boolean) -> Unit,
@@ -88,7 +88,7 @@ fun EstadiaRegistrationFormSection(
 
     val vehicleColorFieldFocusRequester = remember { FocusRequester() }
     val vehicleLicensePlateFieldFocusRequester = remember { FocusRequester() }
-    val commissionFieldFocusRequester = remember { FocusRequester() }
+    val comissaoFieldFocusRequester = remember { FocusRequester() }
 
     val initialDateSelection = remember {
         val today = dateProvider.now()
@@ -309,20 +309,20 @@ fun EstadiaRegistrationFormSection(
             EstadiaTotalPriceFormField(
                 totalPrice = totalPriceInput,
                 onTotalPriceChange = onTotalPriceChange,
-                onDone = { commissionFieldFocusRequester.requestFocus() },
+                onDone = { comissaoFieldFocusRequester.requestFocus() },
             )
         }
         item { Spacer(modifier = Modifier.height(28.dp)) }
-        item(key = PeriodoOcupadoField.Commission) {
+        item(key = PeriodoOcupadoField.Comissao) {
             Box(
                 modifier = Modifier
-                    .bringIntoViewRequester(bringIntoViewRequesters.getValue(PeriodoOcupadoField.Commission))
+                    .bringIntoViewRequester(bringIntoViewRequesters.getValue(PeriodoOcupadoField.Comissao))
             ) {
-                EstadiaCommissionFormField(
-                    commission = commissionInput,
-                    onCommissionChange = onCommissionChange,
-                    error = estadiaFormErrors[PeriodoOcupadoField.Commission],
-                    fieldFocusRequester = commissionFieldFocusRequester,
+                EstadiaComissaoFormField(
+                    comissao = comissaoInput,
+                    onComissaoChange = onComissaoChange,
+                    error = estadiaFormErrors[PeriodoOcupadoField.Comissao],
+                    fieldFocusRequester = comissaoFieldFocusRequester,
                     onDone = { onLastTextFieldDone() },
                 )
             }

@@ -14,7 +14,7 @@ import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.items.EstadiaCheckInCheckOutDetailsItem
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.items.EstadiaClienteDetailsItem
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.items.EstadiaClienteVehicleDataDetailsItem
-import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.items.EstadiaCommissionDetailsItem
+import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.items.EstadiaComissaoDetailsItem
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.items.EstadiaImovelDetailsItem
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.items.EstadiaObservationsDetailsItem
 import com.fstengineering.leasilycrm.periodoOcupadoDetails.presentation.composables.items.EstadiaPeriodDetailsItem
@@ -108,7 +108,7 @@ fun EstadiaDetailsSection(
         item { EstadiaTotalPriceDetailsItem(totalPrice = estadia.totalPrice) }
 
         item { Spacer(modifier = Modifier.height(24.dp)) }
-        item { EstadiaCommissionDetailsItem(commission = estadia.commission) }
+        item { EstadiaComissaoDetailsItem(comissao = estadia.comissao) }
 
         item { Spacer(modifier = Modifier.height(24.dp)) }
         item { MovimentacoesFinanceirasDetailsItem(transfers = estadia.transfers) }

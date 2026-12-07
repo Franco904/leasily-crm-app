@@ -35,7 +35,7 @@ fun PeriodoOcupadoDetailsProjection.toReadModel(): PeriodoOcupadoReadModel {
         isAutoCheckIn = isAutoCheckIn ?: false,
         isAutoCheckOut = isAutoCheckOut ?: false,
         totalPrice = totalPrice,
-        commission = commission,
+        comissao = comissao,
         observations = observations,
         isCheckInDone = statusId >= StatusEstadia.CheckInDone.id,
         isCheckOutDone = statusId >= StatusEstadia.CheckOutDone.id,

@@ -37,7 +37,7 @@ fun PeriodoOcupadoReadModel.toPeriodoOcupadoDetailsUiState(
         isAutoCheckIn = isAutoCheckIn,
         isAutoCheckOut = isAutoCheckOut,
         totalPrice = totalPrice,
-        commission = commission,
+        comissao = comissao,
         observations = observations?.ifBlank { null },
         isCheckInDone = isCheckInDone,
         isCheckOutDone = isCheckOutDone,

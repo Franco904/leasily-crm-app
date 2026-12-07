@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "ff52e0e6830e5671f9d17650716e4f2f",
+    "identityHash": "c9ef7a861694937eba559f81fe826977",
     "entities": [
       {
         "tableName": "atendimentos",
@@ -958,7 +958,7 @@
       },
       {
         "tableName": "estadias",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `vehicle_make` TEXT, `vehicle_color` TEXT, `vehicle_license_plate` TEXT, `guests` INTEGER, `check_in_date_time` INTEGER NOT NULL, `check_out_date_time` INTEGER NOT NULL, `is_auto_check_in` INTEGER, `is_auto_check_out` INTEGER, `total_price` TEXT, `commission` TEXT, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `status` INTEGER, `imovel_id` INTEGER NOT NULL, `cliente_id` INTEGER, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`imovel_id`) REFERENCES `imoveis`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`cliente_id`) REFERENCES `clientes`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `vehicle_make` TEXT, `vehicle_color` TEXT, `vehicle_license_plate` TEXT, `guests` INTEGER, `check_in_date_time` INTEGER NOT NULL, `check_out_date_time` INTEGER NOT NULL, `is_auto_check_in` INTEGER, `is_auto_check_out` INTEGER, `total_price` TEXT, `comissao` TEXT, `observations` TEXT, `is_deleted` INTEGER NOT NULL, `status` INTEGER, `imovel_id` INTEGER NOT NULL, `cliente_id` INTEGER, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`imovel_id`) REFERENCES `imoveis`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`cliente_id`) REFERENCES `clientes`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -1025,8 +1025,8 @@
             "affinity": "TEXT"
           },
           {
-            "fieldPath": "commission",
-            "columnName": "commission",
+            "fieldPath": "comissao",
+            "columnName": "comissao",
             "affinity": "TEXT"
           },
           {
@@ -1246,7 +1246,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ff52e0e6830e5671f9d17650716e4f2f')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c9ef7a861694937eba559f81fe826977')"
     ]
   }
 }

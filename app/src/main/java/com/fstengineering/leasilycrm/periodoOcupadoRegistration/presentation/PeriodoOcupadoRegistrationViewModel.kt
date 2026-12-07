@@ -250,7 +250,7 @@ class PeriodoOcupadoRegistrationViewModel(
                     null
                 if (form.checkOutTime != newForm.checkOutTime) map[PeriodoOcupadoField.CheckOutTime] =
                     null
-                if (form.commission != newForm.commission) map[PeriodoOcupadoField.Commission] =
+                if (form.comissao != newForm.comissao) map[PeriodoOcupadoField.Comissao] =
                     null
             }
 
@@ -281,9 +281,9 @@ class PeriodoOcupadoRegistrationViewModel(
         _draftFormUiState.update { newForm }
     }
 
-    fun clearCommissionError() {
+    fun clearComissaoError() {
         _formErrors.update {
-            val newErrors = it.errors.mutate { map -> map[PeriodoOcupadoField.Commission] = null }
+            val newErrors = it.errors.mutate { map -> map[PeriodoOcupadoField.Comissao] = null }
             it.copy(errors = newErrors)
         }
     }
@@ -366,7 +366,7 @@ class PeriodoOcupadoRegistrationViewModel(
 
         val checkInTimeError = errors.firstOrNull { it is DomainError.EstadiaCheckInTime }
         val checkOutTimeError = errors.firstOrNull { it is DomainError.EstadiaCheckOutTime }
-        val commissionError = errors.firstOrNull { it is DomainError.EstadiaCommission }
+        val comissaoError = errors.firstOrNull { it is DomainError.EstadiaComissao }
 
         _formErrors.update {
             val newErrors = it.errors.mutate { map ->
@@ -376,7 +376,7 @@ class PeriodoOcupadoRegistrationViewModel(
 
                 map[PeriodoOcupadoField.CheckInTime] = checkInTimeError?.toInlineMessage()
                 map[PeriodoOcupadoField.CheckOutTime] = checkOutTimeError?.toInlineMessage()
-                map[PeriodoOcupadoField.Commission] = commissionError?.toInlineMessage()
+                map[PeriodoOcupadoField.Comissao] = comissaoError?.toInlineMessage()
             }
 
             it.copy(errors = newErrors)

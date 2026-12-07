@@ -115,7 +115,7 @@ class EstadiaSharedReadDataSourceTest : IntegrationTest() {
                 isAutoCheckIn = null,
                 isAutoCheckOut = null,
                 totalPrice = null,
-                commission = null,
+                comissao = null,
                 observations = null,
                 isDeleted = false,
                 status = status.id,

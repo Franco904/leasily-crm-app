@@ -87,8 +87,8 @@ fun PeriodoOcupadoRegistrationScreen(
     var totalPriceInput by rememberSaveable(estadiaForm?.totalPrice) {
         mutableStateOf(estadiaForm?.totalPrice?.toString() ?: "")
     }
-    var commissionInput by rememberSaveable(estadiaForm?.commission) {
-        mutableStateOf(estadiaForm?.commission?.toString() ?: "")
+    var comissaoInput by rememberSaveable(estadiaForm?.comissao) {
+        mutableStateOf(estadiaForm?.comissao?.toString() ?: "")
     }
 
     val openDocumentFile = rememberLauncherForActivityResult(
@@ -190,7 +190,7 @@ fun PeriodoOcupadoRegistrationScreen(
                                 estadiaForm.copy(
                                     totalPrice = totalPriceInput.replace(',', '.')
                                         .toDecimalOrNull(),
-                                    commission = commissionInput.replace(',', '.')
+                                    comissao = comissaoInput.replace(',', '.')
                                         .toDecimalOrNull(),
                                 )
                             )
@@ -287,10 +287,10 @@ fun PeriodoOcupadoRegistrationScreen(
                                     onFormChange = viewModel::onOwnedEstadiaFormChange,
                                     totalPriceInput = totalPriceInput,
                                     onTotalPriceChange = { totalPriceInput = it },
-                                    commissionInput = commissionInput,
-                                    onCommissionChange = {
-                                        commissionInput = it
-                                        viewModel.clearCommissionError()
+                                    comissaoInput = comissaoInput,
+                                    onComissaoChange = {
+                                        comissaoInput = it
+                                        viewModel.clearComissaoError()
                                     },
                                     estadiaFormErrors = formErrors.errors,
                                     onSelectImovel = { isEnabled ->

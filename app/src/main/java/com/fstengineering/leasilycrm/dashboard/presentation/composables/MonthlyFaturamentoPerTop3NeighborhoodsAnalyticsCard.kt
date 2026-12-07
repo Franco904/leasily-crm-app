@@ -118,12 +118,12 @@ fun MonthlyFaturamentoPerTop3NeighborhoodsAnalyticsCard(
                 .padding(16.dp)
         ) {
             Text(
-                text = stringResource(R.string.dashboard_monthly_commission_invoice_per_top3_neighborhoods_metric_title),
+                text = stringResource(R.string.dashboard_monthly_comissao_invoice_per_top3_neighborhoods_metric_title),
                 style = MaterialTheme.typography.titleMedium,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = stringResource(R.string.dashboard_monthly_commission_invoice_per_top3_neighborhoods_metric_description),
+                text = stringResource(R.string.dashboard_monthly_comissao_invoice_per_top3_neighborhoods_metric_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

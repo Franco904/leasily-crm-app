@@ -157,7 +157,7 @@ SELECT n, (n * 7) % 20000 + 1 FROM seed_seq;
 -- Estadias (1 por Cliente, em Imóveis variados; status 0 = aguardando check-in, 1 = em andamento, 2 = finalizada)
 INSERT INTO estadias (
     id, create_date_time, update_date_time, vehicle_make, vehicle_color, vehicle_license_plate, guests,
-    check_in_date_time, check_out_date_time, is_auto_check_in, is_auto_check_out, total_price, commission,
+    check_in_date_time, check_out_date_time, is_auto_check_in, is_auto_check_out, total_price, comissao,
     observations, is_deleted, status, imovel_id, cliente_id, contract_version
 )
 SELECT

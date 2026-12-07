@@ -92,7 +92,7 @@ class UiStateToEstadiaTest {
         isAutoCheckIn = false,
         isAutoCheckOut = false,
         totalPrice = null,
-        commission = AppDecimal(BigDecimal("100")),
+        comissao = AppDecimal(BigDecimal("100")),
         files = persistentListOf(),
         observations = null,
     )

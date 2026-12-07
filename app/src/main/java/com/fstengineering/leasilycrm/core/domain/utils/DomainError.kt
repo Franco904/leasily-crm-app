@@ -116,7 +116,7 @@ sealed interface DomainError : BaseError {
         Required,
     }
 
-    enum class EstadiaCommission : DomainError {
+    enum class EstadiaComissao : DomainError {
         Required,
     }
 

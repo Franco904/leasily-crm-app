@@ -206,21 +206,21 @@ class DashboardReadDataSourceTest : IntegrationTest() {
         ).forEach { insertCliente(it) }
 
         // Mês atual: 3 reservas do Cliente 1, uma sem comissão.
-        insertEstadia(clienteId = 1, imovelId = centro, monthsAgo = 0, commission = "100")
-        insertEstadia(clienteId = 1, imovelId = centro, monthsAgo = 0, commission = "300")
-        insertEstadia(clienteId = 1, imovelId = praia, monthsAgo = 0, commission = null)
+        insertEstadia(clienteId = 1, imovelId = centro, monthsAgo = 0, comissao = "100")
+        insertEstadia(clienteId = 1, imovelId = centro, monthsAgo = 0, comissao = "300")
+        insertEstadia(clienteId = 1, imovelId = praia, monthsAgo = 0, comissao = null)
 
         // Mês anterior: 10 reservas do Cliente 2, 4+3+2+1 por bairro.
         mapOf(praia to 4, norte to 3, sul to 2, centro to 1).forEach { (imovelId, count) ->
             repeat(count) {
-                insertEstadia(clienteId = 2, imovelId = imovelId, monthsAgo = 1, commission = "100")
+                insertEstadia(clienteId = 2, imovelId = imovelId, monthsAgo = 1, comissao = "100")
             }
         }
 
         // Fora do cálculo: Período indisponível, Estadia excluída e Estadia anterior à janela.
-        insertEstadia(clienteId = null, imovelId = praia, monthsAgo = 0, commission = null)
-        insertEstadia(clienteId = 1, imovelId = centro, monthsAgo = 0, commission = "999", isDeleted = true)
-        insertEstadia(clienteId = 1, imovelId = centro, monthsAgo = 14, commission = "555")
+        insertEstadia(clienteId = null, imovelId = praia, monthsAgo = 0, comissao = null)
+        insertEstadia(clienteId = 1, imovelId = centro, monthsAgo = 0, comissao = "999", isDeleted = true)
+        insertEstadia(clienteId = 1, imovelId = centro, monthsAgo = 14, comissao = "555")
     }
 
     private fun insertCliente(seed: ClienteSeed) {
@@ -249,7 +249,7 @@ class DashboardReadDataSourceTest : IntegrationTest() {
         clienteId: Long?,
         imovelId: Long,
         monthsAgo: Long,
-        commission: String?,
+        comissao: String?,
         isDeleted: Boolean = false,
     ) {
         val createDateTime = createdAt(monthsAgo)
@@ -268,7 +268,7 @@ class DashboardReadDataSourceTest : IntegrationTest() {
                 isAutoCheckIn = false,
                 isAutoCheckOut = false,
                 totalPrice = null,
-                commission = commission?.let { AppDecimal(BigDecimal(it)) },
+                comissao = comissao?.let { AppDecimal(BigDecimal(it)) },
                 observations = null,
                 isDeleted = isDeleted,
                 status = clienteId?.let { if (it == 1L) 2 else 0 },
