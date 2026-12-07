@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "d311663a241dff9257a18128a6a3cc0c",
+    "identityHash": "ff52e0e6830e5671f9d17650716e4f2f",
     "entities": [
       {
         "tableName": "atendimentos",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `searched_start_date` INTEGER, `searched_end_date` INTEGER, `has_flexibility_for_period` INTEGER NOT NULL, `max_accepted_nightly_rate` TEXT, `adults` INTEGER NOT NULL, `kids` INTEGER NOT NULL, `babies` INTEGER NOT NULL, `animals` INTEGER NOT NULL, `bedrooms` INTEGER NOT NULL, `en_suites` INTEGER NOT NULL, `double_beds` INTEGER NOT NULL, `single_beds` INTEGER NOT NULL, `bathrooms` INTEGER NOT NULL, `parking_spots` INTEGER NOT NULL, `distance_to_sea` TEXT, `observations` TEXT, `is_finished` INTEGER NOT NULL, `is_deleted` INTEGER NOT NULL, `imovel_sea_proximity_type_id` INTEGER, `cliente_id` INTEGER NOT NULL, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`cliente_id`) REFERENCES `clientes`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `create_date_time` INTEGER NOT NULL, `update_date_time` INTEGER NOT NULL, `searched_start_date` INTEGER, `searched_end_date` INTEGER, `has_flexibility_for_period` INTEGER NOT NULL, `max_accepted_diaria` TEXT, `adults` INTEGER NOT NULL, `kids` INTEGER NOT NULL, `babies` INTEGER NOT NULL, `animals` INTEGER NOT NULL, `bedrooms` INTEGER NOT NULL, `en_suites` INTEGER NOT NULL, `double_beds` INTEGER NOT NULL, `single_beds` INTEGER NOT NULL, `bathrooms` INTEGER NOT NULL, `parking_spots` INTEGER NOT NULL, `distance_to_sea` TEXT, `observations` TEXT, `is_finished` INTEGER NOT NULL, `is_deleted` INTEGER NOT NULL, `imovel_sea_proximity_type_id` INTEGER, `cliente_id` INTEGER NOT NULL, `contract_version` INTEGER NOT NULL, FOREIGN KEY(`cliente_id`) REFERENCES `clientes`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -42,8 +42,8 @@
             "notNull": true
           },
           {
-            "fieldPath": "maxAcceptedNightlyRate",
-            "columnName": "max_accepted_nightly_rate",
+            "fieldPath": "maxAcceptedDiaria",
+            "columnName": "max_accepted_diaria",
             "affinity": "TEXT"
           },
           {
@@ -1246,7 +1246,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd311663a241dff9257a18128a6a3cc0c')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ff52e0e6830e5671f9d17650716e4f2f')"
     ]
   }
 }

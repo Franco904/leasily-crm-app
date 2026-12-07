@@ -31,7 +31,7 @@ fun EstadiaPeriodDetailsItem(
 ) {
     val defaultPeriodColor = MaterialTheme.colorScheme.secondaryContainer
 
-    val periodDailiesCount = occupiedDatesGrouped.values.flatten().size - 1
+    val periodDiariasCount = occupiedDatesGrouped.values.flatten().size - 1
 
     Column(
         modifier = modifier
@@ -58,7 +58,7 @@ fun EstadiaPeriodDetailsItem(
                 PeriodosOcupadosCalendar(
                     month = monthYear.month,
                     year = monthYear.year,
-                    periodDailiesCount = if (isPeriodoIndisponivel) null else periodDailiesCount,
+                    periodDiariasCount = if (isPeriodoIndisponivel) null else periodDiariasCount,
                     periodosOcupados = estadiaDates,
                     singlePeriodColor = defaultPeriodColor,
                 )

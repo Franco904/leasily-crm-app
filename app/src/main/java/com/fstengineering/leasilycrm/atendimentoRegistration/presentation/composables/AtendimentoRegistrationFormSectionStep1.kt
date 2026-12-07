@@ -37,7 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.GuestsCountFormField
-import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.MaxAcceptedNightlyRateFormField
+import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.MaxAcceptedDiariaFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.ObservationsFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredCharacteristicsCountFormField
 import com.fstengineering.leasilycrm.atendimentoRegistration.presentation.composables.fields.PreferredOtherCharacteristicsFormField
@@ -87,8 +87,8 @@ fun AtendimentoRegistrationFormSectionStep1(
         Triple(today.dayOfMonth, today.month, today.year)
     }
 
-    var maxAcceptedNightlyRateInput by rememberSaveable(atendimentoForm.maxAcceptedNightlyRate) {
-        mutableStateOf(atendimentoForm.maxAcceptedNightlyRate?.toString() ?: "")
+    var maxAcceptedDiariaInput by rememberSaveable(atendimentoForm.maxAcceptedDiaria) {
+        mutableStateOf(atendimentoForm.maxAcceptedDiaria?.toString() ?: "")
     }
 
     val atendimentoNotDeletedPreferredNeighborhoods = remember(atendimentoForm) {
@@ -146,9 +146,9 @@ fun AtendimentoRegistrationFormSectionStep1(
             }
             item { Spacer(modifier = Modifier.height(24.dp)) }
             item {
-                MaxAcceptedNightlyRateFormField(
-                    maxAcceptedNightlyRate = maxAcceptedNightlyRateInput,
-                    onMaxAcceptedNightlyRateChange = { maxAcceptedNightlyRateInput = it }
+                MaxAcceptedDiariaFormField(
+                    maxAcceptedDiaria = maxAcceptedDiariaInput,
+                    onMaxAcceptedDiariaChange = { maxAcceptedDiariaInput = it }
                 )
             }
             item { Spacer(modifier = Modifier.height(24.dp)) }
@@ -305,9 +305,9 @@ fun AtendimentoRegistrationFormSectionStep1(
             ) {
                 Spacer(modifier = Modifier.weight(1f))
                 NextStepButton(onNext = {
-                    val maxAcceptedNightlyRate = maxAcceptedNightlyRateInput
+                    val maxAcceptedDiaria = maxAcceptedDiariaInput
                         .replace(',', '.').toDecimalOrNull()
-                    onAtendimentoFormChange(atendimentoForm.copy(maxAcceptedNightlyRate = maxAcceptedNightlyRate))
+                    onAtendimentoFormChange(atendimentoForm.copy(maxAcceptedDiaria = maxAcceptedDiaria))
 
                     onNext()
                 })

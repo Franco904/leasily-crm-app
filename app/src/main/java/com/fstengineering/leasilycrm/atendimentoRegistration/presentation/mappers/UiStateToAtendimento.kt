@@ -31,7 +31,7 @@ fun AtendimentoDraftFormUiState.Loaded.toAtendimento(): AppResult<Atendimento> {
         preferredStartDate = preferredStartDate,
         preferredEndDate = preferredEndDate,
         hasFlexibilityForPeriod = hasFlexibilityForPeriod,
-        maxAcceptedNightlyRate = maxAcceptedNightlyRate,
+        maxAcceptedDiaria = maxAcceptedDiaria,
         adultsCount = adultsCount,
         kidsCount = kidsCount,
         babiesCount = babiesCount,

@@ -115,7 +115,7 @@ fun ImovelRegistrationFormSectionStep3(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = stringResource(R.string.property_registration_daily_price_label),
+                        text = stringResource(R.string.property_registration_diaria_label),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier

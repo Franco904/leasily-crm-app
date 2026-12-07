@@ -91,7 +91,7 @@ fun createFakeAtendimento(
         preferredStartDate = null,
         preferredEndDate = null,
         hasFlexibilityForPeriod = false,
-        maxAcceptedNightlyRate = null,
+        maxAcceptedDiaria = null,
         adultsCount = adults,
         kidsCount = kids,
         babiesCount = babies,

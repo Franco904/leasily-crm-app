@@ -375,7 +375,7 @@ FROM estadias st WHERE st.cliente_id IS NOT NULL AND st.id % 5 = 0;
 
 INSERT INTO atendimentos (
     id, create_date_time, update_date_time, searched_start_date, searched_end_date,
-    has_flexibility_for_period, max_accepted_nightly_rate, adults, kids, babies, animals, bedrooms,
+    has_flexibility_for_period, max_accepted_diaria, adults, kids, babies, animals, bedrooms,
     en_suites, double_beds, single_beds, bathrooms, parking_spots, distance_to_sea, observations,
     is_finished, is_deleted, imovel_sea_proximity_type_id, cliente_id, contract_version
 )

@@ -55,7 +55,7 @@ fun AtendimentoQuantityCharacteristicsDetailsItems(
             hasFlexibilityForPeriod = atendimento.hasFlexibilityForPeriod,
         )
         Spacer(modifier = Modifier.height(16.dp))
-        MaxAcceptedNightlyRateDetailsItem(atendimento.maxAcceptedNightlyRate)
+        MaxAcceptedDiariaDetailsItem(atendimento.maxAcceptedDiaria)
         Spacer(modifier = Modifier.height(16.dp))
         HospedesDetailsItem(
             qtAdultHospedes = atendimento.qtAdultHospedes,
@@ -147,27 +147,27 @@ fun SearchedDateRangeDetailsItem(
 }
 
 @Composable
-fun MaxAcceptedNightlyRateDetailsItem(
-    maxAcceptedNightlyRate: AppDecimal?,
+fun MaxAcceptedDiariaDetailsItem(
+    maxAcceptedDiaria: AppDecimal?,
     modifier: Modifier = Modifier,
 ) {
     IconValueDetailsItem(
         icon = Icons.Outlined.AttachMoney,
         value = when {
-            maxAcceptedNightlyRate == null -> {
-                stringResource(R.string.lead_tenant_assistance_details_no_max_accepted_nighly_rate)
+            maxAcceptedDiaria == null -> {
+                stringResource(R.string.lead_tenant_assistance_details_no_max_accepted_diaria)
             }
 
             else -> {
                 stringResource(
-                    R.string.lead_tenant_assistance_details_max_accepted_nighly_rate,
-                    maxAcceptedNightlyRate
+                    R.string.lead_tenant_assistance_details_max_accepted_diaria,
+                    maxAcceptedDiaria
                         .toString()
                         .replace(".", ","),
                 )
             }
         },
-        isEmptyText = maxAcceptedNightlyRate == null,
+        isEmptyText = maxAcceptedDiaria == null,
         modifier = modifier
     )
 }

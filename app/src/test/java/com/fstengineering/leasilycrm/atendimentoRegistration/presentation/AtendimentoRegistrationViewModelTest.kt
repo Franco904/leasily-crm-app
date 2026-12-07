@@ -359,7 +359,7 @@ class AtendimentoRegistrationViewModelTest {
         preferredStartDate = null,
         preferredEndDate = null,
         hasFlexibilityForPeriod = false,
-        maxAcceptedNightlyRate = null,
+        maxAcceptedDiaria = null,
         adultsCount = 1,
         kidsCount = 0,
         babiesCount = 0,

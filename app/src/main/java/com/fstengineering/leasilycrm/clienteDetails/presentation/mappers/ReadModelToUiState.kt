@@ -99,7 +99,7 @@ private fun AtendimentoReadModel.toUiState(): AtendimentoUiState {
         searchingStartDate = preferredStartDate,
         searchingEndDate = preferredEndDate,
         hasFlexibilityForPeriod = hasFlexibilityForPeriod,
-        maxAcceptedNightlyRate = maxAcceptedNightlyRate,
+        maxAcceptedDiaria = maxAcceptedDiaria,
         qtAdultHospedes = adultsCount ?: 0,
         qtKidHospedes = kidsCount ?: 0,
         qtBabyHospedes = babiesCount ?: 0,

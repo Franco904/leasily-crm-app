@@ -137,7 +137,7 @@
 
     <string name="property_registration_taxa_limpeza_label">Valor da faxina</string>
     <string name="property_registration_does_not_include_taxa_limpeza_body_text">Não inclui serviço de faxina</string>
-    <string name="property_registration_daily_price_label">Valores da diária por período</string>
+    <string name="property_registration_diaria_label">Valores da diária por período</string>
 
     <string name="property_registration_date_range_price_dialog_title_create">Novo valor de diária</string>
     <string name="property_registration_date_range_price_dialog_title_edit">Editar valor de diária</string>
@@ -324,8 +324,8 @@
     </plurals>
     <string name="lead_tenant_assistance_details_has_flexibility_for_period_label">Flexível</string>
 
-    <string name="lead_tenant_assistance_details_no_max_accepted_nighly_rate">Preço máximo da diária não informado.</string>
-    <string name="lead_tenant_assistance_details_max_accepted_nighly_rate">Diária de até R$ %1$s.</string>
+    <string name="lead_tenant_assistance_details_no_max_accepted_diaria">Preço máximo da diária não informado.</string>
+    <string name="lead_tenant_assistance_details_max_accepted_diaria">Diária de até R$ %1$s.</string>
 
     <string name="lead_tenant_assistance_details_no_guests">Nenhum hóspede.</string>
     <plurals name="lead_tenant_assistance_details_adult_guests">
@@ -369,7 +369,7 @@
 
     <string name="assistance_registration_date_range_label">Período da estadia</string>
     <string name="assistance_registration_customer_has_flexibility_body_text">Cliente tem flexibilidade para o período</string>
-    <string name="assistance_registration_max_accepted_nightly_rate_label">Preço máximo da diária (R$)</string>
+    <string name="assistance_registration_max_accepted_diaria_label">Preço máximo da diária (R$)</string>
 
     <string name="assistance_registration_guests_title">Hóspedes</string>
     <string name="assistance_registration_guests_helper_text">Quantidade estimada de hóspedes que estarão acomodados no imóvel, contando com o responsável que entrou em contato.</string>
@@ -523,7 +523,7 @@
         <item quantity="other">%1$d hóspedes</item>
     </plurals>
 
-    <plurals name="stay_details_period_qt_dailies">
+    <plurals name="stay_details_period_qt_diarias">
         <item quantity="one">%1$s diária</item>
         <item quantity="other">%1$s diárias</item>
     </plurals>

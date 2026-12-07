@@ -15,7 +15,7 @@ data class AtendimentoUiState(
     val searchingStartDate: AppDate?,
     val searchingEndDate: AppDate?,
     val hasFlexibilityForPeriod: Boolean,
-    val maxAcceptedNightlyRate: AppDecimal?,
+    val maxAcceptedDiaria: AppDecimal?,
     val qtAdultHospedes: Int,
     val qtKidHospedes: Int,
     val qtBabyHospedes: Int,

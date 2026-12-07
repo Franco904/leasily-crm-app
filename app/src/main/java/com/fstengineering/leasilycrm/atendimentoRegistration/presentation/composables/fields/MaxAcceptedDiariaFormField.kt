@@ -10,20 +10,20 @@ import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.textFields.FormTextField
 
 @Composable
-fun MaxAcceptedNightlyRateFormField(
-    maxAcceptedNightlyRate: String,
-    onMaxAcceptedNightlyRateChange: (String) -> Unit,
+fun MaxAcceptedDiariaFormField(
+    maxAcceptedDiaria: String,
+    onMaxAcceptedDiariaChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.assistance_registration_max_accepted_nightly_rate_label),
-        value = maxAcceptedNightlyRate,
+        label = stringResource(R.string.assistance_registration_max_accepted_diaria_label),
+        value = maxAcceptedDiaria,
         onValueChange = { maxRateInput ->
             if (!maxRateInput.all { it.isDigit() || it == ',' || it == '.' }) return@FormTextField
 
             if (maxRateInput.count { it == ',' || it == '.' } > 1) return@FormTextField
 
-            onMaxAcceptedNightlyRateChange(maxRateInput)
+            onMaxAcceptedDiariaChange(maxRateInput)
         },
         prefix = {
             Text(

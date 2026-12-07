@@ -63,7 +63,7 @@ private fun AtendimentoProjection.toReadModel(): AtendimentoReadModel {
         preferredStartDate = atendimento.searchedStartDate,
         preferredEndDate = atendimento.searchedEndDate,
         hasFlexibilityForPeriod = atendimento.hasFlexibilityForPeriod,
-        maxAcceptedNightlyRate = atendimento.maxAcceptedNightlyRate,
+        maxAcceptedDiaria = atendimento.maxAcceptedDiaria,
         adultsCount = atendimento.adults,
         kidsCount = atendimento.kids,
         babiesCount = atendimento.babies,

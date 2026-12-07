@@ -91,7 +91,7 @@ fun LazyListScope.pricesDetailsItems(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.property_registration_daily_price_label),
+                text = stringResource(R.string.property_registration_diaria_label),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurface,
             )
