@@ -62,6 +62,14 @@ object Glossary {
     /** Termos canônicos da seção de linguagem, na ordem do [markdown] e sem o qualificador. */
     fun terms(markdown: String): List<String> = parse(markdown, mutableListOf()).map { it.name }
 
+    /** O termo [term] com as entradas `_Evitar_` que o glossário lhe dá. */
+    class Entry(val term: String, val avoided: List<String>)
+
+    /** Termos da seção de linguagem que têm `_Evitar_`, na ordem do [markdown]. */
+    fun entries(markdown: String): List<Entry> = parse(markdown, mutableListOf())
+        .filter { it.avoided.isNotEmpty() }
+        .map { Entry(it.name, it.avoided) }
+
     private fun parse(markdown: String, violations: MutableList<String>): List<Term> {
         val lines = markdown.lines().map { it.trim() }
         val section = lines
