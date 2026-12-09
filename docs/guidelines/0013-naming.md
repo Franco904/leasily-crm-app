@@ -29,6 +29,10 @@ Cada conceito tem um único nome, e cada nome tem um único conceito. Dois nomes
 são **sinônimos**, e isso inclui um termo diferente do usado no `GLOSSARY.md`. Um nome usado para
 dois conceitos é **ambíguo**.
 
+O nome declarado não deve ter uma entrada `_Evitar_` de uma só palavra do `GLOSSARY.md`; a regra
+vale para o projeto todo. A entrada não vale para o nome que usa o termo canônico dela
+(`OrigemContato`). O `_Alias de código_` documenta legado e fica fora da regra.
+
 ```kotlin
 // RUIM: sinônimo, Locatário e Hóspede para o mesmo conceito
 suspend fun saveHospede(hospede: Cliente)

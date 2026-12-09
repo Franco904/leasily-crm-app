@@ -68,6 +68,7 @@ import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.MaskingKDocRul
 import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.TodoRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.AccentRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.ExtraWordRule
+import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.GlossaryVocabularyRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.PrepositionRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.QualifiedNameRule
 import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.SingleLetterNameRule
@@ -671,6 +672,17 @@ class ArchitectureRulesTest {
             val glossary = File(Konsist.projectRootPath, "GLOSSARY.md").readText()
 
             val ruleViolations = PrepositionRule.violations(files, glossary)
+
+            files.shouldNotBeEmpty()
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter os nomes sem termo a evitar do glossário quando o código evolui`() {
+            val files = versionedFiles()
+            val glossary = File(Konsist.projectRootPath, "GLOSSARY.md").readText()
+
+            val ruleViolations = GlossaryVocabularyRule.violations(files, glossary)
 
             files.shouldNotBeEmpty()
             ruleViolations.shouldBeEmpty()
