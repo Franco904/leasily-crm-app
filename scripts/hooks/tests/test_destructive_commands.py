@@ -55,5 +55,5 @@ class DestructiveCommandsTest(HookCase):
             "git clean -n -e -fora",
             "git clean -n -- -f",
             "git checkout -f main",
-            "git commit -m 'git reset --hard'",
+            "git commit -m 'git reset --hard' -- app",
         )

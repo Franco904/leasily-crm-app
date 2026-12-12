@@ -49,9 +49,9 @@ class CommandNestingTest(HookCase):
 
     def test_deve_permitir_comando_quando_o_destrutivo_e_apenas_texto(self):
         self.assert_allowed(
-            "git commit -m 'fix: nega rm -rf app'",
+            "git commit -m 'fix: nega rm -rf app' -- app",
             'echo "ls && rm -rf app"',
-            "git commit -m \"$(cat <<'EOF'\nfix: nega `rm -rf app` e $(rm -rf app)\nrm -rf app\nEOF\n)\"",
+            "git commit -m \"$(cat <<'EOF'\nfix: nega `rm -rf app` e $(rm -rf app)\nrm -rf app\nEOF\n)\" -- app",
             "cat > notas.md <<EOF\nrm -rf app\nEOF",
             "ls # rm -rf app",
             "grep -rn 'rm -rf' .",

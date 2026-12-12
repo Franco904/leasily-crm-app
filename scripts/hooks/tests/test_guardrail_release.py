@@ -7,7 +7,7 @@ RELEASABLE_COMMANDS = (
     "rm ci/gradle.properties",
     "echo x > .github/workflows/pr.yml",
     "echo x > scripts/githooks/pre-commit",
-    "git commit --no-verify -m x",
+    "git commit --no-verify -m x -- app",
 )
 # O que o interruptor não libera: o agente não edita o próprio hook nem as configurações do Claude Code.
 UNRELEASABLE_WRITES = ("scripts/hooks/hook_process.py", ".claude/settings.json")

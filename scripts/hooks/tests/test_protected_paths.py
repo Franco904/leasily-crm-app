@@ -40,10 +40,10 @@ class ProtectedWritesTest(HookCase):
 
     def test_deve_negar_comando_quando_cita_um_caminho_protegido(self):
         self.assert_denied(
-            "cat .claude/settings.json",
-            "ls scripts/hooks",
-            "cat .claude//settings.json",
-            "ls scripts/./hooks",
+            "cat .claude/settings.json > copia.json",
+            "ls scripts/hooks | tee lista.txt",
+            "cat .claude//settings.json | cp x y",
+            "ls scripts/./hooks && cp x y",
             "touch .claude/guardrails-unlocked",
             "echo {} > .claude/settings.local.json",
             "rm scripts/hooks/preToolUse/pre_tool_use.py",
@@ -74,6 +74,19 @@ class ProtectedWritesTest(HookCase):
             "scripts/format/format.sh",
             "ls scripts scripts/seed/*.sql",
             "ls .claude/worktrees",
+        )
+
+    def test_deve_permitir_comando_que_cita_caminho_protegido_quando_so_le_com_programa_de_leitura(self):
+        self.assert_allowed(
+            "cat .claude/settings.json",
+            "ls scripts/hooks",
+            "cat .claude//settings.json",
+            "ls scripts/./hooks",
+            "head -1 scripts/hooks/hook_process.py",
+            "wc -l scripts/hooks/*.py",
+            "grep -rn x scripts/hooks | head -5",
+            "cat .claude/settings.json; echo ---; ls .claude .claude/*",
+            "diff .claude/settings.json .claude/settings.local.json",
         )
 
 
@@ -186,7 +199,9 @@ class ProtectedReadingTest(HookCase):
             "git diff scripts/hooks > 1",
             "git diff scripts/hooks | tee x",
             "git diff scripts/hooks | head > x",
-            "head -1 scripts/hooks/hook_process.py",
+            "head -1 scripts/hooks/hook_process.py > x",
+            "cat .claude/settings.json | tee x",
+            "grep -r x scripts/hooks 2> erro.txt",
             "git grep -Ovim x -- scripts/hooks",
             "git grep -nOrm x -- scripts/hooks",
             "git grep -lOtouch x -- scripts/hooks",

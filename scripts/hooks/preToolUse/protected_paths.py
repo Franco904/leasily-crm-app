@@ -30,6 +30,8 @@ _REDUNDANT_SEPARATORS = re.compile(r"/(\.?/)+")
 _KEEPING_GIT_SUBCOMMANDS = {"add", "diff", "status", "log", "show", "ls-files", "grep", "check-ignore"}
 # Filtros que só escrevem na saída, liberados na ponta de um pipe.
 _PIPE_FILTERS = {"head", "tail", "wc"}
+# Programas que só leem, liberados em qualquer posição enquanto não redirecionam para arquivo.
+_READING_PROGRAMS = {"ls", "cat", "head", "tail", "wc", "grep", "diff", "echo", "pwd"}
 # O que, dentro de uma pasta dos guardrails, não escreve sem redirecionamento.
 _READING_WORDS = {"ls", "cat", "head", "tail", "wc", "grep", "pwd", "echo", "for", "fi", "done", "esac"}
 # Letras do `git grep` cujo valor vem no resto do grupo ou no argumento seguinte.
@@ -62,8 +64,8 @@ def command_reason(source: str, commands: list, cwd: str, project_dir: str) -> O
     Motivo para negar a linha [source], lida em [commands] e rodada em [cwd].
 
     A linha que cita ou alcança um caminho protegido só passa quando todo comando dela é `make`,
-    um `git` que não reescreve arquivo ou um filtro na ponta de um pipe, sem redirecionamento para
-    arquivo. Dentro de uma pasta dos guardrails (`.claude` e `scripts` do projeto, `scripts/hooks`
+    um programa de leitura (`cat`, `ls`, `grep`...), um `git` que não reescreve arquivo ou um filtro
+    na ponta de um pipe, sem redirecionamento para arquivo. Dentro de uma pasta dos guardrails (`.claude` e `scripts` do projeto, `scripts/hooks`
     e `~/.claude`), onde o caminho relativo dispensa a citação, só passa o que lê.
     """
     words = [word for command in commands for word in command.words + command.redirect_targets]
@@ -149,7 +151,7 @@ def _keeps_files(command, words: list) -> bool:
 
     program, *args = words
 
-    if program.text == "make":
+    if program.text == "make" or program.text in _READING_PROGRAMS:
         return True
 
     if program.text in _PIPE_FILTERS:
