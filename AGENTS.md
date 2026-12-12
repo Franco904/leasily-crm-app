@@ -23,6 +23,10 @@ A mensagem final ao dev deve ser um resumo curto: o que foi entregue, o que fico
 decisões que dependem do dev e o que falta. O detalhe (arquivos, diffs, relatórios de subagente)
 fica no commit, no PR ou no handoff.
 
+O agente deve executar o que pode fazer, inclusive editar issue e marcar checkbox. Só a decisão do
+dev e a ação que só o dev executa viram pendência, e o pedido deve vir completo, com o passo a
+passo da ação manual.
+
 ---
 
 ## Escrita de documentos
@@ -72,11 +76,25 @@ Os hooks de `scripts/hooks/` bloqueiam comandos destrutivos e a alteração dos 
 
 ---
 
+## Diretrizes e verificação
+
+- **Antes de alterar código:** o agente deve invocar `/fst:guidelines` com `naming` e os slugs que a
+  tarefa toca: a camada, `tests` (um só slug para todos os níveis de teste) e, quando couber,
+  `interface-design` e `error-handling`. O slug é o nome do arquivo de `docs/guidelines/` sem o
+  número (`presentation-jetpack-compose-mvvm`, `application-use-cases`), e o agente deve ler a base
+  e o complemento de todos os slugs antes da primeira edição.
+- **Ao concluir alteração em código de produção fora da `/fst:tdd`:** o agente deve invocar
+  `/fst:verify`.
+
+---
+
 ## Commits e PRs
 
 - **Idioma:** sempre em português.
+- **Tarefa vinda de issue:** o agente deve commitar, fazer push e abrir o PR na branch dela sem
+  perguntar. O merge é do dev.
 - **Coautoria proibida:** nunca incluir `Co-Authored-By` (nem qualquer atribuição de autoria a IA)
-  nas mensagens de commit.
+  nas mensagens de commit ou marca d'água na descrição de PR.
 - **Tipos de commit:** prefixe a mensagem com o tipo, ex: `fix: sobreposição de períodos na
   validação de overbooking`.
     - `feat`: nova funcionalidade ou melhoria em existente
@@ -89,18 +107,3 @@ Os hooks de `scripts/hooks/` bloqueiam comandos destrutivos e a alteração dos 
 - **Descrição:** extremamente concisa. Priorize concisão em detrimento de gramática.
 - **Atomicidade:** cada commit deve conter uma única mudança logicamente coesa.
 - **Formatador, linter e testes automatizados:** rode `make ci` antes de cada commit.
-
----
-
-## Referências ubíquas
-
-Antes de agir, **sempre** consulte as referências ubíquas do projeto e balize suas decisões por
-elas. Diretrizes
-de camada e de teste ficam em `docs/guidelines/` — consulte a da camada/nível que a tarefa toca.
-
-| Arquivo                             | Conteúdo                                                                                                                 |
-|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
-| @GLOSSARY.md                        | Glossário da linguagem ubíqua e mapa dos contextos delimitados — base para nomes de classes, métodos, variáveis e testes |
-| @docs/guidelines/0001-subdomains.md | Classificação estratégica dos subdomínios e orientação para padrões táticos de DDD                                       |
-| `docs/adr/`                         | ADRs com decisões de arquitetura do sistema; não questione, apenas siga                                                  |
-| `docs/guidelines/`                  | Diretrizes e padrões táticos para guiar implementações e code reviews                                                    |

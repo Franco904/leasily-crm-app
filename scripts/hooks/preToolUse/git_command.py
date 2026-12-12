@@ -25,6 +25,10 @@ def deny_reason(git: Invocation) -> Optional[str]:
     if run.program is None:
         return "subcomando do `git` que só se conhece na execução"
 
+    # A mensagem pode vir de `$(...)`: o argumento dinâmico não impede a conferência dos caminhos.
+    if run.program == "commit":
+        return _commit_reason(run)
+
     check = _CHECKS.get(run.program)
 
     if check is None:
@@ -133,6 +137,39 @@ def _clean_reason(clean: Invocation) -> Optional[str]:
         return "`git clean -f`"
 
     return None
+
+
+def _commit_reason(commit: Invocation) -> Optional[str]:
+    """O `git commit` sem caminhos leva tudo o que está no stage, inclusive o que não é da tarefa."""
+    texts = [arg.text for arg in commit.args]
+
+    if "--" in texts and texts.index("--") < len(texts) - 1:
+        return None
+
+    only = commit.has_short("o", with_value="mFCct") or commit.has_long("--only", shortest=4)
+
+    if only and commit.has_long("--amend", shortest=4):
+        return None
+
+    if _is_merging(commit.cwd):
+        return None
+
+    return "`git commit` sem `-- <caminhos>`, que leva tudo o que está no stage"
+
+
+def _is_merging(directory: Optional[str]) -> bool:
+    """Se há um merge em andamento em [directory], que só aceita o commit sem caminhos."""
+    if directory is None:
+        return False
+
+    result = subprocess.run(
+        ["git", "-C", directory, "rev-parse", "--git-path", "MERGE_HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    return result.returncode == 0 and os.path.exists(os.path.join(directory, result.stdout.strip()))
 
 
 def _branch_reason(branch: Invocation) -> Optional[str]:

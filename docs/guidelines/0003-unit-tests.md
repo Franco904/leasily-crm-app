@@ -1,4 +1,7 @@
-# Padrões de Testes Unitários — Android/Kotlin
+# Testes unitários — complemento do projeto
+
+Complementa a diretriz base `tests` (seção "Unitário") com o que é de Android/Kotlin e deste
+projeto.
 
 ## Escopo
 
@@ -6,29 +9,22 @@ Testes em `app/src/test/`, `architecture/src/test/` e `codeLayout/src/test/` —
 device. Cobrem a lógica de negócio das menores unidades: UseCases, ViewModels, utilitários,
 agregados e Value Objects.
 
-Padrões comuns a todos os níveis de teste (nomenclatura, idioma, organização interna, valores de
-entrada, bons/maus testes, mocking): ver [0002-all-tests.md](0002-all-tests.md).
+Padrões comuns a todos os níveis: ver [0002-all-tests.md](0002-all-tests.md).
 
 ---
 
 ## 1. Estrutura de Groups e Casos de Teste
 
-- Cada método público do SUT deve ter uma classe `@Nested` própria.
-- Não criar uma `@Nested` englobando toda a classe — apenas por método público.
-- Padrão de nome: `@DisplayName("nomeDoMetodo")` na classe `@Nested` `<NomeDoMetodo>Tests`. O nome
+- O grupo é uma classe `@Nested` `<NomeDoMetodo>Tests` com `@DisplayName("nomeDoMetodo")`. O nome
   deve ser só o da função, sem receptor nem texto extra (`toBottomSheetData`, não
   `BaseError.toBottomSheetData`). Ele deve nomear uma função pública de qualquer ponto do arquivo do
   SUT (top-level, classe, `companion`, classe aninhada) ou, se o SUT só expõe propriedades, uma
   propriedade pública.
 - Cada nome deve ter um único grupo: sobrecargas e mesmo nome em classes distintas do arquivo devem
   compartilhá-lo.
-- O grupo deve ter ao menos um `@Test`.
 - Override também conta, inclusive o de método `protected`. Propriedade não exige grupo.
 - Todo `@Test` deve ficar num desses grupos, e um grupo não deve aninhar outro grupo de teste. Os
   testes de arquitetura (módulo `:architecture`) não têm SUT em `main` e ficam fora desta seção.
-- Cada teste representa um caminho possível no fluxo do método, seguindo a estratégia **"Todos os
-  caminhos"**.
-- Evitar casos de borda muito improváveis ou sem valor de negócio.
 
 ```kotlin
 @Nested
@@ -43,22 +39,18 @@ inner class InvokeTests {
 
 ## 2. Fronteiras lógicas
 
-- Testes de **domínio** (agregados, Value Objects, Domain Services) não devem importar `android`,
-  `androidx`, `mockk`, `infra`, `application` nem `presentation`. Objetos Kotlin puros.
-- Testes de **UseCase** e **ViewModel**: todas as dependências (Repositories, DataSources) são
-  mockadas. Nunca acesse banco de dados real.
-- Testes de **infraestrutura** (Repository, DataSource): mockar dependências externas; DAOs que
-  tocam SQLite e código abrangido por transação são cobertos por testes instrumentados
-  ([0004-integration-tests.md](0004-integration-tests.md)). Teste de unidade não deve
-  importar `androidx.room` nem `AppDatabase`, nem ter uma classe `@Dao` como SUT.
+- O teste de **domínio** não deve importar `android`, `androidx`, `mockk`, `infra`, `application`
+  nem `presentation`.
+- O teste de **infraestrutura** (Repository, DataSource) não deve importar `androidx.room` nem
+  `AppDatabase`, nem ter uma classe `@Dao` como SUT: DAO que toca SQLite e código abrangido por
+  transação são cobertos por testes instrumentados ([0004-integration-tests.md](0004-integration-tests.md)).
 
 ---
 
 ## 3. Erros como contrato
 
-Erros **não são exceções** — são retornados como `AppResult.Error` com um `ApplicationError`,
-um `DomainError` ou `ValidationErrors` (lista de `DomainError` da factory do agregado). Em caminhos
-de falha, verifique o tipo e o valor do erro retornado, não apenas que houve erro:
+Erros **não são exceções**: voltam como `AppResult.Error` com um `ApplicationError`, um
+`DomainError` ou `ValidationErrors` (lista de `DomainError` da factory do agregado).
 
 ```kotlin
 val result = sut(command)
@@ -67,39 +59,14 @@ result shouldBeEqualTo AppResult.Error(DomainError.StayPeriod.Overbooking)
 
 ---
 
-## 4. Lógica de domínio × orquestração
+## 4. CQRS — leitura × escrita
 
-- Lógica de domínio pura (factory do agregado, Value Objects) → testes próprios, isolados.
-- UseCases / ViewModels testam a **orquestração** dessa lógica, não as regras em si.
-- Não duplicar testes de regra de negócio nos testes de UseCase/ViewModel.
-
----
-
-## 5. CQRS — leitura × escrita
-
-- **Leitura:** verificar que os parâmetros corretos foram passados ao `ReadDataSource`; verificar o
-  mapeamento da projeção; nunca verificar operações de escrita.
-- **Escrita:** verificar que as operações de escrita corretas foram chamadas
-  (`coVerify { estadiaRepositoryMock.save(...) }`); verificar argumentos passados após construção
-  do agregado; verificar erros (`AppResult.Error`) em caminhos de falha.
+- **Leitura:** o `ReadDataSource` recebe os parâmetros; a projeção é mapeada.
+- **Escrita:** `coVerify { estadiaRepositoryMock.save(...) }`.
 
 ---
 
-## 6. Framework e Mocks
-
-```kotlin
-import io.mockk.mockk
-import io.mockk.coEvery
-import io.mockk.coVerify
-import io.mockk.verify
-import io.mockk.confirmVerified
-import kotlinx.coroutines.test.runTest
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.Nested
-import org.junit.jupiter.api.DisplayName
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.extension.ExtendWith
-```
+## 5. Framework e Mocks
 
 - **JUnit 5** + **MockK**; asserções: ver [0002](0002-all-tests.md) §2.2.
 - Criar mocks: `mockk(relaxUnitFun = true)`. Ele dispensa o stub de função que devolve `Unit`; o

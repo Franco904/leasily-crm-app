@@ -57,7 +57,7 @@ class UnresolvedCommandsTest(HookCase):
             'echo "$HOME"',
             "ls $DIR",
             'git status "$FILE"',
-            'git commit -m "$MESSAGE"',
+            'git commit -m "$MESSAGE" -- app',
             'git log "$BASE..HEAD"',
             "FILES=$(git diff --name-only) && echo $FILES",
             'rm "$FILE"',

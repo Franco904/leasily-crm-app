@@ -308,17 +308,17 @@ class PreCommitBypassTest(GuardrailCase):
 
     def test_deve_permitir_comando_quando_o_hook_do_git_continua_valendo(self):
         self.assert_allowed(
-            "git commit -m x",
-            "git commit -m -n",
+            "git commit -m x -- app",
+            "git commit -m -n -- app",
             "git commit -F mensagem.txt -- app",
-            "git commit --amend --no-edit",
-            "git commit -uno -m x",
+            "git commit --amend --no-edit -- app",
+            "git commit -uno -m x -- app",
             "git merge -n ramo",
             "git log -n 3",
             "git config core.hooksPath",
             "git config --get core.hooksPath",
             "git config get core.hooksPath",
             "git config user.name x",
-            "git commit -m 'explica o core.hooksPath'",
+            "git commit -m 'explica o core.hooksPath' -- app",
             "make hooks",
         )
