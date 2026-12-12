@@ -188,62 +188,25 @@ Os subpacotes de `application/` formam um conjunto fechado: `models`, `useCases`
 `mappers`.
 
 Quais camadas um módulo precisa depende da classificação do seu subdomínio
-([`0001-subdomains.md`](docs/guidelines/0001-subdomains.md)).
+([`SUBDOMAINS.md`](SUBDOMAINS.md)).
 
 ---
 
 ## Documentação do Projeto (`docs/`)
 
-A leitura de [`GLOSSARY.md`](GLOSSARY.md) e de `docs/` é **obrigatória e recorrente** — antes de
+A leitura de `GLOSSARY.md`, `SUBDOMAINS.md` e de `docs/` é **obrigatória e recorrente** — antes de
 implementar uma tarefa e antes de revisar um PR, não apenas no onboarding. Ela evolui; manter-se
-atualizado evita desvios durante a codificação.
+atualizado evita desvios durante a codificação. Os dois primeiros são carregados no contexto do agente
+(`@`), e o agente lê as diretrizes pela skill `/fst:guidelines` (ver `AGENTS.md`).
 
-- **[`GLOSSARY.md`](GLOSSARY.md)**: glossário da linguagem ubíqua e mapa dos contextos delimitados
-  (Autenticação, Imóveis, Clientes, Proprietários, Atendimento, Períodos Ocupados, Relatórios
-  Analíticos, Sincronização).
+- @GLOSSARY.md — glossário da linguagem ubíqua e mapa dos contextos delimitados. Base para nomes de
+  classes, métodos, variáveis e testes.
+- @SUBDOMAINS.md — classificação dos subdomínios (Principal, Suporte, Genérico) e o padrão da
+  lógica de negócio de cada um.
 - **[`docs/adr/`](docs/adr/)**: decisões arquiteturais já tomadas e o porquê de cada uma — evita
-  reabrir discussões já fechadas.
-- **[`docs/guidelines/`](docs/guidelines/)**: diretrizes e padrões táticos para guiar implementações
-  e code reviews.
-
----
-
-## Linguagem Ubíqua
-
-**Obrigatório:** use os termos definidos em `GLOSSARY.md` para nomear classes, métodos, variáveis,
-módulos e descrições de teste. Nunca invente sinônimos, abreviações não listadas ou termos técnicos
-da indústria (ex.: `Manager`, `Helper`, `DataService`).
-
-Exemplos corretos:
-
-- Entidades/estados: `Imovel`, `Proprietario`, `Lead`, `Hospede`, `HospedeAntigo`,
-  `Atendimento`, `PeriodoOcupado`, `Estadia`, `PeriodoIndisponivel`
-- Eventos: `CheckIn`, `CheckOut`
-- Use cases: `RegisterCheckInUseCase`, `RegisterCheckOutUseCase`, `UndoRegisterStayCheckOutUseCase`
-- Erros: `AppResult.Error(DomainError.StayPeriod.Overbooking)`, nunca `throw DomainException(...)`
-
-**Inglês por padrão fora do domínio:** nome que não é (nem incorpora) termo do `GLOSSARY.md` é em
-inglês; termo do glossário fica em português, palavra por palavra, sem acento e sem preposição
-(`EstadiaDao`, `getEstadia`, `OrigemContato`; não `StayDao`/`getStay`). Vale para módulo, classe,
-método, função, variável e parâmetro, sem exceção; o código legado com termos traduzidos (`Stay`,
-`Property`, `LeadTenant`) migra para o alias do glossário. Regra completa em
-[`docs/guidelines/0013-naming.md`](docs/guidelines/0013-naming.md#idioma).
-
----
-
-## Convenções de Nomenclatura
-
-| Artefato                    | Sufixo / padrão                                                                                                                              |
-|-----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| Caso de uso                 | `<VerboInglês><TermoDeDomínio>UseCase` (ex: `RegisterCheckOutUseCase`, `WriteEstadiaUseCase`)                                                |
-| Repositório (sincronização) | `<Agregado>SyncRepository` (classe concreta, sem `Impl`)                                                                                     |
-| DataSource (só Room)        | `@Dao abstract class <Contexto>WriteDataSource` / `<Contexto>ReadDataSource`                                                                 |
-| Erro                        | `AppResult` com `DomainError`/`ValidationErrors` (regra de domínio) ou `ApplicationError` (falha de infra), todos `BaseError`; nunca `throw` |
-| ViewModel                   | `<Contexto>ViewModel`                                                                                                                        |
-| UiState                     | `<Contexto>UiState`                                                                                                                          |
-| Composable (tela)           | `<Contexto>Screen`                                                                                                                           |
-| Composable (componente)     | `<Contexto>` ou nome descritivo sem sufixo                                                                                                   |
-| Arquivo de teste            | `<ArquivoProducao>Test.kt` (ex: `PeriodoOcupadoRegistrationViewModelTest.kt`)                                                                |
+  reabrir discussões já fechadas; o agente deve apenas segui-las.
+- **[`docs/guidelines/`](docs/guidelines/)**: o que é da linguagem e deste projeto, em complemento às
+  diretrizes comuns do plugin `fst`, para guiar implementações e code reviews.
 
 ---
 

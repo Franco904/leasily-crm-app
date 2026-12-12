@@ -72,6 +72,17 @@ Os hooks de `scripts/hooks/` bloqueiam comandos destrutivos e a alteração dos 
 
 ---
 
+## Diretrizes e verificação
+
+- **Antes de alterar código:** o agente deve invocar `/fst:guidelines` com `naming` e os slugs que a
+  tarefa toca: a camada, o nível de teste e, quando couber, `interface-design` e `error-handling`. O
+  slug é o nome do arquivo de `docs/guidelines/` sem o número (`presentation-jetpack-compose-mvvm`,
+  `application-use-cases`, `all-tests`).
+- **Ao concluir alteração em código de produção fora da `/fst:tdd`:** o agente deve invocar
+  `/fst:verify`.
+
+---
+
 ## Commits e PRs
 
 - **Idioma:** sempre em português.
@@ -89,18 +100,3 @@ Os hooks de `scripts/hooks/` bloqueiam comandos destrutivos e a alteração dos 
 - **Descrição:** extremamente concisa. Priorize concisão em detrimento de gramática.
 - **Atomicidade:** cada commit deve conter uma única mudança logicamente coesa.
 - **Formatador, linter e testes automatizados:** rode `make ci` antes de cada commit.
-
----
-
-## Referências ubíquas
-
-Antes de agir, **sempre** consulte as referências ubíquas do projeto e balize suas decisões por
-elas. Diretrizes
-de camada e de teste ficam em `docs/guidelines/` — consulte a da camada/nível que a tarefa toca.
-
-| Arquivo                             | Conteúdo                                                                                                                 |
-|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
-| @GLOSSARY.md                        | Glossário da linguagem ubíqua e mapa dos contextos delimitados — base para nomes de classes, métodos, variáveis e testes |
-| @docs/guidelines/0001-subdomains.md | Classificação estratégica dos subdomínios e orientação para padrões táticos de DDD                                       |
-| `docs/adr/`                         | ADRs com decisões de arquitetura do sistema; não questione, apenas siga                                                  |
-| `docs/guidelines/`                  | Diretrizes e padrões táticos para guiar implementações e code reviews                                                    |
