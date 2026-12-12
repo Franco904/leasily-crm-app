@@ -23,6 +23,10 @@ A mensagem final ao dev deve ser um resumo curto: o que foi entregue, o que fico
 decisões que dependem do dev e o que falta. O detalhe (arquivos, diffs, relatórios de subagente)
 fica no commit, no PR ou no handoff.
 
+O agente deve executar o que pode fazer, inclusive editar issue e marcar checkbox. Só a decisão do
+dev e a ação que só o dev executa viram pendência, e o pedido deve vir completo, com o passo a
+passo da ação manual.
+
 ---
 
 ## Escrita de documentos
@@ -87,6 +91,8 @@ Os hooks de `scripts/hooks/` bloqueiam comandos destrutivos e a alteração dos 
 ## Commits e PRs
 
 - **Idioma:** sempre em português.
+- **Tarefa vinda de issue:** o agente deve commitar, fazer push e abrir o PR na branch dela sem
+  perguntar. O merge é do dev.
 - **Coautoria proibida:** nunca incluir `Co-Authored-By` (nem qualquer atribuição de autoria a IA)
   nas mensagens de commit ou marca d'água na descrição de PR.
 - **Tipos de commit:** prefixe a mensagem com o tipo, ex: `fix: sobreposição de períodos na
