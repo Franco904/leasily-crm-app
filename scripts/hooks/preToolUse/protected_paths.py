@@ -27,7 +27,9 @@ _FOLDER_WRITING_GIT_SUBCOMMANDS = {"mv", "checkout", "restore"}
 _TRIMMED_ENDS = re.compile(r"^[\s﻿]+|[\s﻿]+$")
 _REDUNDANT_SEPARATORS = re.compile(r"/(\.?/)+")
 # Subcomandos do git que não reescrevem arquivo de trabalho.
-_KEEPING_GIT_SUBCOMMANDS = {"add", "diff", "status", "log", "show", "ls-files", "grep", "check-ignore"}
+_KEEPING_GIT_SUBCOMMANDS = {
+    "add", "commit", "diff", "status", "log", "show", "ls-files", "grep", "check-ignore",
+}
 # Filtros que só escrevem na saída, liberados na ponta de um pipe.
 _PIPE_FILTERS = {"head", "tail", "wc"}
 # Programas que só leem, liberados em qualquer posição enquanto não redirecionam para arquivo.

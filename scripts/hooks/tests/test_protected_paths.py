@@ -189,6 +189,9 @@ class ProtectedReadingTest(HookCase):
             "git diff scripts/hooks &>/dev/null",
             "git diff scripts/hooks | head -40",
             "git log --oneline scripts/hooks 2>&1 | tail -5 | wc -l",
+            "git commit -m 'chore: scripts/hooks' -- app",
+            "git add scripts/hooks && git commit -F mensagem.txt -- scripts/hooks",
+            "git commit --amend --no-edit -- scripts/hooks .claude/settings.json",
         )
 
     def test_deve_negar_comando_que_cita_caminho_protegido_quando_pode_escrever(self):
@@ -199,6 +202,10 @@ class ProtectedReadingTest(HookCase):
             "git diff scripts/hooks > 1",
             "git diff scripts/hooks | tee x",
             "git diff scripts/hooks | head > x",
+            "git commit -F mensagem.txt -- scripts/hooks > x",
+            "git commit -F mensagem.txt -- scripts/hooks && cp x y",
+            "git commit --no-verify -F mensagem.txt -- scripts/hooks",
+            "git commit -m 'chore: scripts/hooks'",
             "head -1 scripts/hooks/hook_process.py > x",
             "cat .claude/settings.json | tee x",
             "grep -r x scripts/hooks 2> erro.txt",
@@ -209,7 +216,7 @@ class ProtectedReadingTest(HookCase):
         )
 
     def test_deve_indicar_a_saida_por_arquivo_quando_nega_texto_que_cita_caminho_protegido(self):
-        decision = self.respond_bash("git commit -m 'chore: scripts/hooks'")["hookSpecificOutput"]
+        decision = self.respond_bash("python3 -c 'print(1)' scripts/hooks")["hookSpecificOutput"]
 
         self.assertIn("-F", decision["permissionDecisionReason"])
         self.assertIn("--body-file", decision["permissionDecisionReason"])
