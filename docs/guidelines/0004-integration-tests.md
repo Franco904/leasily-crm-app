@@ -91,4 +91,4 @@ result.map { it.imovelId to it.checkIn }.toSet() shouldBeEqualTo setOf(expected1
 ./gradlew :app:connectedDevDebugAndroidTest   # requer device ou emulador conectado
 ```
 
-Testes instrumentados são lentos: o CI os executa na pipeline de integração.
+Testes instrumentados são lentos e o CI não os executa.
