@@ -6,7 +6,7 @@ projeto.
 ## Escopo
 
 Testes de ViewModel em `app/src/test/` — executam na JVM, sem device. Verificam estados emitidos por
-`StateFlow`, eventos emitidos pelo `Channel` de `UiEvent`, e as chamadas às dependências após
+`StateFlow`, eventos emitidos pelo `Channel` de `UiEvent` e as chamadas às dependências após
 interações do Corretor.
 
 Padrões comuns a todos os níveis de teste: ver [0002-all-tests.md](0002-all-tests.md). Estrutura
@@ -16,40 +16,16 @@ Padrões comuns a todos os níveis de teste: ver [0002-all-tests.md](0002-all-te
 
 ## 1. Anotação obrigatória
 
-Use sempre `@ViewModelTest` de `testUtils/annotations/`:
-
-```kotlin
-import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
-
-@ViewModelTest
-class PeriodoOcupadoRegistrationViewModelTest {
-    private val registerEstadiaUseCaseMock: RegisterEstadiaUseCase = mockk(relaxUnitFun = true)
-    private val sut = PeriodoOcupadoRegistrationViewModel(
-        registerEstadiaUseCase = registerEstadiaUseCaseMock,
-    )
-
-    @Nested
-    @DisplayName("registerEstadia")
-    inner class RegisterEstadiaTests {
-        @Test
-        fun `Deve exibir sucesso quando Estadia for registrada`() = runTest {
-            coEvery { registerEstadiaUseCaseMock(any()) } returns AppResult.Success(Unit)
-            sut.registerEstadia(...)
-            // verificar uiState / uiEvents
-        }
-    }
-}
-```
-
-Essa anotação caracteriza classes de teste e usa `@ExtendWith(MainDispatcherExtension::class)` para
-substituir `Dispatchers.Main` pelo `UnconfinedTestDispatcher`.
+A classe de teste deve usar `@ViewModelTest` de `testUtils/annotations/`, que aplica
+`@ExtendWith(MainDispatcherExtension::class)` e troca `Dispatchers.Main` pelo
+`UnconfinedTestDispatcher`.
 
 ---
 
 ## 2. O que verificar
 
-- **Eventos (`uiEvents`):** via Turbine — `uiEvents.test { awaitItem() }`.
-- **Estado (`uiState`):** o `.value` do `StateFlow` é determinístico, porque a anotação usa
+- **Eventos (`uiEvents`):** via Turbine, `uiEvents.test { awaitItem() }`.
+- **Estado (`uiState`):** o `.value` do `StateFlow` é determinístico por causa do
   `UnconfinedTestDispatcher`. A sequência `Loading` → `Loaded` pede Turbine. Leitura de `Flow` e
   coletores: ver [0002](0002-all-tests.md) §2.2.
 - **Chamadas às dependências:** `coVerify { useCaseMock(...) }`.
