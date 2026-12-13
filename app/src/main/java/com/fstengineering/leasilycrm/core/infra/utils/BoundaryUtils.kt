@@ -18,7 +18,7 @@ import kotlin.coroutines.cancellation.CancellationException
  * Executa [block] na borda de infra e agrega a falha em [AppResult.Error] com o erro de [toError]
  * (padrão: [ApplicationError.Unknown]).
  *
- * Único lugar do app que captura `Exception` genérica (`docs/guidelines/0011-error-handling.md`,
+ * Único lugar do app que captura `Exception` genérica (`docs/standards/error-handling.md`,
  * passo 3): relança [CancellationException] e exceção fatal ([isFatal]), e registra no
  * [ExceptionLogger] a que converte em erro.
  */
@@ -109,7 +109,7 @@ fun <T> Flow<T>.catchException(
 /**
  * Exceção que sinaliza estado irrecuperável do ambiente — permissão negada pelo SO ou dado
  * criptografado não confiável — e por isso nunca é convertida em erro na borda
- * (`docs/guidelines/0011-error-handling.md`, passo 4). Invalidação de chave do Keystore prevista
+ * (`docs/standards/error-handling.md`, passo 4). Invalidação de chave do Keystore prevista
  * pela plataforma não é fatal: é evento esperado, tratado em [CryptoUtils].
  */
 fun Exception.isFatal(): Boolean =

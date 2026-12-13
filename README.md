@@ -121,7 +121,7 @@ crases são o contrato): ao renomear a seção ou mudar o formato da tabela, aju
 Eles também validam o formato do [`GLOSSARY.md`](GLOSSARY.md) (`parsers/Glossary.kt`).
 
 O módulo Gradle `:codeLayout`, só JVM, verifica e corrige o layout de código Kotlin
-([`0014`](docs/guidelines/0014-code-layout.md)). Os testes dele ficam em `codeLayout/src/test/` e
+([`code-layout`](docs/standards/code-layout.md)). Os testes dele ficam em `codeLayout/src/test/` e
 rodam no `make test` (sozinhos: `./gradlew :codeLayout:test`).
 
 ### Hooks do Claude Code (Governança)
@@ -139,7 +139,7 @@ interessar, está nos testes em `scripts/hooks/tests/`.
   `.claude/settings*.json`. O agente não deve alterá-los, nem pular os hooks do git, sem o
   arquivo interruptor `.claude/guardrails-unlocked` existir.
 - **Lista do CI:** a do hook + testes de arquitetura (`architecture/**`), layout de código
-  (`codeLayout/**`), diretrizes (`docs/guidelines/**`), formatador (`scripts/format/**`,
+  (`codeLayout/**`), diretrizes (`docs/standards/**`), formatador (`scripts/format/**`,
   `.editorconfig` em qualquer pasta) e alvos de build (`Makefile`, `build.gradle.kts` da raiz e
   `settings.gradle.kts`). O agente pode alterar o que só esta lista cobre.
 
@@ -160,14 +160,14 @@ MVVM + Jetpack Compose na apresentação, com a lógica separada nas camadas `pr
 padrão — interface só com polimorfismo de runtime.
 
 As convenções de cada camada — responsabilidades, dependências permitidas, nomenclatura — vivem em
-`docs/guidelines/`:
+`docs/standards/`:
 
 | Camada          | Guideline                                                                                                |
 |-----------------|----------------------------------------------------------------------------------------------------------|
-| `presentation/` | [`0006-presentation-jetpack-compose-mvvm.md`](docs/guidelines/0006-presentation-jetpack-compose-mvvm.md) |
-| `application/`  | [`0007-application-use-cases.md`](docs/guidelines/0007-application-use-cases.md)                         |
-| `domain/`       | [`0008-domain-aggregates-services.md`](docs/guidelines/0008-domain-aggregates-services.md)               |
-| `infra/`        | [`0009-infra-repositories-data-sources.md`](docs/guidelines/0009-infra-repositories-data-sources.md)     |
+| `presentation/` | [`presentation-jetpack-compose-mvvm.md`](docs/standards/presentation-jetpack-compose-mvvm.md) |
+| `application/`  | [`application-use-cases.md`](docs/standards/application-use-cases.md)                         |
+| `domain/`       | [`domain-aggregates-services.md`](docs/standards/domain-aggregates-services.md)               |
+| `infra/`        | [`infra-repositories-data-sources.md`](docs/standards/infra-repositories-data-sources.md)     |
 
 **Matriz de camadas** (produção, verificada pelos testes de arquitetura):
 
@@ -197,7 +197,7 @@ Quais camadas um módulo precisa depende da classificação do seu subdomínio
 A leitura de `GLOSSARY.md`, `SUBDOMAINS.md` e de `docs/` é **obrigatória e recorrente** — antes de
 implementar uma tarefa e antes de revisar um PR, não apenas no onboarding. Ela evolui; manter-se
 atualizado evita desvios durante a codificação. Os dois primeiros são carregados no contexto do agente
-(`@`), e o agente lê as diretrizes pela skill `/fst:guidelines` (ver `AGENTS.md`).
+(`@`), e o agente lê as diretrizes pela skill `/fst:standards` (ver `AGENTS.md`).
 
 - @GLOSSARY.md — glossário da linguagem ubíqua e mapa dos contextos delimitados. Base para nomes de
   classes, métodos, variáveis e testes.
@@ -205,7 +205,7 @@ atualizado evita desvios durante a codificação. Os dois primeiros são carrega
   lógica de negócio de cada um.
 - **[`docs/adr/`](docs/adr/)**: decisões arquiteturais já tomadas e o porquê de cada uma — evita
   reabrir discussões já fechadas; o agente deve apenas segui-las.
-- **[`docs/guidelines/`](docs/guidelines/)**: o que é da linguagem e deste projeto, em complemento às
+- **[`docs/standards/`](docs/standards/)**: o que é da linguagem e deste projeto, em complemento às
   diretrizes comuns do plugin `fst`, para guiar implementações e code reviews.
 
 ---

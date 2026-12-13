@@ -2,77 +2,77 @@ package com.fstengineering.leasilycrm
 
 import com.fstengineering.leasilycrm.parsers.Glossary
 import com.fstengineering.leasilycrm.parsers.ReadmeModules
-import com.fstengineering.leasilycrm.rules.r0000ProjectStructure.CompositionRootRule
-import com.fstengineering.leasilycrm.rules.r0000ProjectStructure.ContextBoundaryRule
-import com.fstengineering.leasilycrm.rules.r0000ProjectStructure.ModulePackagesRule
-import com.fstengineering.leasilycrm.rules.r0000ProjectStructure.ScriptLocationRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.BaseErrorRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.ClockRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.CoroutineContextRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.CrashRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.DomainErrorRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.ExceptionCatchRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.ExceptionLoggerRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.InstantiationRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.LayerImportRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.LibraryImportRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.MapperRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.ModelInstantiationRule
-import com.fstengineering.leasilycrm.rules.r0001CrossCutting.ModelPackageRule
-import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestApisRule
-import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestDeclarationsRule
-import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestFileRule
-import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestImportsRule
-import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestMocksRule
-import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestNamesRule
-import com.fstengineering.leasilycrm.rules.r0002CommonTestGuideline.TestSuppressionRule
-import com.fstengineering.leasilycrm.rules.r0003UnitTestGuideline.UnitTestApisRule
-import com.fstengineering.leasilycrm.rules.r0003UnitTestGuideline.UnitTestDaoRule
-import com.fstengineering.leasilycrm.rules.r0003UnitTestGuideline.UnitTestGroupsRule
-import com.fstengineering.leasilycrm.rules.r0003UnitTestGuideline.UnitTestImportsRule
-import com.fstengineering.leasilycrm.rules.r0003UnitTestGuideline.UnitTestMissingGroupsRule
-import com.fstengineering.leasilycrm.rules.r0004InstrumentedTestGuideline.InstrumentedTestApisRule
-import com.fstengineering.leasilycrm.rules.r0005ViewModelTestGuideline.UnitTestViewModelRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.ComposableRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.InternalVisibilityRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.ManifestRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.ModifierRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.ParcelableRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.PresentationModelsRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.UiEventRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.UiScopeRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.ViewModelBaseRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.ViewModelContractRule
-import com.fstengineering.leasilycrm.rules.r0006PresentationGuideline.ViewModelStateRule
-import com.fstengineering.leasilycrm.rules.r0007ApplicationGuideline.ApplicationInvariantRule
-import com.fstengineering.leasilycrm.rules.r0007ApplicationGuideline.ApplicationModelsRule
-import com.fstengineering.leasilycrm.rules.r0007ApplicationGuideline.UseCaseRule
-import com.fstengineering.leasilycrm.rules.r0008DomainGuideline.DomainIsolationRule
-import com.fstengineering.leasilycrm.rules.r0008DomainGuideline.DomainModelRule
-import com.fstengineering.leasilycrm.rules.r0008DomainGuideline.DomainServiceRule
-import com.fstengineering.leasilycrm.rules.r0009InfraGuideline.DataSourceRule
-import com.fstengineering.leasilycrm.rules.r0009InfraGuideline.EntityPackageRule
-import com.fstengineering.leasilycrm.rules.r0009InfraGuideline.InfraNamingRule
-import com.fstengineering.leasilycrm.rules.r0010InterfaceDesignGuideline.GlobalStateRule
-import com.fstengineering.leasilycrm.rules.r0010InterfaceDesignGuideline.InterfaceRule
-import com.fstengineering.leasilycrm.rules.r0010InterfaceDesignGuideline.PartialMockRule
-import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.DebugLogRule
-import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.ErrorWhenRule
-import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.GenericCatchRule
-import com.fstengineering.leasilycrm.rules.r0011ErrorHandlingGuideline.UnrecoverableCatchRule
-import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.CommentedCodeRule
-import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.DeclarationCommentRule
-import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.HiddenKDocRule
-import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.IssueNumberRule
-import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.MaskingKDocRule
-import com.fstengineering.leasilycrm.rules.r0012CommentsGuideline.TodoRule
-import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.AccentRule
-import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.ExtraWordRule
-import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.GlossaryVocabularyRule
-import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.PrepositionRule
-import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.QualifiedNameRule
-import com.fstengineering.leasilycrm.rules.r0013NamingGuideline.SingleLetterNameRule
-import com.fstengineering.leasilycrm.rules.r0014CodeLayoutGuideline.FormatterSuppressionRule
+import com.fstengineering.leasilycrm.rules.allTests.TestApisRule
+import com.fstengineering.leasilycrm.rules.allTests.TestDeclarationsRule
+import com.fstengineering.leasilycrm.rules.allTests.TestFileRule
+import com.fstengineering.leasilycrm.rules.allTests.TestImportsRule
+import com.fstengineering.leasilycrm.rules.allTests.TestMocksRule
+import com.fstengineering.leasilycrm.rules.allTests.TestNamesRule
+import com.fstengineering.leasilycrm.rules.allTests.TestSuppressionRule
+import com.fstengineering.leasilycrm.rules.application.ApplicationInvariantRule
+import com.fstengineering.leasilycrm.rules.application.ApplicationModelsRule
+import com.fstengineering.leasilycrm.rules.application.UseCaseRule
+import com.fstengineering.leasilycrm.rules.codeLayout.FormatterSuppressionRule
+import com.fstengineering.leasilycrm.rules.comments.CommentedCodeRule
+import com.fstengineering.leasilycrm.rules.comments.DeclarationCommentRule
+import com.fstengineering.leasilycrm.rules.comments.HiddenKDocRule
+import com.fstengineering.leasilycrm.rules.comments.IssueNumberRule
+import com.fstengineering.leasilycrm.rules.comments.MaskingKDocRule
+import com.fstengineering.leasilycrm.rules.comments.TodoRule
+import com.fstengineering.leasilycrm.rules.crossCutting.BaseErrorRule
+import com.fstengineering.leasilycrm.rules.crossCutting.ClockRule
+import com.fstengineering.leasilycrm.rules.crossCutting.CoroutineContextRule
+import com.fstengineering.leasilycrm.rules.crossCutting.CrashRule
+import com.fstengineering.leasilycrm.rules.crossCutting.DomainErrorRule
+import com.fstengineering.leasilycrm.rules.crossCutting.ExceptionCatchRule
+import com.fstengineering.leasilycrm.rules.crossCutting.ExceptionLoggerRule
+import com.fstengineering.leasilycrm.rules.crossCutting.InstantiationRule
+import com.fstengineering.leasilycrm.rules.crossCutting.LayerImportRule
+import com.fstengineering.leasilycrm.rules.crossCutting.LibraryImportRule
+import com.fstengineering.leasilycrm.rules.crossCutting.MapperRule
+import com.fstengineering.leasilycrm.rules.crossCutting.ModelInstantiationRule
+import com.fstengineering.leasilycrm.rules.crossCutting.ModelPackageRule
+import com.fstengineering.leasilycrm.rules.domain.DomainIsolationRule
+import com.fstengineering.leasilycrm.rules.domain.DomainModelRule
+import com.fstengineering.leasilycrm.rules.domain.DomainServiceRule
+import com.fstengineering.leasilycrm.rules.errorHandling.DebugLogRule
+import com.fstengineering.leasilycrm.rules.errorHandling.ErrorWhenRule
+import com.fstengineering.leasilycrm.rules.errorHandling.GenericCatchRule
+import com.fstengineering.leasilycrm.rules.errorHandling.UnrecoverableCatchRule
+import com.fstengineering.leasilycrm.rules.infra.DataSourceRule
+import com.fstengineering.leasilycrm.rules.infra.EntityPackageRule
+import com.fstengineering.leasilycrm.rules.infra.InfraNamingRule
+import com.fstengineering.leasilycrm.rules.instrumentedTests.InstrumentedTestApisRule
+import com.fstengineering.leasilycrm.rules.interfaceDesign.GlobalStateRule
+import com.fstengineering.leasilycrm.rules.interfaceDesign.InterfaceRule
+import com.fstengineering.leasilycrm.rules.interfaceDesign.PartialMockRule
+import com.fstengineering.leasilycrm.rules.naming.AccentRule
+import com.fstengineering.leasilycrm.rules.naming.ExtraWordRule
+import com.fstengineering.leasilycrm.rules.naming.GlossaryVocabularyRule
+import com.fstengineering.leasilycrm.rules.naming.PrepositionRule
+import com.fstengineering.leasilycrm.rules.naming.QualifiedNameRule
+import com.fstengineering.leasilycrm.rules.naming.SingleLetterNameRule
+import com.fstengineering.leasilycrm.rules.presentation.ComposableRule
+import com.fstengineering.leasilycrm.rules.presentation.InternalVisibilityRule
+import com.fstengineering.leasilycrm.rules.presentation.ManifestRule
+import com.fstengineering.leasilycrm.rules.presentation.ModifierRule
+import com.fstengineering.leasilycrm.rules.presentation.ParcelableRule
+import com.fstengineering.leasilycrm.rules.presentation.PresentationModelsRule
+import com.fstengineering.leasilycrm.rules.presentation.UiEventRule
+import com.fstengineering.leasilycrm.rules.presentation.UiScopeRule
+import com.fstengineering.leasilycrm.rules.presentation.ViewModelBaseRule
+import com.fstengineering.leasilycrm.rules.presentation.ViewModelContractRule
+import com.fstengineering.leasilycrm.rules.presentation.ViewModelStateRule
+import com.fstengineering.leasilycrm.rules.projectStructure.CompositionRootRule
+import com.fstengineering.leasilycrm.rules.projectStructure.ContextBoundaryRule
+import com.fstengineering.leasilycrm.rules.projectStructure.ModulePackagesRule
+import com.fstengineering.leasilycrm.rules.projectStructure.ScriptLocationRule
+import com.fstengineering.leasilycrm.rules.unitTests.UnitTestApisRule
+import com.fstengineering.leasilycrm.rules.unitTests.UnitTestDaoRule
+import com.fstengineering.leasilycrm.rules.unitTests.UnitTestGroupsRule
+import com.fstengineering.leasilycrm.rules.unitTests.UnitTestImportsRule
+import com.fstengineering.leasilycrm.rules.unitTests.UnitTestMissingGroupsRule
+import com.fstengineering.leasilycrm.rules.viewModelTests.UnitTestViewModelRule
 import com.fstengineering.leasilycrm.sources.VersionedFiles
 import com.lemonappdev.konsist.api.Konsist
 import org.amshove.kluent.shouldBeEmpty
@@ -237,8 +237,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Padrões comuns de teste (0002)")
-    inner class CommonTestGuidelineTests {
+    @DisplayName("Padrões comuns de teste")
+    inner class CommonTestStandardTests {
         @Test
         fun `Deve manter os mocks só nas fronteiras quando o código evolui`() {
             val ruleViolations = TestMocksRule.violations(Konsist.scopeFromProject())
@@ -293,8 +293,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Testes unitários (0003)")
-    inner class UnitTestGuidelineTests {
+    @DisplayName("Testes unitários")
+    inner class UnitTestStandardTests {
         @Test
         fun `Deve agrupar os testes por método público do SUT quando o código de teste evolui`() {
             val ruleViolations = UnitTestGroupsRule.violations(Konsist.scopeFromProject())
@@ -332,8 +332,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Testes instrumentados (0004)")
-    inner class InstrumentedTestGuidelineTests {
+    @DisplayName("Testes instrumentados")
+    inner class InstrumentedTestStandardTests {
         @Test
         fun `Deve manter os testes instrumentados nas APIs do seu nível quando o código de teste evolui`() {
             val ruleViolations = InstrumentedTestApisRule.violations(Konsist.scopeFromProject())
@@ -343,8 +343,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Testes de ViewModel (0005)")
-    inner class ViewModelTestGuidelineTests {
+    @DisplayName("Testes de ViewModel")
+    inner class ViewModelTestStandardTests {
         @Test
         fun `Deve anotar os testes de tela com o dispatcher de teste quando o código de teste evolui`() {
             val ruleViolations = UnitTestViewModelRule.violations(Konsist.scopeFromProject())
@@ -354,8 +354,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Apresentação (0006)")
-    inner class PresentationGuidelineTests {
+    @DisplayName("Apresentação")
+    inner class PresentationStandardTests {
         @Test
         fun `Deve manter as telas independentes da aplicação quando o código evolui`() {
             val ruleViolations = ViewModelBaseRule.violations(Konsist.scopeFromProject())
@@ -441,8 +441,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Aplicação (0007)")
-    inner class ApplicationGuidelineTests {
+    @DisplayName("Aplicação")
+    inner class ApplicationStandardTests {
         @Test
         fun `Deve manter os casos de uso no formato da camada quando o código evolui`() {
             val ruleViolations = UseCaseRule.violations(Konsist.scopeFromProject())
@@ -466,8 +466,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Domínio (0008)")
-    inner class DomainGuidelineTests {
+    @DisplayName("Domínio")
+    inner class DomainStandardTests {
         @Test
         fun `Deve manter o domínio puro quando o código evolui`() {
             val ruleViolations = DomainIsolationRule.violations(Konsist.scopeFromProject())
@@ -491,8 +491,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Infra (0009)")
-    inner class InfraGuidelineTests {
+    @DisplayName("Infra")
+    inner class InfraStandardTests {
         @Test
         fun `Deve manter o acesso ao banco no formato da camada quando o código evolui`() {
             val ruleViolations = DataSourceRule.violations(Konsist.scopeFromProject())
@@ -516,8 +516,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Design de interfaces (0010)")
-    inner class InterfaceDesignGuidelineTests {
+    @DisplayName("Design de interfaces")
+    inner class InterfaceDesignStandardTests {
         @Test
         fun `Deve manter as interfaces com 2 ou mais implementações e sem Impl quando o código evolui`() {
             val ruleViolations = InterfaceRule.violations(Konsist.scopeFromProject())
@@ -541,8 +541,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Tratamento de erros (0011)")
-    inner class ErrorHandlingGuidelineTests {
+    @DisplayName("Tratamento de erros")
+    inner class ErrorHandlingStandardTests {
         @Test
         fun `Deve manter a captura genérica na borda quando o código evolui`() {
             val ruleViolations = GenericCatchRule.violations(Konsist.scopeFromProject())
@@ -573,8 +573,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Comentários (0012)")
-    inner class CommentsGuidelineTests {
+    @DisplayName("Comentários")
+    inner class CommentsStandardTests {
         @Test
         fun `Deve manter os comentários sem número de issue quando o repositório evolui`() {
             val files = versionedFiles()
@@ -634,8 +634,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Nomes (0013)")
-    inner class NamingGuidelineTests {
+    @DisplayName("Nomes")
+    inner class NamingStandardTests {
         @Test
         fun `Deve manter as camadas de negócio sem palavra extra no nome quando elas evoluem`() {
             val files = versionedFiles()
@@ -700,8 +700,8 @@ class ArchitectureRulesTest {
     }
 
     @Nested
-    @DisplayName("Layout de código (0014)")
-    inner class CodeLayoutGuidelineTests {
+    @DisplayName("Layout de código")
+    inner class CodeLayoutStandardTests {
         @Test
         fun `Deve manter o formatador ligado em todo o código quando ele evolui`() {
             val files = versionedFiles()

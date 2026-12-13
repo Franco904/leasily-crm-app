@@ -15,7 +15,7 @@ import org.koin.test.KoinTestRule
 import org.koin.test.inject
 
 /**
- * Base de teste instrumentado (`docs/guidelines/0004-integration-tests.md`): a cada caso de teste,
+ * Base de teste instrumentado (`docs/standards/integration-tests.md`): a cada caso de teste,
  * sobe o Koin com banco Room in-memory novo e [AppDateTimeProvider] fake, e os descarta ao fim.
  * O Koin do app não sobe nos testes: o [IntegrationTestRunner] usa o [IntegrationTestApplication].
  */
