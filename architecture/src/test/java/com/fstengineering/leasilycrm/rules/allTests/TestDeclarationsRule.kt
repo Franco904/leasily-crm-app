@@ -24,7 +24,7 @@ object TestDeclarationsRule {
     /**
      * Avalia as declarações do arquivo com testes:
      *
-     * - a classe deve declarar, na ordem da diretriz 0002: mocks, `sut`, constantes,
+     * - a classe deve declarar, na ordem da diretriz `all-tests`: mocks, `sut`, constantes,
      *   setUp/tearDown, testes e auxiliares;
      * - o mock deve terminar em `Mock`;
      * - o mock deve ser `val` inicializado na declaração;
