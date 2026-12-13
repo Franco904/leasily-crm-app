@@ -28,7 +28,18 @@ class ThemeTokenRuleTest {
         }
 
         @Test
-        fun `Deve aceitar o estilo quando a UI usa token do tema ou o estilo fica no tema`(
+        fun `Deve reportar o estilo de texto quando a pasta de tema não é a do core`(
+            @TempDir dir: File,
+        ) {
+            plant(dir, "foo.presentation.theme", "Foo", "val a = TextStyle(color = c)\n")
+
+            val result = ThemeTokenRule.violations(scopeOf(dir))
+
+            result.size shouldBeEqualTo 1
+        }
+
+        @Test
+        fun `Deve aceitar o estilo quando a UI usa token do tema`(
             @TempDir dir: File,
         ) {
             plant(
@@ -38,7 +49,30 @@ class ThemeTokenRuleTest {
                 "val a = MaterialTheme.typography.titleMedium.copy(color = c)\n" +
                     "val b = \"TextStyle(\" // TextStyle(\n",
             )
+
+            val result = ThemeTokenRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve aceitar a construção do estilo quando ela fica no tema`(@TempDir dir: File) {
             plant(dir, "core.presentation.theme", "Bar", "val a = TextStyle(color = c)\n")
+
+            val result = ThemeTokenRule.violations(scopeOf(dir))
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve aceitar a construção do estilo quando ela fica em teste`(@TempDir dir: File) {
+            plant(
+                dir,
+                "foo.presentation",
+                "FooTest",
+                "val a = TextStyle(color = c)\n",
+                sourceSet = "test",
+            )
 
             val result = ThemeTokenRule.violations(scopeOf(dir))
 
@@ -48,9 +82,15 @@ class ThemeTokenRuleTest {
 
     private fun scopeOf(dir: File) = Konsist.scopeFromExternalDirectory(dir.absolutePath)
 
-    private fun plant(dir: File, subpackage: String, name: String, content: String) {
+    private fun plant(
+        dir: File,
+        subpackage: String,
+        name: String,
+        content: String,
+        sourceSet: String = "main",
+    ) {
         val full = "com.fstengineering.leasilycrm.$subpackage"
-        File(dir, "src/main/java/${full.replace('.', '/')}/$name.kt")
+        File(dir, "src/$sourceSet/java/${full.replace('.', '/')}/$name.kt")
             .also { it.parentFile.mkdirs() }
             .writeText("package $full\n\n$content\n")
     }

@@ -421,7 +421,7 @@ class ArchitectureRulesTest {
         }
 
         @Test
-        fun `Deve manter o estilo de texto e a cor da UI nos tokens do tema quando o código evolui`() {
+        fun `Deve manter o estilo de texto da UI nos tokens do tema quando o código evolui`() {
             val ruleViolations = ThemeTokenRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
