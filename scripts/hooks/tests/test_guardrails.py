@@ -12,7 +12,7 @@ GUARDRAILS = (
 LEFT_TO_THE_CI = (
     "architecture/src/test/java/NovaRuleTest.kt",
     "codeLayout/build.gradle.kts",
-    "docs/guidelines/0002-all-tests.md",
+    "docs/standards/0002-all-tests.md",
     "scripts/format/format.sh",
     ".editorconfig",
     "app/.editorconfig",
@@ -37,7 +37,7 @@ class GuardrailCase(HookCase):
     def setUp(self):
         super().setUp()
         for path in (
-            "architecture/src", "codeLayout", "docs/guidelines", "docs/adr", ".github/workflows",
+            "architecture/src", "codeLayout", "docs/standards", "docs/adr", ".github/workflows",
             "scripts/format", "scripts/githooks", "scripts/seed", "ci", ".claude/worktrees/ramo",
         ):
             os.makedirs(os.path.join(self.project_dir, path), exist_ok=True)
@@ -184,32 +184,32 @@ class GuardrailCommandTest(GuardrailCase):
     def test_deve_permitir_comando_quando_altera_o_que_so_o_ci_guarda(self):
         self.assert_allowed(
             "echo x > Makefile",
-            "echo x >> docs/guidelines/0012-comments.md",
+            "echo x >> docs/standards/0012-comments.md",
             "echo x >| .editorconfig",
             "cat > architecture/src/Nova.kt <<'FIM'\nx\nFIM",
             "rm Makefile",
             "rm -f architecture/src/Nova.kt",
             "mv settings.gradle.kts antigo.kts",
-            "mv README.md docs/guidelines/README.md",
+            "mv README.md docs/standards/README.md",
             "cp README.md Makefile",
             "ln -sf README.md Makefile",
-            "rsync -a /tmp/x/ docs/guidelines/",
+            "rsync -a /tmp/x/ docs/standards/",
             "truncate -s 0 Makefile",
             "sed -i '' s/a/b/ Makefile",
             "sed -i.bak -e s/a/b/ .editorconfig",
             "git mv Makefile Makefile.antigo",
             "git rm -r codeLayout",
-            "git checkout main -- docs/guidelines",
+            "git checkout main -- docs/standards",
             "git restore --source=main Makefile",
-            "git -C docs restore guidelines",
-            "cd docs/guidelines && rm 0012-comments.md",
+            "git -C docs restore standards",
+            "cd docs/standards && rm 0012-comments.md",
             "cd architecture; echo x > build.gradle.kts",
             "bash -c 'rm Makefile'",
             "mv docs documentos",
             "rm *.kts",
             "mv Make* /tmp",
             "find architecture -name '*.kt' -exec sed -i '' s/a/b/ {} +",
-            "find docs/guidelines -type f -exec truncate -s 0 {} \\;",
+            "find docs/standards -type f -exec truncate -s 0 {} \\;",
             "rm -rf architecture/build",
             "./gradlew :architecture:test > architecture/build/log.txt 2>&1",
         )

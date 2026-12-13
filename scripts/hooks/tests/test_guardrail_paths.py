@@ -16,7 +16,7 @@ HOOK_LIST = (
 CI_ONLY = (
     "architecture/build.gradle.kts",
     "codeLayout/src/main/kotlin/Main.kt",
-    "docs/guidelines/0002-all-tests.md",
+    "docs/standards/0002-all-tests.md",
     "scripts/format/format.sh",
     ".editorconfig",
     "app/.editorconfig",

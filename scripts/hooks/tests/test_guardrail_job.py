@@ -13,7 +13,7 @@ SCRIPT = guardrail_job.__file__
 GUARDRAILS = (
     "architecture/build.gradle.kts",
     "codeLayout/src/main/kotlin/Main.kt",
-    "docs/guidelines/0002-all-tests.md",
+    "docs/standards/0002-all-tests.md",
     ".github/workflows/pr.yml",
     "scripts/format/format.sh",
     "scripts/githooks/pre-commit",
@@ -67,11 +67,11 @@ class GuardrailJobTest(unittest.TestCase):
         self.assertIsNone(self.failure(*OTHERS))
 
     def test_deve_reprovar_quando_o_arquivo_sai_de_um_guardrail(self):
-        files = [{"filename": "docs/antiga.md", "previous_filename": "docs/guidelines/0012-comments.md"}]
+        files = [{"filename": "docs/antiga.md", "previous_filename": "docs/standards/0012-comments.md"}]
 
         reason = guardrail_job.failure(pull_request(files), files)
 
-        self.assertIn("docs/guidelines/0012-comments.md", reason)
+        self.assertIn("docs/standards/0012-comments.md", reason)
 
     def test_deve_aprovar_quando_a_execucao_vem_da_aplicacao_da_label_de_liberacao(self):
         self.assertIsNone(self.failure("Makefile", action="labeled", label="guardrails-ok"))
@@ -124,10 +124,10 @@ class GuardrailJobProcessTest(unittest.TestCase):
         self.assertIn("::error::o PR altera guardrails: Makefile", result.stdout)
 
     def test_deve_falhar_quando_o_pr_toca_o_que_o_hook_libera_ao_agente(self):
-        result = self.run_job("docs/guidelines/0012-comments.md")
+        result = self.run_job("docs/standards/0012-comments.md")
 
         self.assertEqual(1, result.returncode, result.stderr)
-        self.assertIn("docs/guidelines/0012-comments.md", result.stdout)
+        self.assertIn("docs/standards/0012-comments.md", result.stdout)
 
     def test_deve_terminar_com_sucesso_quando_o_pr_nao_toca_guardrail(self):
         result = self.run_job("README.md")
