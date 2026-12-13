@@ -80,11 +80,29 @@ Os hooks de `scripts/hooks/` bloqueiam comandos destrutivos e a alteração dos 
 
 - **Antes de alterar código:** o agente deve invocar `/fst:standards` com `naming` e os slugs que a
   tarefa toca: a camada, `tests` (um só slug para todos os níveis de teste) e, quando couber,
-  `interface-design` e `error-handling`. O slug é o nome do arquivo de `docs/standards/` sem o
-  número (`presentation-layer`, `application-layer`), e o agente deve ler a base
+  `interface-design` e `error-handling`. O slug é o nome do arquivo de `docs/standards/`
+  (`presentation-layer`, `application-layer`), e o agente deve ler a base
   e o complemento de todos os slugs antes da primeira edição.
 - **Ao concluir alteração em código de produção fora da `/fst:tdd`:** o agente deve invocar
   `/fst:verify`.
+
+---
+
+## Paralelismo
+
+O dev autoriza, de forma durável, o uso de subagentes: o agente deve dividir o trabalho em frentes
+independentes e rodá-las em paralelo, sem esperar pedido.
+
+- **Quando:** a tarefa tem 2 ou mais frentes que não dependem uma da outra (arquivos ou
+  repositórios distintos, pesquisa e implementação separadas). O agente deve disparar todas na
+  mesma mensagem, em segundo plano, e usar o tempo de espera no que é só dele.
+- **Quando não:** a frente depende do resultado da outra, ou as duas editam o mesmo arquivo. O
+  agente não deve paralelizar o que se sobrepõe.
+- **Prompt do subagente:** deve trazer o contexto completo, os arquivos que ele pode e não pode
+  tocar, e o formato curto da resposta. O subagente não deve commitar nem fazer push; o agente
+  principal revisa o resultado e commita com caminhos.
+- **Worktree:** o subagente em worktree não commita (pois o Spotless falha). Quando houver worktree,
+  o agente deve pedir patches e aplicá-los no repositório principal.
 
 ---
 

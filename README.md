@@ -1,4 +1,4 @@
-Leasy CRM
+Leasily CRM
 ===========
 
 Aplicativo mobile Android para automação de processos de CRM especializado na intermediação de
@@ -162,12 +162,12 @@ padrão — interface só com polimorfismo de runtime.
 As convenções de cada camada — responsabilidades, dependências permitidas, nomenclatura — vivem em
 `docs/standards/`:
 
-| Camada          | Documentação                                                                                  |
-|-----------------|-----------------------------------------------------------------------------------------------|
+| Camada          | Documentação                                                    |
+|-----------------|-----------------------------------------------------------------|
 | `presentation/` | [`presentation-layer.md`](docs/standards/presentation-layer.md) |
-| `application/`  | [`application-layer.md`](docs/standards/application-layer.md)                         |
-| `domain/`       | [`domain-layer.md`](docs/standards/domain-layer.md)               |
-| `infra/`        | [`infra-layer.md`](docs/standards/infra-layer.md)     |
+| `application/`  | [`application-layer.md`](docs/standards/application-layer.md)   |
+| `domain/`       | [`domain-layer.md`](docs/standards/domain-layer.md)             |
+| `infra/`        | [`infra-layer.md`](docs/standards/infra-layer.md)               |
 
 **Matriz de camadas** (produção, verificada pelos testes de arquitetura):
 
@@ -196,8 +196,8 @@ Quais camadas um módulo precisa depende da classificação do seu subdomínio
 
 A leitura de `GLOSSARY.md`, `SUBDOMAINS.md` e de `docs/` é **obrigatória e recorrente** — antes de
 implementar uma tarefa e antes de revisar um PR, não apenas no onboarding. Ela evolui; manter-se
-atualizado evita desvios durante a codificação. Os dois primeiros são carregados no contexto do agente
-(`@`), e o agente lê as diretrizes pela skill `/fst:standards` (ver `AGENTS.md`).
+atualizado evita desvios durante a codificação. Os dois primeiros são carregados no contexto do
+agente (`@`), e o agente lê as diretrizes pela skill `/fst:standards` (ver `AGENTS.md`).
 
 - @GLOSSARY.md — glossário da linguagem ubíqua e mapa dos contextos delimitados. Base para nomes de
   classes, métodos, variáveis e testes.
@@ -214,8 +214,8 @@ atualizado evita desvios durante a codificação. Os dois primeiros são carrega
 
 Fornecidas pelo plugin `fst` (marketplace `skills`,
 repo [Franco904/skills](https://github.com/Franco904/skills)).
-Comandos com prefixo `/fst:` (ex.: `/fst:grill-me`, `/fst:tdd`, `/fst:pr`). Instalação e contrato com o
-projeto: README do repo.
+Comandos com prefixo `/fst:` (ex.: `/fst:grill-me`, `/fst:tdd`, `/fst:pr`). Instalação e contrato
+com o projeto: README do repo.
 
 ---
 
