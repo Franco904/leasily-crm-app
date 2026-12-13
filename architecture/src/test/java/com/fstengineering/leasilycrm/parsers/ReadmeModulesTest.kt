@@ -57,8 +57,8 @@ class ReadmeModulesTest {
 
                 ## Arquitetura
 
-                | `presentation` | Guideline |
-                | `infra`        | Guideline |
+                | `presentation` | Documentação |
+                | `infra`        | Documentação |
             """.trimIndent()
 
             val result = ReadmeModules.parse(readme)

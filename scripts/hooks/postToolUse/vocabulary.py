@@ -8,7 +8,7 @@ _SECTION_HEADING = "## Linguagem"
 _AVOID_LABEL = "_Evitar_:"
 _TERM = re.compile(r"\*\*(.+?)\*\*")
 _QUALIFIER = re.compile(r"\s*\(.*?\)")
-# As preposições da diretriz de nomes (0013): o código escreve o termo sem elas.
+# As preposições da diretriz `naming`: o código escreve o termo sem elas.
 _PREPOSITIONS = {"de", "da", "do", "das", "dos", "em", "no", "na", "nos", "nas", "para", "com"}
 
 

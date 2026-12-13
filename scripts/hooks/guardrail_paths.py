@@ -13,7 +13,7 @@ _HOOK_FOLDERS = (".github/workflows", "scripts/githooks", "scripts/hooks", "ci")
 _SETTINGS_FOLDER = ".claude"
 _SETTINGS_NAME = "settings*.json"
 
-_REVIEWED_FOLDERS = ("architecture", "codeLayout", "docs/guidelines", "scripts/format")
+_REVIEWED_FOLDERS = ("architecture", "codeLayout", "docs/standards", "scripts/format")
 _REVIEWED_FILES = ("Makefile", "build.gradle.kts", "settings.gradle.kts")
 # Saída de build, que o git ignora, dentro de pasta revisada.
 _BUILD_OUTPUTS = ("architecture/build", "codeLayout/build")
