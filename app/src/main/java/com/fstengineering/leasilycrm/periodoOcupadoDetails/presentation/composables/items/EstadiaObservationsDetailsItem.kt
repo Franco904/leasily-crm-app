@@ -18,7 +18,7 @@ fun EstadiaObservationsDetailsItem(
         icon = Icons.AutoMirrored.Outlined.Notes,
         label = stringResource(
             when {
-                isPeriodoIndisponivel -> R.string.estadia_registration_periodo_indisponivel_observations_label
+                isPeriodoIndisponivel -> R.string.periodo_indisponivel_registration_observations_label
                 else -> R.string.estadia_registration_observations_label
             },
         ),

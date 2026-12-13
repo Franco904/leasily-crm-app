@@ -117,12 +117,12 @@ fun EstadiaRegistrationTopAppBar(
                         text = stringResource(
                             when {
                                 isEditing -> {
-                                    if (isPeriodoIndisponivel) R.string.estadia_registration_periodo_indisponivel_top_app_bar_title_edit
+                                    if (isPeriodoIndisponivel) R.string.periodo_indisponivel_registration_top_app_bar_title_edit
                                     else R.string.estadia_registration_top_app_bar_title_edit
                                 }
 
                                 else -> {
-                                    if (isPeriodoIndisponivel) R.string.estadia_registration_periodo_indisponivel_top_app_bar_title_create
+                                    if (isPeriodoIndisponivel) R.string.periodo_indisponivel_registration_top_app_bar_title_create
                                     else R.string.estadia_registration_top_app_bar_title_create
                                 }
                             },

@@ -18,7 +18,7 @@ fun EstadiaCheckOutTimeFormField(
 ) {
     FormTextField(
         label = stringResource(
-            if (isPeriodoIndisponivel) R.string.estadia_registration_periodo_indisponivel_end_time_label
+            if (isPeriodoIndisponivel) R.string.periodo_indisponivel_registration_end_time_label
             else R.string.estadia_registration_check_out_time_label
         ),
         value = when {

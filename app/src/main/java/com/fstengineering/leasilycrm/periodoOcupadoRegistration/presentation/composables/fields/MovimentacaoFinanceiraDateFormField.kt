@@ -20,7 +20,7 @@ fun MovimentacaoFinanceiraDateFormField(
     modifier: Modifier = Modifier,
 ) {
     FormTextField(
-        label = stringResource(R.string.estadia_registration_transfers_date_column_header),
+        label = stringResource(R.string.estadia_registration_movimentacoes_financeiras_date_column_header),
         value = when {
             movimentacaoFinanceiraDate != null -> {
                 stringResource(
