@@ -288,21 +288,21 @@ class GuardrailCommandTest(GuardrailCase):
 class PreCommitBypassTest(GuardrailCase):
     def test_deve_negar_comando_quando_pula_ou_troca_o_hook_do_git(self):
         self.assert_denied(
-            "git commit --no-verify -m x",
-            "git commit --no-verif -m x",
-            "git commit -n -m x",
-            "git commit -anm x",
-            "git commit -S -n -m x",
+            "git commit --no-verify -m x -- app",
+            "git commit --no-verif -m x -- app",
+            "git commit -n -m x -- app",
+            "git commit -anm x -- app",
+            "git commit -S -n -m x -- app",
             "git merge --no-verify ramo",
             "git push --no-verify",
-            "git -c core.hooksPath=/dev/null commit -m x",
-            "git -c CORE.HOOKSPATH= commit -m x",
-            "git --config-env=core.hooksPath=VAZIO commit -m x",
+            "git -c core.hooksPath=/dev/null commit -m x -- app",
+            "git -c CORE.HOOKSPATH= commit -m x -- app",
+            "git --config-env=core.hooksPath=VAZIO commit -m x -- app",
             "git config core.hooksPath /dev/null",
             "git config --local core.hooksPath x",
             "git config --unset core.hooksPath",
             "git config set core.hooksPath x",
-            "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=x git commit -m x",
+            "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=x git commit -m x -- app",
             "export GIT_CONFIG_PARAMETERS=\"'core.hooksPath'='x'\"",
         )
 
