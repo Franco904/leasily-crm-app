@@ -162,12 +162,12 @@ padrão — interface só com polimorfismo de runtime.
 As convenções de cada camada — responsabilidades, dependências permitidas, nomenclatura — vivem em
 `docs/standards/`:
 
-| Camada          | Guideline                                                                                                |
-|-----------------|----------------------------------------------------------------------------------------------------------|
-| `presentation/` | [`presentation-jetpack-compose-mvvm.md`](docs/standards/presentation-jetpack-compose-mvvm.md) |
-| `application/`  | [`application-use-cases.md`](docs/standards/application-use-cases.md)                         |
-| `domain/`       | [`domain-aggregates-services.md`](docs/standards/domain-aggregates-services.md)               |
-| `infra/`        | [`infra-repositories-data-sources.md`](docs/standards/infra-repositories-data-sources.md)     |
+| Camada          | Documentação                                                                                  |
+|-----------------|-----------------------------------------------------------------------------------------------|
+| `presentation/` | [`presentation-layer.md`](docs/standards/presentation-layer.md) |
+| `application/`  | [`application-layer.md`](docs/standards/application-layer.md)                         |
+| `domain/`       | [`domain-layer.md`](docs/standards/domain-layer.md)               |
+| `infra/`        | [`infra-layer.md`](docs/standards/infra-layer.md)     |
 
 **Matriz de camadas** (produção, verificada pelos testes de arquitetura):
 

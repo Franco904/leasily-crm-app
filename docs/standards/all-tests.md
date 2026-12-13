@@ -85,5 +85,5 @@ A apresentação mocka UseCases e Repositories/DataSources, que são fronteira p
   função ficam livres.
 - `mockkStatic`, `mockkObject` e `mockkConstructor` não devem ser usados: instrumentam o bytecode e
   degradam a suíte inteira. A chamada estática de plataforma deve ir para a borda (`Uri` só no
-  Composable e no DataSource de arquivo, `presentation-jetpack-compose-mvvm`) ou ser substituída por injeção (o backend do
-  `ExceptionLogger` cai em no-op quando o Koin não sobe, `infra-repositories-data-sources`).
+  Composable e no DataSource de arquivo, `presentation-layer`) ou ser substituída por injeção (o backend do
+  `ExceptionLogger` cai em no-op quando o Koin não sobe, `infra-layer`).

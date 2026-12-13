@@ -24,10 +24,10 @@ porque a mensagem da falha traz a correção.
   nem tipo aninhado público. O `invoke` recebe até 3 parâmetros diretos; com 4+, um único
   `CommandModel` ou `QueryModel`.
 - **Coroutine-native:** `suspend`, sem `withContext` próprio (a main-safety é da ponta de `infra/`,
-  `infra-repositories-data-sources.md`). `withContext`, `flowOn`, `runBlocking` e `Dispatchers`
+  `infra-layer.md`). `withContext`, `flowOn`, `runBlocking` e `Dispatchers`
   ficam em `infra/` e `di/`; a transação (`DatabaseAdapter`, `withTransaction`) fica em
   `application/` e `di/`.
-- **A invariante de negócio é da factory do agregado** (`domain-aggregates-services.md`), e a
+- **A invariante de negócio é da factory do agregado** (`domain-layer.md`), e a
   camada inteira não cita `DomainError` nem `ValidationErrors`: o erro vem da factory ou de `infra/`
   e é repassado. Orquestração trivial fica inline no UseCase, como a derivação de parâmetro
   (`comissao = comissaoEstadia ?: comissaoPadraoImovel`).
@@ -44,8 +44,8 @@ porque a mensagem da falha traz a correção.
   por vários UseCases, política transversal (validação de sessão, permissão de rede por dados móveis)
   ou fachada de vários passos. Também mora nele a composição de 2+ `ReadDataSource`s de tecnologias
   distintas quando ela tem complexidade real a esconder (ver "Read-side" em
-  `infra-repositories-data-sources.md`).
-- O **Domain Service** (`domain-aggregates-services.md`) é puro e isolado, e mora em `domain/`.
+  `infra-layer.md`).
+- O **Domain Service** (`domain-layer.md`) é puro e isolado, e mora em `domain/`.
 
 ## CQRS: escrita e leitura são assimétricas de propósito
 
@@ -72,7 +72,7 @@ A assimetria **reduz** o custo da leitura, não o enriquece.
   transformação condicional; a transformação complexa que é lógica de domínio genuína vai para um
   Domain Service). O teste da exclusão pergunta: *existe regra que filtra, autoriza ou transforma o
   ReadModel antes da tela, que não seja do SQL nem do ViewModel?* Sem ela, o ViewModel chama o
-  `ReadDataSource` direto (`presentation-jetpack-compose-mvvm.md`).
+  `ReadDataSource` direto (`presentation-layer.md`).
 
 ## CommandModel
 
@@ -94,7 +94,7 @@ A assimetria **reduz** o custo da leitura, não o enriquece.
 ## ReadModel
 
 - É o contrato de leitura, modelado pela **necessidade da tela**, não pelo schema. O `ReadDataSource`
-  (`infra-repositories-data-sources.md`) o produz; o ViewModel, ou o UseCase de leitura quando
+  (`infra-layer.md`) o produz; o ViewModel, ou o UseCase de leitura quando
   existir, o consome.
 - Mora sempre em `application/models/`, inclusive no subdomínio de Suporte sem UseCase: o módulo tem
   `application/models/` sem `application/useCases/`.
@@ -102,10 +102,10 @@ A assimetria **reduz** o custo da leitura, não o enriquece.
 
 ## Sufixo de tipo no nome do model
 
-Todo model, exceto o Agregado de domínio (`domain-aggregates-services.md`), carrega no nome o
+Todo model, exceto o Agregado de domínio (`domain-layer.md`), carrega no nome o
 sufixo do seu tipo: `ReadModel`, `CommandModel`, `QueryModel`, `Orm`
-(`infra-repositories-data-sources.md`) ou `UiState`
-(`presentation-jetpack-compose-mvvm.md`). O Agregado é o modelo do domínio, não um DTO de
+(`infra-layer.md`) ou `UiState`
+(`presentation-layer.md`). O Agregado é o modelo do domínio, não um DTO de
 fronteira, e a ausência de sufixo o marca; o nome diz a que camada o model pertence.
 
 - O sufixo fixa o pacote: `*ReadModel`, `*CommandModel` e `*QueryModel` em `application/models/`
@@ -121,5 +121,5 @@ fronteira, e a ausência de sufixo o marca; o nome diz a que camada o model pert
 - `application/mappers/` converte **CommandModel → Agregado**, em extension function top-level sobre o
   `CommandModel` (`fun EstadiaCommandModel.toEstadia()`). Só reformata; a validação é da factory do
   agregado.
-- **Agregado → Orm** é de `infra/` (`infra-repositories-data-sources.md`) e o **`UiState`** é de
-  `presentation/` (`presentation-jetpack-compose-mvvm.md`).
+- **Agregado → Orm** é de `infra/` (`infra-layer.md`) e o **`UiState`** é de
+  `presentation/` (`presentation-layer.md`).

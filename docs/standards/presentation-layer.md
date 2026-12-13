@@ -7,7 +7,7 @@ mensagem da falha traz a correção. Do restante, o texto dá o porquê.
 ## Posição da camada
 
 - `presentation/` **depende de** `application/` e, quando a operação dispensa UseCase, de
-  `infra/dataSources` direto (ver `application-use-cases.md`): `ReadDataSource` no read-side sem
+  `infra/dataSources` direto (ver `application-layer.md`): `ReadDataSource` no read-side sem
   regra de negócio; `WriteDataSource` no write-side sem leitura prévia, sem coordenação entre
   agregados e sem transação orquestrada.
 - Toca em `domain/` para validação parcial de campo (perda de foco, edição de form field, formulário
@@ -49,7 +49,7 @@ mensagem da falha traz a correção. Do restante, o texto dá o porquê.
   validação parcial de campo. Valor derivado de função pura e síncrona é propriedade
   (`val x get() = …`); função `get*` não existe, e a leitura de camada inferior é `load…` ou `watch…`
   (privadas). `load<X>` lê uma vez e escreve no `UiState`; `watch<X>` coleta um `Flow` e escreve no
-  `UiState`; `get<X>` fica para quem devolve o valor lido (`infra-repositories-data-sources.md`).
+  `UiState`; `get<X>` fica para quem devolve o valor lido (`infra-layer.md`).
 - **Navegação:** o argumento da rota entra pelo construtor, como `route: Destinations.X`. O módulo de
   DI o converte com `get<SavedStateHandle>().toRoute()`, e o teste só instancia
   `Destinations.X(...)`, porque `toRoute()` depende de `Bundle`. A `Screen` não repassa argumento da
@@ -99,8 +99,8 @@ mensagem da falha traz a correção. Do restante, o texto dá o porquê.
   `AppResult<Agregado>` com `ValidationErrors`
   (`fun ProprietarioDraftFormUiState.Loaded.toProprietario(): AppResult<Proprietario>`). Ele só
   reformata; a validação é da factory, e não há `CommandModel` nesse caso.
-- **Orm → ReadModel** é de `infra/` (`infra-repositories-data-sources.md`) e
-  **CommandModel → Agregado** é de `application/` (`application-use-cases.md`).
+- **Orm → ReadModel** é de `infra/` (`infra-layer.md`) e
+  **CommandModel → Agregado** é de `application/` (`application-layer.md`).
 
 ## Composable
 

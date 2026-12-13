@@ -32,9 +32,9 @@ em uma linha, porque a mensagem da falha traz a correção.
   é por identidade, não por objeto aninhado: a entidade não referencia `domain/entities` de outro
   módulo.
 - **Nome = termo do `GLOSSARY.md`, sem sufixo de tipo.** O Agregado é a raiz que o resto da app
-  referencia e que o `Repository` persiste (`infra-repositories-data-sources.md`); não há marcador
+  referencia e que o `Repository` persiste (`infra-layer.md`); não há marcador
   no código, e a distinção de Entidade é o pacote mais o termo do glossário. A ausência de sufixo o
-  distingue dos DTOs de fronteira (`application-use-cases.md`, "Sufixo de tipo no nome do
+  distingue dos DTOs de fronteira (`application-layer.md`, "Sufixo de tipo no nome do
   model").
 
 ## Value Object
@@ -50,7 +50,7 @@ em uma linha, porque a mensagem da falha traz a correção.
 - Extraia **apenas quando** a lógica é regra de domínio **e** não cabe em nenhum agregado sozinho.
 - Serve o write-side e o **read-side**: a transformação complexa do `ReadModel` que é lógica de
   domínio genuína (não formatação de tela nem responsabilidade do SQL) vai para um Domain Service,
-  acionado por um UseCase de leitura (`application-use-cases.md`).
+  acionado por um UseCase de leitura (`application-layer.md`).
 - I/O, autorização de acesso, permissão de conectividade e orquestração de persistência são de
   UseCase ou Application Service.
 - É puro e isolado como o agregado: um `object` sem estado mutável, que o teste executa de verdade,
@@ -75,4 +75,4 @@ em uma linha, porque a mensagem da falha traz a correção.
 ## Sem porta de saída no domínio
 
 O domínio não declara interface de Repository ou DataSource. A persistência do agregado é de `infra/`
-(Repository concreto, `infra-repositories-data-sources.md`), acionada a partir de `application/`.
+(Repository concreto, `infra-layer.md`), acionada a partir de `application/`.

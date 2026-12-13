@@ -11,4 +11,4 @@ Complementa a diretriz base `interface-design` com o que é de Kotlin e deste pr
   extensão fica fora, porque não guarda valor. O estado compartilhado mora numa instância criada no
   composition root.
 - **Teste da exclusão:** o UseCase raso entre o ViewModel e o DAO é pass-through
-  (`application-use-cases.md`).
+  (`application-layer.md`).

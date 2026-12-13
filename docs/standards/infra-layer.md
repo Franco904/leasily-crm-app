@@ -82,7 +82,7 @@ aparece em uma linha, porque a mensagem da falha traz a correção.
 
 ### Write-side
 
-- **O `<Agregado>WriteDataSource` recebe o Agregado** já validado (`domain-aggregates-services.md`)
+- **O `<Agregado>WriteDataSource` recebe o Agregado** já validado (`domain-layer.md`)
   em `save(...)`, mapeia Agregado → Orm (`infra/mappers/`) e persiste.
 - **A transação dentro de um agregado** (Imóvel + Preços do Imóvel: excluir o pai, inserir o pai,
   obter o id gerado, inserir os filhos) mora no próprio `WriteDataSource`, num
@@ -95,7 +95,7 @@ aparece em uma linha, porque a mensagem da falha traz a correção.
   em que um Repository coordena tecnologias distintas e deixa de ser pass-through. Escrever no SQL e no
   serviço remoto em sequência, no fluxo do Corretor, deixa os dois inconsistentes quando a segunda
   falha.
-- **A atomicidade cross-agregado** é do **UseCase** (`application-use-cases.md`), que orquestra
+- **A atomicidade cross-agregado** é do **UseCase** (`application-layer.md`), que orquestra
   `WriteDataSource`s de agregados distintos numa transação (`DatabaseAdapter.transaction`), e não de um
   DataSource ou Repository amplo.
 
@@ -107,7 +107,7 @@ aparece em uma linha, porque a mensagem da falha traz a correção.
   no UseCase com várias queries; fora de leitura, não cruza agregados.
 - **Não valida invariante de negócio:** o dado persistido já passou pela factory na escrita, e
   revalidar na leitura cria um modo de falha que não pode ocorrer (defina o erro fora da existência).
-- Retorna o `ReadModel` (`application-use-cases.md`) já montado, e a projeção crua do banco não
+- Retorna o `ReadModel` (`application-layer.md`) já montado, e a projeção crua do banco não
   escapa do DataSource. Essa leveza é o CQRS a favor da leitura.
 - **O SQL correlacionado repetido em 2+ `ReadDataSource`s** vai para `object <Contexto>CommonSqls` em
   `core/infra/utils/sqls/`, um `val` por statement, só com o texto de SQL compartilhado. O KDoc de
@@ -115,9 +115,9 @@ aparece em uma linha, porque a mensagem da falha traz a correção.
   placeholder `?` posicional (`PeriodoOcupadoCommonSqls`).
 - **O `ReadModel` com dado de 2+ `ReadDataSource`s de tecnologias distintas:** se é "leia A, use o
   resultado em B" sem ramificação, retry nem fallback, o ViewModel chama as duas e combina
-  (`presentation-jetpack-compose-mvvm.md`). Com coordenação e regra de negócio a esconder (mesmo
+  (`presentation-layer.md`). Com coordenação e regra de negócio a esconder (mesmo
   teste da exclusão do write-side), um **UseCase** ou **Application Service**
-  (`application-use-cases.md`) assume, nunca um "Repository" de leitura.
+  (`application-layer.md`) assume, nunca um "Repository" de leitura.
 
 ### Verbos de leitura
 
@@ -138,12 +138,12 @@ quem lê o DataSource vê `select`/`observe` e sabe que ali mora o SQL.
 `infra/mappers/` converte em três direções: **Agregado → Orm** (+ metadado técnico: `dirty`,
 `serverId`), **CommandModel → Orm** (update parcial, sem reconstituir o agregado; é o mesmo
 `CommandModel` de `application/`, e não existe `WriteModel` dedicado) e **Orm → ReadModel** (reshape
-de projeção). **CommandModel → Agregado** é de `application/` (`application-use-cases.md`) e o
-`UiState` é de `presentation/` (`presentation-jetpack-compose-mvvm.md`).
+de projeção). **CommandModel → Agregado** é de `application/` (`application-layer.md`) e o
+`UiState` é de `presentation/` (`presentation-layer.md`).
 
 - O mapper não `private` é extension function top-level, com nome `to<Tipo>`
   (`fun ImovelOrm.toImovelResumoReadModel()`); a regra de sufixo está em
-  `application-use-cases.md` ("Sufixo de tipo no nome do model").
+  `application-layer.md` ("Sufixo de tipo no nome do model").
 - O **Orm** é o `@Entity` que espelha a tabela, o **único** model de dado bruto; `application/` e
   `presentation/` não o importam. Todo `@Entity` termina em `Orm` e vive em
   `core/infra/dataSources/database/entities/`.

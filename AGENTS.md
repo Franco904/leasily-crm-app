@@ -81,7 +81,7 @@ Os hooks de `scripts/hooks/` bloqueiam comandos destrutivos e a alteração dos 
 - **Antes de alterar código:** o agente deve invocar `/fst:standards` com `naming` e os slugs que a
   tarefa toca: a camada, `tests` (um só slug para todos os níveis de teste) e, quando couber,
   `interface-design` e `error-handling`. O slug é o nome do arquivo de `docs/standards/` sem o
-  número (`presentation-jetpack-compose-mvvm`, `application-use-cases`), e o agente deve ler a base
+  número (`presentation-layer`, `application-layer`), e o agente deve ler a base
   e o complemento de todos os slugs antes da primeira edição.
 - **Ao concluir alteração em código de produção fora da `/fst:tdd`:** o agente deve invocar
   `/fst:verify`.
