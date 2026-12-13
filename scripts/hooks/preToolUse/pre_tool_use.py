@@ -72,7 +72,7 @@ def _unreleasable_reason(
 
     return (
         switch_toggle.deny_reason(source, found)
-        or gh_bypass.deny_reason(source, found)
+        or gh_bypass.deny_reason(found)
         or destructive_commands.deny_reason(found, roots)
     )
 
