@@ -12,7 +12,7 @@ GUARDRAILS = (
 LEFT_TO_THE_CI = (
     "architecture/src/test/java/NovaRuleTest.kt",
     "codeLayout/build.gradle.kts",
-    "docs/standards/0002-all-tests.md",
+    "docs/standards/all-tests.md",
     "scripts/format/format.sh",
     ".editorconfig",
     "app/.editorconfig",
@@ -184,7 +184,7 @@ class GuardrailCommandTest(GuardrailCase):
     def test_deve_permitir_comando_quando_altera_o_que_so_o_ci_guarda(self):
         self.assert_allowed(
             "echo x > Makefile",
-            "echo x >> docs/standards/0012-comments.md",
+            "echo x >> docs/standards/comments.md",
             "echo x >| .editorconfig",
             "cat > architecture/src/Nova.kt <<'FIM'\nx\nFIM",
             "rm Makefile",
@@ -202,7 +202,7 @@ class GuardrailCommandTest(GuardrailCase):
             "git checkout main -- docs/standards",
             "git restore --source=main Makefile",
             "git -C docs restore standards",
-            "cd docs/standards && rm 0012-comments.md",
+            "cd docs/standards && rm comments.md",
             "cd architecture; echo x > build.gradle.kts",
             "bash -c 'rm Makefile'",
             "mv docs documentos",
