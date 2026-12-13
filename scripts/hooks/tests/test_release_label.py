@@ -25,8 +25,13 @@ APPLYING_COMMANDS = (
     "gh api graphql -f query='mutation { addLabelsToLabelable(input: {}) { clientMutationId } }'",
     "gh api graphql -f query='mutation { createLabel(input: {}) { clientMutationId } }'",
     "gh api graphql -F query=@x.graphql -f labelIds=abc",
+    f"gh api -X PATCH repos/o/r/labels/x -f new_name={LABEL}",
+    f"gh api --method PATCH repos/o/r/labels/x -f new_name={LABEL} -f color=fff",
     f"bash -c 'gh pr edit 1 --add-label {LABEL}'",
     f"env gh pr edit 1 --add-label {LABEL}",
+    f"gh pr create -dl {LABEL}",
+    f"gh pr create -d -l {LABEL}",
+    f"gh pr create -dl{LABEL}",
 )
 HIDING_COMMANDS = (
     'gh pr edit 1 --add-label "$(cat x)"',
@@ -41,6 +46,13 @@ HIDING_COMMANDS = (
     'gh api -X POST repos/o/r/issues/1/labels -f "labels[]=$L"',
     'gh api -X POST repos/o/r/issues/1/labels -f "labels[]=$(cat x)"',
     "echo x | xargs gh pr edit 1 --add-label",
+    'gh pr create -dl "$L"',
+    'gh api -X PATCH repos/o/r/labels/x -f "new_name=$L"',
+    'gh api graphql -f query="$(cat mutacao.graphql)"',
+    'gh api graphql -f "query=$(cat mutacao.graphql)"',
+    'gh api graphql -f query=$QUERY',
+    "gh api graphql --input mutacao.json",
+    "gh api graphql --input - < mutacao.json",
 )
 FREE_TEXT_COMMANDS = (
     f"gh issue create --title 'liberar com {LABEL}' --body-file corpo.md",
@@ -60,6 +72,11 @@ FREE_TEXT_COMMANDS = (
     'gh issue list -l "$L"',
     f"gh pr list --label {LABEL}",
     "gh label list",
+    "gh pr create -d --title x --body-file corpo.md",
+    "gh pr create -dl Tarefa",
+    "gh pr create -t 'x -l y' -b 'dl'",
+    "gh api -X PATCH repos/o/r/labels/x -f new_name=Tarefa",
+    'gh api graphql -f query=\'query($o: String!) { repository(owner: $o, name: "r") { id } }\' -F o="$DONO"',
     "gh api -X POST repos/o/r/issues/1/labels -f 'labels[]=Tarefa'",
     "gh api graphql -f query='{ repository { labels(first: 5) { totalCount } } }'",
 )
