@@ -88,6 +88,24 @@ Os hooks de `scripts/hooks/` bloqueiam comandos destrutivos e a alteração dos 
 
 ---
 
+## Paralelismo
+
+O dev autoriza, de forma durável, o uso de subagentes: o agente deve dividir o trabalho em frentes
+independentes e rodá-las em paralelo, sem esperar pedido.
+
+- **Quando:** a tarefa tem 2 ou mais frentes que não dependem uma da outra (arquivos ou
+  repositórios distintos, pesquisa e implementação separadas). O agente deve disparar todas na
+  mesma mensagem, em segundo plano, e usar o tempo de espera no que é só dele.
+- **Quando não:** a frente depende do resultado da outra, ou as duas editam o mesmo arquivo. O
+  agente não deve paralelizar o que se sobrepõe.
+- **Prompt do subagente:** deve trazer o contexto completo, os arquivos que ele pode e não pode
+  tocar, e o formato curto da resposta. O subagente não deve commitar nem fazer push; o agente
+  principal revisa o resultado e commita com caminhos.
+- **Worktree:** o subagente em worktree não commita (o Spotless falha). Quando houver worktree, o
+  agente deve pedir patches e aplicá-los no repositório principal.
+
+---
+
 ## Commits e PRs
 
 - **Idioma:** sempre em português.
