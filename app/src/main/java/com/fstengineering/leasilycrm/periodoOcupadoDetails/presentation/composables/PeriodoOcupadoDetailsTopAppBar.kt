@@ -46,7 +46,7 @@ fun EstadiaDetailsTopAppBar(
             Text(
                 text = stringResource(
                     when {
-                        isPeriodoIndisponivel -> R.string.estadia_periodo_indisponivel_details_top_app_bar_title
+                        isPeriodoIndisponivel -> R.string.periodo_indisponivel_details_top_app_bar_title
                         else -> R.string.estadia_details_top_app_bar_title
                     },
                 ),

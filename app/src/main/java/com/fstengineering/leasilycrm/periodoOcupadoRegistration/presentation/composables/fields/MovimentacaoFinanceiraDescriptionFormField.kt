@@ -17,7 +17,7 @@ fun MovimentacaoFinanceiraDescriptionFormField(
     modifier: Modifier = Modifier
 ) {
     FormTextField(
-        label = stringResource(R.string.estadia_registration_transfers_description_column_header),
+        label = stringResource(R.string.estadia_registration_movimentacoes_financeiras_description_column_header),
         value = value ?: "",
         onValueChange = onValueChange,
         isSingleLine = false,

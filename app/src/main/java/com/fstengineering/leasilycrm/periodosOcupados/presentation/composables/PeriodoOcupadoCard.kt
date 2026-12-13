@@ -107,7 +107,7 @@ fun PeriodoOcupadoCard(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = stringResource(R.string.estadia_type_periodo_indisponivel_title),
+                                text = stringResource(R.string.periodo_ocupado_type_periodo_indisponivel_title),
                                 style = MaterialTheme.typography.titleMedium.copy(fontStyle = FontStyle.Italic),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

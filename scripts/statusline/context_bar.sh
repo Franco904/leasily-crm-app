@@ -22,14 +22,14 @@ EOT
   fi
 fi
 
-used=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
+# Arredonda no `jq`: o `printf` rejeita o ponto decimal em locale de vírgula
+used_int=$(echo "$input" | jq -r '.context_window.used_percentage // empty | round')
 
-if [ -z "$used" ]; then
+if [ -z "$used_int" ]; then
   printf "%s • Leasily CRM%s" "$model" "$worktree"
   exit 0
 fi
 
-used_int=$(printf "%.0f" "$used")
 bar_total=20
 filled=$(( used_int * bar_total / 100 ))
 empty=$(( bar_total - filled ))

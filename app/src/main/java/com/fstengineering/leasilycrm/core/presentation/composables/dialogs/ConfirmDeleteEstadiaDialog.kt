@@ -13,11 +13,11 @@ fun ConfirmDeleteEstadiaDialog(
     modifier: Modifier = Modifier,
 ) {
     val titleId =
-        if (isPeriodoIndisponivel) R.string.estadia_periodo_indisponivel_delete_dialog_headline
+        if (isPeriodoIndisponivel) R.string.periodo_indisponivel_delete_dialog_headline
         else R.string.estadia_delete_dialog_headline
 
     val messageId =
-        if (isPeriodoIndisponivel) R.string.estadia_periodo_indisponivel_delete_dialog_supporting_text
+        if (isPeriodoIndisponivel) R.string.periodo_indisponivel_delete_dialog_supporting_text
         else R.string.estadia_delete_dialog_supporting_text
 
     AppTitleAndMessageDialog(

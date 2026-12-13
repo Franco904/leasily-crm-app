@@ -17,7 +17,7 @@ fun EstadiasObservationsFormField(
 ) {
     FormTextField(
         label = stringResource(
-            if (isPeriodoIndisponivel) R.string.estadia_registration_periodo_indisponivel_observations_label
+            if (isPeriodoIndisponivel) R.string.periodo_indisponivel_registration_observations_label
             else R.string.estadia_registration_observations_label
         ),
         value = value ?: "",

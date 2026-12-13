@@ -72,6 +72,26 @@ class GlossaryVocabularyRuleTest {
         }
 
         @Test
+        fun `Deve reportar a palavra quando ela tem plural irregular ou dígito no fim`() {
+            val source = """
+                val origensLead = 1
+                val usuario2 = 2
+            """.trimIndent()
+
+            val result = violations("app/src/main/Foo.kt" to source)
+
+            result shouldBeEqualTo listOf(
+                avoided(
+                    line = 1,
+                    name = "origensLead",
+                    word = "Origem",
+                    term = "Origem do contato",
+                ),
+                avoided(line = 2, name = "usuario2", word = "Usuário", term = "Corretor"),
+            )
+        }
+
+        @Test
         fun `Deve reportar o nome do arquivo e o pacote quando eles têm a palavra a evitar`() {
             val path = "app/src/main/UsuarioList.kt"
 
@@ -103,6 +123,7 @@ class GlossaryVocabularyRuleTest {
             val source = """
                 class OrigemContato
                 val origemContatoFiltro = 1
+                fun getOrigensContato() = 2
             """.trimIndent()
 
             val result = violations("app/src/main/Foo.kt" to source)
@@ -115,7 +136,6 @@ class GlossaryVocabularyRuleTest {
             val source = """
                 class EstadiaRepository(val corretorId: String) {
                     fun getHospede(): Estadia = TODO()
-                    val usuariosql = 1
                 }
             """.trimIndent()
 
@@ -125,8 +145,15 @@ class GlossaryVocabularyRuleTest {
         }
 
         @Test
+        fun `Deve aceitar o nome quando a entrada a evitar é só parte de outra palavra`() {
+            val result = violations("app/src/main/Foo.kt" to "val usuariosql = 1")
+
+            result.shouldBeEmpty()
+        }
+
+        @Test
         fun `Deve aceitar o nome quando a entrada a evitar tem mais de uma palavra`() {
-            val result = violations("app/src/main/Foo.kt" to "val canalContato = 1")
+            val result = violations("app/src/main/Foo.kt" to "val canalDeContato = 1")
 
             result.shouldBeEmpty()
         }

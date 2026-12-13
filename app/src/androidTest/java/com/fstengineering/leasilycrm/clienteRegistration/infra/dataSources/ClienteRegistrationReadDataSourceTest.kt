@@ -121,6 +121,10 @@ class ClienteRegistrationReadDataSourceTest : IntegrationTest() {
             db.saveFakeCliente(origemContato = "Indicação")
             db.saveFakeCliente(origemContato = "Instagram")
 
+            db.saveFakeCliente(origemContato = null)
+            val excluido = db.saveFakeCliente(origemContato = "Antiga")
+            db.clienteWriteDataSource().delete(excluido)
+
             val result = sut.getOrigensContato()
 
             result.shouldBeInstanceOf<AppResult.Success<*>>()

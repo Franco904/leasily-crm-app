@@ -38,7 +38,7 @@ fun MovimentacoesFinanceirasDetailsItem(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.estadia_registration_transfers_title),
+                text = stringResource(R.string.estadia_registration_movimentacoes_financeiras_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurface,
             )
