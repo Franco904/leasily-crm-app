@@ -80,8 +80,8 @@ Os hooks de `scripts/hooks/` bloqueiam comandos destrutivos e a alteração dos 
 
 - **Antes de alterar código:** o agente deve invocar `/fst:standards` com `naming` e os slugs que a
   tarefa toca: a camada, `tests` (um só slug para todos os níveis de teste) e, quando couber,
-  `interface-design` e `error-handling`. O slug é o nome do arquivo de `docs/standards/` sem o
-  número (`presentation-layer`, `application-layer`), e o agente deve ler a base
+  `interface-design` e `error-handling`. O slug é o nome do arquivo de `docs/standards/`
+  (`presentation-layer`, `application-layer`), e o agente deve ler a base
   e o complemento de todos os slugs antes da primeira edição.
 - **Ao concluir alteração em código de produção fora da `/fst:tdd`:** o agente deve invocar
   `/fst:verify`.
@@ -101,8 +101,8 @@ independentes e rodá-las em paralelo, sem esperar pedido.
 - **Prompt do subagente:** deve trazer o contexto completo, os arquivos que ele pode e não pode
   tocar, e o formato curto da resposta. O subagente não deve commitar nem fazer push; o agente
   principal revisa o resultado e commita com caminhos.
-- **Worktree:** o subagente em worktree não commita (o Spotless falha). Quando houver worktree, o
-  agente deve pedir patches e aplicá-los no repositório principal.
+- **Worktree:** o subagente em worktree não commita (pois o Spotless falha). Quando houver worktree,
+  o agente deve pedir patches e aplicá-los no repositório principal.
 
 ---
 
