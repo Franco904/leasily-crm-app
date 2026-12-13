@@ -62,6 +62,9 @@ jobs:
       - name: Testes dos hooks do Claude Code
         run: make test-hooks
 
+      - name: Testes do script da revisão na nuvem
+        run: make test-review
+
       - name: Preparar gradle.properties
         run: cp ci/gradle.properties gradle.properties
 

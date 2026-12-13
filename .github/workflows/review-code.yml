@@ -1,0 +1,116 @@
+name: Review code
+
+# `pull_request_target` roda o workflow e os scripts da branch default (`main`), como o job
+# `Guardrails`, e dá acesso à chave da API. O código do PR é só lido: nada que venha dele deve ser
+# executado, nem configurar o Claude.
+on:
+  pull_request_target:
+    types: [ labeled ]
+
+permissions: { }
+
+env:
+  BASE_SHA: ${{ github.event.pull_request.base.sha }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+  PR_NUMBER: ${{ github.event.pull_request.number }}
+
+jobs:
+  # Lê o código do PR e tem a chave da API; por isso não escreve no PR.
+  review:
+    name: Revisão
+    if: github.event.label.name == 'ready-for-review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Fixado no commit: a atualização da skill passa por PR
+      - uses: actions/checkout@v4
+        with:
+          repository: Franco904/skills
+          ref: 2d78839917ef4f54ed9117d7d3c52eedf7ff5c8e
+          path: skills
+          persist-credentials: false
+
+      # Sem symlink: um link do PR poderia levar a leitura para fora da pasta
+      - name: Baixar o código do PR
+        run: |
+          git clone --quiet --no-checkout --config core.symlinks=false \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$RUNNER_TEMP/pr"
+          cd "$RUNNER_TEMP/pr"
+          git fetch --quiet origin "refs/pull/$PR_NUMBER/head"
+          git checkout --quiet --detach "$HEAD_SHA"
+
+      - name: Preparar o contexto da revisão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/context"
+          # Atributos da base: com os do PR, um `*.kt -diff` esconderia código do diff
+          git -C "$RUNNER_TEMP/pr" --attr-source="$BASE_SHA" diff "$BASE_SHA...$HEAD_SHA" \
+            > "$RUNNER_TEMP/context/diff.patch"
+          git -C "$RUNNER_TEMP/pr" log "$BASE_SHA..$HEAD_SHA" > "$RUNNER_TEMP/context/commits.txt"
+          test -s "$RUNNER_TEMP/context/diff.patch"
+          gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json closingIssuesReferences \
+            --jq '.closingIssuesReferences[].url' > "$RUNNER_TEMP/issues.txt"
+          while read -r url; do
+            gh issue view "$url" --json number,title,body \
+              --jq '"# Issue \(.number): \(.title)\n\n\(.body)\n"'
+          done < "$RUNNER_TEMP/issues.txt" > "$RUNNER_TEMP/context/issues.md"
+
+      - name: Instalar o Claude Code
+        run: npm install --global @anthropic-ai/claude-code@2.1.346
+
+      - name: Revisar
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          scripts/review/run-review.sh "$RUNNER_TEMP/pr" "$RUNNER_TEMP/context" \
+            "$GITHUB_WORKSPACE/skills/plugins/fst" > "$RUNNER_TEMP/result.json"
+
+      - name: Motivo da falha
+        if: failure()
+        run: jq '{subtype, is_error, api_error_status, result, total_cost_usd}' "$RUNNER_TEMP/result.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-result
+          path: ${{ runner.temp }}/result.json
+
+  # Escreve no PR; por isso não tem a chave da API nem lê o código do PR.
+  publish:
+    name: Publicação
+    needs: review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: review-result
+          path: ${{ runner.temp }}
+
+      # `compare`, e não os arquivos do PR: um push durante a revisão mudaria as linhas do diff
+      - name: Publicar a revisão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA" \
+            --jq '.files[] | {filename, patch}' \
+            | python3 -B scripts/review/review_job.py "$RUNNER_TEMP/result.json" \
+            > "$RUNNER_TEMP/review.json"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" \
+            --input "$RUNNER_TEMP/review.json" --jq '.html_url'

@@ -76,12 +76,16 @@ guardrails-toggle:
 	if [ -e $$switch ]; then rm $$switch; echo bloqueado; \
 	else touch $$switch; echo liberado; fi
 
-test: test-hooks
+test: test-hooks test-review
 	./gradlew :app:testDevDebugUnitTest :architecture:test :codeLayout:test
 
 # Testes dos hooks do Claude Code (scripts/hooks), só com a biblioteca padrão
 test-hooks:
 	python3 -B -m unittest discover -s scripts/hooks
+
+# Testes do script que publica a revisão na nuvem (scripts/review), só com a biblioteca padrão
+test-review:
+	python3 -B -m unittest discover -s scripts/review
 
 test-instrumented:
 	./gradlew :app:connectedDevDebugAndroidTest

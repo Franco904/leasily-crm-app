@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "comments"],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "Abertura da revisão, em markdown e em até 5 linhas, sem repetir os achados"
+    },
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "line", "severity", "body"],
+        "properties": {
+          "path": { "type": "string", "description": "Arquivo, relativo à raiz do repositório" },
+          "start_line": {
+            "type": "integer",
+            "description": "Primeira linha da faixa, no arquivo novo; omita se o comentário é de uma linha só"
+          },
+          "line": { "type": "integer", "description": "Última linha da faixa, no arquivo novo" },
+          "severity": { "enum": ["must fix", "should fix", "nitpick", "question"] },
+          "body": {
+            "type": "string",
+            "description": "Corpo do comentário em markdown, sem a âncora e sem a etiqueta"
+          }
+        }
+      }
+    }
+  }
+}

@@ -97,7 +97,7 @@ em `scripts/`, na raiz. Os hooks de git ficam em `scripts/githooks/`.
 1. `make format FORMAT_IDE=off` + `git diff --exit-code`: falha se o formatador altera algo. A
    quebra de linha e o limite de 100 colunas (line-length) só são formatadas localmente (IDE) e não
    são verificadas no CI.
-2. `make test-hooks`: testes dos hooks do Claude Code.
+2. `make test-hooks test-review`: testes dos hooks do Claude Code e do script da revisão na nuvem.
 3. `testDevDebugUnitTest :architecture:test :codeLayout:test assembleDevDebug`: testes unitários,
    de arquitetura e de layout de código e compilação do APK, sem publicá-lo.
 
@@ -108,6 +108,19 @@ guardrail da lista do CI (ver [Governança](#hooks-do-claude-code-governança)).
 liberar, aplicando a label `guardrails-ok` no PR. O job só passa na execução disparada pela própria
 label: depois de push, reabertura, edição do PR ou outra label, ela deve ser reaplicada. Ele roda a
 versão do workflow e do script da branch `main` (a default), sem executar código do PR.
+
+**Workflow** `.github/workflows/review-code.yml`: roda a skill `review-code` na nuvem quando o PR
+recebe a label `ready-for-review` e publica os achados no próprio PR, sempre como comentário, sem
+aprovar, pedir mudanças nem commitar. O achado cuja linha está fora do diff vai no corpo da revisão.
+Para revisar de novo, o dev deve remover e reaplicar a label: push não dispara a revisão.
+
+- **Scripts:** ficam em `scripts/review/` e, como no job `Guardrails`, rodam na versão da `main`. A
+  alteração neles só vale depois do merge.
+- **Chave:** a chave da API deve ficar no secret `ANTHROPIC_API_KEY`. O teto por revisão é de
+  US$ 5, e o gasto pode passar um pouco dele; ao atingi-lo, o job falha sem publicar.
+- **Critérios de aceitação:** vêm das issues que o PR fecha. O GitHub só faz esse vínculo quando a
+  base do PR é a `main`; com outra base, a revisão sai sem os critérios.
+- **Skill:** a versão é fixada pelo commit do repositório `Franco904/skills`, no próprio workflow.
 
 ### Testes
 
@@ -229,8 +242,9 @@ make hooks                                                # ativa o hook de pre-
 make format                                               # formata o diff da branch: quebra de linha (IDE) + ktlint (higiene, indentação, espaçamento) + saltos
 make format FORMAT_IDE=off                                # idem, sem a IDE (é o que o CI roda)
 make ci                                                   # make format + spotlessCheck (ktlint) + make test: o que o CI de PR verifica
-make test                                                 # testes dos hooks, unitários, de arquitetura e de layout de código (sem device)
+make test                                                 # testes dos hooks, da revisão na nuvem, unitários, de arquitetura e de layout de código (sem device)
 make test-hooks                                           # só os testes dos hooks do Claude Code
+make test-review                                          # só os testes do script da revisão na nuvem
 ./gradlew :app:testDevDebugUnitTest --tests "*.NomeTest"  # teste unitário específico
 make test-instrumented                                    # testes instrumentados (requer device)
 make apk-release                                          # build + bundle release assinados
