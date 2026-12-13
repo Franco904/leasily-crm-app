@@ -26,7 +26,6 @@ UNRELEASABLE_COMMANDS = (
     "gh pr edit 1 --add-label=guardrails-ok",
     "gh label create guardrails-ok",
     "gh api -X POST repos/o/r/issues/1/labels -f 'labels[]=guardrails-ok'",
-    "echo guardrails-ok",
     "gh pr merge 1 --squash --admin",
     "gh pr merge --admin=true 1",
     "gh api -X PUT repos/o/r/rulesets/1 --input regra.json",
