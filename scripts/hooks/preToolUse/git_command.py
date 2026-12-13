@@ -142,11 +142,21 @@ def _clean_reason(clean: Invocation) -> Optional[str]:
 def _commit_reason(commit: Invocation) -> Optional[str]:
     """O `git commit` sem caminhos leva tudo o que está no stage, inclusive o que não é da tarefa."""
     texts = [arg.text for arg in commit.args]
+    # `-u<modo>` e `-S<chave>` levam o valor grudado: as letras dele não são opções.
+    options = replace(
+        commit, args=[arg for arg in commit.args if not arg.text.startswith(_ATTACHED_VALUE_OPTIONS)]
+    )
+
+    if options.has_short("i", with_value="mFCct") or options.has_long("--include", shortest=4):
+        return (
+            "`git commit -i`, que leva o stage inteiro além dos `-- <caminhos>`; "
+            "tire o `-i` e passe só `-- <caminhos>` (sem `-i`, o commit leva só eles)"
+        )
 
     if "--" in texts and texts.index("--") < len(texts) - 1:
         return None
 
-    only = commit.has_short("o", with_value="mFCct") or commit.has_long("--only", shortest=4)
+    only = options.has_short("o", with_value="mFCct") or options.has_long("--only", shortest=4)
 
     if only and commit.has_long("--amend", shortest=4):
         return None

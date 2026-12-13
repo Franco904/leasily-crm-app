@@ -23,7 +23,9 @@ _GUARDED_MUTATION = re.compile(
 )
 _MUTATION = re.compile(r"\bmutation\b")
 _LABEL_MUTATION = re.compile(r"LabelsToLabelable|createLabel|updateLabel|labelIds", re.IGNORECASE)
-_LABELS_ENDPOINT = re.compile(r"/labels?$", re.IGNORECASE)
+_LABELS_ENDPOINT = re.compile(r"/labels?(/|$)", re.IGNORECASE)
+# Opções curtas do `gh` que levam valor: o resto do grupo (`-mlabel`) é o valor, não opções.
+_SHORT_OPTIONS_WITH_VALUE = "abtBHmpRFrwMTqe"
 _LABEL_OPTIONS = ("--label", "--add-label", "-l")
 _LABEL_OPTIONS_WITH_EQUALS = ("--label=", "--add-label=")
 _API_FIELD_OPTIONS = ("-f", "-F", "--field", "--raw-field", "--input")
@@ -116,10 +118,29 @@ def _label_operands(args: list) -> list:
             operands += list(itertools.islice(remaining, 1))
         elif text.startswith(_LABEL_OPTIONS_WITH_EQUALS):
             operands.append(Word(text.split("=", 1)[1], dynamic=arg.dynamic))
-        elif text.startswith("-l") and not text.startswith("--"):
-            operands.append(Word(text[2:].lstrip("="), dynamic=arg.dynamic))
+        elif text.startswith("-") and not text.startswith("--"):
+            operands += _clustered_label_operand(arg, remaining)
 
     return operands
+
+
+def _clustered_label_operand(arg: Word, remaining) -> list:
+    """O valor de `-l` num grupo de opções curtas (`-dl x`, `-dlx`); vazio sem `-l` no grupo."""
+    text = arg.text
+
+    for index, letter in enumerate(text[1:], start=1):
+        if letter == "l":
+            value = text[index + 1:].lstrip("=")
+
+            if value:
+                return [Word(value, dynamic=arg.dynamic)]
+
+            return list(itertools.islice(remaining, 1))
+
+        if letter in _SHORT_OPTIONS_WITH_VALUE:
+            break
+
+    return []
 
 
 def _api_label_operation(args: list) -> Optional[str]:
@@ -128,7 +149,7 @@ def _api_label_operation(args: list) -> Optional[str]:
     endpoint = _endpoint(texts)
 
     if endpoint == "graphql":
-        return _graphql_label_operation(texts)
+        return _graphql_label_operation(args, texts)
 
     if not _writes(texts):
         return None
@@ -140,7 +161,7 @@ def _api_label_operation(args: list) -> Optional[str]:
 
     labels = [
         value for key, value in _api_fields(args)
-        if in_labels_endpoint or key.startswith("labels")
+        if in_labels_endpoint or key.startswith(("labels", "new_name"))
     ]
 
     if any(value.text.startswith("@") for value in labels):
@@ -149,11 +170,17 @@ def _api_label_operation(args: list) -> Optional[str]:
     return _operation("`gh api` de label", labels)
 
 
-def _graphql_label_operation(texts: list) -> Optional[str]:
+def _graphql_label_operation(args: list, texts: list) -> Optional[str]:
     mutates = any(_MUTATION.search(text) or "query=@" in text for text in texts)
 
     if mutates and any(_LABEL_MUTATION.search(text) for text in texts):
         return "mutação GraphQL de label, que se aplica por id e esconde o nome"
+
+    if any(text.startswith("--input") for text in texts):
+        return "`gh api graphql` com `--input`, cuja consulta o hook não lê"
+
+    if any(key == "query" and value.dynamic for key, value in _api_fields(args)):
+        return "`gh api graphql` com consulta que só se conhece na execução (pode ser mutação de label)"
 
     return None
 

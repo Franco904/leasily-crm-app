@@ -109,8 +109,9 @@ independentes e rodá-las em paralelo, sem esperar pedido.
 ## Commits e PRs
 
 - **Idioma:** sempre em português.
-- **Tarefa vinda de issue:** o agente deve commitar, fazer push e abrir o PR na branch dela sem
-  perguntar. O merge é do dev.
+- **Só o commit é automático:** o agente deve commitar sem perguntar, na branch da tarefa (a da
+  issue, quando houver). O agente não deve fazer push nem abrir PR sem o dev pedir; o merge é do dev.
+  O agente deve sugerir o push e o PR na mensagem final.
 - **Coautoria proibida:** nunca incluir `Co-Authored-By` (nem qualquer atribuição de autoria a IA)
   nas mensagens de commit ou marca d'água na descrição de PR.
 - **Tipos de commit:** prefixe a mensagem com o tipo, ex: `fix: sobreposição de períodos na
