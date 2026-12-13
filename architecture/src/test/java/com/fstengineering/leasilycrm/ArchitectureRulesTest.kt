@@ -58,6 +58,7 @@ import com.fstengineering.leasilycrm.rules.presentation.ManifestRule
 import com.fstengineering.leasilycrm.rules.presentation.ModifierRule
 import com.fstengineering.leasilycrm.rules.presentation.ParcelableRule
 import com.fstengineering.leasilycrm.rules.presentation.PresentationModelsRule
+import com.fstengineering.leasilycrm.rules.presentation.ThemeTokenRule
 import com.fstengineering.leasilycrm.rules.presentation.UiEventRule
 import com.fstengineering.leasilycrm.rules.presentation.UiScopeRule
 import com.fstengineering.leasilycrm.rules.presentation.ViewModelBaseRule
@@ -415,6 +416,13 @@ class ArchitectureRulesTest {
         @Test
         fun `Deve manter o encadeamento de Modifier no formato quando o código evolui`() {
             val ruleViolations = ModifierRule.violations(Konsist.scopeFromProject())
+
+            ruleViolations.shouldBeEmpty()
+        }
+
+        @Test
+        fun `Deve manter o estilo de texto e a cor da UI nos tokens do tema quando o código evolui`() {
+            val ruleViolations = ThemeTokenRule.violations(Konsist.scopeFromProject())
 
             ruleViolations.shouldBeEmpty()
         }

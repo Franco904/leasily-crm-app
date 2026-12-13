@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
@@ -104,7 +103,7 @@ fun FormTextField(
             },
             enabled = isEnabled,
             readOnly = isReadOnly,
-            textStyle = MaterialTheme.typography.bodyLarge.merge(TextStyle(color = textColor)),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = textColor),
             cursorBrush = SolidColor(cursorColor),
             singleLine = isSingleLine,
             keyboardActions = KeyboardActions(
