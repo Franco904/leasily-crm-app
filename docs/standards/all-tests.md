@@ -26,6 +26,8 @@ ViewModel.
 
 ## 2. Organização Interna das Declarações
 
+- O arquivo de teste deve declarar uma só classe de teste, com o nome dele (`<Produção>Test`), no
+  mesmo pacote do arquivo de produção que ele testa.
 - O agrupamento por método público deve usar `@Nested` (JUnit 5) ou comentário de bloco (JUnit 4).
 - `@BeforeAll`, `@AfterAll`, `@BeforeClass`, `@AfterClass`, `@ClassRule` e `@TestInstance` não devem
   existir. O mock deve ser `val` inicializado na declaração (`mockk(relaxUnitFun = true)`), nunca
