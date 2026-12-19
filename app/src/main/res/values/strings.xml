@@ -302,7 +302,7 @@
     <!-- Cliente details -->
     <string name="cliente_details_top_app_bar_title_lead">Lead</string>
     <string name="cliente_details_top_app_bar_title_hospede">Hóspede</string>
-    <string name="cliente_details_top_app_bar_title_all_sent_imoveis">Imóveis enviados</string>
+    <string name="cliente_details_top_app_bar_title_all_imoveis_enviados">Imóveis enviados</string>
     <string name="cliente_details_top_app_bar_title_all_interacoes">Interações</string>
     <string name="cliente_details_top_app_bar_title_past_atendimento">Atendimento passado</string>
 
@@ -346,7 +346,7 @@
     </plurals>
 
     <string name="cliente_atendimento_details_observations_title">Observações sobre o atendimento</string>
-    <string name="cliente_atendimento_details_last_sent_imovel_title">Último imóvel enviado</string>
+    <string name="cliente_atendimento_details_last_imovel_enviado_title">Último imóvel enviado</string>
     <string name="cliente_atendimento_details_last_atendimento_interacao_title">Última interação</string>
 
     <string name="cliente_history_details_this_year_label">Este ano</string>
@@ -393,12 +393,12 @@
     <string name="atendimento_registration_other_preferences_title">Outras preferências</string>
     <string name="atendimento_registration_atendimento_observations_label">Observações sobre o atendimento</string>
 
-    <string name="atendimento_registration_no_selected_sent_imoveis">Nenhum selecionado</string>
-    <plurals name="atendimento_registration_number_of_selected_sent_imoveis">
+    <string name="atendimento_registration_no_selected_imoveis_enviados">Nenhum selecionado</string>
+    <plurals name="atendimento_registration_number_of_selected_imoveis_enviados">
         <item quantity="one">%1$d selecionado</item>
         <item quantity="other">%1$d selecionados</item>
     </plurals>
-    <string name="atendimento_registration_sent_imoveis_empty_text">Nenhum imóvel selecionado.</string>
+    <string name="atendimento_registration_imoveis_enviados_empty_text">Nenhum imóvel selecionado.</string>
 
     <string name="atendimento_registration_interacao_registration_title_create">Nova interação</string>
     <string name="atendimento_registration_interacao_registration_title_edit">Editar interação</string>

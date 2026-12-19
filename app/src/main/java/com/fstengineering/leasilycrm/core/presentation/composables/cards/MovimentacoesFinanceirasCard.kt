@@ -33,8 +33,8 @@ fun MovimentacoesFinanceirasCard(
     movimentacaoFinanceiraUiStates: ImmutableList<MovimentacaoFinanceiraUiState>,
     modifier: Modifier = Modifier,
     hasMoreOptionsMenu: Boolean = true,
-    onEditTransfer: (MovimentacaoFinanceiraUiState) -> Unit = {},
-    onDeleteTransfer: (MovimentacaoFinanceiraUiState) -> Unit = {},
+    onEditMovimentacaoFinanceira: (MovimentacaoFinanceiraUiState) -> Unit = {},
+    onDeleteMovimentacaoFinanceira: (MovimentacaoFinanceiraUiState) -> Unit = {},
 ) {
     AppCard(
         modifier = modifier
@@ -135,12 +135,12 @@ fun MovimentacoesFinanceirasCard(
                                     MoreOptionsMenuOptionUiState(
                                         icon = Icons.Outlined.Edit,
                                         text = stringResource(R.string.edit_action_button_text),
-                                        onClick = { onEditTransfer(transfer) },
+                                        onClick = { onEditMovimentacaoFinanceira(transfer) },
                                     ),
                                     MoreOptionsMenuOptionUiState(
                                         icon = Icons.Outlined.Delete,
                                         text = stringResource(R.string.delete_action_button_text),
-                                        onClick = { onDeleteTransfer(transfer) },
+                                        onClick = { onDeleteMovimentacaoFinanceira(transfer) },
                                     ),
                                 ),
                                 modifier = Modifier

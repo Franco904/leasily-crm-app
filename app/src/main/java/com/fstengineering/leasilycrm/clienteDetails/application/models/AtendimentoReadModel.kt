@@ -30,5 +30,5 @@ data class AtendimentoReadModel(
     val preferredNeighborhoods: ImmutableList<String>,
     val preferredImovelCharacteristics: ImmutableList<ImovelCharacteristic>,
     val interacoes: ImmutableList<InteracaoReadModel>,
-    val sentImoveis: ImmutableList<ImovelEnviadoReadModel>,
+    val imoveisEnviados: ImmutableList<ImovelEnviadoReadModel>,
 )

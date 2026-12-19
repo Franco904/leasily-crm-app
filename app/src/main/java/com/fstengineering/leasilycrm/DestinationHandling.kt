@@ -503,7 +503,7 @@ fun NavGraphBuilder.destinations(
 
                 navController.navigate(destination)
             },
-            onViewSentImovelDetails = { imovelId ->
+            onViewImovelEnviadoDetails = { imovelId ->
                 navController.navigate(Destinations.ImovelDashboard(imovelId))
             },
             onBack = { navController.navigateUp() },

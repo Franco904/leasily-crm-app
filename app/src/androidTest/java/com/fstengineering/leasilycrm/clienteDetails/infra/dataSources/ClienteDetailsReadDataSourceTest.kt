@@ -151,7 +151,7 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
 
             val atendimento = watchCliente(clienteId).atendimentos.single()
 
-            atendimento.sentImoveis.single().mainPictureUriString shouldBeEqualTo mainPictureUri
+            atendimento.imoveisEnviados.single().mainPictureUriString shouldBeEqualTo mainPictureUri
             atendimento.preferredNeighborhoods shouldBeEqualTo listOf("Campeche")
             atendimento.preferredImovelCharacteristics shouldBeEqualTo
                 listOf(ImovelCharacteristic.Balcony)
@@ -175,7 +175,7 @@ class ClienteDetailsReadDataSourceTest : IntegrationTest() {
 
             val cliente = watchCliente(clienteId)
 
-            cliente.atendimentos.single().sentImoveis.map { it.id } shouldBeEqualTo
+            cliente.atendimentos.single().imoveisEnviados.map { it.id } shouldBeEqualTo
                 listOf(keptImovelId)
         }
 
