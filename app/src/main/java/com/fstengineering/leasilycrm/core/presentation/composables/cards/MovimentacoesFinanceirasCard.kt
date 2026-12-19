@@ -6,9 +6,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,20 +18,14 @@ import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.infra.utils.formatToTwoDigitsDateTime
 import com.fstengineering.leasilycrm.core.presentation.composables.AppCard
-import com.fstengineering.leasilycrm.core.presentation.composables.AppMoreOptionsIconDropdownMenu
 import com.fstengineering.leasilycrm.core.presentation.composables.MovimentacoesFinanceirasEmptySection
-import com.fstengineering.leasilycrm.core.presentation.models.MoreOptionsMenuOptionUiState
 import com.fstengineering.leasilycrm.core.presentation.models.MovimentacaoFinanceiraUiState
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun MovimentacoesFinanceirasCard(
     movimentacoesFinanceiras: ImmutableList<MovimentacaoFinanceiraUiState>,
     modifier: Modifier = Modifier,
-    hasMoreOptionsMenu: Boolean = true,
-    onEditMovimentacaoFinanceira: (MovimentacaoFinanceiraUiState) -> Unit = {},
-    onDeleteMovimentacaoFinanceira: (MovimentacaoFinanceiraUiState) -> Unit = {},
 ) {
     AppCard(
         modifier = modifier
@@ -126,28 +117,8 @@ fun MovimentacoesFinanceirasCard(
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier
-                                .weight(if (hasMoreOptionsMenu) 4f else 5f)
+                                .weight(5f)
                         )
-                        if (hasMoreOptionsMenu) {
-                            Spacer(modifier = Modifier.width(16.dp))
-                            AppMoreOptionsIconDropdownMenu(
-                                options = persistentListOf(
-                                    MoreOptionsMenuOptionUiState(
-                                        icon = Icons.Outlined.Edit,
-                                        text = stringResource(R.string.edit_action_button_text),
-                                        onClick = { onEditMovimentacaoFinanceira(movimentacaoFinanceira) },
-                                    ),
-                                    MoreOptionsMenuOptionUiState(
-                                        icon = Icons.Outlined.Delete,
-                                        text = stringResource(R.string.delete_action_button_text),
-                                        onClick = { onDeleteMovimentacaoFinanceira(movimentacaoFinanceira) },
-                                    ),
-                                ),
-                                modifier = Modifier
-                                    .padding(end = 4.dp)
-                                    .weight(1f)
-                            )
-                        }
                     }
                     Spacer(modifier = Modifier.height(16.dp))
                     HorizontalDivider()
