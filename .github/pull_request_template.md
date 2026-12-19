@@ -22,10 +22,9 @@
 
 ## Escopo
 
-1. **Este PR contém alguma alteração além do escopo previsto nos critérios de aceite da tarefa?**
-2. **Este PR altera alguma parte do código que outra equipe esteja trabalhando?**
+**Este PR contém alguma alteração além do escopo previsto nos critérios de aceite da tarefa?**
 
-**Caso a resposta seja sim para algum dos itens, informe:**
+Se sim, informe:
 - [ ] 1. **Qual item/arquivo precisou ser alterado?**
 - [ ] 2. **Quais alterações foram necessárias?**
 - [ ] 3. **Por que foi necessário realizar essa alteração?**
