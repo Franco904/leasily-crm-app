@@ -45,7 +45,7 @@ fun MovimentacoesFinanceirasDetailsItem(
         }
         Spacer(modifier = Modifier.height(16.dp))
         MovimentacoesFinanceirasCard(
-            movimentacaoFinanceiraUiStates = movimentacoesFinanceiras,
+            movimentacoesFinanceiras = movimentacoesFinanceiras,
             hasMoreOptionsMenu = false,
         )
     }

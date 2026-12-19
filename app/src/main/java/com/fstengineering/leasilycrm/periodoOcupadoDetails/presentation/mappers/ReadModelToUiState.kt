@@ -88,8 +88,8 @@ fun MovimentacaoFinanceiraReadModel.toMovimentacaoFinanceiraUiState(): Movimenta
     MovimentacaoFinanceiraUiState(
         id = id,
         date = date,
-        transferAmount = amount,
-        transferDescription = description,
+        amount = amount,
+        description = description,
     )
 
 private fun PeriodoOcupadoReadModel.toOccupiedDatesGrouped() =

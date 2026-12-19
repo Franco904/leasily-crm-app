@@ -30,7 +30,7 @@ import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun MovimentacoesFinanceirasCard(
-    movimentacaoFinanceiraUiStates: ImmutableList<MovimentacaoFinanceiraUiState>,
+    movimentacoesFinanceiras: ImmutableList<MovimentacaoFinanceiraUiState>,
     modifier: Modifier = Modifier,
     hasMoreOptionsMenu: Boolean = true,
     onEditMovimentacaoFinanceira: (MovimentacaoFinanceiraUiState) -> Unit = {},
@@ -39,7 +39,7 @@ fun MovimentacoesFinanceirasCard(
     AppCard(
         modifier = modifier
     ) {
-        if (movimentacaoFinanceiraUiStates.isEmpty()) {
+        if (movimentacoesFinanceiras.isEmpty()) {
             MovimentacoesFinanceirasEmptySection(
                 modifier = Modifier
                     .padding(vertical = 64.dp)
@@ -78,19 +78,19 @@ fun MovimentacoesFinanceirasCard(
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 HorizontalDivider()
-                movimentacaoFinanceiraUiStates.forEach { transfer ->
+                movimentacoesFinanceiras.forEach { movimentacaoFinanceira ->
                     Spacer(modifier = Modifier.height(16.dp))
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             text = when {
-                                transfer.date != null -> {
+                                movimentacaoFinanceira.date != null -> {
                                     stringResource(
                                         id = R.string.estadia_registration_movimentacoes_financeiras_date_column_value,
-                                        transfer.date.dayOfMonth.formatToTwoDigitsDateTime(),
-                                        transfer.date.month.formatToTwoDigitsDateTime(),
-                                        transfer.date.year.formatToTwoDigitsDateTime(),
+                                        movimentacaoFinanceira.date.dayOfMonth.formatToTwoDigitsDateTime(),
+                                        movimentacaoFinanceira.date.month.formatToTwoDigitsDateTime(),
+                                        movimentacaoFinanceira.date.year.formatToTwoDigitsDateTime(),
                                     )
                                 }
 
@@ -104,10 +104,10 @@ fun MovimentacoesFinanceirasCard(
                         )
                         Text(
                             text = when {
-                                transfer.transferAmount != null -> {
+                                movimentacaoFinanceira.amount != null -> {
                                     stringResource(
                                         id = R.string.reais_currency_value,
-                                        transfer.transferAmount
+                                        movimentacaoFinanceira.amount
                                             .toString()
                                             .replace(".", ","),
                                     )
@@ -121,7 +121,7 @@ fun MovimentacoesFinanceirasCard(
                                 .weight(2f)
                         )
                         Text(
-                            text = transfer.transferDescription
+                            text = movimentacaoFinanceira.description
                                 ?: stringResource(R.string.estadia_registration_movimentacao_financeira_description_empty_text),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -135,12 +135,12 @@ fun MovimentacoesFinanceirasCard(
                                     MoreOptionsMenuOptionUiState(
                                         icon = Icons.Outlined.Edit,
                                         text = stringResource(R.string.edit_action_button_text),
-                                        onClick = { onEditMovimentacaoFinanceira(transfer) },
+                                        onClick = { onEditMovimentacaoFinanceira(movimentacaoFinanceira) },
                                     ),
                                     MoreOptionsMenuOptionUiState(
                                         icon = Icons.Outlined.Delete,
                                         text = stringResource(R.string.delete_action_button_text),
-                                        onClick = { onDeleteMovimentacaoFinanceira(transfer) },
+                                        onClick = { onDeleteMovimentacaoFinanceira(movimentacaoFinanceira) },
                                     ),
                                 ),
                                 modifier = Modifier
