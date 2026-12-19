@@ -15,7 +15,7 @@ Atributos autoexplicativos ficam de fora, e as definições não enumeram as op�
 
 - **Autenticação** — Login do Corretor via conta Google, manutenção da sessão e perfil profissional.
 - **Imóveis** — Catálogo de imóveis administrados: características físicas, localização e configuração financeira por imóvel.
-- **Clientes** — Gestão de Leads e Hóspedes; ciclo de vida do Cliente e visão centralizada (SCV).
+- **Clientes** — Gestão de Leads e Hóspedes; ciclo de vida do Cliente e Ficha do Cliente.
 - **Proprietários** — Cadastro dos Proprietários que contratam o Corretor para administrar seus Imóveis.
 - **Atendimento** — Registro do episódio de procura de um Lead: preferências de procura, imóveis enviados e interações.
 - **Períodos Ocupados** — Ciclo de vida de um intervalo de indisponibilidade de um Imóvel: Estadias e Períodos indisponíveis; inclui controle de overbooking e financeiro da Estadia.
@@ -71,7 +71,8 @@ _Alias de código_: `Tenant`
 
 **Hóspede antigo**: Cliente com ao menos uma Estadia com status "Finalizada" no histórico e **sem** Atendimento em status "Não finalizado" no momento.
 
-**SCV (Single Customer View)**: Visão centralizada do cliente que concentra dados de contato, Atendimento atual, histórico de Atendimentos e Estadias passadas em um único lugar.
+**Ficha do Cliente**: Visão centralizada do Cliente que concentra dados de contato, Atendimento atual, histórico de Atendimentos e Estadias passadas em um único lugar.
+_Evitar_: SCV, Single Customer View
 
 ---
 

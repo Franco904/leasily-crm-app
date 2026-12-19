@@ -11,7 +11,7 @@ import com.fstengineering.leasilycrm.core.infra.utils.asDatabaseFlowResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-/** Leitura dos detalhes do Cliente (SCV): contato, Atendimentos com Imóveis enviados e Estadias. */
+/** Leitura da Ficha do Cliente: contato, Atendimentos com Imóveis enviados e Estadias. */
 @Dao
 abstract class ClienteDetailsReadDataSource {
     /**
