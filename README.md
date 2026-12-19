@@ -80,7 +80,7 @@ a fronteira de contexto.
 | `proprietarioDetails`        | Proprietários         | Detalhes de um Proprietário                                                                                                                             |
 | `clientes`                   | Clientes              | Listagem de Clientes segmentada por status (Leads e Hóspedes)                                                                                           |
 | `clienteRegistration`        | Clientes              | Cadastro e edição de Clientes                                                                                                                           |
-| `clienteDetails`             | Clientes              | SCV: visão centralizada do Cliente; exclusão de Atendimento e Cliente                                                                                   |
+| `clienteDetails`             | Clientes              | Ficha do Cliente: visão centralizada; exclusão de Atendimento e Cliente                                                                                 |
 | `atendimentoRegistration`    | Atendimento           | Cadastro e gestão de Atendimentos                                                                                                                       |
 | `periodoOcupadoRegistration` | Períodos Ocupados     | Cadastro de Estadias e Períodos indisponíveis                                                                                                           |
 | `periodosOcupados`           | Períodos Ocupados     | Listagem de Períodos Ocupados com filtros (status e subtipo)                                                                                            |
