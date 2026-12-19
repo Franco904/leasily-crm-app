@@ -1,3 +1,5 @@
+- closes #xyz
+
 > [!CAUTION]
 > **Porta de mão única.** As alterações podem trazer efeitos irreversíveis.
 >
@@ -12,8 +14,6 @@
 >
 > <opcional: o que pode quebrar ao fazer o merge>
 
-- closes #xyz
-
 ## Resumo
 
 <menor visual que mostra o essencial: pseudocódigo, árvore de chamadas, de componentes ou de arquivos, Mermaid ou diff>
@@ -22,10 +22,9 @@
 
 ## Escopo
 
-1. **Este PR contém alguma alteração além do escopo previsto nos critérios de aceite da tarefa?**
-2. **Este PR altera alguma parte do código que outra equipe esteja trabalhando?**
+**Este PR contém alguma alteração além do escopo previsto nos critérios de aceite da tarefa?**
 
-**Caso a resposta seja sim para algum dos itens, informe:**
+Se sim, informe:
 - [ ] 1. **Qual item/arquivo precisou ser alterado?**
 - [ ] 2. **Quais alterações foram necessárias?**
 - [ ] 3. **Por que foi necessário realizar essa alteração?**
