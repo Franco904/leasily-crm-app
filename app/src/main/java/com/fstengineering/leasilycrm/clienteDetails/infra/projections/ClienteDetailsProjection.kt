@@ -15,7 +15,7 @@ import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.Im
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.entities.InteracaoOrm
 
 /**
- * Cliente da SCV com tudo que a tela exibe, lido numa única transação: colunas da view de leitura
+ * Ficha do Cliente com tudo que a tela exibe, lido numa única transação: colunas da view de leitura
  * e as relações (Atendimentos, Imóveis enviados e Estadias) que o Room carrega em lote. As relações
  * trazem também os registros excluídos; o mapper descarta esses.
  */
