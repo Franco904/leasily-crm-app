@@ -1,3 +1,5 @@
+- closes #xyz
+
 > [!CAUTION]
 > **Porta de mão única.** As alterações podem trazer efeitos irreversíveis.
 >
@@ -11,8 +13,6 @@
 > **Raio de impacto:** <uma palavra>
 >
 > <opcional: o que pode quebrar ao fazer o merge>
-
-- closes #xyz
 
 ## Resumo
 
