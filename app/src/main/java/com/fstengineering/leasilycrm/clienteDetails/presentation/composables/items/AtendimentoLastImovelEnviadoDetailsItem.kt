@@ -24,10 +24,10 @@ import com.fstengineering.leasilycrm.core.presentation.composables.cards.ImovelC
 import com.fstengineering.leasilycrm.core.presentation.models.ImovelCardUiState
 
 @Composable
-fun AtendimentoLastSentImovelDetailsItem(
-    lastSentImovel: ImovelCardUiState?,
+fun AtendimentoLastImovelEnviadoDetailsItem(
+    lastImovelEnviado: ImovelCardUiState?,
     onViewAll: () -> Unit,
-    onViewSentImovelDetails: () -> Unit,
+    onViewImovelEnviadoDetails: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -37,13 +37,13 @@ fun AtendimentoLastSentImovelDetailsItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(R.string.cliente_atendimento_details_last_sent_imovel_title),
+                text = stringResource(R.string.cliente_atendimento_details_last_imovel_enviado_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .weight(1f)
             )
-            if (lastSentImovel != null) {
+            if (lastImovelEnviado != null) {
                 TextButton(onClick = onViewAll) {
                     Text(
                         text = stringResource(R.string.view_all_o_action_button_text),
@@ -62,7 +62,7 @@ fun AtendimentoLastSentImovelDetailsItem(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
-        if (lastSentImovel == null) {
+        if (lastImovelEnviado == null) {
             ImoveisEmptySection(
                 isSearchingImovel = false,
                 modifier = Modifier
@@ -70,8 +70,8 @@ fun AtendimentoLastSentImovelDetailsItem(
             )
         } else {
             ImovelCard(
-                imovel = lastSentImovel,
-                onCardClick = onViewSentImovelDetails,
+                imovel = lastImovelEnviado,
+                onCardClick = onViewImovelEnviadoDetails,
                 hasMoreOptionsMenu = false,
                 hasCharacteristicsChipsRow = false,
             )

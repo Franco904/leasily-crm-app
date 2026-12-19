@@ -42,7 +42,7 @@ fun PeriodoOcupadoReadModel.toPeriodoOcupadoDetailsUiState(
         isCheckInDone = isCheckInDone,
         isCheckOutDone = isCheckOutDone,
         files = files.map { it.toEstadiaFileUiState() }.toPersistentList(),
-        transfers = movimentacoesFinanceiras
+        movimentacoesFinanceiras = movimentacoesFinanceiras
             .map { it.toMovimentacaoFinanceiraUiState() }
             .toPersistentList(),
         occupiedDatesGrouped = toOccupiedDatesGrouped()
@@ -88,8 +88,8 @@ fun MovimentacaoFinanceiraReadModel.toMovimentacaoFinanceiraUiState(): Movimenta
     MovimentacaoFinanceiraUiState(
         id = id,
         date = date,
-        transferAmount = amount,
-        transferDescription = description,
+        amount = amount,
+        description = description,
     )
 
 private fun PeriodoOcupadoReadModel.toOccupiedDatesGrouped() =

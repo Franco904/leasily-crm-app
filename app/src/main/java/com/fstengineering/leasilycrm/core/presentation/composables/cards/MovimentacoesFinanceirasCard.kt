@@ -5,10 +5,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,25 +17,19 @@ import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.infra.utils.formatToTwoDigitsDateTime
 import com.fstengineering.leasilycrm.core.presentation.composables.AppCard
-import com.fstengineering.leasilycrm.core.presentation.composables.AppMoreOptionsIconDropdownMenu
 import com.fstengineering.leasilycrm.core.presentation.composables.MovimentacoesFinanceirasEmptySection
-import com.fstengineering.leasilycrm.core.presentation.models.MoreOptionsMenuOptionUiState
 import com.fstengineering.leasilycrm.core.presentation.models.MovimentacaoFinanceiraUiState
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun MovimentacoesFinanceirasCard(
-    movimentacaoFinanceiraUiStates: ImmutableList<MovimentacaoFinanceiraUiState>,
+    movimentacoesFinanceiras: ImmutableList<MovimentacaoFinanceiraUiState>,
     modifier: Modifier = Modifier,
-    hasMoreOptionsMenu: Boolean = true,
-    onEditTransfer: (MovimentacaoFinanceiraUiState) -> Unit = {},
-    onDeleteTransfer: (MovimentacaoFinanceiraUiState) -> Unit = {},
 ) {
     AppCard(
         modifier = modifier
     ) {
-        if (movimentacaoFinanceiraUiStates.isEmpty()) {
+        if (movimentacoesFinanceiras.isEmpty()) {
             MovimentacoesFinanceirasEmptySection(
                 modifier = Modifier
                     .padding(vertical = 64.dp)
@@ -74,23 +64,22 @@ fun MovimentacoesFinanceirasCard(
                         modifier = Modifier
                             .weight(5f)
                     )
-                    Spacer(modifier = Modifier.width(16.dp))
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 HorizontalDivider()
-                movimentacaoFinanceiraUiStates.forEach { transfer ->
+                movimentacoesFinanceiras.forEach { movimentacaoFinanceira ->
                     Spacer(modifier = Modifier.height(16.dp))
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             text = when {
-                                transfer.date != null -> {
+                                movimentacaoFinanceira.date != null -> {
                                     stringResource(
                                         id = R.string.estadia_registration_movimentacoes_financeiras_date_column_value,
-                                        transfer.date.dayOfMonth.formatToTwoDigitsDateTime(),
-                                        transfer.date.month.formatToTwoDigitsDateTime(),
-                                        transfer.date.year.formatToTwoDigitsDateTime(),
+                                        movimentacaoFinanceira.date.dayOfMonth.formatToTwoDigitsDateTime(),
+                                        movimentacaoFinanceira.date.month.formatToTwoDigitsDateTime(),
+                                        movimentacaoFinanceira.date.year.formatToTwoDigitsDateTime(),
                                     )
                                 }
 
@@ -104,10 +93,10 @@ fun MovimentacoesFinanceirasCard(
                         )
                         Text(
                             text = when {
-                                transfer.transferAmount != null -> {
+                                movimentacaoFinanceira.amount != null -> {
                                     stringResource(
                                         id = R.string.reais_currency_value,
-                                        transfer.transferAmount
+                                        movimentacaoFinanceira.amount
                                             .toString()
                                             .replace(".", ","),
                                     )
@@ -121,33 +110,13 @@ fun MovimentacoesFinanceirasCard(
                                 .weight(2f)
                         )
                         Text(
-                            text = transfer.transferDescription
+                            text = movimentacaoFinanceira.description
                                 ?: stringResource(R.string.estadia_registration_movimentacao_financeira_description_empty_text),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier
-                                .weight(if (hasMoreOptionsMenu) 4f else 5f)
+                                .weight(5f)
                         )
-                        if (hasMoreOptionsMenu) {
-                            Spacer(modifier = Modifier.width(16.dp))
-                            AppMoreOptionsIconDropdownMenu(
-                                options = persistentListOf(
-                                    MoreOptionsMenuOptionUiState(
-                                        icon = Icons.Outlined.Edit,
-                                        text = stringResource(R.string.edit_action_button_text),
-                                        onClick = { onEditTransfer(transfer) },
-                                    ),
-                                    MoreOptionsMenuOptionUiState(
-                                        icon = Icons.Outlined.Delete,
-                                        text = stringResource(R.string.delete_action_button_text),
-                                        onClick = { onDeleteTransfer(transfer) },
-                                    ),
-                                ),
-                                modifier = Modifier
-                                    .padding(end = 4.dp)
-                                    .weight(1f)
-                            )
-                        }
                     }
                     Spacer(modifier = Modifier.height(16.dp))
                     HorizontalDivider()

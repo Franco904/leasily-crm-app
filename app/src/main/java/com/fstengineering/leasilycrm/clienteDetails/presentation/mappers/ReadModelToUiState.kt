@@ -89,7 +89,7 @@ private fun AtendimentoReadModel.toUiState(): AtendimentoUiState {
         .mapValues { (_, interacoes) -> interacoes.toPersistentList() }
         .toPersistentMap()
 
-    val sortedSentImoveis = sentImoveis
+    val sortedImoveisEnviados = imoveisEnviados
         .map { it.toUiState() }
         .toPersistentList()
 
@@ -115,8 +115,8 @@ private fun AtendimentoReadModel.toUiState(): AtendimentoUiState {
         preferredNeighborhoods = preferredNeighborhoods,
         preferredImovelCharacteristics = preferredImovelCharacteristics,
         observations = observations,
-        lastSentImovel = sortedSentImoveis.firstOrNull(),
-        sentImoveis = sortedSentImoveis,
+        lastImovelEnviado = sortedImoveisEnviados.firstOrNull(),
+        imoveisEnviados = sortedImoveisEnviados,
         lastInteracao = sortedInteracoes.values.flatten().firstOrNull(),
         interacoesByMonth = sortedInteracoes,
         isFinished = isFinished,

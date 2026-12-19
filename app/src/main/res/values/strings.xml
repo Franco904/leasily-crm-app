@@ -302,7 +302,7 @@
     <!-- Cliente details -->
     <string name="cliente_details_top_app_bar_title_lead">Lead</string>
     <string name="cliente_details_top_app_bar_title_hospede">Hóspede</string>
-    <string name="cliente_details_top_app_bar_title_all_sent_imoveis">Imóveis enviados</string>
+    <string name="cliente_details_top_app_bar_title_all_imoveis_enviados">Imóveis enviados</string>
     <string name="cliente_details_top_app_bar_title_all_interacoes">Interações</string>
     <string name="cliente_details_top_app_bar_title_past_atendimento">Atendimento passado</string>
 
@@ -346,7 +346,7 @@
     </plurals>
 
     <string name="cliente_atendimento_details_observations_title">Observações sobre o atendimento</string>
-    <string name="cliente_atendimento_details_last_sent_imovel_title">Último imóvel enviado</string>
+    <string name="cliente_atendimento_details_last_imovel_enviado_title">Último imóvel enviado</string>
     <string name="cliente_atendimento_details_last_atendimento_interacao_title">Última interação</string>
 
     <string name="cliente_history_details_this_year_label">Este ano</string>
@@ -393,12 +393,12 @@
     <string name="atendimento_registration_other_preferences_title">Outras preferências</string>
     <string name="atendimento_registration_atendimento_observations_label">Observações sobre o atendimento</string>
 
-    <string name="atendimento_registration_no_selected_sent_imoveis">Nenhum selecionado</string>
-    <plurals name="atendimento_registration_number_of_selected_sent_imoveis">
+    <string name="atendimento_registration_no_selected_imoveis_enviados">Nenhum selecionado</string>
+    <plurals name="atendimento_registration_number_of_selected_imoveis_enviados">
         <item quantity="one">%1$d selecionado</item>
         <item quantity="other">%1$d selecionados</item>
     </plurals>
-    <string name="atendimento_registration_sent_imoveis_empty_text">Nenhum imóvel selecionado.</string>
+    <string name="atendimento_registration_imoveis_enviados_empty_text">Nenhum imóvel selecionado.</string>
 
     <string name="atendimento_registration_interacao_registration_title_create">Nova interação</string>
     <string name="atendimento_registration_interacao_registration_title_edit">Editar interação</string>
@@ -492,11 +492,8 @@
     <string name="estadia_registration_check_out_time_picker_dialog_title">Selecione o horário do check-out</string>
     <string name="estadia_registration_end_time_picker_dialog_title">Selecione o horário de fim</string>
 
-    <string name="estadia_registration_movimentacoes_financeiras_title">Transferências realizadas</string>
-    <string name="estadia_registration_movimentacoes_financeiras_body_text">Transferências financeiras podem ser, por exemplo, envio da entrada para o corretor por parte do hóspede ou extração do valor da comissão do corretor.</string>
+    <string name="estadia_registration_movimentacoes_financeiras_title">Movimentações financeiras</string>
 
-    <string name="estadia_registration_movimentacao_financeira_registration_title_create">Nova transferência</string>
-    <string name="estadia_registration_movimentacao_financeira_registration_title_edit">Editar transferência</string>
 
     <string name="estadia_registration_movimentacoes_financeiras_date_column_header">Data</string>
     <string name="estadia_registration_movimentacoes_financeiras_amount_column_header">Valor</string>
@@ -506,8 +503,6 @@
     <string name="estadia_registration_movimentacoes_financeiras_date_column_value">%1$s/%2$s/%3$s</string>
     <string name="estadia_registration_movimentacao_financeira_description_empty_text">Sem descrição</string>
 
-    <string name="estadia_registration_movimentacao_financeira_delete_dialog_headline">Excluir transferência financeira?</string>
-    <string name="estadia_registration_movimentacao_financeira_delete_dialog_supporting_text">Se confirmada a exclusão, esta transferência não estará mais disponível.</string>
 
     <string name="estadia_registration_documents_title">Documentos do aluguel</string>
     <string name="estadia_registration_documents_body_text">Documentos relacionados ao aluguel podem ser, por exemplo, uma cópia do contrato ou recibo de locação elaborado entre as partes do processo.</string>
@@ -533,7 +528,7 @@
     <string name="estadia_details_total_price_label">Preço total</string>
     <string name="estadia_details_comissao_label">Minha comissão</string>
 
-    <string name="estadia_details_movimentacoes_financeiras_empty_text">Nenhuma transferência registrada.</string>
+    <string name="estadia_details_movimentacoes_financeiras_empty_text">Nenhuma movimentação financeira registrada.</string>
 
     <!-- Calendar -->
     <string name="this_month_label">Este mês</string>
@@ -721,9 +716,6 @@
     <string name="register_check_in_estadia_success_message">Estadia movida para \"Em andamento\".</string>
     <string name="register_check_out_estadia_success_message">Estadia movida para \"Finalizadas\".</string>
 
-    <string name="create_movimentacao_financeira_success_message">Transferência criada.</string>
-    <string name="edit_movimentacao_financeira_success_message">Transferência editada.</string>
-    <string name="delete_movimentacao_financeira_success_message">Transferência excluída.</string>
 
     <!-- Warning messages -->
     <string name="enable_notifications_warning_message">Habilite as notificações para poder ativar a configuração.</string>

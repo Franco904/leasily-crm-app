@@ -23,8 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fstengineering.leasilycrm.R
+import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.AtendimentoLastImovelEnviadoDetailsItem
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.AtendimentoLastInteracaoDetailsItem
-import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.AtendimentoLastSentImovelDetailsItem
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.AtendimentoLastUpdateDateDetailsItem
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.AtendimentoObservationsDetailsItem
 import com.fstengineering.leasilycrm.clienteDetails.presentation.composables.items.AtendimentoPreferredOtherCharacteristicsDetailsItems
@@ -42,23 +42,23 @@ fun ClienteDetailsCurrentAtendimentoPage(
     onRegisterAtendimento: () -> Unit,
     onEditAtendimento: () -> Unit,
     onDeleteAtendimento: () -> Unit,
-    onViewAllSentImoveis: () -> Unit,
+    onViewAllImoveisEnviados: () -> Unit,
     onViewAllInteracoes: () -> Unit,
-    onViewSentImovelDetails: (Long) -> Unit,
+    onViewImovelEnviadoDetails: (Long) -> Unit,
     onViewInteracaoDetails: (InteracaoUiState) -> Unit,
-    isViewingAllSentImoveis: Boolean,
+    isViewingAllImoveisEnviados: Boolean,
     isViewingAllInteracoes: Boolean,
     isBringIntoViewEnabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val scrollState = rememberScrollState()
 
-    val sentImoveisBringIntoViewRequester = remember { BringIntoViewRequester() }
+    val imoveisEnviadosBringIntoViewRequester = remember { BringIntoViewRequester() }
     val interacoesBringIntoViewRequester = remember { BringIntoViewRequester() }
 
-    LaunchedEffect(isViewingAllSentImoveis) {
-        if (isBringIntoViewEnabled && !isViewingAllSentImoveis) {
-            sentImoveisBringIntoViewRequester.bringIntoView()
+    LaunchedEffect(isViewingAllImoveisEnviados) {
+        if (isBringIntoViewEnabled && !isViewingAllImoveisEnviados) {
+            imoveisEnviadosBringIntoViewRequester.bringIntoView()
         }
     }
 
@@ -134,15 +134,15 @@ fun ClienteDetailsCurrentAtendimentoPage(
                 Spacer(modifier = Modifier.height(24.dp))
                 HorizontalDivider()
                 Spacer(modifier = Modifier.height(24.dp))
-                AtendimentoLastSentImovelDetailsItem(
-                    lastSentImovel = currentAtendimento.lastSentImovel,
-                    onViewAll = onViewAllSentImoveis,
-                    onViewSentImovelDetails = {
-                        currentAtendimento.lastSentImovel
-                            ?.let { onViewSentImovelDetails(it.id) }
+                AtendimentoLastImovelEnviadoDetailsItem(
+                    lastImovelEnviado = currentAtendimento.lastImovelEnviado,
+                    onViewAll = onViewAllImoveisEnviados,
+                    onViewImovelEnviadoDetails = {
+                        currentAtendimento.lastImovelEnviado
+                            ?.let { onViewImovelEnviadoDetails(it.id) }
                     },
                     modifier = Modifier
-                        .bringIntoViewRequester(sentImoveisBringIntoViewRequester)
+                        .bringIntoViewRequester(imoveisEnviadosBringIntoViewRequester)
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 HorizontalDivider()

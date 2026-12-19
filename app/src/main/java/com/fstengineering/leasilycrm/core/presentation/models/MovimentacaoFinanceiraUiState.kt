@@ -6,6 +6,6 @@ import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
 data class MovimentacaoFinanceiraUiState(
     val id: Long?,
     val date: AppDate?,
-    val transferAmount: AppDecimal?,
-    val transferDescription: String?,
+    val amount: AppDecimal?,
+    val description: String?,
 )

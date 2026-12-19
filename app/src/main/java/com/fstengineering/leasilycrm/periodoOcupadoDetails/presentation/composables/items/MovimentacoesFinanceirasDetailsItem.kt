@@ -22,7 +22,7 @@ import kotlinx.collections.immutable.ImmutableList
 
 @Composable
 fun MovimentacoesFinanceirasDetailsItem(
-    transfers: ImmutableList<MovimentacaoFinanceiraUiState>,
+    movimentacoesFinanceiras: ImmutableList<MovimentacaoFinanceiraUiState>,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -45,8 +45,7 @@ fun MovimentacoesFinanceirasDetailsItem(
         }
         Spacer(modifier = Modifier.height(16.dp))
         MovimentacoesFinanceirasCard(
-            movimentacaoFinanceiraUiStates = transfers,
-            hasMoreOptionsMenu = false,
+            movimentacoesFinanceiras = movimentacoesFinanceiras,
         )
     }
 }

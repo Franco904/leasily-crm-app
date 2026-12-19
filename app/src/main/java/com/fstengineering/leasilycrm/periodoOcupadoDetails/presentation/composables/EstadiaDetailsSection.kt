@@ -111,7 +111,11 @@ fun EstadiaDetailsSection(
         item { EstadiaComissaoDetailsItem(comissao = estadia.comissao) }
 
         item { Spacer(modifier = Modifier.height(24.dp)) }
-        item { MovimentacoesFinanceirasDetailsItem(transfers = estadia.transfers) }
+        item {
+            MovimentacoesFinanceirasDetailsItem(
+                movimentacoesFinanceiras = estadia.movimentacoesFinanceiras,
+            )
+        }
 
         item { Spacer(modifier = Modifier.height(24.dp)) }
         item { HorizontalDivider() }

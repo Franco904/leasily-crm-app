@@ -34,7 +34,7 @@ sealed interface PeriodoOcupadoDetailsUiState {
         val isCheckInDone: Boolean,
         val isCheckOutDone: Boolean,
         val files: ImmutableList<EstadiaFileUiState>,
-        val transfers: ImmutableList<MovimentacaoFinanceiraUiState>,
+        val movimentacoesFinanceiras: ImmutableList<MovimentacaoFinanceiraUiState>,
         val occupiedDatesGrouped: ImmutableMap<AppYearMonth, ImmutableList<ImovelCalendarOccupiedDateUiState>>,
         val cameFromImovel: Boolean,
         val cameFromCliente: Boolean,

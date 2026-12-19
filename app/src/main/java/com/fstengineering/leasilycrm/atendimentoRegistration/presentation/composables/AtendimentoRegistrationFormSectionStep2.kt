@@ -176,12 +176,12 @@ private fun LazyListScope.addingImoveisEnviadosList(
         Text(
             text = when {
                 selectedImoveisCount == 0 -> {
-                    stringResource(R.string.atendimento_registration_no_selected_sent_imoveis)
+                    stringResource(R.string.atendimento_registration_no_selected_imoveis_enviados)
                 }
 
                 else -> {
                     pluralStringResource(
-                        R.plurals.atendimento_registration_number_of_selected_sent_imoveis,
+                        R.plurals.atendimento_registration_number_of_selected_imoveis_enviados,
                         selectedImoveisCount,
                         selectedImoveisCount,
                     )

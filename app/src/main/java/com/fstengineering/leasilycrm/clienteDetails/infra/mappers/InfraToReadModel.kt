@@ -81,7 +81,7 @@ private fun AtendimentoProjection.toReadModel(): AtendimentoReadModel {
         preferredNeighborhoods = preferredNeighborhoods,
         preferredImovelCharacteristics = preferredCharacteristics,
         interacoes = interacaoReadModels,
-        sentImoveis = imoveisEnviados
+        imoveisEnviados = imoveisEnviados
             .filterNot { it.isDeleted }
             .map { it.toReadModel() }
             .toPersistentList(),

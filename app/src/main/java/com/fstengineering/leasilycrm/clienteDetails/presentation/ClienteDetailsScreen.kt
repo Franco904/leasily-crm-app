@@ -72,7 +72,7 @@ fun ClienteDetailsScreen(
     onRegisterAtendimento: (Long?) -> Unit,
     onNewEstadia: () -> Unit,
     onViewEstadia: (Long) -> Unit,
-    onViewSentImovelDetails: (Long) -> Unit,
+    onViewImovelEnviadoDetails: (Long) -> Unit,
     onBack: () -> Unit,
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
@@ -95,7 +95,7 @@ fun ClienteDetailsScreen(
     var interacaoToView by remember { mutableStateOf<InteracaoUiState?>(null) }
     var pastAtendimentoToView by remember { mutableStateOf<AtendimentoUiState?>(null) }
 
-    var isViewingAllSentImoveis by rememberSaveable { mutableStateOf(false) }
+    var isViewingAllImoveisEnviados by rememberSaveable { mutableStateOf(false) }
     var isViewingAllInteracoes by rememberSaveable { mutableStateOf(false) }
 
     var mustShowConfirmDeleteClienteDialog by rememberSaveable { mutableStateOf(false) }
@@ -147,8 +147,8 @@ fun ClienteDetailsScreen(
     BackHandler {
         when {
             pastAtendimentoToView != null -> pastAtendimentoToView = null
-            isViewingAllSentImoveis || isViewingAllInteracoes -> {
-                isViewingAllSentImoveis = false
+            isViewingAllImoveisEnviados || isViewingAllInteracoes -> {
+                isViewingAllImoveisEnviados = false
                 isViewingAllInteracoes = false
                 pastAtendimentoToView = null
 
@@ -163,21 +163,21 @@ fun ClienteDetailsScreen(
         topBar = {
             ClienteDetailsTopAppBar(
                 titleText = when {
-                    isViewingAllSentImoveis -> stringResource(R.string.cliente_details_top_app_bar_title_all_sent_imoveis)
+                    isViewingAllImoveisEnviados -> stringResource(R.string.cliente_details_top_app_bar_title_all_imoveis_enviados)
                     isViewingAllInteracoes -> stringResource(R.string.cliente_details_top_app_bar_title_all_interacoes)
                     pastAtendimentoToView != null -> stringResource(R.string.cliente_details_top_app_bar_title_past_atendimento)
                     loaded?.isLead == true -> stringResource(R.string.cliente_details_top_app_bar_title_lead)
                     else -> stringResource(R.string.cliente_details_top_app_bar_title_hospede)
                 },
-                hasMoreOptions = !(isViewingAllSentImoveis || isViewingAllInteracoes || pastAtendimentoToView != null),
+                hasMoreOptions = !(isViewingAllImoveisEnviados || isViewingAllInteracoes || pastAtendimentoToView != null),
                 onBack = when {
                     pastAtendimentoToView != null -> {
                         { pastAtendimentoToView = null }
                     }
 
-                    isViewingAllSentImoveis || isViewingAllInteracoes -> {
+                    isViewingAllImoveisEnviados || isViewingAllInteracoes -> {
                         {
-                            isViewingAllSentImoveis = false
+                            isViewingAllImoveisEnviados = false
                             isViewingAllInteracoes = false
 
                             isBringIntoViewEnabled = true
@@ -208,7 +208,7 @@ fun ClienteDetailsScreen(
                 FullScreenLoadingIndicator(innerPadding)
             }
 
-            loaded != null && (isViewingAllSentImoveis || isViewingAllInteracoes) -> {
+            loaded != null && (isViewingAllImoveisEnviados || isViewingAllInteracoes) -> {
                 val currentAtendimento = loaded.currentAtendimento
 
                 LazyColumn(
@@ -220,19 +220,19 @@ fun ClienteDetailsScreen(
                 ) {
                     item { Spacer(modifier = Modifier.height(16.dp)) }
                     when {
-                        isViewingAllSentImoveis -> {
-                            val sortedSentImoveis = currentAtendimento?.sentImoveis
+                        isViewingAllImoveisEnviados -> {
+                            val sortedImoveisEnviados = currentAtendimento?.imoveisEnviados
                                 ?: emptyList()
 
                             itemsIndexed(
-                                items = sortedSentImoveis,
+                                items = sortedImoveisEnviados,
                                 key = { _, entry -> entry.id },
                                 contentType = { _, entryType -> entryType },
                             ) { i, selectedImovel ->
                                 if (i > 0) Spacer(modifier = Modifier.height(8.dp))
                                 ImovelCard(
                                     imovel = selectedImovel,
-                                    onCardClick = { onViewSentImovelDetails(selectedImovel.id) },
+                                    onCardClick = { onViewImovelEnviadoDetails(selectedImovel.id) },
                                     hasMoreOptionsMenu = false,
                                     hasCharacteristicsChipsRow = false,
                                 )
@@ -287,15 +287,15 @@ fun ClienteDetailsScreen(
                     onRegisterAtendimento = { onRegisterAtendimento(null) },
                     onEditAtendimento = { onRegisterAtendimento(loaded.currentAtendimento?.id) },
                     onDeleteAtendimento = { mustShowConfirmDeleteAtendimentoDialog = true },
-                    onViewAllSentImoveis = { isViewingAllSentImoveis = true },
+                    onViewAllImoveisEnviados = { isViewingAllImoveisEnviados = true },
                     onViewAllInteracoes = { isViewingAllInteracoes = true },
-                    onViewSentImovelDetails = { imovelId ->
-                        onViewSentImovelDetails(imovelId)
+                    onViewImovelEnviadoDetails = { imovelId ->
+                        onViewImovelEnviadoDetails(imovelId)
                     },
                     onViewInteracaoDetails = { interacao ->
                         interacaoToView = interacao
                     },
-                    isViewingAllSentImoveis = isViewingAllSentImoveis,
+                    isViewingAllImoveisEnviados = isViewingAllImoveisEnviados,
                     isViewingAllInteracoes = isViewingAllInteracoes,
                     isBringIntoViewEnabled = isBringIntoViewEnabled,
                     modifier = Modifier
@@ -307,7 +307,7 @@ fun ClienteDetailsScreen(
             loaded != null -> {
                 Column {
                     AnimatedVisibility(
-                        visible = !(isViewingAllSentImoveis || isViewingAllInteracoes),
+                        visible = !(isViewingAllImoveisEnviados || isViewingAllInteracoes),
                     ) {
                         ClienteDetailsTabRow(
                             selectedTabId = selectedTabId,
@@ -346,15 +346,17 @@ fun ClienteDetailsScreen(
                                     onDeleteAtendimento = {
                                         mustShowConfirmDeleteAtendimentoDialog = true
                                     },
-                                    onViewAllSentImoveis = { isViewingAllSentImoveis = true },
+                                    onViewAllImoveisEnviados = {
+                                        isViewingAllImoveisEnviados = true
+                                    },
                                     onViewAllInteracoes = { isViewingAllInteracoes = true },
-                                    onViewSentImovelDetails = { imovelId ->
-                                        onViewSentImovelDetails(imovelId)
+                                    onViewImovelEnviadoDetails = { imovelId ->
+                                        onViewImovelEnviadoDetails(imovelId)
                                     },
                                     onViewInteracaoDetails = { interacao ->
                                         interacaoToView = interacao
                                     },
-                                    isViewingAllSentImoveis = isViewingAllSentImoveis,
+                                    isViewingAllImoveisEnviados = isViewingAllImoveisEnviados,
                                     isViewingAllInteracoes = isViewingAllInteracoes,
                                     isBringIntoViewEnabled = isBringIntoViewEnabled,
                                 )
