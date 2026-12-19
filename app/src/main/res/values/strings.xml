@@ -493,10 +493,7 @@
     <string name="estadia_registration_end_time_picker_dialog_title">Selecione o horário de fim</string>
 
     <string name="estadia_registration_movimentacoes_financeiras_title">Movimentações financeiras</string>
-    <string name="estadia_registration_movimentacoes_financeiras_body_text">Movimentações financeiras podem ser, por exemplo, envio da entrada para o corretor por parte do hóspede ou extração do valor da comissão do corretor.</string>
 
-    <string name="estadia_registration_movimentacao_financeira_registration_title_create">Nova movimentação financeira</string>
-    <string name="estadia_registration_movimentacao_financeira_registration_title_edit">Editar movimentação financeira</string>
 
     <string name="estadia_registration_movimentacoes_financeiras_date_column_header">Data</string>
     <string name="estadia_registration_movimentacoes_financeiras_amount_column_header">Valor</string>
@@ -506,8 +503,6 @@
     <string name="estadia_registration_movimentacoes_financeiras_date_column_value">%1$s/%2$s/%3$s</string>
     <string name="estadia_registration_movimentacao_financeira_description_empty_text">Sem descrição</string>
 
-    <string name="estadia_registration_movimentacao_financeira_delete_dialog_headline">Excluir movimentação financeira?</string>
-    <string name="estadia_registration_movimentacao_financeira_delete_dialog_supporting_text">Se confirmada a exclusão, esta movimentação financeira não estará mais disponível.</string>
 
     <string name="estadia_registration_documents_title">Documentos do aluguel</string>
     <string name="estadia_registration_documents_body_text">Documentos relacionados ao aluguel podem ser, por exemplo, uma cópia do contrato ou recibo de locação elaborado entre as partes do processo.</string>
@@ -721,9 +716,6 @@
     <string name="register_check_in_estadia_success_message">Estadia movida para \"Em andamento\".</string>
     <string name="register_check_out_estadia_success_message">Estadia movida para \"Finalizadas\".</string>
 
-    <string name="create_movimentacao_financeira_success_message">Movimentação financeira criada.</string>
-    <string name="edit_movimentacao_financeira_success_message">Movimentação financeira editada.</string>
-    <string name="delete_movimentacao_financeira_success_message">Movimentação financeira excluída.</string>
 
     <!-- Warning messages -->
     <string name="enable_notifications_warning_message">Habilite as notificações para poder ativar a configuração.</string>
