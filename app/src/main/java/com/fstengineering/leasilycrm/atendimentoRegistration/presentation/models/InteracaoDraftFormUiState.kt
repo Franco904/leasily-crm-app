@@ -5,8 +5,6 @@ import com.fstengineering.leasilycrm.core.presentation.models.InteracaoBottomShe
 import com.fstengineering.leasilycrm.core.presentation.models.InteracaoCardUiState
 
 sealed interface InteracaoDraftFormUiState {
-    data object Loading : InteracaoDraftFormUiState
-
     data class Loaded(
         val id: Long?,
         val date: AppDate,
