@@ -33,9 +33,9 @@ Kotlin e deste projeto.
   `onSerializationRead` (converte em `CorruptionException`, contrato do `Serializer` do DataStore).
   O wrapper novo delega ao protocolo da borda.
 - **`ExceptionLogger.log(e)`** (`core/infra/adapters/`) só roda em `infra/`. É um `object` sem estado
-  mutável que resolve um `ExceptionLoggerBackend` no Koin (`LogcatExceptionLoggerBackend` no app; o
-  Crashlytics entra como mais um) e cai em `NoOpExceptionLoggerBackend` sem Koin, como nos testes JVM.
-  O teste não verifica o log.
+  mutável que resolve um `ExceptionLoggerBackend` no Koin (`LogcatExceptionLoggerBackend` no
+  debug, `CrashlyticsExceptionLoggerBackend` no release) e cai em `NoOpExceptionLoggerBackend` sem
+  Koin, como nos testes JVM. O teste não verifica o log.
 - **Log de depuração:** `Log.*` e `println` só como corpo de `if (BuildConfig.DEBUG)`. O código de
   produção não usa `printStackTrace`, `print`, `System.out` nem `System.err`.
 - **`try`, `runCatching` e `.catch`** não aparecem em `domain/`, `application/` nem no arquivo do
