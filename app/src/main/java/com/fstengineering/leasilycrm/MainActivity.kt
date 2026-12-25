@@ -35,9 +35,7 @@ import com.fstengineering.leasilycrm.core.domain.providers.AppDateProvider
 import com.fstengineering.leasilycrm.core.domain.providers.AppTimeProvider
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
 import com.fstengineering.leasilycrm.core.infra.backgroundWork.enqueueBootstrappingWorker
-import com.fstengineering.leasilycrm.core.infra.backgroundWork.enqueueLazyWritesWorker
 import com.fstengineering.leasilycrm.core.infra.backgroundWork.workers.BootstrappingWorker
-import com.fstengineering.leasilycrm.core.infra.backgroundWork.workers.LazyWritesWorker
 import com.fstengineering.leasilycrm.core.infra.constants.NAVIGATE_TO_ESTADIAS_EXTRA
 import com.fstengineering.leasilycrm.core.presentation.composables.AppErrorBottomSheet
 import com.fstengineering.leasilycrm.core.presentation.composables.AppSnackbarHost
@@ -175,12 +173,10 @@ class MainActivity : ComponentActivity() {
         val workManager = WorkManager.getInstance(this@MainActivity)
 
         workManager.enqueueBootstrappingWorker()
-        workManager.enqueueLazyWritesWorker()
     }
 
     private fun cancelAppWorkers() {
         WorkManager.getInstance(this@MainActivity).run {
-            cancelUniqueWork(LazyWritesWorker.uniqueName)
             cancelUniqueWork(BootstrappingWorker.uniqueName)
         }
     }

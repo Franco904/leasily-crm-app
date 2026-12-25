@@ -2,7 +2,7 @@ package com.fstengineering.leasilycrm.core.infra.api.extensions
 
 import com.fstengineering.leasilycrm.core.infra.constants.SIGN_IN_ROUTE
 import com.fstengineering.leasilycrm.core.infra.constants.SIGN_OUT_ROUTE
-import com.fstengineering.leasilycrm.core.infra.constants.UPDATE_CORRETOR_ROUTE
+import com.fstengineering.leasilycrm.testUtils.faker
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -21,6 +21,8 @@ import org.junit.jupiter.api.Test
 class SessionValidationTest {
     private val onSessionExpiredMock: suspend () -> Unit = mockk(relaxUnitFun = true)
 
+    private val sessionRoute = "/${faker.random.nextUUID()}"
+
     @Nested
     @DisplayName("validateSession")
     inner class ValidateSessionTests {
@@ -29,7 +31,7 @@ class SessionValidationTest {
             runTest {
                 coEvery { onSessionExpiredMock() } just runs
 
-                request(route = UPDATE_CORRETOR_ROUTE, status = HttpStatusCode.Unauthorized)
+                request(route = sessionRoute, status = HttpStatusCode.Unauthorized)
 
                 coVerify(exactly = 1) { onSessionExpiredMock() }
             }
@@ -39,21 +41,21 @@ class SessionValidationTest {
             runTest {
                 coEvery { onSessionExpiredMock() } just runs
 
-                request(route = UPDATE_CORRETOR_ROUTE, status = HttpStatusCode.Forbidden)
+                request(route = sessionRoute, status = HttpStatusCode.Forbidden)
 
                 coVerify(exactly = 1) { onSessionExpiredMock() }
             }
 
         @Test
         fun `Deve manter a sessão quando o back-end atende a requisição`() = runTest {
-            request(route = UPDATE_CORRETOR_ROUTE, status = HttpStatusCode.OK)
+            request(route = sessionRoute, status = HttpStatusCode.OK)
 
             coVerify(exactly = 0) { onSessionExpiredMock() }
         }
 
         @Test
         fun `Deve manter a sessão quando o back-end falha por motivo alheio à sessão`() = runTest {
-            request(route = UPDATE_CORRETOR_ROUTE, status = HttpStatusCode.InternalServerError)
+            request(route = sessionRoute, status = HttpStatusCode.InternalServerError)
 
             coVerify(exactly = 0) { onSessionExpiredMock() }
         }

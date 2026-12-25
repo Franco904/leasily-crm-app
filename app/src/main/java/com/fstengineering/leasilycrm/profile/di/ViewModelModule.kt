@@ -7,7 +7,6 @@ import org.koin.dsl.module
 val profileViewModelModule = module {
     viewModel {
         ProfileViewModel(
-            writeCorretor = get(),
             credentialManager = get(),
             corretorSessionService = get(),
             corretorLocalStorage = get(),

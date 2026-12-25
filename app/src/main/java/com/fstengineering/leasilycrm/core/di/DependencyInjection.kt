@@ -44,7 +44,6 @@ import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupad
 import com.fstengineering.leasilycrm.periodoOcupadoRegistration.di.periodoOcupadoRegistrationViewModelModule
 import com.fstengineering.leasilycrm.periodosOcupados.di.periodosOcupadosDataSourceModule
 import com.fstengineering.leasilycrm.periodosOcupados.di.periodosOcupadosViewModelModule
-import com.fstengineering.leasilycrm.profile.di.profileUseCaseModule
 import com.fstengineering.leasilycrm.profile.di.profileViewModelModule
 import com.fstengineering.leasilycrm.proprietarioDetails.di.proprietarioDetailsDataSourceModule
 import com.fstengineering.leasilycrm.proprietarioDetails.di.proprietarioDetailsViewModelModule
@@ -94,7 +93,6 @@ fun Application.configureDependencyInjection() {
             settingsViewModelModule,
 
             // Feature: profile
-            profileUseCaseModule,
             profileViewModelModule,
 
             // Feature: home

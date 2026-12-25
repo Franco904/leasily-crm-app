@@ -1,5 +1,8 @@
 package com.fstengineering.leasilycrm.profile.presentation.composables
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -21,53 +24,75 @@ import com.fstengineering.leasilycrm.core.presentation.composables.textFields.Fo
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
+/** Diálogo de nome e Creci do Corretor; o campo deixado em branco chega nulo em [onEdit]. */
 @Composable
-fun EditCreciNumberDialog(
+fun EditCorretorDialog(
+    initialName: String?,
     initialCreciNumber: String?,
-    onCreciNumberChange: () -> Unit,
+    nameError: Int?,
     creciNumberError: Int?,
+    onNameChange: () -> Unit,
+    onCreciNumberChange: () -> Unit,
     onCreciFocusLoss: (String?) -> Unit,
-    onEdit: (String?) -> Unit,
+    onEdit: (name: String?, creciNumber: String?) -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val nameFieldFocusRequester = remember { FocusRequester() }
     val creciNumberFieldFocusRequester = remember { FocusRequester() }
 
+    var nameInput by remember(initialName) { mutableStateOf(initialName ?: "") }
     var creciNumberInput by remember(initialCreciNumber) {
         mutableStateOf(initialCreciNumber ?: "")
     }
 
+    val onConfirm = {
+        onEdit(nameInput.takeIf { it.isNotBlank() }, creciNumberInput.takeIf { it.isNotBlank() })
+    }
+
     LaunchedEffect(Unit) {
         delay(250.milliseconds)
-        creciNumberFieldFocusRequester.requestFocus()
+        nameFieldFocusRequester.requestFocus()
     }
 
     AlertDialog(
         title = {
             Text(
-                text = stringResource(R.string.profile_edit_corretor_creci_dialog_headline),
+                text = stringResource(R.string.profile_edit_corretor_dialog_headline),
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.headlineSmall,
             )
         },
         text = {
-            FormTextField(
-                label = stringResource(R.string.profile_edit_corretor_dialog_creci_field_placeholder),
-                value = creciNumberInput,
-                onValueChange = { creciNumberInput = it; onCreciNumberChange() },
-                isInvalid = creciNumberError != null,
-                supportingText = creciNumberError?.let { stringResource(creciNumberError) },
-                maxLength = 8,
-                keyboardType = KeyboardType.Number,
-                onDone = { onEdit(creciNumberInput.takeIf { !it.isBlank() }) },
-                fieldFocusRequester = creciNumberFieldFocusRequester,
-                onFocusLost = { onCreciFocusLoss(creciNumberInput) },
-            )
+            Column {
+                FormTextField(
+                    label = stringResource(R.string.profile_edit_corretor_dialog_name_field_placeholder),
+                    value = nameInput,
+                    onValueChange = { nameInput = it; onNameChange() },
+                    isInvalid = nameError != null,
+                    supportingText = nameError?.let { stringResource(nameError) },
+                    maxLength = 100,
+                    keyboardType = KeyboardType.Text,
+                    onDone = { creciNumberFieldFocusRequester.requestFocus() },
+                    fieldFocusRequester = nameFieldFocusRequester,
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                FormTextField(
+                    label = stringResource(R.string.profile_edit_corretor_dialog_creci_field_placeholder),
+                    value = creciNumberInput,
+                    onValueChange = { creciNumberInput = it; onCreciNumberChange() },
+                    isInvalid = creciNumberError != null,
+                    supportingText = creciNumberError?.let { stringResource(creciNumberError) },
+                    maxLength = 8,
+                    keyboardType = KeyboardType.Number,
+                    onDone = { onConfirm() },
+                    fieldFocusRequester = creciNumberFieldFocusRequester,
+                    onFocusLost = { onCreciFocusLoss(creciNumberInput) },
+                )
+            }
         },
         confirmButton = {
-            TextButton(
-                onClick = { onEdit(creciNumberInput.takeIf { !it.isBlank() }) },
-            ) {
+            TextButton(onClick = { onConfirm() }) {
                 Text(
                     text = stringResource(R.string.edit_action_button_text),
                     color = MaterialTheme.colorScheme.primary,
