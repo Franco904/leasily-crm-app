@@ -35,7 +35,6 @@ android {
             "SESSION_COOKIE_NAME",
             project.property("SESSION_COOKIE_NAME") as String,
         )
-        buildConfigField("boolean", "SKIP_AUTH", project.property("SKIP_AUTH") as String)
         buildConfigField(
             "int",
             "CONTRACT_VERSION",
@@ -73,9 +72,14 @@ android {
             dimension = "env"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
+
+            buildConfigField("boolean", "IS_SIGN_IN_ENABLED", "true")
         }
         create("prod") {
             dimension = "env"
+
+            // Sem login nem servidor: o app é só local
+            buildConfigField("boolean", "IS_SIGN_IN_ENABLED", "false")
         }
     }
 
