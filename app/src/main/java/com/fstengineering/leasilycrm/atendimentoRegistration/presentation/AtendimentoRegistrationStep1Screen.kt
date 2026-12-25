@@ -163,7 +163,12 @@ fun AtendimentoRegistrationStep1Screen(
                 detectTapGestures { focusManager.clearFocus() }
             }
     ) { innerPadding ->
-        AnimatedContent(targetState = draftForm) { form ->
+        AnimatedContent(
+            targetState = draftForm,
+            // Sem a chave, cada alteração do formulário recria o conteúdo e descarta o estado
+            // local dos campos (texto digitado, rolagem): só o fim do carregamento anima.
+            contentKey = { form -> form is AtendimentoDraftFormUiState.Loaded },
+        ) { form ->
             when (form) {
                 is AtendimentoDraftFormUiState.Loading -> {
                     FullScreenLoadingIndicator(innerPadding)
