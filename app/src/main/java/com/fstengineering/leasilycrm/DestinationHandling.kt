@@ -212,6 +212,7 @@ fun NavGraphBuilder.destinations(
     composable<Destinations.Profile> {
         ProfileScreen(
             viewModel = koinViewModel(),
+            isSignOutEnabled = BuildConfig.IS_SIGN_IN_ENABLED,
             onBack = { navController.navigateUp() },
             onUiEvent = onUiEvent,
         )

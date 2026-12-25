@@ -8,13 +8,14 @@ import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
 import com.fstengineering.leasilycrm.core.domain.utils.BaseError
 import com.fstengineering.leasilycrm.core.domain.utils.DomainError
 import com.fstengineering.leasilycrm.core.domain.utils.ValidationErrors
+import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.domain.utils.onError
 import com.fstengineering.leasilycrm.core.domain.utils.onSuccess
 import com.fstengineering.leasilycrm.core.domain.utils.toDomainErrors
 import com.fstengineering.leasilycrm.core.infra.adapters.CredentialManagerAdapter
 import com.fstengineering.leasilycrm.core.infra.localStorage.CorretorLocalStorage
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toInlineMessage
-import com.fstengineering.leasilycrm.profile.application.useCases.WriteCorretorUseCase
+import com.fstengineering.leasilycrm.profile.domain.entities.Corretor
 import com.fstengineering.leasilycrm.profile.domain.valueObjects.Creci
 import com.fstengineering.leasilycrm.profile.presentation.mappers.toProfileUiState
 import com.fstengineering.leasilycrm.profile.presentation.models.ProfileUiState
@@ -28,7 +29,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class ProfileViewModel(
-    private val writeCorretor: WriteCorretorUseCase,
     private val credentialManager: CredentialManagerAdapter,
     private val corretorSessionService: CorretorSessionService,
     private val corretorLocalStorage: CorretorLocalStorage,
@@ -41,8 +41,11 @@ class ProfileViewModel(
     private val _uiState = MutableStateFlow<ProfileUiState>(ProfileUiState.Loading)
     val uiState: StateFlow<ProfileUiState> = _uiState.asStateFlow()
 
+    private val _nameFieldError = MutableStateFlow<Int?>(null)
+    val nameFieldError: StateFlow<Int?> = _nameFieldError.asStateFlow()
+
     private val _creciFieldError = MutableStateFlow<Int?>(null)
-    val creciFieldError = _creciFieldError.asStateFlow()
+    val creciFieldError: StateFlow<Int?> = _creciFieldError.asStateFlow()
 
     fun init() {
         if (isInitialized) return
@@ -72,26 +75,51 @@ class ProfileViewModel(
         }
 
         viewModelScope.launch {
-            writeCorretor(creciNumber = editedUiState.creciNumber)
-                .onError { error ->
-                    when (error) {
-                        is ValidationErrors -> {
-                            _creciFieldError.update {
-                                error.errors.firstOrNull()?.toInlineMessage()
-                            }
-                        }
+            val corretor = Corretor.parse(
+                name = editedUiState.name,
+                creciNumber = editedUiState.creciNumber,
+            )
+                .fold(
+                    onError = { error ->
+                        showEditError(error)
 
-                        is DomainError -> _creciFieldError.update { error.toInlineMessage() }
-                        is ApplicationError ->
-                            _uiEvents.trySend(UiEvent.ShowError(error))
-                    }
-                }
+                        return@launch
+                    },
+                    onSuccess = { it },
+                )
+
+            corretorLocalStorage.saveProfile(
+                name = corretor.name?.value,
+                creciNumber = corretor.creci?.value,
+            )
+                .onError { error -> _uiEvents.trySend(UiEvent.ShowError(error)) }
                 .onSuccess {
-                    val event =
-                        UiEvent.ShowEditSuccessSnackbar(messageId = R.string.edit_corretor_creci_success_message)
-                    _uiEvents.trySend(event)
+                    _uiEvents.trySend(
+                        UiEvent.ShowEditSuccessSnackbar(messageId = R.string.edit_corretor_success_message)
+                    )
                 }
         }
+    }
+
+    private fun showEditError(error: BaseError) {
+        when (error) {
+            is ValidationErrors -> {
+                _nameFieldError.update {
+                    error.errors.filterIsInstance<DomainError.Name>().firstOrNull()
+                        ?.toInlineMessage()
+                }
+                _creciFieldError.update {
+                    error.errors.filterIsInstance<DomainError.Creci>().firstOrNull()
+                        ?.toInlineMessage()
+                }
+            }
+
+            is DomainError, is ApplicationError -> _uiEvents.trySend(UiEvent.ShowError(error))
+        }
+    }
+
+    fun onNameChange() {
+        _nameFieldError.update { null }
     }
 
     fun onCreciNumberChange() {
@@ -108,6 +136,7 @@ class ProfileViewModel(
     }
 
     fun clearErrors() {
+        _nameFieldError.update { null }
         _creciFieldError.update { null }
     }
 

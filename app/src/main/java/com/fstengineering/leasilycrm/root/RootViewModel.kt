@@ -8,7 +8,12 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
+/**
+ * Escolhe a primeira tela ao abrir o app. Com [isSignInEnabled] falso, abre sempre a Home, sem
+ * olhar a sessão.
+ */
 class RootViewModel(
+    private val isSignInEnabled: Boolean,
     private val corretorLocalStorage: CorretorLocalStorage,
     private val settingsLocalStorage: SettingsLocalStorage,
 ) : ViewModel() {
@@ -27,9 +32,9 @@ class RootViewModel(
 
     private fun checkIsCorretorSignedIn() {
         viewModelScope.launch {
-            val isSessionAlive = corretorLocalStorage.getIsSessionAlive()
+            val shouldSignIn = isSignInEnabled && !corretorLocalStorage.getIsSessionAlive()
 
-            _uiEvents.trySend(UiEvent.NavigateToFirstDestination(isSessionAlive))
+            _uiEvents.trySend(UiEvent.NavigateToFirstDestination(shouldSignIn))
         }
     }
 
@@ -41,6 +46,6 @@ class RootViewModel(
     }
 
     sealed interface UiEvent {
-        data class NavigateToFirstDestination(val isSessionAlive: Boolean) : UiEvent
+        data class NavigateToFirstDestination(val shouldSignIn: Boolean) : UiEvent
     }
 }

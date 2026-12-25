@@ -28,8 +28,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import com.fstengineering.leasilycrm.R
+import com.fstengineering.leasilycrm.core.presentation.composables.CorretorProfilePicture
 import com.fstengineering.leasilycrm.core.presentation.composables.textFields.SearchTextField
 import com.fstengineering.leasilycrm.home.presentation.models.BottomNavBarDestination
 
@@ -121,10 +121,9 @@ fun HomeTopAppBar(
                     )
                 }
                 Spacer(modifier = Modifier.width(16.dp))
-                AsyncImage(
-                    model = corretorProfilePictureUrl,
-                    contentDescription = null,
-                    modifier = modifier
+                CorretorProfilePicture(
+                    profilePictureUrl = corretorProfilePictureUrl,
+                    modifier = Modifier
                         .padding(end = 16.dp)
                         .size(32.dp)
                         .clip(CircleShape)
