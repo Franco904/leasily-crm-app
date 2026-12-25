@@ -19,7 +19,9 @@ import kotlinx.collections.immutable.toPersistentList
 @Composable
 fun PreferredOtherCharacteristicsFormField(
     form: AtendimentoDraftFormUiState.Loaded,
-    onFormChange: (AtendimentoDraftFormUiState.Loaded) -> Unit,
+    onFormChange: (
+        change: (AtendimentoDraftFormUiState.Loaded) -> AtendimentoDraftFormUiState.Loaded,
+    ) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val otherCharacteristics = remember { ImovelCharacteristic.entries.toImmutableList() }
@@ -28,14 +30,8 @@ fun PreferredOtherCharacteristicsFormField(
         modifier = modifier
     ) {
         otherCharacteristics.forEach { characteristic ->
-            val onSelect = remember(characteristic, form, onFormChange) {
-                {
-                    onAtendimentoImovelCharacteristicSelect(
-                        characteristic = characteristic,
-                        form = form,
-                        onFormChange = onFormChange,
-                    )
-                }
+            val onSelect = remember(characteristic, onFormChange) {
+                { onFormChange { current -> current.toggleCharacteristic(characteristic) } }
             }
 
             CharacteristicSelectableChip(
@@ -48,15 +44,13 @@ fun PreferredOtherCharacteristicsFormField(
     }
 }
 
-private fun onAtendimentoImovelCharacteristicSelect(
+private fun AtendimentoDraftFormUiState.Loaded.toggleCharacteristic(
     characteristic: ImovelCharacteristic,
-    form: AtendimentoDraftFormUiState.Loaded,
-    onFormChange: (AtendimentoDraftFormUiState.Loaded) -> Unit,
-) {
-    val selectedCharacteristics = form.preferredImovelCharacteristics
+): AtendimentoDraftFormUiState.Loaded {
+    val selectedCharacteristics = preferredImovelCharacteristics
         .toPersistentList()
 
-    val newForm = form.copy(
+    return copy(
         preferredImovelCharacteristics = selectedCharacteristics.mutate { selectedOnes ->
             if (characteristic in selectedOnes) {
                 selectedOnes.remove(characteristic)
@@ -65,6 +59,4 @@ private fun onAtendimentoImovelCharacteristicSelect(
             }
         }
     )
-
-    onFormChange(newForm)
 }

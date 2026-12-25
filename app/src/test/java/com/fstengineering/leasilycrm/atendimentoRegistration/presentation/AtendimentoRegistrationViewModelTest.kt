@@ -12,6 +12,8 @@ import com.fstengineering.leasilycrm.core.domain.providers.AppDateProvider
 import com.fstengineering.leasilycrm.core.domain.providers.SystemAppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.utils.AppResult
 import com.fstengineering.leasilycrm.core.domain.utils.ApplicationError
+import com.fstengineering.leasilycrm.core.domain.valueObjects.AppDecimal
+import com.fstengineering.leasilycrm.core.domain.valueObjects.ImovelCharacteristic
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.ClienteSharedReadDataSource
 import com.fstengineering.leasilycrm.testUtils.annotations.ViewModelTest
 import com.fstengineering.leasilycrm.testUtils.faker
@@ -28,6 +30,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
+import java.math.BigDecimal
 
 @ViewModelTest
 class AtendimentoRegistrationViewModelTest {
@@ -194,7 +197,7 @@ class AtendimentoRegistrationViewModelTest {
             val sut = createSut(atendimentoId = atendimentoId)
 
             sut.init()
-            sut.onAtendimentoFormChange(sut.loadedForm().copy(kidsCount = 2))
+            sut.onAtendimentoFormChange { form -> form.copy(kidsCount = 2) }
 
             sut.uiEvents.test {
                 sut.saveAtendimento()
@@ -239,7 +242,7 @@ class AtendimentoRegistrationViewModelTest {
         fun `Deve pedir confirmação quando a saída ocorre, dado que o formulário foi alterado`() =
             runTest {
                 val sut = createSutWithNewForm()
-                sut.onAtendimentoFormChange(sut.loadedForm().copy(observations = "Mudou"))
+                sut.onAtendimentoFormChange { form -> form.copy(observations = "Mudou") }
 
                 sut.uiEvents.test {
                     sut.onExit()
@@ -301,9 +304,7 @@ class AtendimentoRegistrationViewModelTest {
                     AppResult.Success(createAtendimentoReadModel(atendimentoId))
                 val sut = createSut(atendimentoId = atendimentoId)
                 sut.init()
-                sut.onAtendimentoFormChange(
-                    sut.loadedForm().copy(observations = faker.random.nextUUID())
-                )
+                sut.onAtendimentoFormChange { form -> form.copy(observations = faker.random.nextUUID()) }
 
                 sut.uiEvents.test {
                     sut.onExit()
@@ -320,19 +321,74 @@ class AtendimentoRegistrationViewModelTest {
         @Test
         fun `Deve exibir os dados informados quando o formulário é alterado`() = runTest {
             val sut = createSutWithNewForm()
-            val form = sut.loadedForm().copy(observations = faker.random.nextUUID())
+            val observations = faker.random.nextUUID()
+            val expected = sut.loadedForm().copy(observations = observations)
 
-            sut.onAtendimentoFormChange(form)
+            sut.onAtendimentoFormChange { form -> form.copy(observations = observations) }
 
-            sut.draftFormUiState.value shouldBeEqualTo form
+            sut.draftFormUiState.value shouldBeEqualTo expected
         }
+
+        @Test
+        fun `Deve manter os campos já informados quando outro campo do Atendimento é alterado`() =
+            runTest {
+                val sut = createSutWithNewForm()
+                val maxAcceptedDiaria =
+                    AppDecimal(decimal = BigDecimal.valueOf(faker.random.nextLong(bound = 999999), 2))
+                val adultsCount = faker.random.nextInt(bound = 10) + 1
+                val expected =
+                    AtendimentoDraftFormUiState.Loaded.empty(clienteId, clienteName = "Maria")
+                        .copy(
+                            maxAcceptedDiaria = maxAcceptedDiaria,
+                            adultsCount = adultsCount,
+                            hasFlexibilityForPeriod = true,
+                        )
+
+                sut.onAtendimentoFormChange { form -> form.copy(maxAcceptedDiaria = maxAcceptedDiaria) }
+                sut.onAtendimentoFormChange { form -> form.copy(adultsCount = adultsCount) }
+                sut.onAtendimentoFormChange { form -> form.copy(hasFlexibilityForPeriod = true) }
+
+                sut.draftFormUiState.value shouldBeEqualTo expected
+            }
+
+        @Test
+        fun `Deve manter os dados armazenados quando uma característica é escolhida, dado que o Atendimento é editado`() =
+            runTest {
+                val atendimentoId = faker.random.nextLong(bound = 9999)
+                coEvery { atendimentoRegistrationReadDataSourceMock.getAtendimento(atendimentoId) } returns
+                    AppResult.Success(
+                        createAtendimentoReadModel(id = atendimentoId, observations = faker.random.nextUUID()),
+                    )
+                val sut = createSut(atendimentoId = atendimentoId)
+                sut.init()
+                val characteristic =
+                    ImovelCharacteristic.entries[faker.random.nextInt(bound = ImovelCharacteristic.entries.size)]
+                val expected = sut.loadedForm()
+                    .copy(preferredImovelCharacteristics = persistentListOf(characteristic))
+
+                sut.onAtendimentoFormChange { form ->
+                    form.copy(preferredImovelCharacteristics = persistentListOf(characteristic))
+                }
+
+                sut.draftFormUiState.value shouldBeEqualTo expected
+            }
+
+        @Test
+        fun `Deve descartar a alteração quando o formulário é alterado, dado que ele ainda não foi carregado`() =
+            runTest {
+                val sut = createSut()
+
+                sut.onAtendimentoFormChange { form -> form.copy(observations = faker.random.nextUUID()) }
+
+                sut.draftFormUiState.value shouldBeEqualTo AtendimentoDraftFormUiState.Loading
+            }
     }
 
     private suspend fun createSutWithNewForm(
         edit: (AtendimentoDraftFormUiState.Loaded) -> AtendimentoDraftFormUiState.Loaded = { it },
     ): AtendimentoRegistrationViewModel = createSut().also { sut ->
         sut.init()
-        sut.onAtendimentoFormChange(edit(sut.loadedForm()))
+        sut.onAtendimentoFormChange(change = edit)
     }
 
     private suspend fun AtendimentoRegistrationViewModel.loadedForm() =

@@ -12,7 +12,9 @@ import kotlinx.collections.immutable.persistentListOf
 @Composable
 fun PreferredCharacteristicsCountFormField(
     atendimentoForm: AtendimentoDraftFormUiState.Loaded,
-    onAtendimentoFormChange: (AtendimentoDraftFormUiState.Loaded) -> Unit,
+    onAtendimentoFormChange: (
+        change: (AtendimentoDraftFormUiState.Loaded) -> AtendimentoDraftFormUiState.Loaded,
+    ) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     CountAnswersFormField(
@@ -20,32 +22,44 @@ fun PreferredCharacteristicsCountFormField(
             CountAnswer(
                 label = stringResource(R.string.imovel_registration_bedrooms_body_text),
                 count = atendimentoForm.bedroomsCount,
-                onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(bedroomsCount = it)) },
+                onCountChange = { count ->
+                    onAtendimentoFormChange { form -> form.copy(bedroomsCount = count) }
+                },
             ),
             CountAnswer(
                 label = stringResource(R.string.imovel_registration_en_suites_body_text),
                 count = atendimentoForm.enSuitesCount,
-                onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(enSuitesCount = it)) },
+                onCountChange = { count ->
+                    onAtendimentoFormChange { form -> form.copy(enSuitesCount = count) }
+                },
             ),
             CountAnswer(
                 label = stringResource(R.string.imovel_registration_double_beds_body_text),
                 count = atendimentoForm.doubleBedsCount,
-                onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(doubleBedsCount = it)) },
+                onCountChange = { count ->
+                    onAtendimentoFormChange { form -> form.copy(doubleBedsCount = count) }
+                },
             ),
             CountAnswer(
                 label = stringResource(R.string.imovel_registration_single_beds_body_text),
                 count = atendimentoForm.singleBedsCount,
-                onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(singleBedsCount = it)) },
+                onCountChange = { count ->
+                    onAtendimentoFormChange { form -> form.copy(singleBedsCount = count) }
+                },
             ),
             CountAnswer(
                 label = stringResource(R.string.imovel_registration_bathrooms_body_text),
                 count = atendimentoForm.bathroomsCount,
-                onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(bathroomsCount = it)) },
+                onCountChange = { count ->
+                    onAtendimentoFormChange { form -> form.copy(bathroomsCount = count) }
+                },
             ),
             CountAnswer(
                 label = stringResource(R.string.imovel_registration_parking_spots_body_text),
                 count = atendimentoForm.parkingSpotsCount,
-                onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(parkingSpotsCount = it)) },
+                onCountChange = { count ->
+                    onAtendimentoFormChange { form -> form.copy(parkingSpotsCount = count) }
+                },
             ),
         ),
         modifier = modifier

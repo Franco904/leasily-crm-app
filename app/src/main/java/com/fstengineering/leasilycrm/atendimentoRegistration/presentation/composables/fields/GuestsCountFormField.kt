@@ -12,7 +12,9 @@ import kotlinx.collections.immutable.persistentListOf
 @Composable
 fun GuestsCountFormField(
     atendimentoForm: AtendimentoDraftFormUiState.Loaded,
-    onAtendimentoFormChange: (AtendimentoDraftFormUiState.Loaded) -> Unit,
+    onAtendimentoFormChange: (
+        change: (AtendimentoDraftFormUiState.Loaded) -> AtendimentoDraftFormUiState.Loaded,
+    ) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     CountAnswersFormField(
@@ -20,22 +22,30 @@ fun GuestsCountFormField(
             CountAnswer(
                 label = stringResource(R.string.atendimento_registration_adult_guests_title),
                 count = atendimentoForm.adultsCount,
-                onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(adultsCount = it)) },
+                onCountChange = { count ->
+                    onAtendimentoFormChange { form -> form.copy(adultsCount = count) }
+                },
             ),
             CountAnswer(
                 label = stringResource(R.string.atendimento_registration_kid_guests_title),
                 count = atendimentoForm.kidsCount,
-                onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(kidsCount = it)) },
+                onCountChange = { count ->
+                    onAtendimentoFormChange { form -> form.copy(kidsCount = count) }
+                },
             ),
             CountAnswer(
                 label = stringResource(R.string.atendimento_registration_baby_guests_title),
                 count = atendimentoForm.babiesCount,
-                onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(babiesCount = it)) },
+                onCountChange = { count ->
+                    onAtendimentoFormChange { form -> form.copy(babiesCount = count) }
+                },
             ),
             CountAnswer(
                 label = stringResource(R.string.atendimento_registration_animal_guests_title),
                 count = atendimentoForm.animalsCount,
-                onCountChange = { onAtendimentoFormChange(atendimentoForm.copy(animalsCount = it)) },
+                onCountChange = { count ->
+                    onAtendimentoFormChange { form -> form.copy(animalsCount = count) }
+                },
             ),
         ),
         modifier = modifier

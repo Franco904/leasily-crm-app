@@ -175,8 +175,9 @@ fun AtendimentoRegistrationStep2Screen(
                             onNext()
                         },
                         onSelectImoveis = { selectedImoveisEnviados ->
-                            val newForm = form.copy(imoveisEnviados = selectedImoveisEnviados)
-                            parentViewModel.onAtendimentoFormChange(newForm)
+                            parentViewModel.onAtendimentoFormChange { current ->
+                                current.copy(imoveisEnviados = selectedImoveisEnviados)
+                            }
 
                             isAddingImovelEnviado = false
                         },
