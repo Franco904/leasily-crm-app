@@ -19,7 +19,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.amshove.kluent.shouldBeEqualTo
 import org.amshove.kluent.shouldBeInstanceOf
-import org.amshove.kluent.shouldBeNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
@@ -136,87 +135,6 @@ class ProfileViewModelTest {
                 }
                 coVerify(exactly = 0) { corretorLocalStorageMock.saveProfile(any(), any()) }
             }
-
-        @Test
-        fun `Deve mostrar o erro no Creci quando o Corretor edita o perfil, dado que o Creci passa de 8 caracteres`() =
-            runTest {
-                sut.init()
-
-                sut.editCorretor(loadedUiState().copy(creciNumber = "x".repeat(9)))
-
-                sut.creciFieldError.value shouldBeEqualTo R.string.inline_too_big_8_chars
-                sut.nameFieldError.value.shouldBeNull()
-                coVerify(exactly = 0) { corretorLocalStorageMock.saveProfile(any(), any()) }
-            }
-
-        @Test
-        fun `Deve mostrar o erro no nome quando o Corretor edita o perfil, dado que o nome passa de 100 caracteres`() =
-            runTest {
-                sut.init()
-
-                sut.editCorretor(loadedUiState().copy(name = "x".repeat(101)))
-
-                sut.nameFieldError.value shouldBeEqualTo R.string.inline_too_big_100_chars
-                sut.creciFieldError.value.shouldBeNull()
-                coVerify(exactly = 0) { corretorLocalStorageMock.saveProfile(any(), any()) }
-            }
-    }
-
-    @Nested
-    @DisplayName("onNameChange")
-    inner class OnNameChangeTests {
-        @Test
-        fun `Deve limpar o erro do nome quando o Corretor volta a digitar no campo`() = runTest {
-            sut.init()
-            sut.editCorretor(loadedUiState().copy(name = "x".repeat(101)))
-
-            sut.onNameChange()
-
-            sut.nameFieldError.value.shouldBeNull()
-        }
-    }
-
-    @Nested
-    @DisplayName("onCreciNumberChange")
-    inner class OnCreciNumberChangeTests {
-        @Test
-        fun `Deve limpar o erro do Creci quando o Corretor volta a digitar no campo`() = runTest {
-            sut.init()
-            sut.editCorretor(loadedUiState().copy(creciNumber = "x".repeat(9)))
-
-            sut.onCreciNumberChange()
-
-            sut.creciFieldError.value.shouldBeNull()
-        }
-    }
-
-    @Nested
-    @DisplayName("onCreciFocusLoss")
-    inner class OnCreciFocusLossTests {
-        @Test
-        fun `Deve mostrar o erro no campo quando o Corretor sai do Creci, dado que ele passa de 8 caracteres`() =
-            runTest {
-                sut.onCreciFocusLoss(input = "x".repeat(9))
-
-                sut.creciFieldError.value shouldBeEqualTo R.string.inline_too_big_8_chars
-            }
-    }
-
-    @Nested
-    @DisplayName("clearErrors")
-    inner class ClearErrorsTests {
-        @Test
-        fun `Deve limpar os erros dos campos quando o Corretor cancela a edição`() = runTest {
-            sut.init()
-            sut.editCorretor(
-                loadedUiState().copy(name = "x".repeat(101), creciNumber = "x".repeat(9))
-            )
-
-            sut.clearErrors()
-
-            sut.nameFieldError.value.shouldBeNull()
-            sut.creciFieldError.value.shouldBeNull()
-        }
     }
 
     @Nested

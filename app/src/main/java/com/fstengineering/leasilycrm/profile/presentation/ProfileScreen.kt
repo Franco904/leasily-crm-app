@@ -47,8 +47,6 @@ fun ProfileScreen(
     modifier: Modifier = Modifier,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val nameFieldError by viewModel.nameFieldError.collectAsStateWithLifecycle()
-    val creciFieldError by viewModel.creciFieldError.collectAsStateWithLifecycle()
 
     var isSigningOut by remember { mutableStateOf(false) }
     var isConfirmingSigningOut by remember { mutableStateOf(false) }
@@ -148,22 +146,13 @@ fun ProfileScreen(
                 EditCorretorDialog(
                     initialName = loadedState.name,
                     initialCreciNumber = loadedState.creciNumber,
-                    nameError = nameFieldError,
-                    creciNumberError = creciFieldError,
-                    onNameChange = viewModel::onNameChange,
-                    onCreciNumberChange = viewModel::onCreciNumberChange,
-                    onCreciFocusLoss = viewModel::onCreciFocusLoss,
                     onEdit = { name, creciNumber ->
                         val editedCorretor =
                             loadedState.copy(name = name, creciNumber = creciNumber)
 
                         viewModel.editCorretor(editedCorretor)
                     },
-                    onCancel = {
-                        isEditingCorretor = false
-
-                        viewModel.clearErrors()
-                    },
+                    onCancel = { isEditingCorretor = false },
                 )
             }
 

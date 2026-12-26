@@ -660,7 +660,6 @@
     <string name="inline_required">Obrigatório</string>
     <string name="inline_invalid_data">Dado inválido</string>
 
-    <string name="inline_too_big_8_chars">Deve ter no máximo 8 caracteres</string>
     <string name="inline_too_big_20_chars">Deve ter no máximo 20 caracteres</string>
     <string name="inline_too_big_75_chars">Deve ter no máximo 75 caracteres</string>
     <string name="inline_too_big_100_chars">Deve ter no máximo 100 caracteres</string>

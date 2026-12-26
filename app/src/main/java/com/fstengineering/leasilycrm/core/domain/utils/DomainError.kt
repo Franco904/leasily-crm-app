@@ -119,8 +119,4 @@ sealed interface DomainError : BaseError {
     enum class EstadiaComissao : DomainError {
         Required,
     }
-
-    enum class Creci : DomainError {
-        LengthIsGreaterThan8Chars,
-    }
 }

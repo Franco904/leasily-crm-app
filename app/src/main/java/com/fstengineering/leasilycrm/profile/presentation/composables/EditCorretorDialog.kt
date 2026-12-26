@@ -29,11 +29,6 @@ import kotlin.time.Duration.Companion.milliseconds
 fun EditCorretorDialog(
     initialName: String?,
     initialCreciNumber: String?,
-    nameError: Int?,
-    creciNumberError: Int?,
-    onNameChange: () -> Unit,
-    onCreciNumberChange: () -> Unit,
-    onCreciFocusLoss: (String?) -> Unit,
     onEdit: (name: String?, creciNumber: String?) -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
@@ -68,9 +63,7 @@ fun EditCorretorDialog(
                 FormTextField(
                     label = stringResource(R.string.profile_edit_corretor_dialog_name_field_placeholder),
                     value = nameInput,
-                    onValueChange = { nameInput = it; onNameChange() },
-                    isInvalid = nameError != null,
-                    supportingText = nameError?.let { stringResource(nameError) },
+                    onValueChange = { nameInput = it },
                     maxLength = 100,
                     keyboardType = KeyboardType.Text,
                     onDone = { creciNumberFieldFocusRequester.requestFocus() },
@@ -80,14 +73,11 @@ fun EditCorretorDialog(
                 FormTextField(
                     label = stringResource(R.string.profile_edit_corretor_dialog_creci_field_placeholder),
                     value = creciNumberInput,
-                    onValueChange = { creciNumberInput = it; onCreciNumberChange() },
-                    isInvalid = creciNumberError != null,
-                    supportingText = creciNumberError?.let { stringResource(creciNumberError) },
+                    onValueChange = { creciNumberInput = it },
                     maxLength = 8,
                     keyboardType = KeyboardType.Number,
                     onDone = { onConfirm() },
                     fieldFocusRequester = creciNumberFieldFocusRequester,
-                    onFocusLost = { onCreciFocusLoss(creciNumberInput) },
                 )
             }
         },

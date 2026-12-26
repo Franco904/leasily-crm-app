@@ -17,8 +17,6 @@ fun DomainError.toInlineMessage() = when (this) {
     DomainError.AtendimentoOtherFields.PreferredPeriodStartAndEndDatesAreTheSame -> R.string.inline_period_start_end_date_are_same_period
     DomainError.AtendimentoOtherFields.PreferredPeriodStartDateIsAfterEndDate -> R.string.inline_period_start_date_is_after_end_date_period
 
-    DomainError.Creci.LengthIsGreaterThan8Chars -> R.string.inline_too_big_8_chars
-
     DomainError.Email.Invalid -> R.string.inline_invalid_email
     DomainError.Email.LengthIsGreaterThan120Chars -> R.string.inline_too_big_120_chars
 
