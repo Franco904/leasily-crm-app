@@ -54,12 +54,8 @@ android {
     }
 
     buildTypes {
-        debug {
-            manifestPlaceholders["crashlyticsCollectionEnabled"] = false
-        }
         release {
             signingConfig = signingConfigs.getByName("release")
-            manifestPlaceholders["crashlyticsCollectionEnabled"] = true
 
             isMinifyEnabled = false
             isShrinkResources = false
@@ -80,12 +76,22 @@ android {
             versionNameSuffix = "-dev"
 
             buildConfigField("boolean", "IS_SIGN_IN_ENABLED", "true")
+
+            // Falhas só no Logcat
+            val isCrashlyticsEnabled = false
+            buildConfigField("boolean", "IS_CRASHLYTICS_ENABLED", "$isCrashlyticsEnabled")
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = isCrashlyticsEnabled
         }
         create("prod") {
             dimension = "env"
 
             // Sem login nem servidor: o app é só local
             buildConfigField("boolean", "IS_SIGN_IN_ENABLED", "false")
+
+            // Falhas no Crashlytics também no prodDebug, para testar antes de gerar o AAB do prodRelease
+            val isCrashlyticsEnabled = true
+            buildConfigField("boolean", "IS_CRASHLYTICS_ENABLED", "$isCrashlyticsEnabled")
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = isCrashlyticsEnabled
         }
     }
 

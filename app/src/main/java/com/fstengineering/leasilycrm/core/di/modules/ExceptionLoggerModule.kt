@@ -8,6 +8,10 @@ import org.koin.dsl.module
 
 val exceptionLoggerModule = module {
     single<ExceptionLoggerBackend> {
-        if (BuildConfig.DEBUG) LogcatExceptionLoggerBackend() else CrashlyticsExceptionLoggerBackend()
+        if (BuildConfig.IS_CRASHLYTICS_ENABLED) {
+            CrashlyticsExceptionLoggerBackend()
+        } else {
+            LogcatExceptionLoggerBackend()
+        }
     }
 }

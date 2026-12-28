@@ -34,7 +34,7 @@ Kotlin e deste projeto.
   O wrapper novo delega ao protocolo da borda.
 - **`ExceptionLogger.log(e)`** (`core/infra/adapters/`) só roda em `infra/`. É um `object` sem estado
   mutável que resolve um `ExceptionLoggerBackend` no Koin (`LogcatExceptionLoggerBackend` no
-  debug, `CrashlyticsExceptionLoggerBackend` no release) e cai em `NoOpExceptionLoggerBackend` sem
+  flavor dev, `CrashlyticsExceptionLoggerBackend` no prod) e cai em `NoOpExceptionLoggerBackend` sem
   Koin, como nos testes JVM. O teste não verifica o log.
 - **Log de depuração:** `Log.*` e `println` só como corpo de `if (BuildConfig.DEBUG)`. O código de
   produção não usa `printStackTrace`, `print`, `System.out` nem `System.err`.
