@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "220722709034",
+    "project_id": "leasily-crm-2ac54",
+    "storage_bucket": "leasily-crm-2ac54.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:220722709034:android:1c5659491be1e9158eb953",
+        "android_client_info": {
+          "package_name": "com.fstengineering.leasilycrm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpRer9wPRTHnpzdUVYmBqBa3qHYjR-HQw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:220722709034:android:8592296549e84b878eb953",
+        "android_client_info": {
+          "package_name": "com.fstengineering.leasilycrm.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpRer9wPRTHnpzdUVYmBqBa3qHYjR-HQw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -31,21 +31,22 @@ import com.fstengineering.leasilycrm.core.presentation.utils.collectWithLifecycl
 import com.fstengineering.leasilycrm.core.presentation.utils.strategies.DefaultErrorBottomSheetDataPropertiesStrategy
 import com.fstengineering.leasilycrm.core.presentation.utils.uiMappers.toBottomSheetData
 import com.fstengineering.leasilycrm.profile.presentation.composables.ConfirmSignOutCorretorDialog
-import com.fstengineering.leasilycrm.profile.presentation.composables.EditCreciNumberDialog
+import com.fstengineering.leasilycrm.profile.presentation.composables.EditCorretorDialog
 import com.fstengineering.leasilycrm.profile.presentation.composables.ProfileDataSection
 import com.fstengineering.leasilycrm.profile.presentation.composables.ProfileScreenTopBar
 import com.fstengineering.leasilycrm.profile.presentation.models.ProfileUiState
 import com.fstengineering.leasilycrm.signin.presentation.utils.strategies.SignInErrorBottomSheetDataPropertiesStrategy
 
+/** Com [isSignOutEnabled] falso (build sem login), a tela não oferece sair da conta. */
 @Composable
 fun ProfileScreen(
     viewModel: ProfileViewModel,
+    isSignOutEnabled: Boolean,
     onBack: () -> Unit,
     onUiEvent: (UiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val creciFieldError by viewModel.creciFieldError.collectAsStateWithLifecycle()
 
     var isSigningOut by remember { mutableStateOf(false) }
     var isConfirmingSigningOut by remember { mutableStateOf(false) }
@@ -79,6 +80,8 @@ fun ProfileScreen(
                 }
 
                 is ProfileViewModel.UiEvent.ShowEditSuccessSnackbar -> {
+                    isEditingCorretor = false
+
                     onUiEvent(ShowSnackBar(uiEvent.messageId))
                 }
 
@@ -129,6 +132,7 @@ fun ProfileScreen(
                 is ProfileUiState.Loaded -> {
                     ProfileDataSection(
                         profileUiState = uiState as ProfileUiState.Loaded,
+                        isSignOutEnabled = isSignOutEnabled,
                         isSigningOut = isSigningOut,
                         onSignOut = { isConfirmingSigningOut = true },
                         onEditCorretor = { if (!isEditingCorretor) isEditingCorretor = true }
@@ -138,25 +142,17 @@ fun ProfileScreen(
 
             if (isEditingCorretor && uiState is ProfileUiState.Loaded) {
                 val loadedState = (uiState as ProfileUiState.Loaded)
-                val creciNumber = loadedState.creciNumber
 
-                EditCreciNumberDialog(
-                    initialCreciNumber = creciNumber,
-                    onCreciNumberChange = viewModel::onCreciNumberChange,
-                    creciNumberError = creciFieldError,
-                    onCreciFocusLoss = viewModel::onCreciFocusLoss,
-                    onEdit = { creciNumber ->
-                        isEditingCorretor = false
-
-                        val editedCorretor = loadedState.copy(creciNumber = creciNumber)
+                EditCorretorDialog(
+                    initialName = loadedState.name,
+                    initialCreciNumber = loadedState.creciNumber,
+                    onEdit = { name, creciNumber ->
+                        val editedCorretor =
+                            loadedState.copy(name = name, creciNumber = creciNumber)
 
                         viewModel.editCorretor(editedCorretor)
                     },
-                    onCancel = {
-                        isEditingCorretor = false
-
-                        viewModel.clearErrors()
-                    },
+                    onCancel = { isEditingCorretor = false },
                 )
             }
 

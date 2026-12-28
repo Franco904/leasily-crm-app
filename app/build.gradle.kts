@@ -8,6 +8,8 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -35,7 +37,6 @@ android {
             "SESSION_COOKIE_NAME",
             project.property("SESSION_COOKIE_NAME") as String,
         )
-        buildConfigField("boolean", "SKIP_AUTH", project.property("SKIP_AUTH") as String)
         buildConfigField(
             "int",
             "CONTRACT_VERSION",
@@ -73,9 +74,24 @@ android {
             dimension = "env"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
+
+            buildConfigField("boolean", "IS_SIGN_IN_ENABLED", "true")
+
+            // Falhas só no Logcat
+            val isCrashlyticsEnabled = false
+            buildConfigField("boolean", "IS_CRASHLYTICS_ENABLED", "$isCrashlyticsEnabled")
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = isCrashlyticsEnabled
         }
         create("prod") {
             dimension = "env"
+
+            // Sem login nem servidor: o app é só local
+            buildConfigField("boolean", "IS_SIGN_IN_ENABLED", "false")
+
+            // Falhas no Crashlytics também no prodDebug, para testar antes de gerar o AAB do prodRelease
+            val isCrashlyticsEnabled = true
+            buildConfigField("boolean", "IS_CRASHLYTICS_ENABLED", "$isCrashlyticsEnabled")
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = isCrashlyticsEnabled
         }
     }
 
@@ -178,6 +194,10 @@ dependencies {
 
     // Background work
     implementation(libs.workmanager.runtime)
+
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.crashlytics)
 
     // Testing
     androidTestImplementation(libs.androidx.test.runner)

@@ -16,12 +16,9 @@ fun PeriodoOcupadoNotificationProjection.toReadModel() =
         isCheckOutToday = isCheckOutToday,
     )
 
-fun EncryptedPreferences.toCorretorReadModel(): CorretorReadModel? {
-    if (name == null || profilePictureUrl == null) return null
-
-    return CorretorReadModel(
+fun EncryptedPreferences.toCorretorReadModel(): CorretorReadModel =
+    CorretorReadModel(
         name = name,
         creci = creciNumber,
         profilePictureUrl = profilePictureUrl,
     )
-}

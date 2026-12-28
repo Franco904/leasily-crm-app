@@ -39,7 +39,7 @@ em uma linha, porque a mensagem da falha traz a correção.
 
 ## Value Object
 
-- É um tipo imutável, sem identidade, definido pelo valor (`Cpf`, `Creci`, `Diaria`). Quem declara
+- É um tipo imutável, sem identidade, definido pelo valor (`Email`, `Phone`, `Amount`). Quem declara
   `parse` valida o próprio formato e faixa como o agregado; o Value Object sem `parse` (`enum`,
   wrapper de `java.time`) é livre.
 - **É reutilizável fora do agregado:** `presentation/` o usa para validar um campo isolado antes de
