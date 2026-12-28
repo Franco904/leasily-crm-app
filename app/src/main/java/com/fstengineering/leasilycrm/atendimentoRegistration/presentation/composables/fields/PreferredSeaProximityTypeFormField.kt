@@ -23,7 +23,9 @@ import kotlinx.collections.immutable.persistentListOf
 @Composable
 fun PreferredSeaProximityTypeFormField(
     atendimentoForm: AtendimentoDraftFormUiState.Loaded,
-    onAtendimentoFormChange: (AtendimentoDraftFormUiState.Loaded) -> Unit,
+    onAtendimentoFormChange: (
+        change: (AtendimentoDraftFormUiState.Loaded) -> AtendimentoDraftFormUiState.Loaded,
+    ) -> Unit,
     distanceToSeaError: Int?,
     modifier: Modifier = Modifier,
 ) {
@@ -57,10 +59,11 @@ fun PreferredSeaProximityTypeFormField(
                             Spacer(modifier = Modifier.height(12.dp))
                             DistanceToSeaFormField(
                                 value = distanceToSea?.toString(),
-                                onValueChange = {
-                                    val newForm =
-                                        atendimentoForm.copy(preferredDistanceToSea = it.toDecimalOrNull())
-                                    onAtendimentoFormChange(newForm)
+                                onValueChange = { distance ->
+                                    onAtendimentoFormChange { form ->
+                                        val distanceToSea = distance.toDecimalOrNull()
+                                        form.copy(preferredDistanceToSea = distanceToSea)
+                                    }
                                 },
                                 error = distanceToSeaError,
                             )
@@ -72,8 +75,7 @@ fun PreferredSeaProximityTypeFormField(
         ),
         selectedOptionLabel = selectedSeaProximityTypeId,
         onOptionSelected = { typeId ->
-            val newForm = atendimentoForm.copy(preferredSeaProximityTypeId = typeId)
-            onAtendimentoFormChange(newForm)
+            onAtendimentoFormChange { form -> form.copy(preferredSeaProximityTypeId = typeId) }
         },
         modifier = modifier
     )

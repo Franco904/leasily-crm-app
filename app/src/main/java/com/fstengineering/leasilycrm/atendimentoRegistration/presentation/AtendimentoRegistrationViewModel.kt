@@ -94,8 +94,16 @@ class AtendimentoRegistrationViewModel(
         }
     }
 
-    fun onAtendimentoFormChange(form: AtendimentoDraftFormUiState) {
-        _draftFormUiState.update { form }
+    /**
+     * Aplica [change] sobre o formulário de Atendimento mais recente. Enquanto o formulário
+     * carrega, a alteração é descartada.
+     */
+    fun onAtendimentoFormChange(
+        change: (AtendimentoDraftFormUiState.Loaded) -> AtendimentoDraftFormUiState.Loaded,
+    ) {
+        _draftFormUiState.update { form ->
+            (form as? AtendimentoDraftFormUiState.Loaded)?.let(change) ?: form
+        }
     }
 
     fun saveAtendimento() {

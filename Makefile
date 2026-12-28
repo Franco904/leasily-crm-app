@@ -7,9 +7,11 @@
 
 # DEVICE é a posição do aparelho em `adb devices` (padrão: 1), ex.: make wifi DEVICE=2
 DEVICE ?= 1
-QA_PACKAGE ?= com.fstengineering.leasilycrm.dev
 QA_SERIAL = $(shell adb devices | awk 'NR > 1 && $$2 == "device" {print $$1}' | sed -n '$(DEVICE)p')
 QA_ADB = adb -s $(QA_SERIAL)
+# QA_PACKAGE padrão: o app dev, se instalado no aparelho; senão, o app prod (só o build debuggable,
+# ex.: installProdDebug, permite ler o banco). Calculado uma vez, na primeira expansão
+QA_PACKAGE ?= $(eval QA_PACKAGE := $(if $(filter com.fstengineering.leasilycrm.dev,$(shell $(QA_ADB) shell pm list packages 2>/dev/null | sed 's/^package://' | tr -d '\r')),com.fstengineering.leasilycrm.dev,com.fstengineering.leasilycrm))$(QA_PACKAGE)
 APP_PACKAGES := com.fstengineering.leasilycrm.dev com.fstengineering.leasilycrm
 REQUIRE_DEVICE = test -n "$(QA_SERIAL)" || { echo "nenhum aparelho na posição $(DEVICE) de 'adb devices'"; exit 1; }
 

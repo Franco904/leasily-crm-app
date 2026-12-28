@@ -58,7 +58,6 @@ fun AtendimentoRegistrationStep3Screen(
     val loadedDraftForm = draftForm as? AtendimentoDraftFormUiState.Loaded
 
     val interacaoForm by stepViewModel.interacaoForm.collectAsStateWithLifecycle()
-    val loadedInteracaoForm = interacaoForm as? InteracaoDraftFormUiState.Loaded
 
     val formErrors by stepViewModel.formErrors.collectAsStateWithLifecycle()
 
@@ -77,33 +76,29 @@ fun AtendimentoRegistrationStep3Screen(
         stepViewModel.uiEvents.collectWithLifecycle(lifecycle) { uiEvent ->
             when (uiEvent) {
                 is AtendimentoRegistrationStep3ViewModel.UiEvent.FinishInteracaoCreate -> {
-                    if (loadedInteracaoForm == null) return@collectWithLifecycle
+                    parentViewModel.onAtendimentoFormChange { form ->
+                        val newInteracoes = form.interacoes
+                            .toPersistentList()
+                            .add(uiEvent.interacao)
 
-                    if (loadedDraftForm?.interacoes == null) return@collectWithLifecycle
-
-                    val newInteracoes = loadedDraftForm.interacoes
-                        .toPersistentList()
-                        .add(loadedInteracaoForm)
-
-                    parentViewModel.onAtendimentoFormChange(loadedDraftForm.copy(interacoes = newInteracoes))
+                        form.copy(interacoes = newInteracoes)
+                    }
                     stepViewModel.clearInteracaoForm()
 
                     onUiEvent(UiEvent.ShowSnackBar(R.string.create_atendimento_interacao_success_message))
                 }
 
                 is AtendimentoRegistrationStep3ViewModel.UiEvent.FinishInteracaoEdit -> {
-                    if (loadedInteracaoForm == null) return@collectWithLifecycle
+                    parentViewModel.onAtendimentoFormChange { form ->
+                        val newInteracoes = form.interacoes
+                            .toPersistentList()
+                            .mutate { list ->
+                                val i = list.indexOf(uiEvent.interacaoBeforeEdit)
+                                if (i != -1) list[i] = uiEvent.interacao
+                            }
 
-                    if (loadedDraftForm?.interacoes == null) return@collectWithLifecycle
-
-                    val newInteracoes = loadedDraftForm.interacoes
-                        .toPersistentList()
-                        .mutate { list ->
-                            val i = list.indexOf(stepViewModel.interacaoFormBeforeEdit)
-                            list[i] = loadedInteracaoForm
-                        }
-
-                    parentViewModel.onAtendimentoFormChange(loadedDraftForm.copy(interacoes = newInteracoes))
+                        form.copy(interacoes = newInteracoes)
+                    }
                     stepViewModel.clearInteracaoForm()
 
                     onUiEvent(UiEvent.ShowSnackBar(uiEvent.messageId))
@@ -164,7 +159,12 @@ fun AtendimentoRegistrationStep3Screen(
                 detectTapGestures { focusManager.clearFocus() }
             }
     ) { innerPadding ->
-        AnimatedContent(targetState = draftForm) { form ->
+        AnimatedContent(
+            targetState = draftForm,
+            // Sem a chave, cada alteração do formulário recria o conteúdo e descarta o estado
+            // local dos campos (texto digitado, rolagem): só o fim do carregamento anima.
+            contentKey = { form -> form is AtendimentoDraftFormUiState.Loaded },
+        ) { form ->
             when (form) {
                 is AtendimentoDraftFormUiState.Loading -> {
                     FullScreenLoadingIndicator(innerPadding)
@@ -175,10 +175,7 @@ fun AtendimentoRegistrationStep3Screen(
                         atendimentoForm = form,
                         onAddInteracao = stepViewModel::onOpenInteracaoForm,
                         onViewInteracaoDetails = { interacaoToView = it },
-                        onEditInteracao = {
-                            stepViewModel.onInteracaoFormChange(newForm = it)
-                            stepViewModel.onEditInteracao(interacao = it)
-                        },
+                        onEditInteracao = { interacao -> stepViewModel.onEditInteracao(interacao) },
                         onDeleteInteracao = { interacaoToDelete = it },
                         onBack = onBack,
                         onSave = {
@@ -192,10 +189,12 @@ fun AtendimentoRegistrationStep3Screen(
             }
         }
 
-        if (loadedInteracaoForm != null && loadedDraftForm != null) {
+        val openedInteracaoForm = interacaoForm
+
+        if (openedInteracaoForm != null && loadedDraftForm != null) {
             InteracaoRegistrationBottomSheet(
                 sheetState = sheetState,
-                interacaoForm = loadedInteracaoForm,
+                interacaoForm = openedInteracaoForm,
                 onInteracaoFormChange = stepViewModel::onInteracaoFormChange,
                 formErrors = formErrors.errors,
                 onDismissRequest = stepViewModel::clearInteracaoForm,
@@ -211,14 +210,12 @@ fun AtendimentoRegistrationStep3Screen(
             )
         }
 
-        if (interacaoToDelete != null && loadedDraftForm != null) {
+        interacaoToDelete?.let { interacao ->
             ConfirmDeleteInteracaoDialog(
                 onConfirmDelete = {
-                    val newInteracoes = loadedDraftForm.interacoes
-                        .toPersistentList()
-                        .mutate { interacoes -> interacoes.remove(interacaoToDelete) }
-
-                    parentViewModel.onAtendimentoFormChange(loadedDraftForm.copy(interacoes = newInteracoes))
+                    parentViewModel.onAtendimentoFormChange { form ->
+                        form.copy(interacoes = form.interacoes.toPersistentList().remove(interacao))
+                    }
                     interacaoToDelete = null
                 },
                 onCancel = { interacaoToDelete = null },

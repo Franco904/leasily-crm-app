@@ -265,5 +265,6 @@ make screenshot                 # captura de tela (.png)
 make video                      # grava a tela até Enter (.mp4, máx. 3 min)
 ```
 
-Nota: `pull-db`, `push-db` e o banco do `bug-report` só funcionam no app dev
-(`com.fstengineering.leasilycrm.dev`): o Android não permite ler o banco de um app release.
+Nota: `pull-db`, `push-db` e o banco do `bug-report` só funcionam em build debug: o Android não
+permite ler o banco de um app release. Eles usam o app dev (`com.fstengineering.leasilycrm.dev`)
+quando ele está instalado no aparelho e, senão, o prod (`installProdDebug`); `QA_PACKAGE=` força um.

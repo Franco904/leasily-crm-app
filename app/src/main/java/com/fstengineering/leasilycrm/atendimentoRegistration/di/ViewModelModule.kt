@@ -23,5 +23,5 @@ val atendimentoRegistrationViewModelModule = module {
 
     viewModel { AtendimentoRegistrationStep2ViewModel(imovelReadDataSource = get()) }
 
-    viewModel { AtendimentoRegistrationStep3ViewModel() }
+    viewModel { AtendimentoRegistrationStep3ViewModel(dateProvider = get()) }
 }

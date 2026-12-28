@@ -63,7 +63,9 @@ import kotlinx.coroutines.flow.Flow
 @Composable
 fun AtendimentoRegistrationFormSectionStep1(
     atendimentoForm: AtendimentoDraftFormUiState.Loaded,
-    onAtendimentoFormChange: (AtendimentoDraftFormUiState.Loaded) -> Unit,
+    onAtendimentoFormChange: (
+        change: (AtendimentoDraftFormUiState.Loaded) -> AtendimentoDraftFormUiState.Loaded,
+    ) -> Unit,
     onAddPreferredNeighborhood: () -> Unit,
     onEditPreferredNeighborhood: (String) -> Unit,
     onDeletePreferredNeighborhood: (String) -> Unit,
@@ -139,8 +141,10 @@ fun AtendimentoRegistrationFormSectionStep1(
                 AppCheckbox(
                     label = stringResource(R.string.atendimento_registration_customer_has_flexibility_body_text),
                     isChecked = atendimentoForm.hasFlexibilityForPeriod,
-                    onCheckedChange = {
-                        onAtendimentoFormChange(atendimentoForm.copy(hasFlexibilityForPeriod = it))
+                    onCheckedChange = { isChecked ->
+                        onAtendimentoFormChange { form ->
+                            form.copy(hasFlexibilityForPeriod = isChecked)
+                        }
                     },
                 )
             }
@@ -278,8 +282,10 @@ fun AtendimentoRegistrationFormSectionStep1(
             item {
                 ObservationsFormField(
                     value = atendimentoForm.observations,
-                    onValueChange = {
-                        onAtendimentoFormChange(atendimentoForm.copy(observations = it.ifBlank { null }))
+                    onValueChange = { observations ->
+                        onAtendimentoFormChange { form ->
+                            form.copy(observations = observations.ifBlank { null })
+                        }
                     },
                 )
             }
@@ -307,7 +313,9 @@ fun AtendimentoRegistrationFormSectionStep1(
                 NextStepButton(onNext = {
                     val maxAcceptedDiaria = maxAcceptedDiariaInput
                         .replace(',', '.').toDecimalOrNull()
-                    onAtendimentoFormChange(atendimentoForm.copy(maxAcceptedDiaria = maxAcceptedDiaria))
+                    onAtendimentoFormChange { form ->
+                        form.copy(maxAcceptedDiaria = maxAcceptedDiaria)
+                    }
 
                     onNext()
                 })
@@ -329,12 +337,12 @@ fun AtendimentoRegistrationFormSectionStep1(
                 fixedNonSelectableDates = persistentSetOf(),
             ),
             onDateRangeSelected = { (startDateTimestamp, endDateTimestamp) ->
-                onAtendimentoFormChange(
-                    atendimentoForm.copy(
+                onAtendimentoFormChange { form ->
+                    form.copy(
                         preferredStartDate = startDateTimestamp.toDate(),
                         preferredEndDate = endDateTimestamp.toDate(),
                     )
-                )
+                }
 
                 mustShowDateRangePickerDialog = false
             },

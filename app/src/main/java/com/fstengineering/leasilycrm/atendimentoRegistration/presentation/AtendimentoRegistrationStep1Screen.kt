@@ -87,25 +87,28 @@ fun AtendimentoRegistrationStep1Screen(
                 is AtendimentoRegistrationStep1ViewModel.UiEvent.FinishSearchedNeighborhoodSave -> {
                     val neighborhood = neighborhoodForm
 
-                    if (neighborhood == null || loadedDraftForm == null) return@collectWithLifecycle
+                    if (neighborhood == null) return@collectWithLifecycle
 
-                    val atendimentoSearchedNeighborhoods =
-                        loadedDraftForm.preferredNeighborhoods.toPersistentList()
+                    val isRegisteringNew = isRegisteringNewPreferredNeighborhood
+                    val neighborhoodBeforeEdit = neighborhoodFormBeforeEdit
 
-                    val newPreferredNeighborhoods =
-                        if (isRegisteringNewPreferredNeighborhood) {
-                            atendimentoSearchedNeighborhoods.add(neighborhood)
-                        } else {
-                            atendimentoSearchedNeighborhoods.mutate {
-                                val before = neighborhoodFormBeforeEdit ?: return@mutate
-                                val i = atendimentoSearchedNeighborhoods.indexOf(before)
-                                it[i] = neighborhood
+                    parentViewModel.onAtendimentoFormChange { form ->
+                        val atendimentoSearchedNeighborhoods =
+                            form.preferredNeighborhoods.toPersistentList()
+
+                        val newPreferredNeighborhoods =
+                            if (isRegisteringNew) {
+                                atendimentoSearchedNeighborhoods.add(neighborhood)
+                            } else {
+                                atendimentoSearchedNeighborhoods.mutate {
+                                    val before = neighborhoodBeforeEdit ?: return@mutate
+                                    val i = atendimentoSearchedNeighborhoods.indexOf(before)
+                                    if (i != -1) it[i] = neighborhood
+                                }
                             }
-                        }
 
-                    val newForm =
-                        loadedDraftForm.copy(preferredNeighborhoods = newPreferredNeighborhoods)
-                    parentViewModel.onAtendimentoFormChange(newForm)
+                        form.copy(preferredNeighborhoods = newPreferredNeighborhoods)
+                    }
 
                     stepViewModel.onNeighborhoodChange(neighborhood = null)
                     isRegisteringNewPreferredNeighborhood = false
@@ -163,7 +166,12 @@ fun AtendimentoRegistrationStep1Screen(
                 detectTapGestures { focusManager.clearFocus() }
             }
     ) { innerPadding ->
-        AnimatedContent(targetState = draftForm) { form ->
+        AnimatedContent(
+            targetState = draftForm,
+            // Sem a chave, cada alteração do formulário recria o conteúdo e descarta o estado
+            // local dos campos (texto digitado, rolagem): só o fim do carregamento anima.
+            contentKey = { form -> form is AtendimentoDraftFormUiState.Loaded },
+        ) { form ->
             when (form) {
                 is AtendimentoDraftFormUiState.Loading -> {
                     FullScreenLoadingIndicator(innerPadding)
@@ -172,9 +180,9 @@ fun AtendimentoRegistrationStep1Screen(
                 is AtendimentoDraftFormUiState.Loaded -> {
                     AtendimentoRegistrationFormSectionStep1(
                         atendimentoForm = form,
-                        onAtendimentoFormChange = { newForm ->
-                            parentViewModel.onAtendimentoFormChange(newForm)
-                            stepViewModel.onAtendimentoFormChange(newForm, oldForm = form)
+                        onAtendimentoFormChange = { change ->
+                            parentViewModel.onAtendimentoFormChange(change)
+                            stepViewModel.onAtendimentoFormChange(newForm = change(form), oldForm = form)
                         },
                         onAddPreferredNeighborhood = {
                             stepViewModel.onNeighborhoodChange(neighborhood = null)
@@ -185,15 +193,13 @@ fun AtendimentoRegistrationStep1Screen(
                             neighborhoodFormBeforeEdit = neighborhood
                         },
                         onDeletePreferredNeighborhood = { neighborhood ->
-                            val atendimentoPreferredNeighborhoods =
-                                form.preferredNeighborhoods.toPersistentList()
+                            parentViewModel.onAtendimentoFormChange { current ->
+                                val newPreferredNeighborhoods = current.preferredNeighborhoods
+                                    .toPersistentList()
+                                    .remove(neighborhood)
 
-                            val newPreferredNeighborhoods =
-                                atendimentoPreferredNeighborhoods.remove(neighborhood)
-
-                            parentViewModel.onAtendimentoFormChange(
-                                form.copy(preferredNeighborhoods = newPreferredNeighborhoods)
-                            )
+                                current.copy(preferredNeighborhoods = newPreferredNeighborhoods)
+                            }
                         },
                         formErrors = formErrors.errors,
                         scrollToFieldFlow = scrollToFieldFlow,
