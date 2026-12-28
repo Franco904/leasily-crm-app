@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.fstengineering.leasilycrm.BuildConfig
 import com.fstengineering.leasilycrm.Destinations
 import com.fstengineering.leasilycrm.core.infra.utils.hasNotificationPermission
 import com.fstengineering.leasilycrm.core.presentation.composables.AppCircularProgressIndicator
@@ -45,11 +44,8 @@ fun RootScreen(
             when (uiEvent) {
                 is NavigateToFirstDestination -> {
                     val firstDestination = when {
-                        uiEvent.isSessionAlive || BuildConfig.SKIP_AUTH -> {
-                            Destinations.Home(startedFromEstadiaNotificationPopUp)
-                        }
-
-                        else -> Destinations.SignIn(hasSessionExpired = false)
+                        uiEvent.shouldSignIn -> Destinations.SignIn(hasSessionExpired = false)
+                        else -> Destinations.Home(startedFromEstadiaNotificationPopUp)
                     }
 
                     onNavigateToFirstDestination(firstDestination)

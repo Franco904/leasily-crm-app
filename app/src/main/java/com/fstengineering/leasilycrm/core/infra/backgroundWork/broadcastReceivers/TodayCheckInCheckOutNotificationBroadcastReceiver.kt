@@ -8,7 +8,6 @@ import androidx.core.app.NotificationManagerCompat
 import com.fstengineering.leasilycrm.core.domain.providers.interfaces.AppDateTimeProvider
 import com.fstengineering.leasilycrm.core.domain.utils.fold
 import com.fstengineering.leasilycrm.core.infra.dataSources.database.EstadiaSharedReadDataSource
-import com.fstengineering.leasilycrm.core.infra.localStorage.CorretorLocalStorage
 import com.fstengineering.leasilycrm.core.infra.localStorage.SettingsLocalStorage
 import com.fstengineering.leasilycrm.core.infra.notifications.TodayCheckInCheckOutNotification
 import com.fstengineering.leasilycrm.core.infra.utils.hasNotificationPermission
@@ -21,7 +20,6 @@ import org.koin.core.component.inject
 class TodayCheckInCheckOutNotificationBroadcastReceiver : BroadcastReceiver(),
     KoinComponent {
     private val settingsLocalStorage: SettingsLocalStorage by inject()
-    private val corretorLocalStorage: CorretorLocalStorage by inject()
     private val dateTimeProvider: AppDateTimeProvider by inject()
     private val estadiaSharedReadDataSource: EstadiaSharedReadDataSource by inject()
 
@@ -37,12 +35,9 @@ class TodayCheckInCheckOutNotificationBroadcastReceiver : BroadcastReceiver(),
                     .firstOrNull()?.isTodayCheckInCheckOutNotificationEnabled
                     ?: false
 
-            val isSessionAlive = corretorLocalStorage.getIsSessionAlive()
-
             if (
                 dateTimeProvider.now().hour > 9 ||
                 !isTodayCheckInCheckOutNotificationEnabled ||
-                !isSessionAlive ||
                 !context.hasNotificationPermission()
             ) {
                 return@launch

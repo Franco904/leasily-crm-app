@@ -1,7 +1,6 @@
 package com.fstengineering.leasilycrm.core.di.modules
 
 import com.fstengineering.leasilycrm.core.infra.backgroundWork.workers.BootstrappingWorker
-import com.fstengineering.leasilycrm.core.infra.backgroundWork.workers.LazyWritesWorker
 import org.koin.androidx.workmanager.dsl.worker
 import org.koin.dsl.module
 
@@ -10,14 +9,6 @@ val workerModule = module {
         BootstrappingWorker(
             applicationContext = get(),
             workerParameters = get(),
-        )
-    }
-
-    worker<LazyWritesWorker> {
-        LazyWritesWorker(
-            applicationContext = get(),
-            workerParameters = get(),
-            corretorSyncRepository = get(),
         )
     }
 }

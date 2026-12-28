@@ -22,30 +22,28 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import com.fstengineering.leasilycrm.R
 import com.fstengineering.leasilycrm.core.presentation.composables.AppCircularProgressIndicator
+import com.fstengineering.leasilycrm.core.presentation.composables.CorretorProfilePicture
 import com.fstengineering.leasilycrm.profile.presentation.models.ProfileUiState
 
 @Composable
 fun ProfileDataSection(
     profileUiState: ProfileUiState.Loaded,
+    isSignOutEnabled: Boolean,
     isSigningOut: Boolean,
     onSignOut: () -> Unit,
     onEditCorretor: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    AsyncImage(
-        model = profileUiState.profilePictureUrl,
-        contentDescription = null,
+    CorretorProfilePicture(
+        profilePictureUrl = profileUiState.profilePictureUrl,
         modifier = modifier
             .size(112.dp)
-            .clip(CircleShape)
     )
     Spacer(modifier = Modifier.height(16.dp))
     NameDetailsItem(name = profileUiState.name)
@@ -73,35 +71,37 @@ fun ProfileDataSection(
             }
         }
     }
-    Spacer(modifier = Modifier.height(16.dp))
-    HorizontalDivider()
-    Spacer(modifier = Modifier.height(16.dp))
-    OutlinedButton(onClick = onSignOut) {
-        AnimatedContent(
-            targetState = isSigningOut,
-        ) { isSigningOut ->
-            if (isSigningOut) {
-                AppCircularProgressIndicator(
-                    strokeWidth = 2.dp,
-                    modifier = Modifier
-                        .size(16.dp)
-                )
-            } else {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.Logout,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+    if (isSignOutEnabled) {
+        Spacer(modifier = Modifier.height(16.dp))
+        HorizontalDivider()
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedButton(onClick = onSignOut) {
+            AnimatedContent(
+                targetState = isSigningOut,
+            ) { isSigningOut ->
+                if (isSigningOut) {
+                    AppCircularProgressIndicator(
+                        strokeWidth = 2.dp,
+                        modifier = Modifier
+                            .size(16.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        stringResource(R.string.sign_out_action_button_text),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.labelLarge,
-                    )
+                } else {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.Logout,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            stringResource(R.string.sign_out_action_button_text),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
                 }
             }
         }
@@ -110,12 +110,15 @@ fun ProfileDataSection(
 
 @Composable
 fun NameDetailsItem(
-    name: String,
+    name: String?,
     modifier: Modifier = Modifier,
 ) {
     Text(
-        text = name,
-        style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
+        text = name ?: stringResource(R.string.profile_name_blank_body_text),
+        style = MaterialTheme.typography.bodyLarge.copy(
+            fontWeight = FontWeight.Medium,
+            fontStyle = if (name != null) FontStyle.Normal else FontStyle.Italic,
+        ),
         modifier = modifier
     )
 }

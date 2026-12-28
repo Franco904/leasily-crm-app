@@ -17,9 +17,9 @@ import com.fstengineering.leasilycrm.core.infra.utils.presentationLabel
 
 object TodayCheckInCheckOutNotification {
     private const val CHANNEL_ID = "stays_reminder_channel"
-    private const val CHANNEL_NAME = "Lembrete de check-ins e check-outs programados para hoje"
+    private const val CHANNEL_NAME = "Lembrete: check-ins e check-outs"
     private const val CHANNEL_DESC =
-        "Alerta sobre os check-ins e check-outs programados para hoje às 7h30 AM"
+        "Lembrete de manhã sobre os check-ins e check-outs programados para o dia"
     private const val NOTIFICATION_COLOR = "#00696B"
 
     fun createNotificationChannel(context: Context) {
