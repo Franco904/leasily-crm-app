@@ -420,7 +420,7 @@
     <string name="periodos_ocupados_upcoming_check_in_filter_text">Aguardando check-in</string>
     <string name="periodos_ocupados_upcoming_check_out_filter_text">Em andamento</string>
     <string name="periodos_ocupados_finished_filter_text">Finalizadas</string>
-    <string name="periodos_ocupados_periodo_indisponivel_filter_text">Períodos indiponíveis</string>
+    <string name="periodos_ocupados_periodo_indisponivel_filter_text">Períodos indisponíveis</string>
     <string name="periodos_ocupados_all_filter_text">Todas</string>
 
     <string name="periodos_ocupados_upcoming_check_in_empty_text">Nenhuma estadia aguardando check-in.</string>
